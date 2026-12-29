@@ -7,7 +7,7 @@
   <meta name="description" content="V9 is the current preset format. It adds configurable terrain noise sampling intervals and switches the remaining float config fields to double.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V9 — noise sample scales and double precision · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
+  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,7 @@
           <article class="markdown-body">
 <h1 id="v9-noise-sample-scales-and-double-precision">V9 — noise sample scales and double precision</h1>
 <p>V9 is the current preset format. It adds configurable terrain noise sampling intervals and switches the remaining <code>float</code> config fields to <code>double</code>.</p>
+<details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v8">Changes from V8</a></li><li><a href="#feature-fragments">Feature fragments</a><ol><li><a href="#terrain-noise-sample-scales">Terrain noise sample scales</a></li><li><a href="#double-precision-config-fields">Double precision config fields</a></li></ol></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#technical-reference">Technical reference</a><ol><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#v9-range-notes">V9 range notes</a></li><li><a href="#migration-from-v8">Migration from V8</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ol></li></ol></nav></details>
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>V9 is the current format and the recommended choice for new presets. It adds three terrain noise sampling settings (<code>noiseSampleSizeX/Y/Z</code>) and keeps decimal settings with double precision instead of single precision. Older presets are converted automatically when loaded.</p>
 <p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.227.0</code>–<code>1.12.2-0.0.232.0</code> (current).</p>
@@ -1161,6 +1162,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=cccdefc176" defer></script>
+  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
 </body>
 </html>

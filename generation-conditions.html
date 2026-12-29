@@ -7,7 +7,7 @@
   <meta name="description" content="GenerationCondition is a JSON object describing a boolean predicate evaluated at a BlockPos with access to the world, random instance, and world seed. Introduced in V5 for ores (pl">
   <meta name="theme-color" content="#2b6cb0">
   <title>Generation conditions · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
+  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,7 @@
           <article class="markdown-body">
 <h1 id="generation-conditions">Generation conditions</h1>
 <p><code>GenerationCondition</code> is a JSON object describing a boolean predicate evaluated at a <code>BlockPos</code> with access to the world, random instance, and world seed. Introduced in <a href="v5.html">V5</a> for <a href="ores.html">ores</a> (<code>placeBlockWhen</code>, <code>generateWhen</code>) and reused for <a href="lakes.html">lakes</a> in <a href="v6.html">V6</a> (<code>generateWhen</code>).</p>
+<details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#examples">Examples</a></li><li><a href="#condition-types">Condition types</a></li><li><a href="#technical-details">Technical details</a><ol><li><a href="#how-conditions-are-read">How conditions are read</a></li><li><a href="#technical-notes">Technical notes</a></li></ol></li></ol></nav></details>
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>Conditions are simple rules that decide <strong>where</strong> or <strong>how often</strong> something appears, such as an ore vein or a lake. A condition can check nearby blocks, combine other conditions, or use a random chance. They were added in V5 for ores and reused for lakes in V6.</p>
 <p>The examples below show common uses first; the condition types and implementation notes follow.</p>
@@ -214,6 +215,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=cccdefc176" defer></script>
+  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
 </body>
 </html>

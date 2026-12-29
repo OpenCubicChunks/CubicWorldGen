@@ -7,7 +7,7 @@
   <meta name="description" content="Introduced in CubicChunks 0.0.804.0 (afb73688, “WIP advanced ore generation config”) and present at the reference snapshot 0.0.838.0 (0ae747d9). There is still no version field.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V0 (first revision) — advanced ore configuration · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
+  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,7 @@
           <article class="markdown-body">
 <h1 id="v0-first-revision-advanced-ore-configuration">V0 (first revision) — advanced ore configuration</h1>
 <p>Introduced in CubicChunks <code>0.0.804.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/afb73688e4db4da2fef7d15636798ee448b41ad2"><code>afb73688</code></a>, “WIP advanced ore generation config”) and present at the reference snapshot <code>0.0.838.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/0ae747d9a52a825e363b453dd600524ea01a7bb2"><code>0ae747d9</code></a>). There is still no <code>version</code> field.</p>
+<details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-pre-v0">Changes from Pre-V0</a></li><li><a href="#feature-fragments">Feature fragments</a><ol><li><a href="#standard-ore-entry">Standard ore entry</a></li><li><a href="#periodic-gaussian-ore-entry">Periodic gaussian ore entry</a></li></ol></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#technical-reference">Technical reference</a><ol><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#top-level-options">Top-level options</a></li><li><a href="#ore-object-fields-in-v0">Ore object fields in V0</a></li><li><a href="#not-present-yet">Not present yet</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ol></li></ol></nav></details>
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>This revision tidied up ore settings by moving them into two lists: <code>standardOres</code> and <code>periodicGaussianOres</code>. Each list entry describes one ore: what block it places, which biomes allow it, how big it is, and its height range. The format still has no <code>version</code> field, and older worlds are converted automatically.</p>
 <p><strong>Used by:</strong> CubicChunks <code>1.12.2-0.0.804.0</code>–<code>1.12.2-0.0.838.0</code>.</p>
@@ -724,6 +725,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=cccdefc176" defer></script>
+  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
 </body>
 </html>

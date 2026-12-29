@@ -7,7 +7,7 @@
   <meta name="description" content="V3 introduced explicit versioning, the external preset file, and the first unified legacy fixer. It is the bridge between the old level.dat formats and the Jankson-based V4+ format">
   <meta name="theme-color" content="#2b6cb0">
   <title>V3 — external preset file and unified fixer · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
+  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,7 @@
           <article class="markdown-body">
 <h1 id="v3-external-preset-file-and-unified-fixer">V3 — external preset file and unified fixer</h1>
 <p>V3 introduced explicit versioning, the external preset file, and the first unified legacy fixer. It is the bridge between the old <code>level.dat</code> formats and the Jankson-based V4+ formats.</p>
+<details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v25">Changes from V2.5</a></li><li><a href="#feature-fragments">Feature fragments</a><ol><li><a href="#versioned-root-and-layer-presets">Versioned root and layer presets</a></li><li><a href="#partial-layer-inheritance-for-compatibility">Partial layer inheritance for compatibility</a></li></ol></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#technical-reference">Technical reference</a><ol><li><a href="#why-v3-was-introduced">Why V3 was introduced</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#loading-note">Loading note</a></li><li><a href="#migration-notes">Migration notes</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ol></li></ol></nav></details>
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>V3 gives every preset a <code>version</code> field and moves the preset out of Minecraft&rsquo;s <code>level.dat</code> into its own file. It stops minimizing saved output: every option is written explicitly, while old presets and older partial layers are upgraded by the fixer. It is the bridge between the old formats and the modern V4+ layout.</p>
 <p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.35.0</code>–<code>1.12.2-0.0.68.0</code>.</p>
@@ -775,6 +776,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=cccdefc176" defer></script>
+  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
 </body>
 </html>

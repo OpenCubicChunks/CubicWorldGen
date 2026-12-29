@@ -7,7 +7,7 @@
   <meta name="description" content="cubeAreas lets a preset override generator settings inside axis-aligned boxes measured in cube coordinates (a cube is 16×16×16 blocks). It was added in the second V0 revision (CC 0">
   <meta name="theme-color" content="#2b6cb0">
   <title>Cube areas / layers · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
+  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,7 @@
           <article class="markdown-body">
 <h1 id="cube-areas-layers">Cube areas / layers</h1>
 <p><code>cubeAreas</code> lets a preset override generator settings inside axis-aligned boxes measured in <strong>cube coordinates</strong> (a cube is 16×16×16 blocks). It was added in the <a href="v0-cube-areas.html">second V0 revision</a> (<code>CC 0.0.839.0</code>, <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/39a018e2b937fbc3265f0450a9c25f39ffa902b4"><code>39a018e2</code></a>).</p>
+<details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#json-format">JSON format</a></li><li><a href="#technical-details">Technical details</a><ol><li><a href="#version-behavior">Version behavior</a></li><li><a href="#runtime-semantics">Runtime semantics</a></li></ol></li></ol></nav></details>
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>Cube areas let a preset use different generator settings in different parts of the world. Each area is a box measured in cubes (a cube is 16×16×16 blocks), and each box has its own complete copy of the settings: terrain, ores, lakes, and so on can all differ there.</p>
 <p>The idea is simple: pick a box, give it the same kind of settings as the main preset, and the game uses that copy inside the box. Do not overlap boxes unless you do not mind which one wins; compatibility and implementation details are under Technical details.</p>
@@ -165,6 +166,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=cccdefc176" defer></script>
+  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
 </body>
 </html>

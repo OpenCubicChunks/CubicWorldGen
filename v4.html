@@ -7,7 +7,7 @@
   <meta name="description" content="V4 modernized the preset file: JSON is parsed with Jankson (comments supported), the old water/lava lake flags became a configurable lakes list, serialization minimization was remo">
   <meta name="theme-color" content="#2b6cb0">
   <title>V4 — lakes, Jankson, no minimization, no inheritance · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
+  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,7 @@
           <article class="markdown-body">
 <h1 id="v4-lakes-jankson-no-minimization-no-inheritance">V4 — lakes, Jankson, no minimization, no inheritance</h1>
 <p>V4 modernized the preset file: JSON is parsed with Jankson (comments supported), the old water/lava lake flags became a configurable <code>lakes</code> list, serialization minimization was removed, layer inheritance was removed, and the fixer framework was redesigned around per-version JSON fixers.</p>
+<details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v3">Changes from V3</a></li><li><a href="#feature-fragments">Feature fragments</a><ol><li><a href="#configurable-lakes">Configurable lakes</a></li><li><a href="#jankson-comments-and-trailing-commas">Jankson comments and trailing commas</a></li><li><a href="#independent-cube-area-layers">Independent cube-area layers</a></li><li><a href="#surface_depth_limit">surface_depth_limit</a></li></ol></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#technical-reference">Technical reference</a><ol><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#v4-intermediate-versions">V4 intermediate versions</a></li><li><a href="#migration-notes">Migration notes</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ol></li></ol></nav></details>
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>V4 starts the modern preset layout. Comments and trailing commas are allowed, lakes become a configurable list, cube-area layers are independent full presets, and old presets are upgraded through a chain of version fixers. Fresh V4+ presets use new lake probabilities calibrated to vanilla; presets converted from V3 keep their old lake behavior.</p>
 <p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.69.0</code>–<code>1.12.2-0.0.104.0</code>.</p>
@@ -848,6 +849,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=cccdefc176" defer></script>
+  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
 </body>
 </html>

@@ -212,6 +212,31 @@ def render_toc(tokens: list) -> str:
     return render_list(tokens, 0)
 
 
+def render_page_contents(tokens: list) -> str:
+    """Build a Wikipedia-style in-page contents box from the page headings."""
+    if not tokens:
+        return ""
+    items = []
+    for item in tokens:
+        children = []
+        for child in item.get("children", []) or []:
+            children.append(
+                f'<li><a href="#{html.escape(child["id"])}">{html.escape(child["name"])}</a></li>'
+            )
+        sublist = f'<ol>{"".join(children)}</ol>' if children else ""
+        items.append(
+            f'<li><a href="#{html.escape(item["id"])}">{html.escape(item["name"])}</a>{sublist}</li>'
+        )
+    return (
+        '<details class="page-contents" open>'
+        '<summary>Contents</summary>'
+        '<nav aria-label="Table of contents">'
+        f'<ol class="page-contents-list">{"".join(items)}</ol>'
+        '</nav>'
+        '</details>'
+    )
+
+
 def template(
     *,
     title: str,
@@ -407,6 +432,19 @@ def build() -> None:
             return match.group(0)
 
         body = re.sub(r'href=(["\'])([^"\']+)\1', rewrite_href, body)
+
+        page_contents = render_page_contents(toc_tokens)
+        if page_contents:
+            heading_end = body.find("</h1>")
+            if heading_end != -1:
+                heading_end += len("</h1>")
+                first_para_end = body.find("</p>", heading_end)
+                first_h2 = body.find("<h2", heading_end)
+                if first_para_end != -1 and (first_h2 == -1 or first_para_end < first_h2):
+                    insert_at = first_para_end + len("</p>")
+                else:
+                    insert_at = heading_end
+                body = body[:insert_at] + "\n" + page_contents + body[insert_at:]
 
         active_slug = "Home" if key == "home" else source_path.stem
         page_title = "Home" if key == "home" else title

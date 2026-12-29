@@ -7,7 +7,7 @@
   <meta name="description" content="From the third V0 revision (CC 0.0.842.0, 25f83145) through V6, CustomCubic settings contained a single replacerConfig object instead of the V7+ replacers array. It configured the ">
   <meta name="theme-color" content="#2b6cb0">
   <title>Legacy `replacerConfig` (V0 third through V6) · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
+  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,7 @@
           <article class="markdown-body">
 <h1 id="legacy-replacerconfig-v0-third-through-v6">Legacy <code>replacerConfig</code> (V0 third through V6)</h1>
 <p>From the <a href="v0-replacer-config.html">third V0 revision</a> (CC <code>0.0.842.0</code>, <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/25f83145ad109508e4cb4a5131e2ec6a51517507"><code>25f83145</code></a>) through <a href="v6.html">V6</a>, CustomCubic settings contained a single <code>replacerConfig</code> object instead of the <a href="replacers.html">V7+ <code>replacers</code> array</a>. It configured the fixed set of biome block replacer providers compiled into CWG.</p>
+<details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#format">Format</a></li><li><a href="#options">Options</a></li><li><a href="#technical-details">Technical details</a><ol><li><a href="#historical-design-defaults-vs-overrides">Historical design: defaults vs overrides</a></li><li><a href="#fixed-replacer-providers">Fixed replacer providers</a></li></ol></li></ol></nav></details>
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>Before V7, CustomCubic used one fixed <code>replacerConfig</code> object instead of the modern ordered <code>replacers</code> list. Most people only need this page to understand an old preset or to see what the automatic V6-to-V7 conversion does; new presets use <a href="replacers.html">replacers</a>.</p>
 <p>The old configuration had two maps, <code>defaults</code> and <code>overrides</code>, which were intended to separate automatically maintained values from manual edits. The option table and conversion/provider details are below.</p>
@@ -276,6 +277,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=cccdefc176" defer></script>
+  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
 </body>
 </html>

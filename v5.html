@@ -7,7 +7,7 @@
   <meta name="description" content="V5 replaced vanilla WorldGenMinable with a custom ore vein generator and replaced ore genInBlockstates with the general placeBlockWhen condition, and added generateWhen to both ore">
   <meta name="theme-color" content="#2b6cb0">
   <title>V5 — generation conditions for ores · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
+  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,7 @@
           <article class="markdown-body">
 <h1 id="v5-generation-conditions-for-ores">V5 — generation conditions for ores</h1>
 <p>V5 replaced vanilla <code>WorldGenMinable</code> with a custom ore vein generator and replaced ore <code>genInBlockstates</code> with the general <code>placeBlockWhen</code> condition, and added <code>generateWhen</code> to both ore types. The rest of the V4 schema is unchanged.</p>
+<details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v4">Changes from V4</a></li><li><a href="#feature-fragments">Feature fragments</a><ol><li><a href="#placeblockwhen-replaces-geninblockstates">placeBlockWhen replaces genInBlockstates</a></li><li><a href="#generatewhen-condition-per-vein-attempt">generateWhen condition per vein attempt</a></li></ol></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#technical-reference">Technical reference</a><ol><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#generation-condition-kinds-available-in-v5">Generation condition kinds available in V5</a></li><li><a href="#other-v5-fixes-affecting-loading">Other V5 fixes affecting loading</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ol></li></ol></nav></details>
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>V5 changes how ores are generated. A new vein generator replaces vanilla&rsquo;s simple vein placement, and the old list of replaceable blocks (<code>genInBlockstates</code>) becomes two flexible rules: <code>placeBlockWhen</code> (checked for each block inside a vein) and <code>generateWhen</code> (checked once before a vein is placed). Other V4 settings are unchanged.</p>
 <p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.105.0</code>–<code>1.12.2-0.0.150.0</code>.</p>
@@ -842,6 +843,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=cccdefc176" defer></script>
+  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
 </body>
 </html>

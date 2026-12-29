@@ -7,7 +7,7 @@
   <meta name="description" content="Before V8, caves was a boolean switch for a single built-in cave generator (documented with the other world options). In V8 (CWG 0.0.182.0, 954167a9) caves became an array of CaveC">
   <meta name="theme-color" content="#2b6cb0">
   <title>Caves (V8 and newer) · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
+  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,7 @@
           <article class="markdown-body">
 <h1 id="caves-v8-and-newer">Caves (V8 and newer)</h1>
 <p>Before V8, <code>caves</code> was a boolean switch for a single built-in cave generator (documented with the other <a href="terrain-and-structures.html">world options</a>). In <a href="v8.html">V8</a> (<code>CWG 0.0.182.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/954167a9b2002fb0c98c3131d1e4d6f4b6f2e914"><code>954167a9</code></a>) <code>caves</code> became an array of <code>CaveConfig</code> objects. Each entry creates its own <code>CubicCaveGenerator</code>; an empty array disables caves. <code>V8Fix</code> converts old <code>caves: true</code> to a one-entry default array and <code>caves: false</code> to <code>[]</code>; see <a href="json-and-presets.html">the fixer chain</a>.</p>
+<details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#caveconfig-fields">CaveConfig fields</a></li><li><a href="#technical-details">Technical details</a><ol><li><a href="#how-a-cave-entry-is-used">How a cave entry is used</a></li></ol></li></ol></nav></details>
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>In V8 and newer, caves are configured as a list. Each entry describes one cave generator: what block it carves or fills with, how common and how large its caves are, and which blocks it may replace. An empty list turns caves off.</p>
 <p>The table is a full reference to the available settings; the basic idea is that each list entry creates another independent cave style in the world.</p>
@@ -288,6 +289,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=cccdefc176" defer></script>
+  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
 </body>
 </html>

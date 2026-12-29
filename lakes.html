@@ -7,7 +7,7 @@
   <meta name="description" content="V4 replaced the old waterLakes/lavaLakes booleans and rarities (still documented in terrain and structures) with a fully configurable lakes array. Each entry is a LakeConfig object">
   <meta name="theme-color" content="#2b6cb0">
   <title>Lakes (V4 and newer) · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
+  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,7 @@
           <article class="markdown-body">
 <h1 id="lakes-v4-and-newer">Lakes (V4 and newer)</h1>
 <p><a href="v4.html">V4</a> replaced the old <code>waterLakes</code>/<code>lavaLakes</code> booleans and rarities (still documented in <a href="terrain-and-structures.html">terrain and structures</a>) with a fully configurable <code>lakes</code> array. Each entry is a <code>LakeConfig</code> object. The entries are evaluated in <code>PrePopulator.generate</code> for every cube.</p>
+<details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#defaults-vs-values-converted-from-v3">Defaults vs values converted from V3</a><ol><li><a href="#v4-default-lakes">V4+ default lakes</a></li><li><a href="#editing-converted-lakes">Editing converted lakes</a></li></ol></li><li><a href="#values-converted-from-v3-and-older-presets">Values converted from V3 and older presets</a></li><li><a href="#technical-details">Technical details</a><ol><li><a href="#v3-lava-probability-conversion-formula">V3 lava probability conversion formula</a></li><li><a href="#algorithm">Algorithm</a></li></ol></li></ol></nav></details>
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>Lakes are small pools of water or lava placed during world generation. In V4 and newer, each entry in the <code>lakes</code> list describes one kind of lake: what liquid it places, which biomes allow it, and how likely it is at different heights.</p>
 <p>The two <code>UserFunction</code> tables (<code>surfaceProbability</code> and <code>mainProbability</code>) are simple lists of height/probability points; the game smoothly connects the points. The default lakes are tuned to vanilla Minecraft, while old presets converted from V3 keep their old custom probabilities. See the comparison below.</p>
@@ -221,6 +222,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=cccdefc176" defer></script>
+  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
 </body>
 </html>
