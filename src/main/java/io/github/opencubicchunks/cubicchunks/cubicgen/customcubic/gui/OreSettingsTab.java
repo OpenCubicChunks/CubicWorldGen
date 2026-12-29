@@ -26,9 +26,10 @@ package io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui;
 import blue.endless.jankson.JsonArray;
 import blue.endless.jankson.JsonNull;
 import blue.endless.jankson.JsonObject;
-import com.google.common.eventbus.Subscribe;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiBlockStateButton;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiButton;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiCheckBox;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiDropdownMenu;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel;
@@ -47,7 +48,6 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper.BiomeDesc;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper.BlockStateDesc;
 import net.malisis.core.client.gui.component.UIComponent;
 import net.malisis.core.client.gui.component.container.UIContainer;
-import net.malisis.core.client.gui.component.interaction.UIButton;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
@@ -282,7 +282,8 @@ class OreSettingsTab {
             this.removeAll();
             this.block = new CwgGuiBlockStateButton(conf.getBlockState("blockstate"));
             this.name = label(LEFT_ALIGN);
-            UIButton delete = new UIButton(gui, malisisText("delete")).setSize(10, 20).setAutoSize(false);
+            CwgGuiButton delete = CwgGuiFactory.button("delete");
+            delete.setWidth(20);
             CwgGuiDropdownMenu<OreGenType> type = makeUISelect(gui, Arrays.asList(OreGenType.values()));
 
             this.size = intSlider(1, 50, conf.getInt("spawnSize"), "spawn_size");
@@ -310,8 +311,8 @@ class OreSettingsTab {
                     conf.getFloat("minHeight"), conf.getFloat("maxHeight"), baseHeight, heightVariation);
 
             UISplitLayout<?> deleteTypeArea =
-                    new UISplitLayout<>(gui, Type.STACKED, delete, wrap(gui, type)).sizeWeights(1, 1).setSizeOf(UISplitLayout.Pos.SECOND, 10)
-                            .setSize(0, 30);
+                    new UISplitLayout<>(gui, Type.STACKED, wrap(gui, delete), wrap(gui, type))
+                            .sizeWeights(1, 1).setSizeOf(UISplitLayout.Pos.SECOND, 10).setSize(0, 30);
             UIVerticalTableLayout<?> mainArea = new UIVerticalTableLayout<>(gui, 6).autoFitToContent(true);
 
             // use new ArrayList so it can be sorted
@@ -325,12 +326,7 @@ class OreSettingsTab {
                         updateLabel();
                     }).display()
             );
-            delete.register(new Object() {
-                @Subscribe
-                public void onClick(UIButton.ClickEvent evt) {
-                    container.remove(UIOreOptionEntry.this);
-                }
-            });
+            delete.onClick(btn -> container.remove(UIOreOptionEntry.this));
             this.selectBiomes.onClick(check -> allowSelectBiomes(biomesArea, check.isChecked()));
             type.onChange(newType -> {
                 if (newType == genType) {
