@@ -4,8 +4,9 @@ Introduced in CubicChunks `0.0.839.0` ([`39a018e2`](https://github.com/OpenCubic
 
 | Property | Value |
 | --- | --- |
-| Shipped by | CubicChunks `1.12.2-0.0.839.0`-`0.0.841.0` |
-| Reference snapshot | [`118cb85a2d623a57df32e7b55d00704174eef7a1`](https://github.com/OpenCubicChunks/CubicChunks/tree/118cb85a2d623a57df32e7b55d00704174eef7a1) (`1.12.2-0.0.841.0`) |
+| Shipped by | CubicChunks `1.12.2-0.0.839.0`–`1.12.2-0.0.841.0` |
+| Introduced | CubicChunks `1.12.2-0.0.839.0` ([`39a018e2b937fbc3265f0450a9c25f39ffa902b4`](https://github.com/OpenCubicChunks/CubicChunks/commit/39a018e2b937fbc3265f0450a9c25f39ffa902b4), `cubeAreas` layers) |
+| Reference snapshot | CubicChunks `1.12.2-0.0.841.0` ([`118cb85a2d623a57df32e7b55d00704174eef7a1`](https://github.com/OpenCubicChunks/CubicChunks/tree/118cb85a2d623a57df32e7b55d00704174eef7a1)) |
 | Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/118cb85a2d623a57df32e7b55d00704174eef7a1/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
 | Storage | `level.dat` `generatorOptions` |
 | `version` field | none |

@@ -4,11 +4,12 @@ The earliest CustomCubic configuration, shipped inside **CubicChunks** before th
 
 | Property | Value |
 | --- | --- |
-| Shipped by | CubicChunks up to `1.12.2-0.0.803.0-SNAPSHOT` |
-| Reference snapshot | [`23eb8377502d08fa0459effe61413399c24c94f3`](https://github.com/OpenCubicChunks/CubicChunks/tree/23eb8377502d08fa0459effe61413399c24c94f3) (`1.12.2-0.0.803.0`, 2018-01-13) |
+| Shipped by | CubicChunks `1.12.2-0.0.803.0-SNAPSHOT` and earlier |
+| Introduced | Initial CustomCubic implementation in CubicChunks |
+| Reference snapshot | CubicChunks `1.12.2-0.0.803.0` ([`23eb8377502d08fa0459effe61413399c24c94f3`](https://github.com/OpenCubicChunks/CubicChunks/tree/23eb8377502d08fa0459effe61413399c24c94f3)) |
 | Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/23eb8377502d08fa0459effe61413399c24c94f3/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
-| `version` field | none |
 | Storage | `level.dat` `generatorOptions` |
+| `version` field | none |
 
 This format was later converted automatically by the CC data fixer and is still accepted by the modern fixer through `V3Preprocessor` + `V3LegacyFix` (see [JSON syntax, storage and the fixer chain](json-and-presets)).
 
