@@ -1,3 +1,4 @@
+/* GENERATED FILE — source: src/assets/js/site.js. Rebuild with scripts/build_site.py. */
 (() => {
   "use strict";
 

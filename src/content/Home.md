@@ -1,6 +1,6 @@
-# Welcome to the CubicWorldGen wiki!
+# Welcome to the CubicWorldGen documentation!
 
-This wiki documents the **CustomCubic** preset format used by Cubic World Generation (CWG) for Minecraft 1.12.2.
+This site documents the **CustomCubic** preset format used by Cubic World Generation (CWG) for Minecraft 1.12.2.
 
 ## Start here
 

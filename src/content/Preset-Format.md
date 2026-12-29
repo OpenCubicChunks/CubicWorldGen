@@ -2,7 +2,7 @@
 
 This documentation describes every JSON format version of the **CustomCubic** world type preset used by Cubic World Generation (CWG) for Minecraft 1.12.2. The format grew out of the CustomCubic generator that originally lived inside CubicChunks (CC) and was later moved into its own mod.
 
-These pages are published as the CWG GitHub wiki; use the sidebar to navigate between format versions and shared documentation. The short version is:
+These pages are published as the CubicWorldGen documentation site; use the sidebar to navigate between format versions and shared documentation. The short version is:
 
 | Format | Shipped by and build details |
 | --- | --- |
