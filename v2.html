@@ -7,7 +7,7 @@
   <meta name="description" content="V2 begins with the move of CustomCubic into CubicWorldGen and the switch of the mod/namespace to cubicgen. The JSON schema is otherwise the V1 schema.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V2 — CubicWorldGen module and `cubicgen` namespace · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
+  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -135,6 +135,223 @@
 }
 </code></pre>
 <p>V2 moves the generator into CubicWorldGen and changes the mod ID from <code>cubicchunks</code> to <code>cubicgen</code>; no schema fields changed otherwise. Every replacer option key that used <code>cubicchunks:*</code> in V1 uses <code>cubicgen:*</code> in V2 (the full example above contains all 11 keys). Legacy fixers accept both prefixes, but the V2 data fixer&rsquo;s intended key rewrite was a no-op, so older worlds converted through that snapshot can still carry <code>cubicchunks:</code> keys.</p>
+<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<p>This is the complete default serialized preset at the reference snapshot, with all 13 standard + 1 periodic ore entries, expected heights, empty <code>cubeAreas: {}</code>, and the full 11-key <code>cubicgen:</code> replacer config. As in V1, null <code>biomes</code> and <code>genInBlockstates</code> keys are omitted by Gson; non-null <code>genInBlockstates</code> would be an array of block-state objects. The full lists and complete replacer defaults are what CWG itself wrote for real-world V2 presets before V2.5 introduced minimization.</p>
+<details class="code-details"><summary>Show full JSON preset (211 lines)</summary>
+<pre><code class="language-json">{
+  &quot;waterLevel&quot;: 63,
+  &quot;caves&quot;: true,
+  &quot;strongholds&quot;: true,
+  &quot;alternateStrongholdsPositions&quot;: false,
+  &quot;villages&quot;: true,
+  &quot;mineshafts&quot;: true,
+  &quot;temples&quot;: true,
+  &quot;oceanMonuments&quot;: true,
+  &quot;woodlandMansions&quot;: true,
+  &quot;ravines&quot;: true,
+  &quot;dungeons&quot;: true,
+  &quot;dungeonCount&quot;: 7,
+  &quot;waterLakes&quot;: true,
+  &quot;waterLakeRarity&quot;: 4,
+  &quot;lavaLakes&quot;: true,
+  &quot;lavaLakeRarity&quot;: 8,
+  &quot;aboveSeaLavaLakeRarity&quot;: 13,
+  &quot;lavaOceans&quot;: false,
+  &quot;biome&quot;: -1,
+  &quot;biomeSize&quot;: 4,
+  &quot;riverSize&quot;: 4,
+  &quot;standardOres&quot;: [
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:dirt&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;dirt&quot;, &quot;snowy&quot;: &quot;false&quot; } },
+      &quot;spawnSize&quot;: 33,
+      &quot;spawnTries&quot;: 10,
+      &quot;spawnProbability&quot;: 0.0625,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: Infinity
+    },
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:gravel&quot; },
+      &quot;spawnSize&quot;: 33,
+      &quot;spawnTries&quot;: 8,
+      &quot;spawnProbability&quot;: 0.0625,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: Infinity
+    },
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;granite&quot; } },
+      &quot;spawnSize&quot;: 33,
+      &quot;spawnTries&quot;: 10,
+      &quot;spawnProbability&quot;: 0.2,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: 0.25
+    },
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;diorite&quot; } },
+      &quot;spawnSize&quot;: 33,
+      &quot;spawnTries&quot;: 10,
+      &quot;spawnProbability&quot;: 0.2,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: 0.25
+    },
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;andesite&quot; } },
+      &quot;spawnSize&quot;: 33,
+      &quot;spawnTries&quot;: 10,
+      &quot;spawnProbability&quot;: 0.2,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: 0.25
+    },
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:coal_ore&quot; },
+      &quot;spawnSize&quot;: 17,
+      &quot;spawnTries&quot;: 20,
+      &quot;spawnProbability&quot;: 0.125,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: 1.0
+    },
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:iron_ore&quot; },
+      &quot;spawnSize&quot;: 9,
+      &quot;spawnTries&quot;: 20,
+      &quot;spawnProbability&quot;: 0.25,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: 0.0
+    },
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:gold_ore&quot; },
+      &quot;spawnSize&quot;: 9,
+      &quot;spawnTries&quot;: 2,
+      &quot;spawnProbability&quot;: 0.5,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: -0.5
+    },
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:redstone_ore&quot; },
+      &quot;spawnSize&quot;: 8,
+      &quot;spawnTries&quot;: 8,
+      &quot;spawnProbability&quot;: 1.0,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: -0.75
+    },
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:diamond_ore&quot; },
+      &quot;spawnSize&quot;: 8,
+      &quot;spawnTries&quot;: 1,
+      &quot;spawnProbability&quot;: 1.0,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: -0.75
+    },
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:emerald_ore&quot; },
+      &quot;biomes&quot;: [
+        &quot;minecraft:extreme_hills&quot;,
+        &quot;minecraft:smaller_extreme_hills&quot;,
+        &quot;minecraft:mutated_extreme_hills_with_trees&quot;,
+        &quot;minecraft:extreme_hills_with_trees&quot;,
+        &quot;minecraft:mutated_extreme_hills&quot;
+      ],
+      &quot;spawnSize&quot;: 1,
+      &quot;spawnTries&quot;: 11,
+      &quot;spawnProbability&quot;: 0.2857143,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: 0.0
+    },
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:monster_egg&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;stone&quot; } },
+      &quot;biomes&quot;: [
+        &quot;minecraft:extreme_hills&quot;,
+        &quot;minecraft:smaller_extreme_hills&quot;,
+        &quot;minecraft:mutated_extreme_hills_with_trees&quot;,
+        &quot;minecraft:extreme_hills_with_trees&quot;,
+        &quot;minecraft:mutated_extreme_hills&quot;
+      ],
+      &quot;spawnSize&quot;: 7,
+      &quot;spawnTries&quot;: 7,
+      &quot;spawnProbability&quot;: 0.25,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: -0.5
+    },
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:gold_ore&quot; },
+      &quot;biomes&quot;: [
+        &quot;minecraft:mesa_rock&quot;,
+        &quot;minecraft:mesa_clear_rock&quot;,
+        &quot;minecraft:mutated_mesa&quot;,
+        &quot;minecraft:mutated_mesa_rock&quot;,
+        &quot;minecraft:mutated_mesa_clear_rock&quot;,
+        &quot;minecraft:mesa&quot;
+      ],
+      &quot;spawnSize&quot;: 20,
+      &quot;spawnTries&quot;: 2,
+      &quot;spawnProbability&quot;: 0.5,
+      &quot;minHeight&quot;: -0.5,
+      &quot;maxHeight&quot;: 0.25
+    }
+  ],
+  &quot;periodicGaussianOres&quot;: [
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:lapis_ore&quot; },
+      &quot;spawnSize&quot;: 7,
+      &quot;spawnTries&quot;: 1,
+      &quot;spawnProbability&quot;: 0.93330777,
+      &quot;heightMean&quot;: -0.75,
+      &quot;heightStdDeviation&quot;: 0.11231705,
+      &quot;heightSpacing&quot;: 3.0,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: -0.5
+    }
+  ],
+  &quot;expectedBaseHeight&quot;: 64.0,
+  &quot;expectedHeightVariation&quot;: 64.0,
+  &quot;actualHeight&quot;: 256.0,
+  &quot;heightVariationFactor&quot;: 64.0,
+  &quot;specialHeightVariationFactorBelowAverageY&quot;: 0.25,
+  &quot;heightVariationOffset&quot;: 0.0,
+  &quot;heightFactor&quot;: 64.0,
+  &quot;heightOffset&quot;: 64.0,
+  &quot;depthNoiseFactor&quot;: 1.024,
+  &quot;depthNoiseOffset&quot;: 0.0,
+  &quot;depthNoiseFrequencyX&quot;: 0.0015258789,
+  &quot;depthNoiseFrequencyZ&quot;: 0.0015258789,
+  &quot;depthNoiseOctaves&quot;: 16,
+  &quot;selectorNoiseFactor&quot;: 12.75,
+  &quot;selectorNoiseOffset&quot;: 0.5,
+  &quot;selectorNoiseFrequencyX&quot;: 0.016709277,
+  &quot;selectorNoiseFrequencyY&quot;: 0.008354639,
+  &quot;selectorNoiseFrequencyZ&quot;: 0.016709277,
+  &quot;selectorNoiseOctaves&quot;: 8,
+  &quot;lowNoiseFactor&quot;: 1.0,
+  &quot;lowNoiseOffset&quot;: 0.0,
+  &quot;lowNoiseFrequencyX&quot;: 0.005221649,
+  &quot;lowNoiseFrequencyY&quot;: 0.0026108245,
+  &quot;lowNoiseFrequencyZ&quot;: 0.005221649,
+  &quot;lowNoiseOctaves&quot;: 16,
+  &quot;highNoiseFactor&quot;: 1.0,
+  &quot;highNoiseOffset&quot;: 0.0,
+  &quot;highNoiseFrequencyX&quot;: 0.005221649,
+  &quot;highNoiseFrequencyY&quot;: 0.0026108245,
+  &quot;highNoiseFrequencyZ&quot;: 0.005221649,
+  &quot;highNoiseOctaves&quot;: 16,
+  &quot;cubeAreas&quot;: {},
+  &quot;replacerConfig&quot;: {
+    &quot;defaults&quot;: {
+      &quot;cubicgen:biome_fill_noise_octaves&quot;: 4.0,
+      &quot;cubicgen:ocean_block&quot;: { &quot;Name&quot;: &quot;minecraft:water&quot;, &quot;Properties&quot;: { &quot;level&quot;: &quot;0&quot; } },
+      &quot;cubicgen:height_scale&quot;: 64.0,
+      &quot;cubicgen:biome_fill_noise_freq&quot;: 0.0078125,
+      &quot;cubicgen:water_level&quot;: 63.0,
+      &quot;cubicgen:biome_fill_depth_factor&quot;: 2.3333333333333335,
+      &quot;cubicgen:terrain_fill_block&quot;: { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;stone&quot; } },
+      &quot;cubicgen:mesa_depth&quot;: 16.0,
+      &quot;cubicgen:biome_fill_depth_offset&quot;: 3.0,
+      &quot;cubicgen:horizontal_gradient_depth_decrease_weight&quot;: 1.0,
+      &quot;cubicgen:height_offset&quot;: 64.0
+    },
+    &quot;overrides&quot;: {}
+  }
+}
+</code></pre>
+</details>
 <h2 id="technical-reference">Technical reference</h2>
 <h3 id="omitted-field-behavior">Omitted-field behavior</h3>
 <p>V2 is still pre-minimization: its Gson serializer wrote every non-null field, so real-world V2 presets contained the full <code>defaults()</code> ore lists, expected heights, empty <code>cubeAreas: {}</code>, and complete <code>cubicgen:</code> replacer config, like the example below. Gson omits null fields, so unrestricted <code>biomes</code> and null <code>genInBlockstates</code> are absent from the serialized output.</p>
@@ -467,223 +684,6 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="example-complete-default-preset">Example: complete default preset</h3>
-<p>This is the complete default serialized preset at the reference snapshot, with all 13 standard + 1 periodic ore entries, expected heights, empty <code>cubeAreas: {}</code>, and the full 11-key <code>cubicgen:</code> replacer config. As in V1, null <code>biomes</code> and <code>genInBlockstates</code> keys are omitted by Gson; non-null <code>genInBlockstates</code> would be an array of block-state objects. The full lists and complete replacer defaults are what CWG itself wrote for real-world V2 presets before V2.5 introduced minimization.</p>
-<details class="code-details"><summary>Show code example</summary>
-<pre><code class="language-json">{
-  &quot;waterLevel&quot;: 63,
-  &quot;caves&quot;: true,
-  &quot;strongholds&quot;: true,
-  &quot;alternateStrongholdsPositions&quot;: false,
-  &quot;villages&quot;: true,
-  &quot;mineshafts&quot;: true,
-  &quot;temples&quot;: true,
-  &quot;oceanMonuments&quot;: true,
-  &quot;woodlandMansions&quot;: true,
-  &quot;ravines&quot;: true,
-  &quot;dungeons&quot;: true,
-  &quot;dungeonCount&quot;: 7,
-  &quot;waterLakes&quot;: true,
-  &quot;waterLakeRarity&quot;: 4,
-  &quot;lavaLakes&quot;: true,
-  &quot;lavaLakeRarity&quot;: 8,
-  &quot;aboveSeaLavaLakeRarity&quot;: 13,
-  &quot;lavaOceans&quot;: false,
-  &quot;biome&quot;: -1,
-  &quot;biomeSize&quot;: 4,
-  &quot;riverSize&quot;: 4,
-  &quot;standardOres&quot;: [
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:dirt&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;dirt&quot;, &quot;snowy&quot;: &quot;false&quot; } },
-      &quot;spawnSize&quot;: 33,
-      &quot;spawnTries&quot;: 10,
-      &quot;spawnProbability&quot;: 0.0625,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: Infinity
-    },
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:gravel&quot; },
-      &quot;spawnSize&quot;: 33,
-      &quot;spawnTries&quot;: 8,
-      &quot;spawnProbability&quot;: 0.0625,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: Infinity
-    },
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;granite&quot; } },
-      &quot;spawnSize&quot;: 33,
-      &quot;spawnTries&quot;: 10,
-      &quot;spawnProbability&quot;: 0.2,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: 0.25
-    },
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;diorite&quot; } },
-      &quot;spawnSize&quot;: 33,
-      &quot;spawnTries&quot;: 10,
-      &quot;spawnProbability&quot;: 0.2,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: 0.25
-    },
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;andesite&quot; } },
-      &quot;spawnSize&quot;: 33,
-      &quot;spawnTries&quot;: 10,
-      &quot;spawnProbability&quot;: 0.2,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: 0.25
-    },
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:coal_ore&quot; },
-      &quot;spawnSize&quot;: 17,
-      &quot;spawnTries&quot;: 20,
-      &quot;spawnProbability&quot;: 0.125,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: 1.0
-    },
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:iron_ore&quot; },
-      &quot;spawnSize&quot;: 9,
-      &quot;spawnTries&quot;: 20,
-      &quot;spawnProbability&quot;: 0.25,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: 0.0
-    },
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:gold_ore&quot; },
-      &quot;spawnSize&quot;: 9,
-      &quot;spawnTries&quot;: 2,
-      &quot;spawnProbability&quot;: 0.5,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: -0.5
-    },
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:redstone_ore&quot; },
-      &quot;spawnSize&quot;: 8,
-      &quot;spawnTries&quot;: 8,
-      &quot;spawnProbability&quot;: 1.0,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: -0.75
-    },
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:diamond_ore&quot; },
-      &quot;spawnSize&quot;: 8,
-      &quot;spawnTries&quot;: 1,
-      &quot;spawnProbability&quot;: 1.0,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: -0.75
-    },
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:emerald_ore&quot; },
-      &quot;biomes&quot;: [
-        &quot;minecraft:extreme_hills&quot;,
-        &quot;minecraft:smaller_extreme_hills&quot;,
-        &quot;minecraft:mutated_extreme_hills_with_trees&quot;,
-        &quot;minecraft:extreme_hills_with_trees&quot;,
-        &quot;minecraft:mutated_extreme_hills&quot;
-      ],
-      &quot;spawnSize&quot;: 1,
-      &quot;spawnTries&quot;: 11,
-      &quot;spawnProbability&quot;: 0.2857143,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: 0.0
-    },
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:monster_egg&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;stone&quot; } },
-      &quot;biomes&quot;: [
-        &quot;minecraft:extreme_hills&quot;,
-        &quot;minecraft:smaller_extreme_hills&quot;,
-        &quot;minecraft:mutated_extreme_hills_with_trees&quot;,
-        &quot;minecraft:extreme_hills_with_trees&quot;,
-        &quot;minecraft:mutated_extreme_hills&quot;
-      ],
-      &quot;spawnSize&quot;: 7,
-      &quot;spawnTries&quot;: 7,
-      &quot;spawnProbability&quot;: 0.25,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: -0.5
-    },
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:gold_ore&quot; },
-      &quot;biomes&quot;: [
-        &quot;minecraft:mesa_rock&quot;,
-        &quot;minecraft:mesa_clear_rock&quot;,
-        &quot;minecraft:mutated_mesa&quot;,
-        &quot;minecraft:mutated_mesa_rock&quot;,
-        &quot;minecraft:mutated_mesa_clear_rock&quot;,
-        &quot;minecraft:mesa&quot;
-      ],
-      &quot;spawnSize&quot;: 20,
-      &quot;spawnTries&quot;: 2,
-      &quot;spawnProbability&quot;: 0.5,
-      &quot;minHeight&quot;: -0.5,
-      &quot;maxHeight&quot;: 0.25
-    }
-  ],
-  &quot;periodicGaussianOres&quot;: [
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:lapis_ore&quot; },
-      &quot;spawnSize&quot;: 7,
-      &quot;spawnTries&quot;: 1,
-      &quot;spawnProbability&quot;: 0.93330777,
-      &quot;heightMean&quot;: -0.75,
-      &quot;heightStdDeviation&quot;: 0.11231705,
-      &quot;heightSpacing&quot;: 3.0,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: -0.5
-    }
-  ],
-  &quot;expectedBaseHeight&quot;: 64.0,
-  &quot;expectedHeightVariation&quot;: 64.0,
-  &quot;actualHeight&quot;: 256.0,
-  &quot;heightVariationFactor&quot;: 64.0,
-  &quot;specialHeightVariationFactorBelowAverageY&quot;: 0.25,
-  &quot;heightVariationOffset&quot;: 0.0,
-  &quot;heightFactor&quot;: 64.0,
-  &quot;heightOffset&quot;: 64.0,
-  &quot;depthNoiseFactor&quot;: 1.024,
-  &quot;depthNoiseOffset&quot;: 0.0,
-  &quot;depthNoiseFrequencyX&quot;: 0.0015258789,
-  &quot;depthNoiseFrequencyZ&quot;: 0.0015258789,
-  &quot;depthNoiseOctaves&quot;: 16,
-  &quot;selectorNoiseFactor&quot;: 12.75,
-  &quot;selectorNoiseOffset&quot;: 0.5,
-  &quot;selectorNoiseFrequencyX&quot;: 0.016709277,
-  &quot;selectorNoiseFrequencyY&quot;: 0.008354639,
-  &quot;selectorNoiseFrequencyZ&quot;: 0.016709277,
-  &quot;selectorNoiseOctaves&quot;: 8,
-  &quot;lowNoiseFactor&quot;: 1.0,
-  &quot;lowNoiseOffset&quot;: 0.0,
-  &quot;lowNoiseFrequencyX&quot;: 0.005221649,
-  &quot;lowNoiseFrequencyY&quot;: 0.0026108245,
-  &quot;lowNoiseFrequencyZ&quot;: 0.005221649,
-  &quot;lowNoiseOctaves&quot;: 16,
-  &quot;highNoiseFactor&quot;: 1.0,
-  &quot;highNoiseOffset&quot;: 0.0,
-  &quot;highNoiseFrequencyX&quot;: 0.005221649,
-  &quot;highNoiseFrequencyY&quot;: 0.0026108245,
-  &quot;highNoiseFrequencyZ&quot;: 0.005221649,
-  &quot;highNoiseOctaves&quot;: 16,
-  &quot;cubeAreas&quot;: {},
-  &quot;replacerConfig&quot;: {
-    &quot;defaults&quot;: {
-      &quot;cubicgen:biome_fill_noise_octaves&quot;: 4.0,
-      &quot;cubicgen:ocean_block&quot;: { &quot;Name&quot;: &quot;minecraft:water&quot;, &quot;Properties&quot;: { &quot;level&quot;: &quot;0&quot; } },
-      &quot;cubicgen:height_scale&quot;: 64.0,
-      &quot;cubicgen:biome_fill_noise_freq&quot;: 0.0078125,
-      &quot;cubicgen:water_level&quot;: 63.0,
-      &quot;cubicgen:biome_fill_depth_factor&quot;: 2.3333333333333335,
-      &quot;cubicgen:terrain_fill_block&quot;: { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;stone&quot; } },
-      &quot;cubicgen:mesa_depth&quot;: 16.0,
-      &quot;cubicgen:biome_fill_depth_offset&quot;: 3.0,
-      &quot;cubicgen:horizontal_gradient_depth_decrease_weight&quot;: 1.0,
-      &quot;cubicgen:height_offset&quot;: 64.0
-    },
-    &quot;overrides&quot;: {}
-  }
-}
-</code></pre>
-</details>
 <h3 id="relationship-to-v25pre-v0">Relationship to V2.5/Pre-V0</h3>
 <p>The V3+ fixer treats any preset without <code>version</code> (and older than V3) as legacy V0-V2.5 data and converts it through <code>V3LegacyFix</code>. V2.5 keeps this exact JSON schema but changes serialization to omit default values.</p>
 <p>Still absent: <code>version</code> (V3), <code>lakes</code> (V4), <code>placeBlockWhen</code>/<code>generateWhen</code> (V5/V6), <code>replacers</code> (V7), <code>caves</code> array (V8), <code>noiseSampleSize*</code> (V9).</p>
@@ -730,11 +730,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v1">Changes from V1</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#cubicgen-replacer-namespace">cubicgen: replacer namespace</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#relationship-to-v25pre-v0">Relationship to V2.5/Pre-V0</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v1">Changes from V1</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#cubicgen-replacer-namespace">cubicgen: replacer namespace</a></li></ul></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#relationship-to-v25pre-v0">Relationship to V2.5/Pre-V0</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=c178898779" defer></script>
+  <script src="assets/js/site.js?v=cccdefc176" defer></script>
 </body>
 </html>

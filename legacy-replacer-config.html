@@ -7,7 +7,7 @@
   <meta name="description" content="From the third V0 revision (CC 0.0.842.0, 25f83145) through V6, CustomCubic settings contained a single replacerConfig object instead of the V7+ replacers array. It configured the ">
   <meta name="theme-color" content="#2b6cb0">
   <title>Legacy `replacerConfig` (V0 third through V6) · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
+  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -110,7 +110,7 @@
 <p>Before V7, CustomCubic used one fixed <code>replacerConfig</code> object instead of the modern ordered <code>replacers</code> list. Most people only need this page to understand an old preset or to see what the automatic V6-to-V7 conversion does; new presets use <a href="replacers.html">replacers</a>.</p>
 <p>The old configuration had two maps, <code>defaults</code> and <code>overrides</code>, which were intended to separate automatically maintained values from manual edits. The option table and conversion/provider details are below.</p>
 <h2 id="format">Format</h2>
-<details class="code-details"><summary>Show code example</summary>
+<details class="code-details"><summary>Show JSON example (21 lines)</summary>
 <pre><code class="language-json">&quot;replacerConfig&quot;: {
   &quot;defaults&quot;: {
     &quot;cubicgen:biome_fill_noise_octaves&quot;: 4.0,
@@ -276,6 +276,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=c178898779" defer></script>
+  <script src="assets/js/site.js?v=cccdefc176" defer></script>
 </body>
 </html>

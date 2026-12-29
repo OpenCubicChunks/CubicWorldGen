@@ -141,11 +141,25 @@
       button.setAttribute("aria-expanded", "true");
       button.setAttribute("aria-label", "Collapse section");
       button.title = "Collapse section";
-      button.innerHTML = '<span aria-hidden="true">▾</span>';
+      button.innerHTML =
+        '<span class="section-toggle-icon" aria-hidden="true">▾</span>' +
+        '<span class="section-toggle-label">Hide section</span>';
       heading.appendChild(button);
 
+      const hint = document.createElement("div");
+      hint.className = "section-collapsed-hint";
+      hint.hidden = true;
+      hint.innerHTML =
+        'This section is collapsed. Use the <strong>Show section</strong> button above to expand it.';
+      heading.parentNode.insertBefore(hint, content);
+
+      const icon = button.querySelector(".section-toggle-icon");
+      const label = button.querySelector(".section-toggle-label");
       const setOpen = (open) => {
         content.hidden = !open;
+        hint.hidden = open;
+        icon.textContent = open ? "▾" : "▸";
+        label.textContent = open ? "Hide section" : "Show section";
         button.setAttribute("aria-expanded", String(open));
         button.setAttribute("aria-label", open ? "Collapse section" : "Expand section");
         button.title = open ? "Collapse section" : "Expand section";

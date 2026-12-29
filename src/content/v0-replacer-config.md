@@ -50,101 +50,7 @@ Added one top-level option:
 
 `replacerConfig` configures the fixed biome block replacer providers. `defaults` and `overrides` are objects keyed by namespaced option IDs (`cubicchunks:` in this revision); values are numbers or block-state objects. The intended split was: CWG writes derived/GUI-linked values into `defaults` and users put manual changes in `overrides` (which wins after the precedence fix); in reality users edited `defaults` directly. In this revision a present `replacerConfig` is built from only the supplied keys, so both maps and all built-in option keys should be present (omitting the whole field on input uses the built-in defaults). `terrain_fill_block` is placed where density is positive; `ocean_block` is placed in air below `water_level`; `mesa_depth` and the noise options tune the fixed surface replacers. `createBiomeBlockReplacerConfig()` copies top-level `waterLevel`, `heightFactor` and `heightOffset` into the linked `defaults` entries `water_level`, `height_scale` and `height_offset`. In this exact revision `defaults` wins over `overrides` because of a precedence bug (fixed in CC `0.0.849.0`), so `overrides` could not actually override linked defaults yet; see [Historical design: defaults vs overrides](legacy-replacer-config#historical-design-defaults-vs-overrides).
 
-## Technical reference
-
-### Omitted-field behavior
-
-CWG's Gson serializer wrote every non-null field, including the full default `replacerConfig` (all 11 built-in options and an empty `overrides` object), all ore lists, and `cubeAreas: {}` when empty. Real-world presets of this era therefore contained the complete structure shown in the example below; CWG did not minimize output until V2.5. Gson omits null fields, so `biomes` is absent on unrestricted ore entries.
-
-When **reading hand-written JSON**, Gson uses `CustomGeneratorSettings`'s no-arg constructor for root fields, so omitted world/terrain fields use the table defaults, except `standardOres`/`periodicGaussianOres`, which default to **empty lists**, and `cubeAreas`, which defaults to an empty map. Layers decoded from `cubeAreas` use the same constructor defaults, not parent inheritance. Ore entries have the Gson `Unsafe` omission quirk (`0`/`0.0`/`null` for missing fields); list all non-null ore fields explicitly.
-
-`replacerConfig` is special:
-
-- If the whole `replacerConfig` field is omitted, the field initializer `BiomeBlockReplacerConfig.defaults()` supplies the full built-in option defaults.
-- If `replacerConfig` is present, its custom Gson deserializer creates a new **empty** `BiomeBlockReplacerConfig` and reads only the entries present in `defaults` and `overrides`. Both `"defaults"` and `"overrides"` objects must be present, and omitting individual option keys leaves them missing (provider lookups can then fail); include all built-in default options as in the example below.
-
-See [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3).
-
-### Complete top-level schema
-
-All options from [V0 cube areas](v0-cube-areas) are present, with these updates. The terrain/noise and old lake/structure option semantics are documented in [terrain and structures](terrain-and-structures); block states use the [object form](blocks-and-biomes).
-
-- `replacerConfig` is added as described above.
-- `heightFactor` and `heightOffset` still control both terrain and the default `height_scale`/`height_offset` of the replacer config.
-- There are still no `expectedBaseHeight`/`expectedHeightVariation`/`actualHeight` (added in V1).
-- There is still no `genInBlockstates` (added in V1).
-
-| Option | Type | Default |
-| --- | --- | --- |
-| `waterLevel` | int | `63` |
-| `caves` | boolean | `true` |
-| `strongholds` | boolean | `true` |
-| `alternateStrongholdsPositions` | boolean | `false` |
-| `villages`, `mineshafts`, `temples`, `oceanMonuments`, `woodlandMansions` | boolean | `true` each |
-| `ravines` | boolean | `true` |
-| `dungeons` | boolean | `true` |
-| `dungeonCount` | int | `7` |
-| `waterLakes` | boolean | `true` |
-| `waterLakeRarity` | int | `4` |
-| `lavaLakes` | boolean | `true` |
-| `lavaLakeRarity` | int | `8` |
-| `aboveSeaLavaLakeRarity` | int | `13` |
-| `lavaOceans` | boolean | `false` |
-| `biome` | int | `-1` |
-| `biomeSize` | int | `4` |
-| `riverSize` | int | `4` |
-| `standardOres` | array | empty list if omitted by hand (`defaults()` has 13 ores; CWG writes all 13; fields: `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`; see [ores](ores)) |
-| `periodicGaussianOres` | array | empty list if omitted by hand (`defaults()` has 1 lapis entry; CWG writes it; same plus `heightMean`, `heightStdDeviation`, `heightSpacing`; see [ores](ores)) |
-| `heightVariationFactor` | float | `64` |
-| `specialHeightVariationFactorBelowAverageY` | float | `0.25` |
-| `heightVariationOffset` | float | `0` |
-| `heightFactor` | float | `64` |
-| `heightOffset` | float | `64` |
-| `depthNoiseFactor` | float | `1.024` |
-| `depthNoiseOffset` | float | `0` |
-| `depthNoiseFrequencyX` | float | `0.00152587890625` |
-| `depthNoiseFrequencyZ` | float | `0.00152587890625` |
-| `depthNoiseOctaves` | int | `16` |
-| `selectorNoiseFactor` | float | `12.75` |
-| `selectorNoiseOffset` | float | `0.5` |
-| `selectorNoiseFrequencyX` | float | `0.01670927734375` |
-| `selectorNoiseFrequencyY` | float | `0.008354638671875` |
-| `selectorNoiseFrequencyZ` | float | `0.01670927734375` |
-| `selectorNoiseOctaves` | int | `8` |
-| `lowNoiseFactor` | float | `1` |
-| `lowNoiseOffset` | float | `0` |
-| `lowNoiseFrequencyX` | float | `0.005221649169921875` |
-| `lowNoiseFrequencyY` | float | `0.0026108245849609375` |
-| `lowNoiseFrequencyZ` | float | `0.005221649169921875` |
-| `lowNoiseOctaves` | int | `16` |
-| `highNoiseFactor` | float | `1` |
-| `highNoiseOffset` | float | `0` |
-| `highNoiseFrequencyX` | float | `0.005221649169921875` |
-| `highNoiseFrequencyY` | float | `0.0026108245849609375` |
-| `highNoiseFrequencyZ` | float | `0.005221649169921875` |
-| `highNoiseOctaves` | int | `16` |
-| `cubeAreas` | array | empty; see [cube areas](cube-areas) |
-| `replacerConfig` | object | built-in defaults; see [legacy replacer configuration](legacy-replacer-config) |
-
-### Legacy replacer config options in this revision
-
-Keys use the `cubicchunks:` prefix:
-
-- `cubicchunks:water_level` (number, `63.0`)
-- `cubicchunks:height_scale` (number, `64.0`)
-- `cubicchunks:height_offset` (number, `64.0`)
-- `cubicchunks:biome_fill_depth_factor` (number, `2.3333333333333335`)
-- `cubicchunks:biome_fill_depth_offset` (number, `3.0`)
-- `cubicchunks:biome_fill_noise_freq` (number, `0.0078125`)
-- `cubicchunks:biome_fill_noise_octaves` (number, `4.0`)
-- `cubicchunks:mesa_depth` (number, `16.0`)
-- `cubicchunks:horizontal_gradient_depth_decrease_weight` (number, `1.0`)
-- `cubicchunks:ocean_block` (block-state object, default `minecraft:water` default state)
-- `cubicchunks:terrain_fill_block` (block-state object, default `minecraft:stone` default state)
-
-`surface_depth_limit` is not present in this revision (it was added in V4 with default `9.0`). Note that in this revision the `overrides` map had reversed precedence in `BiomeBlockReplacerConfig.getValue` (`defaults` won over `overrides`); this was fixed in CC `0.0.849.0` ([`03b8ac1c`](https://github.com/OpenCubicChunks/CubicChunks/commit/03b8ac1ca22b6cc4a8f58ec777abcb098825ac71)). Value type conventions and semantics are the same as in the [legacy replacer config](legacy-replacer-config) page.
-
-### Example: complete default preset
+## Example: complete default preset
 
 This is the complete default serialized preset at the reference snapshot: every root field, all 13 standard + 1 lapis periodic ore entries (with the early-iron `spawnSize: 33`, `spawnTries: 10` values), an empty `cubeAreas` map, and the full 11-key `cubicchunks:` replacer defaults with empty overrides. Still absent: `expectedBaseHeight`/`expectedHeightVariation`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).
 
@@ -359,6 +265,100 @@ This is the complete default serialized preset at the reference snapshot: every 
   }
 }
 ```
+
+## Technical reference
+
+### Omitted-field behavior
+
+CWG's Gson serializer wrote every non-null field, including the full default `replacerConfig` (all 11 built-in options and an empty `overrides` object), all ore lists, and `cubeAreas: {}` when empty. Real-world presets of this era therefore contained the complete structure shown in the example below; CWG did not minimize output until V2.5. Gson omits null fields, so `biomes` is absent on unrestricted ore entries.
+
+When **reading hand-written JSON**, Gson uses `CustomGeneratorSettings`'s no-arg constructor for root fields, so omitted world/terrain fields use the table defaults, except `standardOres`/`periodicGaussianOres`, which default to **empty lists**, and `cubeAreas`, which defaults to an empty map. Layers decoded from `cubeAreas` use the same constructor defaults, not parent inheritance. Ore entries have the Gson `Unsafe` omission quirk (`0`/`0.0`/`null` for missing fields); list all non-null ore fields explicitly.
+
+`replacerConfig` is special:
+
+- If the whole `replacerConfig` field is omitted, the field initializer `BiomeBlockReplacerConfig.defaults()` supplies the full built-in option defaults.
+- If `replacerConfig` is present, its custom Gson deserializer creates a new **empty** `BiomeBlockReplacerConfig` and reads only the entries present in `defaults` and `overrides`. Both `"defaults"` and `"overrides"` objects must be present, and omitting individual option keys leaves them missing (provider lookups can then fail); include all built-in default options as in the example below.
+
+See [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3).
+
+### Complete top-level schema
+
+All options from [V0 cube areas](v0-cube-areas) are present, with these updates. The terrain/noise and old lake/structure option semantics are documented in [terrain and structures](terrain-and-structures); block states use the [object form](blocks-and-biomes).
+
+- `replacerConfig` is added as described above.
+- `heightFactor` and `heightOffset` still control both terrain and the default `height_scale`/`height_offset` of the replacer config.
+- There are still no `expectedBaseHeight`/`expectedHeightVariation`/`actualHeight` (added in V1).
+- There is still no `genInBlockstates` (added in V1).
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `waterLevel` | int | `63` |
+| `caves` | boolean | `true` |
+| `strongholds` | boolean | `true` |
+| `alternateStrongholdsPositions` | boolean | `false` |
+| `villages`, `mineshafts`, `temples`, `oceanMonuments`, `woodlandMansions` | boolean | `true` each |
+| `ravines` | boolean | `true` |
+| `dungeons` | boolean | `true` |
+| `dungeonCount` | int | `7` |
+| `waterLakes` | boolean | `true` |
+| `waterLakeRarity` | int | `4` |
+| `lavaLakes` | boolean | `true` |
+| `lavaLakeRarity` | int | `8` |
+| `aboveSeaLavaLakeRarity` | int | `13` |
+| `lavaOceans` | boolean | `false` |
+| `biome` | int | `-1` |
+| `biomeSize` | int | `4` |
+| `riverSize` | int | `4` |
+| `standardOres` | array | empty list if omitted by hand (`defaults()` has 13 ores; CWG writes all 13; fields: `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`; see [ores](ores)) |
+| `periodicGaussianOres` | array | empty list if omitted by hand (`defaults()` has 1 lapis entry; CWG writes it; same plus `heightMean`, `heightStdDeviation`, `heightSpacing`; see [ores](ores)) |
+| `heightVariationFactor` | float | `64` |
+| `specialHeightVariationFactorBelowAverageY` | float | `0.25` |
+| `heightVariationOffset` | float | `0` |
+| `heightFactor` | float | `64` |
+| `heightOffset` | float | `64` |
+| `depthNoiseFactor` | float | `1.024` |
+| `depthNoiseOffset` | float | `0` |
+| `depthNoiseFrequencyX` | float | `0.00152587890625` |
+| `depthNoiseFrequencyZ` | float | `0.00152587890625` |
+| `depthNoiseOctaves` | int | `16` |
+| `selectorNoiseFactor` | float | `12.75` |
+| `selectorNoiseOffset` | float | `0.5` |
+| `selectorNoiseFrequencyX` | float | `0.01670927734375` |
+| `selectorNoiseFrequencyY` | float | `0.008354638671875` |
+| `selectorNoiseFrequencyZ` | float | `0.01670927734375` |
+| `selectorNoiseOctaves` | int | `8` |
+| `lowNoiseFactor` | float | `1` |
+| `lowNoiseOffset` | float | `0` |
+| `lowNoiseFrequencyX` | float | `0.005221649169921875` |
+| `lowNoiseFrequencyY` | float | `0.0026108245849609375` |
+| `lowNoiseFrequencyZ` | float | `0.005221649169921875` |
+| `lowNoiseOctaves` | int | `16` |
+| `highNoiseFactor` | float | `1` |
+| `highNoiseOffset` | float | `0` |
+| `highNoiseFrequencyX` | float | `0.005221649169921875` |
+| `highNoiseFrequencyY` | float | `0.0026108245849609375` |
+| `highNoiseFrequencyZ` | float | `0.005221649169921875` |
+| `highNoiseOctaves` | int | `16` |
+| `cubeAreas` | array | empty; see [cube areas](cube-areas) |
+| `replacerConfig` | object | built-in defaults; see [legacy replacer configuration](legacy-replacer-config) |
+
+### Legacy replacer config options in this revision
+
+Keys use the `cubicchunks:` prefix:
+
+- `cubicchunks:water_level` (number, `63.0`)
+- `cubicchunks:height_scale` (number, `64.0`)
+- `cubicchunks:height_offset` (number, `64.0`)
+- `cubicchunks:biome_fill_depth_factor` (number, `2.3333333333333335`)
+- `cubicchunks:biome_fill_depth_offset` (number, `3.0`)
+- `cubicchunks:biome_fill_noise_freq` (number, `0.0078125`)
+- `cubicchunks:biome_fill_noise_octaves` (number, `4.0`)
+- `cubicchunks:mesa_depth` (number, `16.0`)
+- `cubicchunks:horizontal_gradient_depth_decrease_weight` (number, `1.0`)
+- `cubicchunks:ocean_block` (block-state object, default `minecraft:water` default state)
+- `cubicchunks:terrain_fill_block` (block-state object, default `minecraft:stone` default state)
+
+`surface_depth_limit` is not present in this revision (it was added in V4 with default `9.0`). Note that in this revision the `overrides` map had reversed precedence in `BiomeBlockReplacerConfig.getValue` (`defaults` won over `overrides`); this was fixed in CC `0.0.849.0` ([`03b8ac1c`](https://github.com/OpenCubicChunks/CubicChunks/commit/03b8ac1ca22b6cc4a8f58ec777abcb098825ac71)). Value type conventions and semantics are the same as in the [legacy replacer config](legacy-replacer-config) page.
 
 ### Version metadata and source links
 

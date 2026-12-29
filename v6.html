@@ -7,7 +7,7 @@
   <meta name="description" content="V6 adds generateWhen to lake configs. Everything else is the V5 schema.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V6 — generation conditions for lakes · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
+  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -119,7 +119,7 @@
 <h2 id="feature-fragments">Feature fragments</h2>
 <p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
 <h3 id="lake-generatewhen">Lake <code>generateWhen</code></h3>
-<details class="code-details"><summary>Show code example</summary>
+<details class="code-details"><summary>Show JSON example (27 lines)</summary>
 <pre><code class="language-json">{
   ...
   &quot;lakes&quot;: [
@@ -151,318 +151,9 @@
 </code></pre>
 </details>
 <p>Every lake entry gains <code>generateWhen</code> (a V5-style <code>GenerationCondition</code> or <code>null</code>). It is checked after the lake probability roll succeeds; the condition position is the surface block position when a surface exists, otherwise the random population position inside the cube. <code>null</code> allows the lake whenever the probability roll succeeds. <code>V6Fix</code> adds <code>"generateWhen": null</code> to lakes converted from V5, and the full default preset above shows both default lakes with <code>null</code>.</p>
-<h2 id="technical-reference">Technical reference</h2>
-<h3 id="complete-top-level-schema">Complete top-level schema</h3>
-<p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a> in V6, ore entries and conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Option</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>version</code></td>
-<td>int</td>
-<td><code>6</code></td>
-<td>Format version.</td>
-</tr>
-<tr>
-<td><code>waterLevel</code></td>
-<td>int</td>
-<td><code>63</code></td>
-<td>Sea level.</td>
-</tr>
-<tr>
-<td><code>caves</code></td>
-<td>boolean</td>
-<td><code>true</code></td>
-<td>Enables default cave generation.</td>
-</tr>
-<tr>
-<td><code>strongholds</code></td>
-<td>boolean</td>
-<td><code>true</code></td>
-<td>Enables strongholds.</td>
-</tr>
-<tr>
-<td><code>alternateStrongholdsPositions</code></td>
-<td>boolean</td>
-<td><code>false</code></td>
-<td>Alternate stronghold Y positions.</td>
-</tr>
-<tr>
-<td><code>villages</code>, <code>mineshafts</code>, <code>temples</code>, <code>oceanMonuments</code>, <code>woodlandMansions</code></td>
-<td>boolean</td>
-<td><code>true</code> each</td>
-<td>Compatibility toggles; not implemented.</td>
-</tr>
-<tr>
-<td><code>ravines</code></td>
-<td>boolean</td>
-<td><code>true</code></td>
-<td>Enables ravines.</td>
-</tr>
-<tr>
-<td><code>dungeons</code></td>
-<td>boolean</td>
-<td><code>true</code></td>
-<td>Enables dungeons.</td>
-</tr>
-<tr>
-<td><code>dungeonCount</code></td>
-<td>int</td>
-<td><code>7</code></td>
-<td>Dungeon attempts per cube.</td>
-</tr>
-<tr>
-<td><code>lakes</code></td>
-<td>array</td>
-<td>default water + lava entries</td>
-<td>Entries: <code>block</code>, <code>biomes</code>, <code>biomeSelect</code>, <code>surfaceProbability</code>, <code>mainProbability</code>, <code>generateWhen</code>. See <a href="lakes.html">lakes</a>.</td>
-</tr>
-<tr>
-<td><code>lavaOceans</code></td>
-<td>boolean</td>
-<td><code>false</code></td>
-<td>Legacy oceans toggle.</td>
-</tr>
-<tr>
-<td><code>biome</code></td>
-<td>int</td>
-<td><code>-1</code></td>
-<td>Single biome ID or <code>-1</code>.</td>
-</tr>
-<tr>
-<td><code>biomeSize</code></td>
-<td>int</td>
-<td><code>4</code></td>
-<td>Biome size.</td>
-</tr>
-<tr>
-<td><code>riverSize</code></td>
-<td>int</td>
-<td><code>4</code></td>
-<td>River size.</td>
-</tr>
-<tr>
-<td><code>standardOres</code></td>
-<td>array</td>
-<td>default 13 entries</td>
-<td>Entries: <code>blockstate</code>, <code>biomes</code>, <code>placeBlockWhen</code>, <code>generateWhen</code>, <code>spawnSize</code>, <code>spawnTries</code>, <code>spawnProbability</code>, <code>minHeight</code>, <code>maxHeight</code>. See <a href="ores.html">ores</a>.</td>
-</tr>
-<tr>
-<td><code>periodicGaussianOres</code></td>
-<td>array</td>
-<td>default lapis entry</td>
-<td>Same plus <code>heightMean</code>, <code>heightStdDeviation</code>, <code>heightSpacing</code>. See <a href="ores.html">ores</a>.</td>
-</tr>
-<tr>
-<td><code>expectedBaseHeight</code></td>
-<td>float</td>
-<td><code>64</code></td>
-<td>Expected base height.</td>
-</tr>
-<tr>
-<td><code>expectedHeightVariation</code></td>
-<td>float</td>
-<td><code>64</code></td>
-<td>Expected height variation.</td>
-</tr>
-<tr>
-<td><code>actualHeight</code></td>
-<td>float</td>
-<td><code>256</code></td>
-<td>Advertised generation height upper bound; see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
-</tr>
-<tr>
-<td><code>heightVariationFactor</code></td>
-<td>float</td>
-<td><code>64</code></td>
-<td>Terrain variation amplitude.</td>
-</tr>
-<tr>
-<td><code>specialHeightVariationFactorBelowAverageY</code></td>
-<td>float</td>
-<td><code>0.25</code></td>
-<td>Below-surface variation factor.</td>
-</tr>
-<tr>
-<td><code>heightVariationOffset</code></td>
-<td>float</td>
-<td><code>0</code></td>
-<td>Variation offset.</td>
-</tr>
-<tr>
-<td><code>heightFactor</code></td>
-<td>float</td>
-<td><code>64</code></td>
-<td>Biome height scale.</td>
-</tr>
-<tr>
-<td><code>heightOffset</code></td>
-<td>float</td>
-<td><code>64</code></td>
-<td>Base terrain height.</td>
-</tr>
-<tr>
-<td><code>depthNoiseFactor</code></td>
-<td>float</td>
-<td><code>1.024</code></td>
-<td>Depth noise factor.</td>
-</tr>
-<tr>
-<td><code>depthNoiseOffset</code></td>
-<td>float</td>
-<td><code>0</code></td>
-<td>Depth noise offset.</td>
-</tr>
-<tr>
-<td><code>depthNoiseFrequencyX</code></td>
-<td>float</td>
-<td><code>0.00152587890625</code></td>
-<td>Depth noise X frequency.</td>
-</tr>
-<tr>
-<td><code>depthNoiseFrequencyZ</code></td>
-<td>float</td>
-<td><code>0.00152587890625</code></td>
-<td>Depth noise Z frequency.</td>
-</tr>
-<tr>
-<td><code>depthNoiseOctaves</code></td>
-<td>int</td>
-<td><code>16</code></td>
-<td>Depth noise octaves.</td>
-</tr>
-<tr>
-<td><code>selectorNoiseFactor</code></td>
-<td>float</td>
-<td><code>12.75</code></td>
-<td>Selector noise factor.</td>
-</tr>
-<tr>
-<td><code>selectorNoiseOffset</code></td>
-<td>float</td>
-<td><code>0.5</code></td>
-<td>Selector noise offset.</td>
-</tr>
-<tr>
-<td><code>selectorNoiseFrequencyX</code></td>
-<td>float</td>
-<td><code>0.01670927734375</code></td>
-<td>Selector noise X frequency.</td>
-</tr>
-<tr>
-<td><code>selectorNoiseFrequencyY</code></td>
-<td>float</td>
-<td><code>0.008354638671875</code></td>
-<td>Selector noise Y frequency.</td>
-</tr>
-<tr>
-<td><code>selectorNoiseFrequencyZ</code></td>
-<td>float</td>
-<td><code>0.01670927734375</code></td>
-<td>Selector noise Z frequency.</td>
-</tr>
-<tr>
-<td><code>selectorNoiseOctaves</code></td>
-<td>int</td>
-<td><code>8</code></td>
-<td>Selector noise octaves.</td>
-</tr>
-<tr>
-<td><code>lowNoiseFactor</code></td>
-<td>float</td>
-<td><code>1</code></td>
-<td>Low noise factor.</td>
-</tr>
-<tr>
-<td><code>lowNoiseOffset</code></td>
-<td>float</td>
-<td><code>0</code></td>
-<td>Low noise offset.</td>
-</tr>
-<tr>
-<td><code>lowNoiseFrequencyX</code></td>
-<td>float</td>
-<td><code>0.005221649169921875</code></td>
-<td>Low noise X frequency.</td>
-</tr>
-<tr>
-<td><code>lowNoiseFrequencyY</code></td>
-<td>float</td>
-<td><code>0.0026108245849609375</code></td>
-<td>Low noise Y frequency.</td>
-</tr>
-<tr>
-<td><code>lowNoiseFrequencyZ</code></td>
-<td>float</td>
-<td><code>0.005221649169921875</code></td>
-<td>Low noise Z frequency.</td>
-</tr>
-<tr>
-<td><code>lowNoiseOctaves</code></td>
-<td>int</td>
-<td><code>16</code></td>
-<td>Low noise octaves.</td>
-</tr>
-<tr>
-<td><code>highNoiseFactor</code></td>
-<td>float</td>
-<td><code>1</code></td>
-<td>High noise factor.</td>
-</tr>
-<tr>
-<td><code>highNoiseOffset</code></td>
-<td>float</td>
-<td><code>0</code></td>
-<td>High noise offset.</td>
-</tr>
-<tr>
-<td><code>highNoiseFrequencyX</code></td>
-<td>float</td>
-<td><code>0.005221649169921875</code></td>
-<td>High noise X frequency.</td>
-</tr>
-<tr>
-<td><code>highNoiseFrequencyY</code></td>
-<td>float</td>
-<td><code>0.0026108245849609375</code></td>
-<td>High noise Y frequency.</td>
-</tr>
-<tr>
-<td><code>highNoiseFrequencyZ</code></td>
-<td>float</td>
-<td><code>0.005221649169921875</code></td>
-<td>High noise Z frequency.</td>
-</tr>
-<tr>
-<td><code>highNoiseOctaves</code></td>
-<td>int</td>
-<td><code>16</code></td>
-<td>High noise octaves.</td>
-</tr>
-<tr>
-<td><code>cubeAreas</code></td>
-<td>array</td>
-<td>empty</td>
-<td>Independent layers; no inheritance. See <a href="cube-areas.html">cube areas</a>.</td>
-</tr>
-<tr>
-<td><code>replacerConfig</code></td>
-<td>object</td>
-<td>built-in defaults</td>
-<td>Legacy replacer config. The GUI still writes <code>cubicgen:water_level</code> from <code>waterLevel</code> and <code>cubicgen:ocean_block</code> from <code>lavaOceans</code> into <code>defaults</code>; see <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">legacy replacer config</a>.</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="example-complete-default-preset">Example: complete default preset</h3>
+<h2 id="example-complete-default-preset">Example: complete default preset</h2>
 <p>This is the complete default preset serialized by V6: the V5 schema with <code>version: 6</code>, both default lakes now carrying <code>"generateWhen": null</code>, all 13 standard + 1 periodic ore entries, the 12-key replacer config, and <code>cubeAreas: []</code>.</p>
-<details class="code-details"><summary>Show code example</summary>
+<details class="code-details"><summary>Show full JSON preset (402 lines)</summary>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
   &quot;caves&quot;: true,
@@ -868,6 +559,315 @@
 }
 </code></pre>
 </details>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="complete-top-level-schema">Complete top-level schema</h3>
+<p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a> in V6, ore entries and conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td>int</td>
+<td><code>6</code></td>
+<td>Format version.</td>
+</tr>
+<tr>
+<td><code>waterLevel</code></td>
+<td>int</td>
+<td><code>63</code></td>
+<td>Sea level.</td>
+</tr>
+<tr>
+<td><code>caves</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables default cave generation.</td>
+</tr>
+<tr>
+<td><code>strongholds</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables strongholds.</td>
+</tr>
+<tr>
+<td><code>alternateStrongholdsPositions</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Alternate stronghold Y positions.</td>
+</tr>
+<tr>
+<td><code>villages</code>, <code>mineshafts</code>, <code>temples</code>, <code>oceanMonuments</code>, <code>woodlandMansions</code></td>
+<td>boolean</td>
+<td><code>true</code> each</td>
+<td>Compatibility toggles; not implemented.</td>
+</tr>
+<tr>
+<td><code>ravines</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables ravines.</td>
+</tr>
+<tr>
+<td><code>dungeons</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables dungeons.</td>
+</tr>
+<tr>
+<td><code>dungeonCount</code></td>
+<td>int</td>
+<td><code>7</code></td>
+<td>Dungeon attempts per cube.</td>
+</tr>
+<tr>
+<td><code>lakes</code></td>
+<td>array</td>
+<td>default water + lava entries</td>
+<td>Entries: <code>block</code>, <code>biomes</code>, <code>biomeSelect</code>, <code>surfaceProbability</code>, <code>mainProbability</code>, <code>generateWhen</code>. See <a href="lakes.html">lakes</a>.</td>
+</tr>
+<tr>
+<td><code>lavaOceans</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Legacy oceans toggle.</td>
+</tr>
+<tr>
+<td><code>biome</code></td>
+<td>int</td>
+<td><code>-1</code></td>
+<td>Single biome ID or <code>-1</code>.</td>
+</tr>
+<tr>
+<td><code>biomeSize</code></td>
+<td>int</td>
+<td><code>4</code></td>
+<td>Biome size.</td>
+</tr>
+<tr>
+<td><code>riverSize</code></td>
+<td>int</td>
+<td><code>4</code></td>
+<td>River size.</td>
+</tr>
+<tr>
+<td><code>standardOres</code></td>
+<td>array</td>
+<td>default 13 entries</td>
+<td>Entries: <code>blockstate</code>, <code>biomes</code>, <code>placeBlockWhen</code>, <code>generateWhen</code>, <code>spawnSize</code>, <code>spawnTries</code>, <code>spawnProbability</code>, <code>minHeight</code>, <code>maxHeight</code>. See <a href="ores.html">ores</a>.</td>
+</tr>
+<tr>
+<td><code>periodicGaussianOres</code></td>
+<td>array</td>
+<td>default lapis entry</td>
+<td>Same plus <code>heightMean</code>, <code>heightStdDeviation</code>, <code>heightSpacing</code>. See <a href="ores.html">ores</a>.</td>
+</tr>
+<tr>
+<td><code>expectedBaseHeight</code></td>
+<td>float</td>
+<td><code>64</code></td>
+<td>Expected base height.</td>
+</tr>
+<tr>
+<td><code>expectedHeightVariation</code></td>
+<td>float</td>
+<td><code>64</code></td>
+<td>Expected height variation.</td>
+</tr>
+<tr>
+<td><code>actualHeight</code></td>
+<td>float</td>
+<td><code>256</code></td>
+<td>Advertised generation height upper bound; see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
+</tr>
+<tr>
+<td><code>heightVariationFactor</code></td>
+<td>float</td>
+<td><code>64</code></td>
+<td>Terrain variation amplitude.</td>
+</tr>
+<tr>
+<td><code>specialHeightVariationFactorBelowAverageY</code></td>
+<td>float</td>
+<td><code>0.25</code></td>
+<td>Below-surface variation factor.</td>
+</tr>
+<tr>
+<td><code>heightVariationOffset</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Variation offset.</td>
+</tr>
+<tr>
+<td><code>heightFactor</code></td>
+<td>float</td>
+<td><code>64</code></td>
+<td>Biome height scale.</td>
+</tr>
+<tr>
+<td><code>heightOffset</code></td>
+<td>float</td>
+<td><code>64</code></td>
+<td>Base terrain height.</td>
+</tr>
+<tr>
+<td><code>depthNoiseFactor</code></td>
+<td>float</td>
+<td><code>1.024</code></td>
+<td>Depth noise factor.</td>
+</tr>
+<tr>
+<td><code>depthNoiseOffset</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Depth noise offset.</td>
+</tr>
+<tr>
+<td><code>depthNoiseFrequencyX</code></td>
+<td>float</td>
+<td><code>0.00152587890625</code></td>
+<td>Depth noise X frequency.</td>
+</tr>
+<tr>
+<td><code>depthNoiseFrequencyZ</code></td>
+<td>float</td>
+<td><code>0.00152587890625</code></td>
+<td>Depth noise Z frequency.</td>
+</tr>
+<tr>
+<td><code>depthNoiseOctaves</code></td>
+<td>int</td>
+<td><code>16</code></td>
+<td>Depth noise octaves.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseFactor</code></td>
+<td>float</td>
+<td><code>12.75</code></td>
+<td>Selector noise factor.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseOffset</code></td>
+<td>float</td>
+<td><code>0.5</code></td>
+<td>Selector noise offset.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseFrequencyX</code></td>
+<td>float</td>
+<td><code>0.01670927734375</code></td>
+<td>Selector noise X frequency.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseFrequencyY</code></td>
+<td>float</td>
+<td><code>0.008354638671875</code></td>
+<td>Selector noise Y frequency.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseFrequencyZ</code></td>
+<td>float</td>
+<td><code>0.01670927734375</code></td>
+<td>Selector noise Z frequency.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseOctaves</code></td>
+<td>int</td>
+<td><code>8</code></td>
+<td>Selector noise octaves.</td>
+</tr>
+<tr>
+<td><code>lowNoiseFactor</code></td>
+<td>float</td>
+<td><code>1</code></td>
+<td>Low noise factor.</td>
+</tr>
+<tr>
+<td><code>lowNoiseOffset</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Low noise offset.</td>
+</tr>
+<tr>
+<td><code>lowNoiseFrequencyX</code></td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
+<td>Low noise X frequency.</td>
+</tr>
+<tr>
+<td><code>lowNoiseFrequencyY</code></td>
+<td>float</td>
+<td><code>0.0026108245849609375</code></td>
+<td>Low noise Y frequency.</td>
+</tr>
+<tr>
+<td><code>lowNoiseFrequencyZ</code></td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
+<td>Low noise Z frequency.</td>
+</tr>
+<tr>
+<td><code>lowNoiseOctaves</code></td>
+<td>int</td>
+<td><code>16</code></td>
+<td>Low noise octaves.</td>
+</tr>
+<tr>
+<td><code>highNoiseFactor</code></td>
+<td>float</td>
+<td><code>1</code></td>
+<td>High noise factor.</td>
+</tr>
+<tr>
+<td><code>highNoiseOffset</code></td>
+<td>float</td>
+<td><code>0</code></td>
+<td>High noise offset.</td>
+</tr>
+<tr>
+<td><code>highNoiseFrequencyX</code></td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
+<td>High noise X frequency.</td>
+</tr>
+<tr>
+<td><code>highNoiseFrequencyY</code></td>
+<td>float</td>
+<td><code>0.0026108245849609375</code></td>
+<td>High noise Y frequency.</td>
+</tr>
+<tr>
+<td><code>highNoiseFrequencyZ</code></td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
+<td>High noise Z frequency.</td>
+</tr>
+<tr>
+<td><code>highNoiseOctaves</code></td>
+<td>int</td>
+<td><code>16</code></td>
+<td>High noise octaves.</td>
+</tr>
+<tr>
+<td><code>cubeAreas</code></td>
+<td>array</td>
+<td>empty</td>
+<td>Independent layers; no inheritance. See <a href="cube-areas.html">cube areas</a>.</td>
+</tr>
+<tr>
+<td><code>replacerConfig</code></td>
+<td>object</td>
+<td>built-in defaults</td>
+<td>Legacy replacer config. The GUI still writes <code>cubicgen:water_level</code> from <code>waterLevel</code> and <code>cubicgen:ocean_block</code> from <code>lavaOceans</code> into <code>defaults</code>; see <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">legacy replacer config</a>.</td>
+</tr>
+</tbody>
+</table></div>
 <h3 id="v6-range-notes">V6 range notes</h3>
 <ul>
 <li><code>0.0.156.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/89a387d18f075f87f4260cbbc7a7c4f7084edafa"><code>89a387d</code></a>): jankson release from Maven Central (no format change).</li>
@@ -918,11 +918,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v5">Changes from V5</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#lake-generatewhen">Lake generateWhen</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#v6-range-notes">V6 range notes</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v5">Changes from V5</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#lake-generatewhen">Lake generateWhen</a></li></ul></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#v6-range-notes">V6 range notes</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=c178898779" defer></script>
+  <script src="assets/js/site.js?v=cccdefc176" defer></script>
 </body>
 </html>

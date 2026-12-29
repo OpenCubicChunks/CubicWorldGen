@@ -363,9 +363,19 @@ def build() -> None:
             block = match.group(0)
             if len(block) < 700:
                 return block
+            line_count = max(1, block.count("\n") - 1)
+            is_json = 'class="language-json"' in block
+            if is_json and line_count > 60:
+                label = f"Show full JSON preset ({line_count} lines)"
+            elif is_json:
+                label = f"Show JSON example ({line_count} lines)"
+            elif line_count > 1:
+                label = f"Show code example ({line_count} lines)"
+            else:
+                label = "Show code example"
             return (
                 '<details class="code-details">'
-                '<summary>Show code example</summary>\n'
+                f'<summary>{label}</summary>\n'
                 f'{block}\n'
                 '</details>'
             )

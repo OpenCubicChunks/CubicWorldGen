@@ -544,15 +544,21 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 
 .code-details > summary {
   padding: 10px 14px;
-  color: var(--text);
+  color: var(--accent-strong);
   cursor: pointer;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 700;
+  list-style-position: inside;
   user-select: none;
+}
+
+.code-details > summary::marker {
+  color: var(--accent);
 }
 
 .code-details > summary:hover {
   color: var(--accent);
+  text-decoration: underline;
 }
 
 .code-details[open] > summary {
@@ -592,7 +598,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 }
 
 .markdown-body h2 {
-  padding-right: 42px;
+  padding-right: 132px;
 }
 
 .section-toggle {
@@ -600,33 +606,56 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   top: 50%;
   right: 0;
   transform: translateY(-50%);
-  padding: 3px 7px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface-alt);
+  color: var(--text);
   cursor: pointer;
-  font-size: 14px;
-  line-height: 1;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.25;
 }
 
 .section-toggle:hover {
-  border-color: var(--border);
-  background: var(--surface-alt);
-  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
-.section-toggle span {
+.section-toggle:focus-visible,
+.section-controls button:focus-visible,
+.code-details > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.section-toggle-icon {
   display: inline-block;
-  transition: transform 0.15s ease;
+  font-size: 10px;
+  line-height: 1;
 }
 
-.section-toggle[aria-expanded="false"] span {
-  transform: rotate(-90deg);
-}
-
-.section-content[hidden] {
+.section-content[hidden],
+.section-collapsed-hint[hidden] {
   display: none;
+}
+
+.section-collapsed-hint {
+  margin: 0 0 14px;
+  padding: 9px 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.markdown-body h2:has(+ .section-collapsed-hint:not([hidden])) {
+  margin-bottom: 10px;
 }
 
 .copy-button {

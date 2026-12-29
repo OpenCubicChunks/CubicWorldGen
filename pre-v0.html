@@ -7,7 +7,7 @@
   <meta name="description" content="The earliest CustomCubic configuration, shipped inside CubicChunks before the advanced ore config was added.">
   <meta name="theme-color" content="#2b6cb0">
   <title>Pre-V0 preset format · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=cccdefc176" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
+  <link rel="stylesheet" href="assets/css/style.css?v=cccdefc176">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -108,9 +108,28 @@
 <p>The earliest CustomCubic configuration, shipped inside <strong>CubicChunks</strong> before the advanced ore config was added.</p>
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>This is the oldest preset layout, from early CubicChunks builds before ore settings were grouped into lists. You only need it to understand an old world or an old preset file; new presets should use <a href="v9.html">V9</a>.</p>
-<p>Each ore has its own group of top-level options (for example <code>dirtSpawnSize</code>). There are no ore lists, no cube-area layers, and no reusable replacer settings yet.</p>
+<p>What makes Pre-V0 different:</p>
+<ul>
+<li><strong>Ores are top-level fields.</strong> Instead of <code>standardOres</code> and <code>periodicGaussianOres</code> lists, every ore has its own set of options such as <code>ironOreSpawnSize</code>, <code>ironOreSpawnTries</code>, and <code>ironOreSpawnMaxHeight</code>.</li>
+<li><strong>Terrain and world options look like later versions.</strong> Options such as <code>waterLevel</code>, <code>caves</code>, <code>strongholds</code>, <code>heightOffset</code>, and the noise settings use the same names and meanings as in later formats (with a few exceptions listed under <a href="#missing-in-pre-v0">Missing in Pre-V0</a>).</li>
+<li><strong>There is no <code>version</code> field.</strong> The game recognizes this layout from its old fields and upgrades it automatically when an old world loads.</li>
+<li><strong>No cube-area layers and no replacer config yet.</strong> A Pre-V0 preset describes one generator configuration for the whole world.</li>
+<li><strong>Ore heights are scaled by <code>heightFactor</code>/<code>heightOffset</code>,</strong> not by the later <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code> settings.</li>
+</ul>
 <p><strong>Used by:</strong> CubicChunks <code>1.12.2-0.0.803.0-SNAPSHOT</code> and earlier.</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states and biomes</a>, <a href="terrain-and-structures.html">terrain and structures</a> (including exact noise/height option semantics), and <a href="ores.html">ores</a>.</p>
+<h2 id="missing-in-pre-v0">Missing in Pre-V0</h2>
+<ul>
+<li>No <code>version</code> field.</li>
+<li>No <code>standardOres</code> / <code>periodicGaussianOres</code> arrays.</li>
+<li>No <code>cubeAreas</code>.</li>
+<li>No <code>replacerConfig</code>; the biome replacer config is built internally from <code>waterLevel</code>, <code>heightFactor</code>, <code>heightOffset</code> and hard-coded defaults (the later explicit format is described in <a href="legacy-replacer-config.html">legacy replacer config</a>).</li>
+<li>No <code>expectedBaseHeight</code> / <code>expectedHeightVariation</code> / <code>actualHeight</code>; the generation range is derived from terrain shape parameters (see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>).</li>
+</ul>
+<h2 id="pre-v0-range-notes">Pre-V0 range notes</h2>
+<ul>
+<li><strong>CubicChunks <code>0.0.680.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/a67ca194ae25c921976bf62fb67a90d06c234509"><code>a67ca194</code></a>, 2017-07-28):</strong> added <code>alternateStrongholdsPositions</code> (commit “Add strongholds, fix cave, ravine and strongholds configuration options, #232 partially done”). It is present through the reference snapshot <code>0.0.803.0</code>, but did not exist in earlier Pre-V0 builds. A Pre-V0 preset without the field is treated as <code>alternateStrongholdsPositions: false</code>, keeping strongholds in the band near the expected terrain height.</li>
+</ul>
 <h2 id="feature-fragments">Feature fragments</h2>
 <p>In the fragments below, <code>...</code> marks unchanged default fields or surrounding entries; the fragments are illustrative excerpts, not complete presets.</p>
 <h3 id="legacy-standard-ore-fields">Legacy standard ore fields</h3>
@@ -166,6 +185,135 @@
 }
 </code></pre>
 <p>These fields control the terrain noise and shape: the height factors/offset scale and offset biome height and terrain variation, while the selector, depth, low and high noise blocks configure the noise multipliers, offsets, frequencies and octave counts listed in the table above. In Pre-V0 <code>heightFactor</code>/<code>heightOffset</code> are also the normalization values for ore heights.</p>
+<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<p>This is the complete default preset produced by <code>CustomGeneratorSettings.defaults().toJson()</code> at the reference snapshot. Every non-null field is written explicitly by Gson.</p>
+<details class="code-details"><summary>Show full JSON preset (122 lines)</summary>
+<pre><code class="language-json">{
+  &quot;waterLevel&quot;: 63,
+  &quot;caves&quot;: true,
+  &quot;strongholds&quot;: true,
+  &quot;alternateStrongholdsPositions&quot;: false,
+  &quot;villages&quot;: true,
+  &quot;mineshafts&quot;: true,
+  &quot;temples&quot;: true,
+  &quot;oceanMonuments&quot;: true,
+  &quot;woodlandMansions&quot;: true,
+  &quot;ravines&quot;: true,
+  &quot;dungeons&quot;: true,
+  &quot;dungeonCount&quot;: 7,
+  &quot;waterLakes&quot;: true,
+  &quot;waterLakeRarity&quot;: 4,
+  &quot;lavaLakes&quot;: true,
+  &quot;lavaLakeRarity&quot;: 8,
+  &quot;aboveSeaLavaLakeRarity&quot;: 13,
+  &quot;lavaOceans&quot;: false,
+  &quot;biome&quot;: -1,
+  &quot;biomeSize&quot;: 4,
+  &quot;riverSize&quot;: 4,
+  &quot;dirtSpawnSize&quot;: 33,
+  &quot;dirtSpawnTries&quot;: 10,
+  &quot;dirtSpawnProbability&quot;: 0.0625,
+  &quot;dirtSpawnMinHeight&quot;: -Infinity,
+  &quot;dirtSpawnMaxHeight&quot;: Infinity,
+  &quot;gravelSpawnSize&quot;: 33,
+  &quot;gravelSpawnTries&quot;: 8,
+  &quot;gravelSpawnProbability&quot;: 0.0625,
+  &quot;gravelSpawnMinHeight&quot;: -Infinity,
+  &quot;gravelSpawnMaxHeight&quot;: Infinity,
+  &quot;graniteSpawnSize&quot;: 33,
+  &quot;graniteSpawnTries&quot;: 10,
+  &quot;graniteSpawnProbability&quot;: 0.2,
+  &quot;graniteSpawnMinHeight&quot;: -Infinity,
+  &quot;graniteSpawnMaxHeight&quot;: 0.25,
+  &quot;dioriteSpawnSize&quot;: 33,
+  &quot;dioriteSpawnTries&quot;: 10,
+  &quot;dioriteSpawnProbability&quot;: 0.2,
+  &quot;dioriteSpawnMinHeight&quot;: -Infinity,
+  &quot;dioriteSpawnMaxHeight&quot;: 0.25,
+  &quot;andesiteSpawnSize&quot;: 33,
+  &quot;andesiteSpawnTries&quot;: 10,
+  &quot;andesiteSpawnProbability&quot;: 0.2,
+  &quot;andesiteSpawnMinHeight&quot;: -Infinity,
+  &quot;andesiteSpawnMaxHeight&quot;: 0.25,
+  &quot;coalOreSpawnSize&quot;: 17,
+  &quot;coalOreSpawnTries&quot;: 20,
+  &quot;coalOreSpawnProbability&quot;: 0.125,
+  &quot;coalOreSpawnMinHeight&quot;: -Infinity,
+  &quot;coalOreSpawnMaxHeight&quot;: 1.0,
+  &quot;ironOreSpawnSize&quot;: 9,
+  &quot;ironOreSpawnTries&quot;: 20,
+  &quot;ironOreSpawnProbability&quot;: 0.25,
+  &quot;ironOreSpawnMinHeight&quot;: -Infinity,
+  &quot;ironOreSpawnMaxHeight&quot;: 0.0,
+  &quot;goldOreSpawnSize&quot;: 9,
+  &quot;goldOreSpawnTries&quot;: 2,
+  &quot;goldOreSpawnProbability&quot;: 0.5,
+  &quot;goldOreSpawnMinHeight&quot;: -Infinity,
+  &quot;goldOreSpawnMaxHeight&quot;: -0.5,
+  &quot;redstoneOreSpawnSize&quot;: 8,
+  &quot;redstoneOreSpawnTries&quot;: 8,
+  &quot;redstoneOreSpawnProbability&quot;: 1.0,
+  &quot;redstoneOreSpawnMinHeight&quot;: -Infinity,
+  &quot;redstoneOreSpawnMaxHeight&quot;: -0.75,
+  &quot;diamondOreSpawnSize&quot;: 8,
+  &quot;diamondOreSpawnTries&quot;: 1,
+  &quot;diamondOreSpawnProbability&quot;: 1.0,
+  &quot;diamondOreSpawnMinHeight&quot;: -Infinity,
+  &quot;diamondOreSpawnMaxHeight&quot;: -0.75,
+  &quot;lapisLazuliSpawnSize&quot;: 7,
+  &quot;lapisLazuliSpawnTries&quot;: 1,
+  &quot;lapisLazuliSpawnProbability&quot;: 0.93330777,
+  &quot;lapisLazuliHeightMean&quot;: -0.75,
+  &quot;lapisLazuliHeightStdDeviation&quot;: 0.11231705,
+  &quot;lapisLazuliHeightSpacing&quot;: 3.0,
+  &quot;lapisLazuliSpawnMinHeight&quot;: -Infinity,
+  &quot;lapisLazuliSpawnMaxHeight&quot;: -0.5,
+  &quot;hillsEmeraldOreSpawnTries&quot;: 11,
+  &quot;hillsEmeraldOreSpawnProbability&quot;: 0.2857143,
+  &quot;hillsEmeraldOreSpawnMinHeight&quot;: -Infinity,
+  &quot;hillsEmeraldOreSpawnMaxHeight&quot;: -0.5,
+  &quot;hillsSilverfishStoneSpawnSize&quot;: 7,
+  &quot;hillsSilverfishStoneSpawnTries&quot;: 7,
+  &quot;hillsSilverfishStoneSpawnProbability&quot;: 0.25,
+  &quot;hillsSilverfishStoneSpawnMinHeight&quot;: -Infinity,
+  &quot;hillsSilverfishStoneSpawnMaxHeight&quot;: 0.0,
+  &quot;mesaAddedGoldOreSpawnSize&quot;: 20,
+  &quot;mesaAddedGoldOreSpawnTries&quot;: 2,
+  &quot;mesaAddedGoldOreSpawnProbability&quot;: 0.5,
+  &quot;mesaAddedGoldOreSpawnMinHeight&quot;: -0.5,
+  &quot;mesaAddedGoldOreSpawnMaxHeight&quot;: 0.25,
+  &quot;heightVariationFactor&quot;: 64.0,
+  &quot;specialHeightVariationFactorBelowAverageY&quot;: 0.25,
+  &quot;heightVariationOffset&quot;: 0.0,
+  &quot;heightFactor&quot;: 64.0,
+  &quot;heightOffset&quot;: 64.0,
+  &quot;depthNoiseFactor&quot;: 1.024,
+  &quot;depthNoiseOffset&quot;: 0.0,
+  &quot;depthNoiseFrequencyX&quot;: 0.0015258789,
+  &quot;depthNoiseFrequencyZ&quot;: 0.0015258789,
+  &quot;depthNoiseOctaves&quot;: 16,
+  &quot;selectorNoiseFactor&quot;: 12.75,
+  &quot;selectorNoiseOffset&quot;: 0.5,
+  &quot;selectorNoiseFrequencyX&quot;: 0.016709277,
+  &quot;selectorNoiseFrequencyY&quot;: 0.008354639,
+  &quot;selectorNoiseFrequencyZ&quot;: 0.016709277,
+  &quot;selectorNoiseOctaves&quot;: 8,
+  &quot;lowNoiseFactor&quot;: 1.0,
+  &quot;lowNoiseOffset&quot;: 0.0,
+  &quot;lowNoiseFrequencyX&quot;: 0.005221649,
+  &quot;lowNoiseFrequencyY&quot;: 0.0026108245,
+  &quot;lowNoiseFrequencyZ&quot;: 0.005221649,
+  &quot;lowNoiseOctaves&quot;: 16,
+  &quot;highNoiseFactor&quot;: 1.0,
+  &quot;highNoiseOffset&quot;: 0.0,
+  &quot;highNoiseFrequencyX&quot;: 0.005221649,
+  &quot;highNoiseFrequencyY&quot;: 0.0026108245,
+  &quot;highNoiseFrequencyZ&quot;: 0.005221649,
+  &quot;highNoiseOctaves&quot;: 16
+}
+</code></pre>
+</details>
+<p>The complete default preset has 49 non-ore settings and 72 ore-related keys: 13 prefixes with the five standard fields (minus the nonexistent <code>hillsEmeraldOreSpawnSize</code>) plus the three extra <code>lapisLazuli</code> periodic fields. A hand-written preset may omit fields and use the defaults above, but CWG-generated presets always wrote all of them.</p>
 <h2 id="technical-reference">Technical reference</h2>
 <h3 id="compatibility">Compatibility</h3>
 <p>This format was later converted automatically by the CC data fixer and is still accepted by the modern fixer through <code>V3Preprocessor</code> + <code>V3LegacyFix</code> (see <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>).</p>
@@ -653,147 +801,6 @@
 </tbody>
 </table></div>
 <p>See <a href="terrain-and-structures.html">terrain and structures</a> for exact semantics of these terrain and noise options, and <a href="blocks-and-biomes.html">block states and biomes</a> for the <code>biome</code> option.</p>
-<h3 id="pre-v0-range-notes">Pre-V0 range notes</h3>
-<ul>
-<li><strong>CubicChunks <code>0.0.680.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/a67ca194ae25c921976bf62fb67a90d06c234509"><code>a67ca194</code></a>, 2017-07-28):</strong> added <code>alternateStrongholdsPositions</code> (commit “Add strongholds, fix cave, ravine and strongholds configuration options, #232 partially done”). It is present through the reference snapshot <code>0.0.803.0</code>, but did not exist in earlier Pre-V0 builds. A Pre-V0 preset without the field is treated as <code>alternateStrongholdsPositions: false</code>, keeping strongholds in the band near the expected terrain height.</li>
-</ul>
-<h3 id="missing-in-pre-v0">Missing in Pre-V0</h3>
-<ul>
-<li>No <code>version</code> field.</li>
-<li>No <code>standardOres</code> / <code>periodicGaussianOres</code> arrays.</li>
-<li>No <code>cubeAreas</code>.</li>
-<li>No <code>replacerConfig</code>; the biome replacer config is built internally from <code>waterLevel</code>, <code>heightFactor</code>, <code>heightOffset</code> and hard-coded defaults (the later explicit format is described in <a href="legacy-replacer-config.html">legacy replacer config</a>).</li>
-<li>No <code>expectedBaseHeight</code> / <code>expectedHeightVariation</code> / <code>actualHeight</code>; the generation range is derived from terrain shape parameters (see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>).</li>
-</ul>
-<h3 id="example-complete-default-preset">Example: complete default preset</h3>
-<p>This is the complete default preset produced by <code>CustomGeneratorSettings.defaults().toJson()</code> at the reference snapshot. Every non-null field is written explicitly by Gson.</p>
-<details class="code-details"><summary>Show code example</summary>
-<pre><code class="language-json">{
-  &quot;waterLevel&quot;: 63,
-  &quot;caves&quot;: true,
-  &quot;strongholds&quot;: true,
-  &quot;alternateStrongholdsPositions&quot;: false,
-  &quot;villages&quot;: true,
-  &quot;mineshafts&quot;: true,
-  &quot;temples&quot;: true,
-  &quot;oceanMonuments&quot;: true,
-  &quot;woodlandMansions&quot;: true,
-  &quot;ravines&quot;: true,
-  &quot;dungeons&quot;: true,
-  &quot;dungeonCount&quot;: 7,
-  &quot;waterLakes&quot;: true,
-  &quot;waterLakeRarity&quot;: 4,
-  &quot;lavaLakes&quot;: true,
-  &quot;lavaLakeRarity&quot;: 8,
-  &quot;aboveSeaLavaLakeRarity&quot;: 13,
-  &quot;lavaOceans&quot;: false,
-  &quot;biome&quot;: -1,
-  &quot;biomeSize&quot;: 4,
-  &quot;riverSize&quot;: 4,
-  &quot;dirtSpawnSize&quot;: 33,
-  &quot;dirtSpawnTries&quot;: 10,
-  &quot;dirtSpawnProbability&quot;: 0.0625,
-  &quot;dirtSpawnMinHeight&quot;: -Infinity,
-  &quot;dirtSpawnMaxHeight&quot;: Infinity,
-  &quot;gravelSpawnSize&quot;: 33,
-  &quot;gravelSpawnTries&quot;: 8,
-  &quot;gravelSpawnProbability&quot;: 0.0625,
-  &quot;gravelSpawnMinHeight&quot;: -Infinity,
-  &quot;gravelSpawnMaxHeight&quot;: Infinity,
-  &quot;graniteSpawnSize&quot;: 33,
-  &quot;graniteSpawnTries&quot;: 10,
-  &quot;graniteSpawnProbability&quot;: 0.2,
-  &quot;graniteSpawnMinHeight&quot;: -Infinity,
-  &quot;graniteSpawnMaxHeight&quot;: 0.25,
-  &quot;dioriteSpawnSize&quot;: 33,
-  &quot;dioriteSpawnTries&quot;: 10,
-  &quot;dioriteSpawnProbability&quot;: 0.2,
-  &quot;dioriteSpawnMinHeight&quot;: -Infinity,
-  &quot;dioriteSpawnMaxHeight&quot;: 0.25,
-  &quot;andesiteSpawnSize&quot;: 33,
-  &quot;andesiteSpawnTries&quot;: 10,
-  &quot;andesiteSpawnProbability&quot;: 0.2,
-  &quot;andesiteSpawnMinHeight&quot;: -Infinity,
-  &quot;andesiteSpawnMaxHeight&quot;: 0.25,
-  &quot;coalOreSpawnSize&quot;: 17,
-  &quot;coalOreSpawnTries&quot;: 20,
-  &quot;coalOreSpawnProbability&quot;: 0.125,
-  &quot;coalOreSpawnMinHeight&quot;: -Infinity,
-  &quot;coalOreSpawnMaxHeight&quot;: 1.0,
-  &quot;ironOreSpawnSize&quot;: 9,
-  &quot;ironOreSpawnTries&quot;: 20,
-  &quot;ironOreSpawnProbability&quot;: 0.25,
-  &quot;ironOreSpawnMinHeight&quot;: -Infinity,
-  &quot;ironOreSpawnMaxHeight&quot;: 0.0,
-  &quot;goldOreSpawnSize&quot;: 9,
-  &quot;goldOreSpawnTries&quot;: 2,
-  &quot;goldOreSpawnProbability&quot;: 0.5,
-  &quot;goldOreSpawnMinHeight&quot;: -Infinity,
-  &quot;goldOreSpawnMaxHeight&quot;: -0.5,
-  &quot;redstoneOreSpawnSize&quot;: 8,
-  &quot;redstoneOreSpawnTries&quot;: 8,
-  &quot;redstoneOreSpawnProbability&quot;: 1.0,
-  &quot;redstoneOreSpawnMinHeight&quot;: -Infinity,
-  &quot;redstoneOreSpawnMaxHeight&quot;: -0.75,
-  &quot;diamondOreSpawnSize&quot;: 8,
-  &quot;diamondOreSpawnTries&quot;: 1,
-  &quot;diamondOreSpawnProbability&quot;: 1.0,
-  &quot;diamondOreSpawnMinHeight&quot;: -Infinity,
-  &quot;diamondOreSpawnMaxHeight&quot;: -0.75,
-  &quot;lapisLazuliSpawnSize&quot;: 7,
-  &quot;lapisLazuliSpawnTries&quot;: 1,
-  &quot;lapisLazuliSpawnProbability&quot;: 0.93330777,
-  &quot;lapisLazuliHeightMean&quot;: -0.75,
-  &quot;lapisLazuliHeightStdDeviation&quot;: 0.11231705,
-  &quot;lapisLazuliHeightSpacing&quot;: 3.0,
-  &quot;lapisLazuliSpawnMinHeight&quot;: -Infinity,
-  &quot;lapisLazuliSpawnMaxHeight&quot;: -0.5,
-  &quot;hillsEmeraldOreSpawnTries&quot;: 11,
-  &quot;hillsEmeraldOreSpawnProbability&quot;: 0.2857143,
-  &quot;hillsEmeraldOreSpawnMinHeight&quot;: -Infinity,
-  &quot;hillsEmeraldOreSpawnMaxHeight&quot;: -0.5,
-  &quot;hillsSilverfishStoneSpawnSize&quot;: 7,
-  &quot;hillsSilverfishStoneSpawnTries&quot;: 7,
-  &quot;hillsSilverfishStoneSpawnProbability&quot;: 0.25,
-  &quot;hillsSilverfishStoneSpawnMinHeight&quot;: -Infinity,
-  &quot;hillsSilverfishStoneSpawnMaxHeight&quot;: 0.0,
-  &quot;mesaAddedGoldOreSpawnSize&quot;: 20,
-  &quot;mesaAddedGoldOreSpawnTries&quot;: 2,
-  &quot;mesaAddedGoldOreSpawnProbability&quot;: 0.5,
-  &quot;mesaAddedGoldOreSpawnMinHeight&quot;: -0.5,
-  &quot;mesaAddedGoldOreSpawnMaxHeight&quot;: 0.25,
-  &quot;heightVariationFactor&quot;: 64.0,
-  &quot;specialHeightVariationFactorBelowAverageY&quot;: 0.25,
-  &quot;heightVariationOffset&quot;: 0.0,
-  &quot;heightFactor&quot;: 64.0,
-  &quot;heightOffset&quot;: 64.0,
-  &quot;depthNoiseFactor&quot;: 1.024,
-  &quot;depthNoiseOffset&quot;: 0.0,
-  &quot;depthNoiseFrequencyX&quot;: 0.0015258789,
-  &quot;depthNoiseFrequencyZ&quot;: 0.0015258789,
-  &quot;depthNoiseOctaves&quot;: 16,
-  &quot;selectorNoiseFactor&quot;: 12.75,
-  &quot;selectorNoiseOffset&quot;: 0.5,
-  &quot;selectorNoiseFrequencyX&quot;: 0.016709277,
-  &quot;selectorNoiseFrequencyY&quot;: 0.008354639,
-  &quot;selectorNoiseFrequencyZ&quot;: 0.016709277,
-  &quot;selectorNoiseOctaves&quot;: 8,
-  &quot;lowNoiseFactor&quot;: 1.0,
-  &quot;lowNoiseOffset&quot;: 0.0,
-  &quot;lowNoiseFrequencyX&quot;: 0.005221649,
-  &quot;lowNoiseFrequencyY&quot;: 0.0026108245,
-  &quot;lowNoiseFrequencyZ&quot;: 0.005221649,
-  &quot;lowNoiseOctaves&quot;: 16,
-  &quot;highNoiseFactor&quot;: 1.0,
-  &quot;highNoiseOffset&quot;: 0.0,
-  &quot;highNoiseFrequencyX&quot;: 0.005221649,
-  &quot;highNoiseFrequencyY&quot;: 0.0026108245,
-  &quot;highNoiseFrequencyZ&quot;: 0.005221649,
-  &quot;highNoiseOctaves&quot;: 16
-}
-</code></pre>
-</details>
-<p>The complete default preset has 49 non-ore settings and 72 ore-related keys: 13 prefixes with the five standard fields (minus the nonexistent <code>hillsEmeraldOreSpawnSize</code>) plus the three extra <code>lapisLazuli</code> periodic fields. A hand-written preset may omit fields and use the defaults above, but CWG-generated presets always wrote all of them.</p>
 <h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -837,11 +844,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#legacy-standard-ore-fields">Legacy standard ore fields</a></li><li><a href="#periodic-lapis-fields">Periodic lapis fields</a></li><li><a href="#terrain-shape-and-noise">Terrain shape and noise</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#compatibility">Compatibility</a></li><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#top-level-options">Top-level options</a></li><li><a href="#pre-v0-range-notes">Pre-V0 range notes</a></li><li><a href="#missing-in-pre-v0">Missing in Pre-V0</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#missing-in-pre-v0">Missing in Pre-V0</a></li><li><a href="#pre-v0-range-notes">Pre-V0 range notes</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#legacy-standard-ore-fields">Legacy standard ore fields</a></li><li><a href="#periodic-lapis-fields">Periodic lapis fields</a></li><li><a href="#terrain-shape-and-noise">Terrain shape and noise</a></li></ul></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#compatibility">Compatibility</a></li><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#top-level-options">Top-level options</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=c178898779" defer></script>
+  <script src="assets/js/site.js?v=cccdefc176" defer></script>
 </body>
 </html>
