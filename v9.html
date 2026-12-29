@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="V9 is the current preset format. It adds configurable terrain noise sampling intervals and switches the remaining float config fields to double.">
   <meta name="theme-color" content="#2b6cb0">
-  <meta name="cwg-build" content="f10ed5a8fe">
+  <meta name="cwg-build" content="6bab49750e">
   <title>V9 — noise sample scales and double precision · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=f10ed5a8fe" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=6bab49750e" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -18,7 +18,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=f10ed5a8fe">
+  <link rel="stylesheet" href="assets/css/style.css?v=6bab49750e">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -26,12 +26,12 @@
     <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    <a class="brand" href="index.html?v=f10ed5a8fe">
+    <a class="brand" href="index.html?v=6bab49750e">
       <span class="brand-mark" aria-hidden="true">◈</span>
       <span class="brand-text"><strong>CubicWorldGen</strong><small>Documentation</small></span>
     </a>
     <div class="header-actions">
-      <a class="header-link" href="search.html?v=f10ed5a8fe" aria-label="Search documentation" title="Search documentation">
+      <a class="header-link" href="search.html?v=6bab49750e" aria-label="Search documentation" title="Search documentation">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.41-1.41-4.44-4.44A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
         <span class="header-link-text">Search</span>
       </a>
@@ -52,45 +52,45 @@
         <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Overview</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="index.html?v=f10ed5a8fe" data-title="Home">Home</a></li>
-<li><a class="nav-link" href="preset-format.html?v=f10ed5a8fe" data-title="Preset format overview">Preset format overview</a></li>
+<li><a class="nav-link" href="index.html?v=6bab49750e" data-title="Home">Home</a></li>
+<li><a class="nav-link" href="preset-format.html?v=6bab49750e" data-title="Preset format overview">Preset format overview</a></li>
 </ul></div>
 <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Format versions</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="pre-v0.html?v=f10ed5a8fe" data-title="Pre-V0">Pre-V0</a></li>
+<li><a class="nav-link" href="pre-v0.html?v=6bab49750e" data-title="Pre-V0">Pre-V0</a></li>
 <li class="nav-subgroup">
 <div class="nav-subtitle">V0</div>
 <ul class="nav-sublist">
-<li><a class="nav-link" href="v0-advanced-ore-config.html?v=f10ed5a8fe" data-title="Advanced ore config">Advanced ore config</a></li>
-<li><a class="nav-link" href="v0-cube-areas.html?v=f10ed5a8fe" data-title="Cube areas">Cube areas</a></li>
-<li><a class="nav-link" href="v0-replacer-config.html?v=f10ed5a8fe" data-title="Replacer config">Replacer config</a></li>
+<li><a class="nav-link" href="v0-advanced-ore-config.html?v=6bab49750e" data-title="Advanced ore config">Advanced ore config</a></li>
+<li><a class="nav-link" href="v0-cube-areas.html?v=6bab49750e" data-title="Cube areas">Cube areas</a></li>
+<li><a class="nav-link" href="v0-replacer-config.html?v=6bab49750e" data-title="Replacer config">Replacer config</a></li>
 </ul></li>
-<li><a class="nav-link" href="v1.html?v=f10ed5a8fe" data-title="V1">V1</a></li>
-<li><a class="nav-link" href="v2.html?v=f10ed5a8fe" data-title="V2">V2</a></li>
-<li><a class="nav-link" href="v2.5.html?v=f10ed5a8fe" data-title="V2.5">V2.5</a></li>
-<li><a class="nav-link" href="v3.html?v=f10ed5a8fe" data-title="V3">V3</a></li>
-<li><a class="nav-link" href="v4.html?v=f10ed5a8fe" data-title="V4">V4</a></li>
-<li><a class="nav-link" href="v5.html?v=f10ed5a8fe" data-title="V5">V5</a></li>
-<li><a class="nav-link" href="v6.html?v=f10ed5a8fe" data-title="V6">V6</a></li>
-<li><a class="nav-link" href="v7.html?v=f10ed5a8fe" data-title="V7">V7</a></li>
-<li><a class="nav-link" href="v8.html?v=f10ed5a8fe" data-title="V8">V8</a></li>
-<li><a class="nav-link active" href="v9.html?v=f10ed5a8fe" data-title="V9 (current)" aria-current="page">V9 (current)</a></li>
+<li><a class="nav-link" href="v1.html?v=6bab49750e" data-title="V1">V1</a></li>
+<li><a class="nav-link" href="v2.html?v=6bab49750e" data-title="V2">V2</a></li>
+<li><a class="nav-link" href="v2.5.html?v=6bab49750e" data-title="V2.5">V2.5</a></li>
+<li><a class="nav-link" href="v3.html?v=6bab49750e" data-title="V3">V3</a></li>
+<li><a class="nav-link" href="v4.html?v=6bab49750e" data-title="V4">V4</a></li>
+<li><a class="nav-link" href="v5.html?v=6bab49750e" data-title="V5">V5</a></li>
+<li><a class="nav-link" href="v6.html?v=6bab49750e" data-title="V6">V6</a></li>
+<li><a class="nav-link" href="v7.html?v=6bab49750e" data-title="V7">V7</a></li>
+<li><a class="nav-link" href="v8.html?v=6bab49750e" data-title="V8">V8</a></li>
+<li><a class="nav-link active" href="v9.html?v=6bab49750e" data-title="V9 (current)" aria-current="page">V9 (current)</a></li>
 </ul></div>
 <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Shared documentation</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="json-and-presets.html?v=f10ed5a8fe" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
-<li><a class="nav-link" href="blocks-and-biomes.html?v=f10ed5a8fe" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html?v=f10ed5a8fe" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
-<li><a class="nav-link" href="ores.html?v=f10ed5a8fe" data-title="Ores">Ores</a></li>
-<li><a class="nav-link" href="user-functions.html?v=f10ed5a8fe" data-title="User functions">User functions</a></li>
-<li><a class="nav-link" href="lakes.html?v=f10ed5a8fe" data-title="Lakes">Lakes</a></li>
-<li><a class="nav-link" href="generation-conditions.html?v=f10ed5a8fe" data-title="Generation conditions">Generation conditions</a></li>
-<li><a class="nav-link" href="caves.html?v=f10ed5a8fe" data-title="Caves">Caves</a></li>
-<li><a class="nav-link" href="replacers.html?v=f10ed5a8fe" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
-<li><a class="nav-link" href="legacy-replacer-config.html?v=f10ed5a8fe" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
-<li><a class="nav-link" href="cube-areas.html?v=f10ed5a8fe" data-title="Cube areas / layers">Cube areas / layers</a></li>
+<li><a class="nav-link" href="json-and-presets.html?v=6bab49750e" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
+<li><a class="nav-link" href="blocks-and-biomes.html?v=6bab49750e" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html?v=6bab49750e" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="ores.html?v=6bab49750e" data-title="Ores">Ores</a></li>
+<li><a class="nav-link" href="user-functions.html?v=6bab49750e" data-title="User functions">User functions</a></li>
+<li><a class="nav-link" href="lakes.html?v=6bab49750e" data-title="Lakes">Lakes</a></li>
+<li><a class="nav-link" href="generation-conditions.html?v=6bab49750e" data-title="Generation conditions">Generation conditions</a></li>
+<li><a class="nav-link" href="caves.html?v=6bab49750e" data-title="Caves">Caves</a></li>
+<li><a class="nav-link" href="replacers.html?v=6bab49750e" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
+<li><a class="nav-link" href="legacy-replacer-config.html?v=6bab49750e" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
+<li><a class="nav-link" href="cube-areas.html?v=6bab49750e" data-title="Cube areas / layers">Cube areas / layers</a></li>
 </ul></div>
       </nav>
       <div class="sidebar-footer">
@@ -103,7 +103,7 @@
     <main class="main" id="main-content">
       <div class="main-inner">
         <div class="content-column">
-          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html?v=f10ed5a8fe">Home</a> <span class="crumb-sep">/</span> <span>Format versions</span> <span class="crumb-sep">/</span> <span>V9 — noise sample scales and double precision</span></nav>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html?v=6bab49750e">Home</a> <span class="crumb-sep">/</span> <span>Format versions</span> <span class="crumb-sep">/</span> <span>V9 — noise sample scales and double precision</span></nav>
           <article class="markdown-body">
 <h1 id="v9-noise-sample-scales-and-double-precision">V9 — noise sample scales and double precision</h1>
 <p>V9 is the current preset format. It adds configurable terrain noise sampling intervals and switches the remaining <code>float</code> config fields to <code>double</code>.</p>
@@ -141,7 +141,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Shared documentation: <a href="json-and-presets.html?v=f10ed5a8fe">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html?v=f10ed5a8fe">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html?v=f10ed5a8fe">terrain, world shape and structure options</a>, <a href="ores.html?v=f10ed5a8fe">ores</a>, <a href="user-functions.html?v=f10ed5a8fe">user functions</a>, <a href="lakes.html?v=f10ed5a8fe">lakes</a>, <a href="generation-conditions.html?v=f10ed5a8fe">generation conditions</a>, <a href="caves.html?v=f10ed5a8fe">caves</a>, <a href="replacers.html?v=f10ed5a8fe">replacers</a>, and <a href="cube-areas.html?v=f10ed5a8fe">cube areas / layers</a>.</p>
+<p>Shared documentation: <a href="json-and-presets.html?v=6bab49750e">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html?v=6bab49750e">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html?v=6bab49750e">terrain, world shape and structure options</a>, <a href="ores.html?v=6bab49750e">ores</a>, <a href="user-functions.html?v=6bab49750e">user functions</a>, <a href="lakes.html?v=6bab49750e">lakes</a>, <a href="generation-conditions.html?v=6bab49750e">generation conditions</a>, <a href="caves.html?v=6bab49750e">caves</a>, <a href="replacers.html?v=6bab49750e">replacers</a>, and <a href="cube-areas.html?v=6bab49750e">cube areas / layers</a>.</p>
 <h2 id="changes-from-v8">Changes from V8</h2>
 <ul>
 <li>
@@ -151,7 +151,7 @@
 <li><code>noiseSampleSizeY</code> (int, default <code>8</code>)</li>
 <li><code>noiseSampleSizeZ</code> (int, default <code>4</code>)</li>
 </ul>
-<p>Allowed values are <code>1, 2, 4, 8, 16</code> (enforced by <code>CustomGeneratorSettings.validate()</code>; invalid values throw <code>IllegalArgumentException</code>). The generator evaluates <code>16 / sampleSize</code> noise samples per cube on each axis; smaller steps give finer terrain at higher cost. A value of <code>16</code> means one sample per cube axis; <code>1</code> means one sample per block. See <a href="terrain-and-structures.html?v=f10ed5a8fe#v9-sampling-options">terrain and structures</a> for the exact semantics of these sampling fields.</p>
+<p>Allowed values are <code>1, 2, 4, 8, 16</code> (enforced by <code>CustomGeneratorSettings.validate()</code>; invalid values throw <code>IllegalArgumentException</code>). The generator evaluates <code>16 / sampleSize</code> noise samples per cube on each axis; smaller steps give finer terrain at higher cost. A value of <code>16</code> means one sample per cube axis; <code>1</code> means one sample per block. See <a href="terrain-and-structures.html?v=6bab49750e#v9-sampling-options">terrain and structures</a> for the exact semantics of these sampling fields.</p>
 </li>
 <li>
 <p>Switched floating-point config fields from Java <code>float</code> to <code>double</code>: top-level terrain/noise parameters (<code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>, <code>actualHeight</code>, <code>heightVariationFactor</code>, <code>specialHeightVariationFactorBelowAverageY</code>, <code>heightVariationOffset</code>, <code>heightFactor</code>, <code>heightOffset</code>, depth/selector/low/high <code>*Factor</code>, <code>*Offset</code>, <code>*Frequency*</code> fields), cave fields (<code>flattenFactor</code>, <code>steeperFlattenFactor</code>, <code>directionChangeFactor</code>, <code>prevHorizDirectionChangeWeight</code>, <code>prevVertDirectionChangeWeight</code>, <code>maxAddDirectionChangeHoriz</code>, <code>maxAddDirectionChangeVert</code>), ore fields (<code>spawnProbability</code>, <code>minHeight</code>, <code>maxHeight</code>, <code>heightMean</code>, <code>heightStdDeviation</code>, <code>heightSpacing</code>), <code>UserFunction</code> points (<code>y</code>, <code>v</code>), and lake/user-function math. The JSON representation remains a JSON number; integer fields (<code>*Octaves</code>, counts, <code>caveRarity</code>, etc.) remain ints.</p>
@@ -160,7 +160,7 @@
 <li><strong>Implementation note on the fixer version bug:</strong> In <code>CWG 0.0.227.0</code>-<code>0.0.232.0</code>, <code>V9Fix</code> has <code>.valueTransform("version", (e, ctx) -&gt; new JsonPrimitive(8))</code>, so a preset converted from V8 is written with <code>"version": 8</code> even though the resulting data is V9 layout (<code>CustomGeneratorSettingsFixer.LATEST = 9</code>). Because <code>isUpToDate</code> checks <code>version == 9</code>, the V9 fixer runs again on subsequent loads but is idempotent. Hand-written or GUI-created V9 presets use <code>"version": 9</code> (the field default is <code>LATEST = 9</code>). If you author a preset by hand, set <code>version: 9</code>.</li>
 </ul>
 <h2 id="complete-top-level-schema">Complete top-level schema</h2>
-<p>The terrain/noise options below (including the noise sampling fields) have exact semantics documented in <a href="terrain-and-structures.html?v=f10ed5a8fe">terrain and structures</a>. Block states may use the <a href="blocks-and-biomes.html?v=f10ed5a8fe">string shorthand</a>, ore entries and conditions follow <a href="ores.html?v=f10ed5a8fe">ores</a> and <a href="generation-conditions.html?v=f10ed5a8fe">generation conditions</a>, lakes and their probability functions follow <a href="lakes.html?v=f10ed5a8fe">lakes</a> and <a href="user-functions.html?v=f10ed5a8fe">user functions</a>, caves follow <a href="caves.html?v=f10ed5a8fe">caves</a>, replacers follow <a href="replacers.html?v=f10ed5a8fe">replacers</a>, and layers follow <a href="cube-areas.html?v=f10ed5a8fe">cube areas</a>.</p>
+<p>The terrain/noise options below (including the noise sampling fields) have exact semantics documented in <a href="terrain-and-structures.html?v=6bab49750e">terrain and structures</a>. Block states may use the <a href="blocks-and-biomes.html?v=6bab49750e">string shorthand</a>, ore entries and conditions follow <a href="ores.html?v=6bab49750e">ores</a> and <a href="generation-conditions.html?v=6bab49750e">generation conditions</a>, lakes and their probability functions follow <a href="lakes.html?v=6bab49750e">lakes</a> and <a href="user-functions.html?v=6bab49750e">user functions</a>, caves follow <a href="caves.html?v=6bab49750e">caves</a>, replacers follow <a href="replacers.html?v=6bab49750e">replacers</a>, and layers follow <a href="cube-areas.html?v=6bab49750e">cube areas</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -217,13 +217,13 @@
 <td><code>lakes</code></td>
 <td>array</td>
 <td>default water + lava entries</td>
-<td>Fields: <code>block</code>, <code>biomes</code>, <code>biomeSelect</code>, <code>surfaceProbability</code>, <code>mainProbability</code>, <code>generateWhen</code>. See <a href="lakes.html?v=f10ed5a8fe">lakes</a>.</td>
+<td>Fields: <code>block</code>, <code>biomes</code>, <code>biomeSelect</code>, <code>surfaceProbability</code>, <code>mainProbability</code>, <code>generateWhen</code>. See <a href="lakes.html?v=6bab49750e">lakes</a>.</td>
 </tr>
 <tr>
 <td><code>caves</code></td>
 <td>array of <code>CaveConfig</code></td>
 <td>default one-entry array</td>
-<td>Fields: <code>caveBlock</code>, <code>caveMinHeight</code>, <code>caveMaxHeight</code>, <code>caveRarity</code>, <code>maxInitNodes</code>, <code>largeNodeRarity</code>, <code>largeNodeMaxBranches</code>, <code>bigCaveRarity</code>, <code>caveSizeAdd</code>, <code>steepStepRarity</code>, <code>flattenFactor</code>, <code>steeperFlattenFactor</code>, <code>directionChangeFactor</code>, <code>prevHorizDirectionChangeWeight</code>, <code>prevVertDirectionChangeWeight</code>, <code>maxAddDirectionChangeHoriz</code>, <code>maxAddDirectionChangeVert</code>, <code>carveStepRarity</code>, <code>caveFloorDepth</code>, <code>isBlockReplaceable</code>. See <a href="caves.html?v=f10ed5a8fe">caves</a>.</td>
+<td>Fields: <code>caveBlock</code>, <code>caveMinHeight</code>, <code>caveMaxHeight</code>, <code>caveRarity</code>, <code>maxInitNodes</code>, <code>largeNodeRarity</code>, <code>largeNodeMaxBranches</code>, <code>bigCaveRarity</code>, <code>caveSizeAdd</code>, <code>steepStepRarity</code>, <code>flattenFactor</code>, <code>steeperFlattenFactor</code>, <code>directionChangeFactor</code>, <code>prevHorizDirectionChangeWeight</code>, <code>prevVertDirectionChangeWeight</code>, <code>maxAddDirectionChangeHoriz</code>, <code>maxAddDirectionChangeVert</code>, <code>carveStepRarity</code>, <code>caveFloorDepth</code>, <code>isBlockReplaceable</code>. See <a href="caves.html?v=6bab49750e">caves</a>.</td>
 </tr>
 <tr>
 <td><code>biome</code></td>
@@ -247,13 +247,13 @@
 <td><code>standardOres</code></td>
 <td>array</td>
 <td>default 13 entries</td>
-<td>Fields: <code>blockstate</code>, <code>biomes</code>, <code>placeBlockWhen</code>, <code>generateWhen</code>, <code>spawnSize</code>, <code>spawnTries</code>, <code>spawnProbability</code> (double), <code>minHeight</code> (double), <code>maxHeight</code> (double). See <a href="ores.html?v=f10ed5a8fe">ores</a>.</td>
+<td>Fields: <code>blockstate</code>, <code>biomes</code>, <code>placeBlockWhen</code>, <code>generateWhen</code>, <code>spawnSize</code>, <code>spawnTries</code>, <code>spawnProbability</code> (double), <code>minHeight</code> (double), <code>maxHeight</code> (double). See <a href="ores.html?v=6bab49750e">ores</a>.</td>
 </tr>
 <tr>
 <td><code>periodicGaussianOres</code></td>
 <td>array</td>
 <td>default lapis entry</td>
-<td>Same plus <code>heightMean</code>, <code>heightStdDeviation</code>, <code>heightSpacing</code> (doubles). See <a href="ores.html?v=f10ed5a8fe">ores</a>.</td>
+<td>Same plus <code>heightMean</code>, <code>heightStdDeviation</code>, <code>heightSpacing</code> (doubles). See <a href="ores.html?v=6bab49750e">ores</a>.</td>
 </tr>
 <tr>
 <td><code>expectedBaseHeight</code></td>
@@ -445,31 +445,31 @@
 <td><code>replacers</code></td>
 <td>array</td>
 <td>default 8-entry list</td>
-<td>Ordered block replacers; see <a href="replacers.html?v=f10ed5a8fe">replacers</a>. Replacer numeric fields were already doubles in V7.</td>
+<td>Ordered block replacers; see <a href="replacers.html?v=6bab49750e">replacers</a>. Replacer numeric fields were already doubles in V7.</td>
 </tr>
 <tr>
 <td><code>noiseSampleSizeX</code></td>
 <td>int</td>
 <td><code>4</code></td>
-<td>X block interval between terrain noise samples in a cube; allowed <code>1,2,4,8,16</code>. See <a href="terrain-and-structures.html?v=f10ed5a8fe#v9-sampling-options">V9 sampling options</a>.</td>
+<td>X block interval between terrain noise samples in a cube; allowed <code>1,2,4,8,16</code>. See <a href="terrain-and-structures.html?v=6bab49750e#v9-sampling-options">V9 sampling options</a>.</td>
 </tr>
 <tr>
 <td><code>noiseSampleSizeY</code></td>
 <td>int</td>
 <td><code>8</code></td>
-<td>Y block interval between terrain noise samples; allowed <code>1,2,4,8,16</code>. See <a href="terrain-and-structures.html?v=f10ed5a8fe#v9-sampling-options">V9 sampling options</a>.</td>
+<td>Y block interval between terrain noise samples; allowed <code>1,2,4,8,16</code>. See <a href="terrain-and-structures.html?v=6bab49750e#v9-sampling-options">V9 sampling options</a>.</td>
 </tr>
 <tr>
 <td><code>noiseSampleSizeZ</code></td>
 <td>int</td>
 <td><code>4</code></td>
-<td>Z block interval between terrain noise samples; allowed <code>1,2,4,8,16</code>. See <a href="terrain-and-structures.html?v=f10ed5a8fe#v9-sampling-options">V9 sampling options</a>.</td>
+<td>Z block interval between terrain noise samples; allowed <code>1,2,4,8,16</code>. See <a href="terrain-and-structures.html?v=6bab49750e#v9-sampling-options">V9 sampling options</a>.</td>
 </tr>
 <tr>
 <td><code>cubeAreas</code></td>
 <td>array</td>
 <td>empty</td>
-<td>Independent layers; no inheritance. See <a href="cube-areas.html?v=f10ed5a8fe">cube areas</a>.</td>
+<td>Independent layers; no inheritance. See <a href="cube-areas.html?v=6bab49750e">cube areas</a>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -530,7 +530,7 @@
 <li><code>0.0.232.0</code> (<code>2880233</code>): cache size adjustment in <code>CustomTerrainGenerator</code> (no format change); current reference snapshot.</li>
 </ul>
 <h2 id="migration-from-v8">Migration from V8</h2>
-<p><code>V9Fix</code> passes all V8 fields through, adds <code>noiseSampleSizeX: 4</code>, <code>noiseSampleSizeY: 8</code>, <code>noiseSampleSizeZ: 4</code>, and recursively fixes <code>cubeAreas</code> layers. Numeric JSON values remain valid; the only conversion is Java precision internally. Remember the version-writing bug noted above when inspecting presets converted by the shipped <code>0.0.227.0</code>-<code>0.0.232.0</code> fixer. See <a href="json-and-presets.html?v=f10ed5a8fe">JSON syntax, storage and the fixer chain</a> for the fixer pipeline and version field details, and <a href="terrain-and-structures.html?v=f10ed5a8fe#v9-sampling-options">V9 sampling options</a> for the exact sampling semantics.</p>
+<p><code>V9Fix</code> passes all V8 fields through, adds <code>noiseSampleSizeX: 4</code>, <code>noiseSampleSizeY: 8</code>, <code>noiseSampleSizeZ: 4</code>, and recursively fixes <code>cubeAreas</code> layers. Numeric JSON values remain valid; the only conversion is Java precision internally. Remember the version-writing bug noted above when inspecting presets converted by the shipped <code>0.0.227.0</code>-<code>0.0.232.0</code> fixer. See <a href="json-and-presets.html?v=6bab49750e">JSON syntax, storage and the fixer chain</a> for the fixer pipeline and version field details, and <a href="terrain-and-structures.html?v=6bab49750e#v9-sampling-options">V9 sampling options</a> for the exact sampling semantics.</p>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -544,6 +544,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=f10ed5a8fe" defer></script>
+  <script src="assets/js/site.js?v=6bab49750e" defer></script>
 </body>
 </html>

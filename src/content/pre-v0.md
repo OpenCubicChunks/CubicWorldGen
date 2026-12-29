@@ -52,7 +52,7 @@ There were no `standardOres` or `periodicGaussianOres` arrays. Instead every ore
 
 the following keys exist (exact names are the prefix plus the suffix):
 
-- `<prefix>SpawnSize` — int, vein `spawnSize` (step count)
+- `<prefix>SpawnSize` — int, vein `spawnSize` passed to vanilla `WorldGenMinable` as its block count
 - `<prefix>SpawnTries` — int, attempts per cube
 - `<prefix>SpawnProbability` — float, probability multiplier
 - `<prefix>SpawnMinHeight` — float, normalized minimum height (`-Infinity` in defaults)

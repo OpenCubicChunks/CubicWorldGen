@@ -75,6 +75,8 @@ The world, old lake and terrain/noise options below have the exact same semantic
 
 ## Ore object fields in V0
 
+At this version ore veins are still generated with vanilla `WorldGenMinable`; `spawnSize` is its block count. The custom `CustomVeinGenerator` is introduced in [V5](v5).
+
 The shared field semantics and generation algorithm are documented in [ores](ores); block-state objects use the [block state format](blocks-and-biomes).
 
 - **Standard ore:** `blockstate` (block-state object), `biomes` (array of biome IDs or `null`), `spawnSize` (int), `spawnTries` (int), `spawnProbability` (float, default `1.0`), `minHeight` (float, default `-Infinity`), `maxHeight` (float, default `Infinity`). Height values are relative to `heightFactor`/`heightOffset`.
