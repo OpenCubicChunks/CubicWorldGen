@@ -7,7 +7,7 @@
   <meta name="description" content="cubeAreas lets a preset override generator settings inside axis-aligned boxes measured in cube coordinates (a cube is 16×16×16 blocks). It was added in the second V0 revision (CC 0">
   <meta name="theme-color" content="#2b6cb0">
   <title>Cube areas / layers · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=1a41cf7ea4" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=1a41cf7ea4">
+  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -135,10 +135,12 @@
 <h2 id="version-behavior">Version behavior</h2>
 <ul>
 <li><strong>Second/third V0, V1, V2:</strong> <code>cubeAreas</code> is serialized by Gson with <code>enableComplexMapKeySerialization</code>, which produces the same array-of-pairs shape for a non-empty map; an empty map serializes as <code>{}</code>. CWG wrote values as full settings objects (including each layer&rsquo;s own empty/nested <code>cubeAreas</code> map and, from V0 third, its full <code>replacerConfig</code>). Hand-written layers with missing fields deserialize to Java field defaults (including empty ore lists), not the parent.</li>
-<li><strong>V2.5 (<code>CWG 0.0.30.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/157604cf50fe4a8aadf382d438d689a15b9f2eaa"><code>157604cf</code></a>):</strong> custom <code>Serializer</code> added (see <a href="v2.5.html">V2.5</a>):</li>
+<li><strong>V2.5 (<code>CWG 0.0.30.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/157604cf50fe4a8aadf382d438d689a15b9f2eaa"><code>157604cf</code></a>):</strong> custom <code>Serializer</code> added (see <a href="v2.5.html">V2.5</a>):<ul>
 <li><code>deserializeWithDefault(value, ret, ctx)</code> uses the parent settings object as the defaults for each layer, so a layer can be partial and inherit every omitted top-level field from its parent.</li>
 <li>serialization with <code>minimize=true</code> omits fields equal to defaults; each layer is compared against its parent settings (<code>serializeWithDefault(entry.getValue(), src, ctx)</code>).</li>
 <li><code>CWG 0.0.33.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/b37bb7ae3cba0ee369061b6a91227f5896babf16"><code>b37bb7a</code></a>) fixed incorrect deserialization of presets with multiple layers.</li>
+</ul>
+</li>
 <li><strong>V3 (<code>CWG 0.0.35.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/f985f3f6e46486b1819a621591b4dc11af19a8f0"><code>f985f3f6</code></a>):</strong> <code>version: 3</code> and external preset file (see <a href="v3.html">V3</a> and <a href="json-and-presets.html">JSON syntax, storage and fixers</a>); serialization no longer minimizes (the external file removed the 64 KiB <code>level.dat</code> string limit), every option is written explicitly, and each layer is serialized as its own full preset with its own <code>version: 3</code> marker. For compatibility, V3 layer deserialization still uses the parent object as defaults when fields are omitted, so partial layers still work. The V3 fixer resolves legacy compressed layer fields against parent values recursively. <code>V3LegacyFix</code> marks converted objects with <code>"v3fix": true</code> so they are not reprocessed as old legacy inputs during recursive conversion.</li>
 <li><strong>V4 and newer (<code>CWG 0.0.69.0</code> onward):</strong> <code>cubeAreas</code> is a <code>CubeAreas</code> wrapper around <code>List&lt;Map.Entry&lt;IntAABB, CustomGeneratorSettings&gt;&gt;</code>. Layers are deserialized with normal <code>CustomGeneratorSettings</code> defaults; <strong>inheritance across layers was intentionally removed</strong>. Each layer must be a complete preset, or omitted fields take standard defaults rather than parent values. <code>V4Fix</code> converts each V3 layer through the fixer chain; V4+ presets cannot contain V3 or older layers (<code>UnsupportedPresetException</code>). See <a href="v4.html">V4</a>.</li>
 <li><strong><code>CWG 0.0.113.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/0cd8600e3a743761c85eb19b034e832c4cca51bf"><code>0cd8600</code></a>):</strong> old presets with <code>cubeAreas</code> serialized as <code>{}</code> instead of <code>[]</code> are tolerated by the fixer (replaces with an empty array and notes the old value in a comment).</li>
@@ -159,6 +161,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=1a41cf7ea4" defer></script>
+  <script src="assets/js/site.js?v=8c6af43359" defer></script>
 </body>
 </html>

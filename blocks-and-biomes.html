@@ -7,7 +7,7 @@
   <meta name="description" content="A block state appears in ores, replacer settings, cave replaceable blocks, generation conditions, and several replacer fields.">
   <meta name="theme-color" content="#2b6cb0">
   <title>Block states, blocks, biomes and biome filters · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=1a41cf7ea4" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=1a41cf7ea4">
+  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -129,12 +129,14 @@
 <h3 id="notes-and-error-behavior">Notes and error behavior</h3>
 <ul>
 <li>In V0-V6 the jankson/Gson deserializers for block states in presets require an object (<code>Name</code>/<code>Properties</code>); do not use the plain string shorthand there. (The <a href="legacy-replacer-config.html">legacy replacer config</a> in V0.3-V6 also stores block states as objects.)</li>
-<li>A block ID that does not exist resolves to <code>null</code>. Uses differ:</li>
+<li>A block ID that does not exist resolves to <code>null</code>. Uses differ:<ul>
 <li><a href="ores.html">ores</a>: the ore entry is skipped if <code>blockstate.getBlockState() == null</code>;</li>
 <li><a href="lakes.html">lakes</a>: the lake entry is skipped if its <code>BlockDesc</code> block is unknown;</li>
 <li><a href="replacers.html">replacers</a>: <code>blockInRange</code>, <code>blockOutOfRange</code>, <code>overrides</code>, <code>blockToPlace</code>, <code>groundBlock</code>, <code>featureBlock</code> and similar treat an unknown block as <code>null</code> (usually meaning “do nothing” or fall back to the biome/default block);</li>
 <li><code>isBlockReplaceable</code> entries with unknown block IDs are ignored (see <a href="caves.html">caves</a>);</li>
 <li><a href="generation-conditions.html">generation conditions</a> matching unknown block states never match.</li>
+</ul>
+</li>
 </ul>
 <h2 id="blockdesc-blocks">BlockDesc (blocks)</h2>
 <p><a href="lakes.html">Lakes</a> use a plain block ID string instead of a state descriptor:</p>
@@ -193,11 +195,13 @@
 </code></pre>
 <ul>
 <li><code>classNames</code> (array of Java class names): classes to compare against. Class names use the development/MCP names used by CWG (<code>net.minecraft.world.biome.Biome...</code>). Classes that cannot be loaded are skipped with a warning.</li>
-<li><code>matchType</code> (<code>BiomeClassMatchType</code>, optional but normally present):</li>
+<li><code>matchType</code> (<code>BiomeClassMatchType</code>, optional but normally present):<ul>
 <li><code>RAW_EXACT</code>: <code>clazz == biome.getClass()</code></li>
 <li><code>BIOMECLASS_EXACT</code>: <code>clazz == biome.getBiomeClass()</code></li>
 <li><code>RAW_WITH_SUBCLASSES</code>: <code>clazz.isAssignableFrom(biome.getClass())</code></li>
 <li><code>BIOMECLASS_WITH_SUBCLASSES</code>: <code>clazz.isAssignableFrom(biome.getBiomeClass())</code></li>
+</ul>
+</li>
 <li><code>includeClass</code>: passes if any listed class matches.</li>
 <li><code>excludeClass</code>: passes if no listed class matches.</li>
 </ul>
@@ -229,6 +233,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=1a41cf7ea4" defer></script>
+  <script src="assets/js/site.js?v=8c6af43359" defer></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <meta name="description" content="Presets are JSON text, but the accepted syntax depends on the format generation (see the preset format overview for the list of versions):">
   <meta name="theme-color" content="#2b6cb0">
   <title>JSON syntax, storage and the fixer chain · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=1a41cf7ea4" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=1a41cf7ea4">
+  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -108,10 +108,12 @@
 <h2 id="dialect-and-syntax">Dialect and syntax</h2>
 <p>Presets are JSON text, but the accepted syntax depends on the format generation (see the <a href="preset-format.html">preset format overview</a> for the list of versions):</p>
 <ul>
-<li><strong>Pre-V0 through V3</strong> were read and written with Gson in lenient mode (<code>setLenient</code>, <code>serializeSpecialFloatingPointValues</code>).</li>
+<li><strong>Pre-V0 through V3</strong> were read and written with Gson in lenient mode (<code>setLenient</code>, <code>serializeSpecialFloatingPointValues</code>).<ul>
 <li><code>Infinity</code>, <code>-Infinity</code> and <code>NaN</code> are accepted and emitted as bare tokens because vanilla ore ranges use infinite limits.</li>
 <li>Before Jankson, comments were hacked into the JSON as extra keys containing <code>comment</code> and as duplicate keys. <code>V3Preprocessor</code> converts keys whose lowercase name contains <code>comment</code> into real comments, and turns earlier duplicate keys into comments while keeping the last occurrence as the value.</li>
 <li><code>V3Preprocessor</code> only runs its legacy Gson preprocessing for presets whose <code>version</code> is missing or <code>&lt;= 3</code>. For missing <code>version</code>, it assumes version <code>3</code> while deciding which parser to use.</li>
+</ul>
+</li>
 <li><strong>V4 and newer</strong> are parsed with <a href="https://github.com/falkreon/Jankson">Jankson</a>, which supports JSON5-style comments and trailing commas. The output grammar keeps comments, prints whitespace, prints bare special numerics (<code>Infinity</code>, <code>NaN</code>) and currently prints quoted keys. JSONC-style <code>//</code> and <code>/* ... */</code> comments can be used and are preserved by the fixers.</li>
 <li>Strings are UTF-8. All built-in identifiers (<code>Name</code>, <code>Properties</code>, <code>biomes</code>, enum values, etc.) are case-sensitive except where explicitly noted.</li>
 </ul>
@@ -252,12 +254,14 @@
 <ol>
 <li><code>load</code> first parses the input with Gson&rsquo;s lenient reader into a custom <code>ParsedJson</code> tree. This step runs for every input so it can inspect the <code>version</code> key.</li>
 <li>The <code>version</code> is looked up with <code>Streams.findLast</code> over the raw object entries, so if duplicate <code>version</code> keys exist, the last one wins. If <code>version</code> is missing, it defaults to <code>3</code> for this stage. A non-number <code>version</code> throws <code>RuntimeException("Invalid preset, version is not a number!")</code>.</li>
-<li><strong>If that version is <code>&lt;= 3</code>:</strong> the object is preprocessed, converted to a Jankson <code>JsonObject</code>, and returned after an optional comment merge:
-   - <strong>Comment keys:</strong> any key whose lowercase name contains <code>comment</code> is removed and its value is stringified/formatted into a comment attached to the next normal key. Trailing comment keys are attached to the last normal entry. Nested objects and arrays are preprocessed recursively.
-   - <strong>Duplicate keys:</strong> only the last occurrence of each key is kept as the value. Earlier occurrences are converted to comment lines in the form <code>"key": value</code> and attached to the surviving entry (their own comments are carried along too).
-   - <strong>Trailing commas in arrays:</strong> Gson lenient parsing can leave a final <code>null</code> entry for an array trailing comma; <code>loadForPreprocess</code> drops the last array element when its parsed value is <code>null</code>. (This also drops an explicit final <code>null</code> array element — an old quirk.)
-   - <strong>Numbers:</strong> parsed numbers are stored as <code>LazilyParsedNumber</code> and converted to <code>double</code> when building the Jankson value, working around a Jankson issue with numeric types. Strings are first tried as numbers (<code>nextDouble</code>) and otherwise read as strings, which also handles bare special tokens such as <code>Infinity</code>/<code>NaN</code>.
-   - <strong>Comment merging:</strong> if raw Jankson can also parse the input, its comments are merged into the Gson-preprocessed tree recursively by object key/array index. Existing Gson-derived comments are kept and the Jankson comment is appended after a newline. If Jankson cannot parse the old JSON5-ish input, the Gson-preprocessed tree is used as-is.</li>
+<li><strong>If that version is <code>&lt;= 3</code>:</strong> the object is preprocessed, converted to a Jankson <code>JsonObject</code>, and returned after an optional comment merge:<ul>
+<li><strong>Comment keys:</strong> any key whose lowercase name contains <code>comment</code> is removed and its value is stringified/formatted into a comment attached to the next normal key. Trailing comment keys are attached to the last normal entry. Nested objects and arrays are preprocessed recursively.</li>
+<li><strong>Duplicate keys:</strong> only the last occurrence of each key is kept as the value. Earlier occurrences are converted to comment lines in the form <code>"key": value</code> and attached to the surviving entry (their own comments are carried along too).</li>
+<li><strong>Trailing commas in arrays:</strong> Gson lenient parsing can leave a final <code>null</code> entry for an array trailing comma; <code>loadForPreprocess</code> drops the last array element when its parsed value is <code>null</code>. (This also drops an explicit final <code>null</code> array element — an old quirk.)</li>
+<li><strong>Numbers:</strong> parsed numbers are stored as <code>LazilyParsedNumber</code> and converted to <code>double</code> when building the Jankson value, working around a Jankson issue with numeric types. Strings are first tried as numbers (<code>nextDouble</code>) and otherwise read as strings, which also handles bare special tokens such as <code>Infinity</code>/<code>NaN</code>.</li>
+<li><strong>Comment merging:</strong> if raw Jankson can also parse the input, its comments are merged into the Gson-preprocessed tree recursively by object key/array index. Existing Gson-derived comments are kept and the Jankson comment is appended after a newline. If Jankson cannot parse the old JSON5-ish input, the Gson-preprocessed tree is used as-is.</li>
+</ul>
+</li>
 <li><strong>If Gson parsing throws</strong> (or the input is version <code>&gt; 3</code>): parsing falls back to Jankson. If Jankson parses the input but the resulting version is missing or <code>&lt;= 3</code>, it throws <code>RuntimeException("Preset version 3 or older did not get parsed using GSON!")</code>. If both parsers fail, <code>PresetLoadError</code> includes both error messages when available.</li>
 </ol>
 <p>In short: old presets are read with Gson&rsquo;s lenient reader, converted into Jankson-compatible trees, with old comment/duplicate syntax preserved as comments; new presets are read with Jankson; version <code>&lt;= 3</code> must go through the Gson path.</p>
@@ -363,6 +367,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=1a41cf7ea4" defer></script>
+  <script src="assets/js/site.js?v=8c6af43359" defer></script>
 </body>
 </html>

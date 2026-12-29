@@ -7,7 +7,7 @@
   <meta name="description" content="V4 replaced the old waterLakes/lavaLakes booleans and rarities (still documented in terrain and structures) with a fully configurable lakes array. Each entry is a LakeConfig object">
   <meta name="theme-color" content="#2b6cb0">
   <title>Lakes (V4 and newer) · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=1a41cf7ea4" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=1a41cf7ea4">
+  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -183,11 +183,15 @@
 <p><code>CustomGeneratorSettings.defaults()</code> (V4+) contains two lakes:</p>
 <ul>
 <li><strong>Water lake:</strong> block <code>minecraft:water</code>, biomes <code>minecraft:desert</code> and <code>minecraft:desert_hills</code> with <code>biomeSelect: EXCLUDE</code>; <code>mainProbability</code> is the constant <code>[{y:0,v:1/64}]</code>; <code>surfaceProbability</code> is <code>[{y:-1,v:0.25},{y:0,v:0.25},{y:128,v:0.125},{y:129,v:0.125}]</code> (0.25 at/below Y=0, linearly falling to 0.125 at Y=128, then constant). The source comments mark these as matching vanilla for Y=0–128.</li>
-<li><strong>Lava lake:</strong> block <code>minecraft:lava</code>, empty biome list with <code>biomeSelect: EXCLUDE</code>; both functions use absolute Y points sampled from vanilla probabilities rather than <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code>:</li>
+<li>
+<p><strong>Lava lake:</strong> block <code>minecraft:lava</code>, empty biome list with <code>biomeSelect: EXCLUDE</code>; both functions use absolute Y points sampled from vanilla probabilities rather than <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code>:</p>
+<ul>
 <li><code>mainProbability</code>: <code>(0, 4/263)</code>, <code>(7, 4/263)</code>, <code>(8, 247/16306)</code>, <code>(62, 193/16306)</code>, <code>(63, 48/40765)</code>, <code>(127, 32/40765)</code>, <code>(128, 32/40765)</code>.</li>
 <li><code>surfaceProbability</code>: <code>(-1, 19921/326120)</code>, <code>(0, 19921/326120)</code>, <code>(31, 1332/40765)</code>, <code>(63, 579/81530)</code>, <code>(95, 161/32612)</code>, <code>(127, 129/40765)</code>, <code>(128, 129/40765)</code>.</li>
 </ul>
 <p>The source comments describe the main curve as matching vanilla for Y=0–127 and the surface curve as sampled at vanilla Y=0, 31, 63, 95 and 127; probabilities near Y=256 are intentionally omitted because they are very low. The exact points are generated in <code>defaults()</code>.</p>
+</li>
+</ul>
 <h3 id="editing-converted-lakes">Editing converted lakes</h3>
 <p>V4+ default lakes are calibrated against vanilla height-dependent lake placement rather than the V3 rarities. Editing a converted preset to &ldquo;reset&rdquo; its lakes therefore means replacing the V3-derived <code>UserFunction</code>s with these V4+ default functions (or with new custom functions). The V4+ schema has no <code>waterLakeRarity</code> or <code>lavaLakeRarity</code> fields; those exist only in the converted input.</p>
 <h2 id="values-converted-from-v3-and-older-presets">Values converted from V3 and older presets</h2>
@@ -211,6 +215,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=1a41cf7ea4" defer></script>
+  <script src="assets/js/site.js?v=8c6af43359" defer></script>
 </body>
 </html>

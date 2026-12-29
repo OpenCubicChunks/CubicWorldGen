@@ -7,7 +7,7 @@
   <meta name="description" content="V3 introduced explicit versioning, the external preset file, and the first unified legacy fixer. It is the bridge between the old level.dat formats and the Jankson-based V4+ format">
   <meta name="theme-color" content="#2b6cb0">
   <title>V3 — external preset file and unified fixer · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=1a41cf7ea4" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=1a41cf7ea4">
+  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -145,9 +145,11 @@
 <h2 id="changes-from-v25">Changes from V2.5</h2>
 <ul>
 <li>Added top-level <code>version</code> field, fixed to <code>3</code>.</li>
-<li>Preset JSON moved from <code>level.dat</code> to <code>world/data/cubicgen/custom_generator_settings.json</code>:</li>
+<li>Preset JSON moved from <code>level.dat</code> to <code>world/data/cubicgen/custom_generator_settings.json</code>:<ul>
 <li><code>MixinSaveHandler.loadWorldInfo</code> reads the file; on world save the file is created from <code>generatorOptions</code> if it does not exist.</li>
 <li><code>MixinWorldInfo</code> prevents <code>generatorOptions</code> from being written to <code>level.dat</code> for CustomCubic worlds (the 64 KiB NBT string limit no longer applies).</li>
+</ul>
+</li>
 <li>Serialization no longer minimizes output: <code>Serializer.serializeWithDefault</code> writes every field explicitly. The <code>toJson(boolean minimize)</code> API and Gson minimization flag were removed.</li>
 <li>Every <code>cubeAreas</code> layer is serialized as its own full preset with its own <code>version</code> field (<code>"version": 3</code>). For backwards compatibility, V3 layer decoding still uses the parent object as defaults (<code>deserializeWithDefault(value, ret, ctx)</code>) when a field is omitted, so hand-written partial layers still inherit omitted fields from the root. The V3 fixer (<code>CustomGeneratorSettingsFixer</code>, later split into <code>V3LegacyFix</code> and the versioned fixer chain) resolves legacy compressed layer values from the parent recursively as well.</li>
 <li>V4 later removed layer inheritance completely: V4+ layers are independent full presets with their own version markers, and V3-or-older layers inside a V4+ preset are rejected.</li>
@@ -765,6 +767,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=1a41cf7ea4" defer></script>
+  <script src="assets/js/site.js?v=8c6af43359" defer></script>
 </body>
 </html>

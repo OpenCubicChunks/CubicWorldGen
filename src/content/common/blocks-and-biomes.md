@@ -35,11 +35,11 @@ This is equivalent to the object form with no `Properties`. CWG's serializer use
 
 - In V0-V6 the jankson/Gson deserializers for block states in presets require an object (`Name`/`Properties`); do not use the plain string shorthand there. (The [legacy replacer config](legacy-replacer-config) in V0.3-V6 also stores block states as objects.)
 - A block ID that does not exist resolves to `null`. Uses differ:
-  - [ores](ores): the ore entry is skipped if `blockstate.getBlockState() == null`;
-  - [lakes](lakes): the lake entry is skipped if its `BlockDesc` block is unknown;
-  - [replacers](replacers): `blockInRange`, `blockOutOfRange`, `overrides`, `blockToPlace`, `groundBlock`, `featureBlock` and similar treat an unknown block as `null` (usually meaning “do nothing” or fall back to the biome/default block);
-  - `isBlockReplaceable` entries with unknown block IDs are ignored (see [caves](caves));
-  - [generation conditions](generation-conditions) matching unknown block states never match.
+    - [ores](ores): the ore entry is skipped if `blockstate.getBlockState() == null`;
+    - [lakes](lakes): the lake entry is skipped if its `BlockDesc` block is unknown;
+    - [replacers](replacers): `blockInRange`, `blockOutOfRange`, `overrides`, `blockToPlace`, `groundBlock`, `featureBlock` and similar treat an unknown block as `null` (usually meaning “do nothing” or fall back to the biome/default block);
+    - `isBlockReplaceable` entries with unknown block IDs are ignored (see [caves](caves));
+    - [generation conditions](generation-conditions) matching unknown block states never match.
 
 ## BlockDesc (blocks)
 
@@ -105,10 +105,10 @@ For an empty list: `INCLUDE` matches nothing; `EXCLUDE` matches everything.
 
 - `classNames` (array of Java class names): classes to compare against. Class names use the development/MCP names used by CWG (`net.minecraft.world.biome.Biome...`). Classes that cannot be loaded are skipped with a warning.
 - `matchType` (`BiomeClassMatchType`, optional but normally present):
-  - `RAW_EXACT`: `clazz == biome.getClass()`
-  - `BIOMECLASS_EXACT`: `clazz == biome.getBiomeClass()`
-  - `RAW_WITH_SUBCLASSES`: `clazz.isAssignableFrom(biome.getClass())`
-  - `BIOMECLASS_WITH_SUBCLASSES`: `clazz.isAssignableFrom(biome.getBiomeClass())`
+    - `RAW_EXACT`: `clazz == biome.getClass()`
+    - `BIOMECLASS_EXACT`: `clazz == biome.getBiomeClass()`
+    - `RAW_WITH_SUBCLASSES`: `clazz.isAssignableFrom(biome.getClass())`
+    - `BIOMECLASS_WITH_SUBCLASSES`: `clazz.isAssignableFrom(biome.getBiomeClass())`
 - `includeClass`: passes if any listed class matches.
 - `excludeClass`: passes if no listed class matches.
 

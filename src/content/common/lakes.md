@@ -39,10 +39,10 @@ Consequently, a V3 preset converted with its default old fields does **not** get
 
 - **Water lake:** block `minecraft:water`, biomes `minecraft:desert` and `minecraft:desert_hills` with `biomeSelect: EXCLUDE`; `mainProbability` is the constant `[{y:0,v:1/64}]`; `surfaceProbability` is `[{y:-1,v:0.25},{y:0,v:0.25},{y:128,v:0.125},{y:129,v:0.125}]` (0.25 at/below Y=0, linearly falling to 0.125 at Y=128, then constant). The source comments mark these as matching vanilla for Y=0–128.
 - **Lava lake:** block `minecraft:lava`, empty biome list with `biomeSelect: EXCLUDE`; both functions use absolute Y points sampled from vanilla probabilities rather than `expectedBaseHeight`/`expectedHeightVariation`:
-  - `mainProbability`: `(0, 4/263)`, `(7, 4/263)`, `(8, 247/16306)`, `(62, 193/16306)`, `(63, 48/40765)`, `(127, 32/40765)`, `(128, 32/40765)`.
-  - `surfaceProbability`: `(-1, 19921/326120)`, `(0, 19921/326120)`, `(31, 1332/40765)`, `(63, 579/81530)`, `(95, 161/32612)`, `(127, 129/40765)`, `(128, 129/40765)`.
+    - `mainProbability`: `(0, 4/263)`, `(7, 4/263)`, `(8, 247/16306)`, `(62, 193/16306)`, `(63, 48/40765)`, `(127, 32/40765)`, `(128, 32/40765)`.
+    - `surfaceProbability`: `(-1, 19921/326120)`, `(0, 19921/326120)`, `(31, 1332/40765)`, `(63, 579/81530)`, `(95, 161/32612)`, `(127, 129/40765)`, `(128, 129/40765)`.
 
-  The source comments describe the main curve as matching vanilla for Y=0–127 and the surface curve as sampled at vanilla Y=0, 31, 63, 95 and 127; probabilities near Y=256 are intentionally omitted because they are very low. The exact points are generated in `defaults()`.
+    The source comments describe the main curve as matching vanilla for Y=0–127 and the surface curve as sampled at vanilla Y=0, 31, 63, 95 and 127; probabilities near Y=256 are intentionally omitted because they are very low. The exact points are generated in `defaults()`.
 
 ### Editing converted lakes
 

@@ -7,7 +7,7 @@
   <meta name="description" content="V5 replaced vanilla WorldGenMinable with a custom ore vein generator and replaced ore genInBlockstates with the general placeBlockWhen condition, and added generateWhen to both ore">
   <meta name="theme-color" content="#2b6cb0">
   <title>V5 — generation conditions for ores · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=1a41cf7ea4" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=1a41cf7ea4">
+  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -144,9 +144,11 @@
 <h2 id="changes-from-v4">Changes from V4</h2>
 <ul>
 <li><strong>New ore vein generator:</strong> <code>DefaultDecorator.Ores</code> switched from vanilla <code>WorldGenMinable</code> to the new <a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/19841ddb6fd4ffb78958b4e3deb3886413558578/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/populator/CustomVeinGenerator.java">CustomVeinGenerator</a> (<code>CWG 0.0.105.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/248e8ada1cc1c1f21d02a389e771630aea67a9e5"><code>248e8ad</code></a>). <code>spawnSize</code> is now interpreted as the custom generator&rsquo;s <code>stepCount</code> (number of ellipsoid steps along the vein path) rather than vanilla <code>WorldGenMinable</code>&rsquo;s block count. With <code>placeBlockWhen == null</code>, the default replacement rule remains natural stone variants only.</li>
-<li>Ore entries (both <code>standardOres</code> and <code>periodicGaussianOres</code>) no longer have <code>genInBlockstates</code>; they have:</li>
+<li>Ore entries (both <code>standardOres</code> and <code>periodicGaussianOres</code>) no longer have <code>genInBlockstates</code>; they have:<ul>
 <li><code>placeBlockWhen</code> — GenerationCondition or <code>null</code> (replaces per-block replaceable set; <code>null</code> means vanilla natural stone only)</li>
 <li><code>generateWhen</code> — GenerationCondition or <code>null</code> (checked per vein attempt; <code>null</code> means always)</li>
+</ul>
+</li>
 <li>Added <code>GenerationCondition</code> and its condition types. The initial V5 commit shipped block-state match and composite (<code>allOf</code>, <code>anyOf</code>, <code>noneOf</code>) conditions; <code>rand</code> and <code>posRand</code> were added in <code>CWG 0.0.121.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/74e18330033d387ea7144bd47c9b300939a7cac0"><code>74e1833</code></a>), and <code>posRandSeed</code> in <code>CWG 0.0.123.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/bc6f734485366a4d5bd4c65d43d3c2f401c32335"><code>bc6f734</code></a>), without changing <code>version</code>.</li>
 <li><code>V5Fix</code> converts V4 -&gt; V5: replaces each <code>genInBlockstates</code> with <code>placeBlockWhen</code> (an <code>{x:0,y:0,z:0,blocks:&lt;old value&gt;}</code> block-state match condition, or <code>null</code> if old was null), sets <code>generateWhen: null</code>, drops <code>v3fix</code>, sets <code>version: 5</code> (from <code>0.0.106.0</code>).</li>
 </ul>
@@ -831,6 +833,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=1a41cf7ea4" defer></script>
+  <script src="assets/js/site.js?v=8c6af43359" defer></script>
 </body>
 </html>
