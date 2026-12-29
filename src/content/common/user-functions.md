@@ -31,5 +31,5 @@ The GUI editor keeps points sorted and requires at least one suitable point for 
 
 ## Uses
 
-- **Lake `surfaceProbability` and `mainProbability`** — see [lakes](lakes).
+- **Lake `surfaceProbability` and `mainProbability`** — see [lakes](lakes). Fresh V4+ default lakes use new vanilla-calibrated absolute-Y functions, while entries created by `V4Fix` from old presets use compatibility functions derived from the old rarities/expected heights; these are intentionally different (see [defaults vs values converted from V3](lakes#defaults-vs-values-converted-from-v3)).
 - **Replacer `randomYGradient.probabilityFunction`** — see [replacers](replacers). The replacer uses the value at block Y: `>= 1` always places the block, `<= 0` never places it, and otherwise compares a deterministic per-coordinate hash roll against the probability.

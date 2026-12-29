@@ -7,7 +7,7 @@
   <meta name="description" content="Presets are JSON text, but the accepted syntax depends on the format generation (see the preset format overview for the list of versions):">
   <meta name="theme-color" content="#2b6cb0">
   <title>JSON syntax, storage and the fixer chain · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=e0ed8fe260" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=1a41cf7ea4" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=e0ed8fe260">
+  <link rel="stylesheet" href="assets/css/style.css?v=1a41cf7ea4">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -121,7 +121,7 @@
 <li><strong>Blocks</strong> (<code>BlockDesc</code>, used by lakes) are plain block ID strings such as <code>"minecraft:water"</code>; they refer to the block&rsquo;s default state.</li>
 <li><strong>Biomes</strong> (<code>BiomeDesc</code>) are registry IDs such as <code>"minecraft:desert"</code> or <code>"minecraft:mutated_redstone_taiga"</code>. The legacy top-level <code>biome</code> option is a numeric biome ID instead (<code>-1</code> means normal biome distribution).</li>
 <li><strong>Enums</strong> are uppercase strings: <code>INCLUDE</code>, <code>EXCLUDE</code>, <code>PERLIN_FLOW_NOISE</code>, <code>SIMPLEX_SPONGE_NOISE</code>, etc.</li>
-<li><strong>Heights</strong> in ore and lake probability math are usually normalized values relative to <code>expectedBaseHeight</code> and <code>expectedHeightVariation</code>, not absolute block Y. Absolute block coordinates (cube areas, bounds, conditions, replacer bounds) are integers in blocks or cubes as documented per field.</li>
+<li><strong>Heights</strong> in ore configs are usually normalized values relative to <code>expectedBaseHeight</code> and <code>expectedHeightVariation</code>, not absolute block Y. Lake <code>UserFunction</code>s are evaluated at actual block Y: <code>surfaceProbability</code> receives the found surface Y and <code>mainProbability</code> receives the population-position Y, and both V4+ default and V4Fix-converted lake functions store absolute Y points (the V4Fix conversion computes those points from the old expected-height model). Absolute block coordinates (cube areas, bounds, conditions, replacer bounds) are integers in blocks or cubes as documented per field.</li>
 </ul>
 <h2 id="defaults-and-omitted-fields-before-v3">Defaults and omitted fields before V3</h2>
 <p><strong>Historical note:</strong> pre-V2.5 CWG did not minimize presets. Its <code>toJson()</code> used Gson&rsquo;s reflective serializer and wrote every non-null field: all root settings, the full default ore lists, full <code>replacerConfig</code>, and every <code>cubeAreas</code> layer as a complete settings object. Real-world presets of those versions therefore looked like the complete examples on the version pages, not like sparse overrides. Omission behavior below only mattered for hand-edited JSON (and later converter input). Gson naturally omits null-valued fields, so unrestricted ore <code>biomes</code> and null <code>genInBlockstates</code> keys are absent in normal serialized output.</p>
@@ -315,7 +315,7 @@
 <h3 id="v3-v4-and-later-fixers">V3 -&gt; V4 and later fixers</h3>
 <p><code>V4Fix</code> (in <a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V4Fix.java"><code>V4Fix.java</code></a>) and the later fixers are <code>JsonTransformer</code>s too:</p>
 <ul>
-<li><code>V4Fix</code>: drops <code>v3fix</code>, sets <code>version: 4</code>, adds <code>cubicgen:surface_depth_limit: 9.0</code> to replacer defaults, converts <code>waterLakes</code>/<code>waterLakeRarity</code> into a water lake entry and <code>lavaLakes</code>/<code>lavaLakeRarity</code>/<code>aboveSeaLavaLakeRarity</code> into a sampled lava lake entry (see <a href="lakes.html">lakes</a>), and recursively converts <code>cubeAreas</code> layers. V4+ layers cannot contain V3 or older layers.</li>
+<li><code>V4Fix</code>: drops <code>v3fix</code>, sets <code>version: 4</code>, adds <code>cubicgen:surface_depth_limit: 9.0</code> to replacer defaults, converts <code>waterLakes</code>/<code>waterLakeRarity</code> into a water lake entry and <code>lavaLakes</code>/<code>lavaLakeRarity</code>/<code>aboveSeaLavaLakeRarity</code> into a sampled lava lake entry using the old preset&rsquo;s fields and V3 probability model, and recursively converts <code>cubeAreas</code> layers. These converted lake functions are compatibility values meant to preserve V3 preset behavior; they are intentionally different from the new vanilla-calibrated V4+ default lake functions (see <a href="lakes.html#defaults-vs-values-converted-from-v3">defaults vs values converted from V3</a>). V4+ layers cannot contain V3 or older layers.</li>
 <li><code>V5Fix</code>: drops <code>v3fix</code>, sets <code>version: 5</code>, converts ore <code>genInBlockstates</code> to <code>placeBlockWhen</code> (<code>null</code> stays <code>null</code>; an array becomes <code>{x:0,y:0,z:0,blocks:[...]}</code>) and adds <code>generateWhen: null</code> to both ore types; recursively fixes layers.</li>
 <li><code>V6Fix</code>: sets <code>version: 6</code>, adds <code>generateWhen: null</code> to every lake; recursively fixes layers.</li>
 <li><code>V7Fix</code>: sets <code>version: 7</code>, replaces <code>replacerConfig</code> with the eight-entry <code>replacers</code> list and drops <code>waterLevel</code>/<code>lavaOceans</code>; recursively fixes layers.</li>
@@ -363,6 +363,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=e0ed8fe260" defer></script>
+  <script src="assets/js/site.js?v=1a41cf7ea4" defer></script>
 </body>
 </html>

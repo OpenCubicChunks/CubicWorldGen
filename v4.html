@@ -7,7 +7,7 @@
   <meta name="description" content="V4 modernized the preset file: JSON is parsed with Jankson (comments supported), the old water/lava lake flags became a configurable lakes list, serialization minimization was remo">
   <meta name="theme-color" content="#2b6cb0">
   <title>V4 — lakes, Jankson, no minimization, no inheritance · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=e0ed8fe260" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=1a41cf7ea4" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=e0ed8fe260">
+  <link rel="stylesheet" href="assets/css/style.css?v=1a41cf7ea4">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -143,7 +143,7 @@
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <h2 id="changes-from-v3">Changes from V3</h2>
 <ul>
-<li><strong>Lakes:</strong> removed <code>waterLakes</code>, <code>waterLakeRarity</code>, <code>lavaLakes</code>, <code>lavaLakeRarity</code>, <code>aboveSeaLavaLakeRarity</code>; added <code>lakes</code> array with <code>block</code>, <code>biomes</code>, <code>biomeSelect</code>, <code>surfaceProbability</code>, <code>mainProbability</code>. See <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>.</li>
+<li><strong>Lakes:</strong> removed <code>waterLakes</code>, <code>waterLakeRarity</code>, <code>lavaLakes</code>, <code>lavaLakeRarity</code>, <code>aboveSeaLavaLakeRarity</code>; added <code>lakes</code> array with <code>block</code>, <code>biomes</code>, <code>biomeSelect</code>, <code>surfaceProbability</code>, <code>mainProbability</code>. Fresh V4+ presets use new vanilla-calibrated default <code>UserFunction</code> tables, while <code>V4Fix</code> converts old presets from their V3 lake fields so the converted preset keeps its old behavior; these two sets of lake functions are intentionally different. See <a href="lakes.html#defaults-vs-values-converted-from-v3">lakes</a> and <a href="user-functions.html">user functions</a>.</li>
 <li><strong>Jankson:</strong> V4+ presets are parsed by Jankson instead of Gson. Comments (<code>//</code>, <code>/* */</code>) and trailing commas are accepted and comments are preserved by fixers. Output grammar prints special numbers (<code>Infinity</code>, <code>NaN</code>) bare and keeps comments. Gson leniency/legacy preprocessing is only used for V3 and older input.</li>
 <li><strong>No minimization:</strong> every top-level field is written out, and nested objects are written with all fields. (V4&rsquo;s serializer still receives default objects but no longer compares/skips equal fields.)</li>
 <li><strong>No layer inheritance:</strong> <code>cubeAreas</code> layers are deserialized independently with normal <code>CustomGeneratorSettings</code> defaults. Each layer should be a complete settings object. V3 and older layers inside V4+ presets are rejected.</li>
@@ -750,7 +750,8 @@
       &quot;surfaceProbability&quot;: [
         { &quot;y&quot;: -1.0, &quot;v&quot;: 0.25 },
         { &quot;y&quot;: 0.0, &quot;v&quot;: 0.25 },
-        { &quot;y&quot;: 128.0, &quot;v&quot;: 0.125 }
+        { &quot;y&quot;: 128.0, &quot;v&quot;: 0.125 },
+        { &quot;y&quot;: 129.0, &quot;v&quot;: 0.125 }
       ],
       &quot;mainProbability&quot;: [
         { &quot;y&quot;: 0.0, &quot;v&quot;: 0.015625 }
@@ -761,7 +762,7 @@
   ...
 }
 </code></pre>
-<p>The <code>lakes</code> array replaces <code>waterLakes</code>/<code>waterLakeRarity</code>/<code>lavaLakes</code>/<code>lavaLakeRarity</code>/<code>aboveSeaLavaLakeRarity</code>. Each entry has a <code>block</code> ID string (placed by <code>WorldGenLakes</code>), a <code>biomes</code> array with <code>biomeSelect</code> (<code>INCLUDE</code> or <code>EXCLUDE</code>), and piecewise-linear <code>UserFunction</code> probability curves for <code>surfaceProbability</code> (evaluated at the found surface Y) and <code>mainProbability</code> (evaluated at the random population position Y when no surface is found). An empty <code>lakes: []</code> disables lakes. The full default preset above includes both the default water lake and the default lava lake.</p>
+<p>The <code>lakes</code> array replaces <code>waterLakes</code>/<code>waterLakeRarity</code>/<code>lavaLakes</code>/<code>lavaLakeRarity</code>/<code>aboveSeaLavaLakeRarity</code>. Each entry has a <code>block</code> ID string (placed by <code>WorldGenLakes</code>), a <code>biomes</code> array with <code>biomeSelect</code> (<code>INCLUDE</code> or <code>EXCLUDE</code>), and piecewise-linear <code>UserFunction</code> probability curves for <code>surfaceProbability</code> (evaluated at the found surface Y) and <code>mainProbability</code> (evaluated at the random population position Y when no surface is found). An empty <code>lakes: []</code> disables lakes. The full default preset above includes both the default water lake and the default lava lake. These V4+ defaults are new vanilla-calibrated absolute-Y curves (intended to match vanilla more closely than V3 and older code could); they are not the V3-converted values that <code>V4Fix</code> produces, which preserve the old preset&rsquo;s rarity/expected-height settings. See <a href="lakes.html#defaults-vs-values-converted-from-v3">defaults vs values converted from V3</a>.</p>
 <h3 id="jankson-comments-and-trailing-commas">Jankson comments and trailing commas</h3>
 <pre><code class="language-json">{
   ...
@@ -821,7 +822,7 @@
 <ul>
 <li>drops internal <code>v3fix</code>;</li>
 <li>sets <code>version: 4</code>;</li>
-<li>converts <code>waterLakes</code>/<code>waterLakeRarity</code> into a water <code>lakes</code> entry (<code>block: minecraft:water</code>, exclude desert/desert_hills, constant probability <code>1/waterLakeRarity</code>) and <code>lavaLakes</code>/<code>lavaLakeRarity</code>/<code>aboveSeaLavaLakeRarity</code> into a lava entry using a sampled probability curve from the expected heights;</li>
+<li>converts <code>waterLakes</code>/<code>waterLakeRarity</code> into a water <code>lakes</code> entry (<code>block: minecraft:water</code>, exclude desert/desert_hills, constant probability <code>1/waterLakeRarity</code> for both functions) and <code>lavaLakes</code>/<code>lavaLakeRarity</code>/<code>aboveSeaLavaLakeRarity</code> into a lava entry using the old V3 arctan approximation sampled around the preset&rsquo;s expected heights (same function for both surface and main). These converted entries are compatibility values meant to keep the old preset&rsquo;s behavior, not the new V4 default <code>UserFunction</code> curves; see <a href="lakes.html#defaults-vs-values-converted-from-v3">lakes</a>;</li>
 <li>preserves <code>waterLevel</code>, <code>lavaOceans</code>, <code>standardOres</code>, <code>periodicGaussianOres</code> and all terrain/noise options;</li>
 <li>passes through <code>replacerConfig</code> and adds <code>cubicgen:surface_depth_limit: 9.0</code> if absent;</li>
 <li>recursively fixes <code>cubeAreas</code> layers.</li>
@@ -840,6 +841,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=e0ed8fe260" defer></script>
+  <script src="assets/js/site.js?v=1a41cf7ea4" defer></script>
 </body>
 </html>

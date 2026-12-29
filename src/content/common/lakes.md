@@ -24,19 +24,36 @@ For each cube and each lake entry:
 
 The probabilities are per-cube placement attempts; a probability of `1` means an attempt every cube, not every block.
 
-## Default presets
+## Defaults vs values converted from V3
+
+Fresh V4+ presets receive lake entries from `CustomGeneratorSettings.defaults()`, while presets upgraded by `V4Fix` receive entries synthesized from the old V3 fields. These are intentionally different:
+
+- **V4+ defaults** are new `UserFunction` tables sampled from vanilla lake probabilities at absolute block heights (roughly Y=0–128), with separate `surfaceProbability` and `mainProbability` curves. They are meant to match vanilla more accurately than the old V3-and-earlier lake generator could, and they are independent of the preset's `expectedBaseHeight`, `expectedHeightVariation`, old lake rarities, and `waterLevel`.
+- **V4Fix conversions** are compatibility values meant to preserve each converted old preset's settings/behavior. They are built from the old `waterLakes`/`lavaLakes`, `*LakeRarity`, `aboveSeaLavaLakeRarity`, `expectedBaseHeight` and `expectedHeightVariation` fields using the old V3 probability model (a constant water-lake rate and the old arctan lava approximation), not the new V4 default curves. In particular, V3 had one probability roll per attempt with no surface/main split, so both converted `surfaceProbability` and `mainProbability` receive the same function; the new V4 defaults can use different curves for the two cases.
+
+Consequently, a V3 preset converted with its default old fields does **not** get the same `lakes` array as a freshly created V4+ default preset, even though both use the same V4 schema.
+
+### V4+ default lakes
 
 `CustomGeneratorSettings.defaults()` (V4+) contains two lakes:
 
-- **Water lake:** block `minecraft:water`, biomes `minecraft:desert` and `minecraft:desert_hills` with `biomeSelect: EXCLUDE`, `surfaceProbability`: `[{y:-1,v:0.25},{y:0,v:0.25},{y:128,v:0.125},{y:129,v:0.125}]`, `mainProbability`: `[{y:0,v:1/64}]`.
-- **Lava lake:** block `minecraft:lava`, empty biome list with `biomeSelect: EXCLUDE`, both `surfaceProbability` and `mainProbability` use a sampled curve based on `expectedBaseHeight`/`expectedHeightVariation` and vanilla ratios (`4/263` below y=7, `247/16306` around y=8 ...). The exact points are generated in `defaults()`.
+- **Water lake:** block `minecraft:water`, biomes `minecraft:desert` and `minecraft:desert_hills` with `biomeSelect: EXCLUDE`; `mainProbability` is the constant `[{y:0,v:1/64}]`; `surfaceProbability` is `[{y:-1,v:0.25},{y:0,v:0.25},{y:128,v:0.125},{y:129,v:0.125}]` (0.25 at/below Y=0, linearly falling to 0.125 at Y=128, then constant). The source comments mark these as matching vanilla for Y=0–128.
+- **Lava lake:** block `minecraft:lava`, empty biome list with `biomeSelect: EXCLUDE`; both functions use absolute Y points sampled from vanilla probabilities rather than `expectedBaseHeight`/`expectedHeightVariation`:
+  - `mainProbability`: `(0, 4/263)`, `(7, 4/263)`, `(8, 247/16306)`, `(62, 193/16306)`, `(63, 48/40765)`, `(127, 32/40765)`, `(128, 32/40765)`.
+  - `surfaceProbability`: `(-1, 19921/326120)`, `(0, 19921/326120)`, `(31, 1332/40765)`, `(63, 579/81530)`, `(95, 161/32612)`, `(127, 129/40765)`, `(128, 129/40765)`.
 
-## Migration from old lake options
+  The source comments describe the main curve as matching vanilla for Y=0–127 and the surface curve as sampled at vanilla Y=0, 31, 63, 95 and 127; probabilities near Y=256 are intentionally omitted because they are very low. The exact points are generated in `defaults()`.
+
+### Editing converted lakes
+
+V4+ default lakes are calibrated against vanilla height-dependent lake placement rather than the V3 rarities. Editing a converted preset to "reset" its lakes therefore means replacing the V3-derived `UserFunction`s with these V4+ default functions (or with new custom functions). The V4+ schema has no `waterLakeRarity` or `lavaLakeRarity` fields; those exist only in the converted input.
+
+## Values converted from V3 and older presets
 
 `V3LegacyFix`/`V4Fix` convert [V3](v3) and older presets:
 
-- If `waterLakes` is `true`, a water lake config is added with block `minecraft:water`, `biomeSelect: EXCLUDE`, biomes `desert`/`desert_hills`, and both `surfaceProbability` and `mainProbability` as a single point `{y: 0, v: 1 / waterLakeRarity}` (default rarity 4).
-- If `lavaLakes` is `true`, a lava lake config is added with block `minecraft:lava`, `biomeSelect: EXCLUDE`, biomes `desert`/`desert_hills`, and a multi-point probability curve sampled from the old `lavaLakeRarity`, `aboveSeaLavaLakeRarity`, `expectedBaseHeight`, `expectedHeightVariation` values. The formula is `(atan(vanillaY * -0.0242676003062542 + 0.723583275161355) + PI/2) * 0.00599930877922822 / lavaLakeRarity`, divided by `aboveSeaLavaLakeRarity` when `y > expectedBaseHeight`, sampled at exponential Y offsets around the expected base height.
+- If `waterLakes` is `true`, a water lake config is added with block `minecraft:water`, `biomeSelect: EXCLUDE`, biomes `desert`/`desert_hills`, and both `surfaceProbability` and `mainProbability` as a single point `{y: 0, v: 1 / waterLakeRarity}` (default rarity 4 gives `v: 0.25`). This preserves the old per-attempt constant probability instead of the V4 default's height-dependent water curve.
+- If `lavaLakes` is `true`, a lava lake config is added with block `minecraft:lava`, `biomeSelect: EXCLUDE`, biomes `desert`/`desert_hills` (as emitted by the current fixer), and both `surfaceProbability` and `mainProbability` set to the same multi-point curve sampled from the old `lavaLakeRarity`, `aboveSeaLavaLakeRarity`, `expectedBaseHeight`, `expectedHeightVariation` values. The formula is `(atan(vanillaY * -0.0242676003062542 + 0.723583275161355) + PI/2) * 0.00599930877922822 / lavaLakeRarity`, divided by `aboveSeaLavaLakeRarity` when `y > expectedBaseHeight`, sampled at exponential Y offsets around the expected base height (plus points at `expectedBaseHeight - 1` and `+ 1`). This is the old V3 `DefaultDecorator.waterSourceProbabilityForY` arctan approximation, adapted to the old rarity fields; it is not the V4 default's fixed-Y vanilla table.
 - If the corresponding boolean is `false`, no entry is added.
 
-`V6Fix` (introduced with [V6](v6)) adds `generateWhen: null` to existing lake objects; all other fields are preserved unchanged. See [JSON syntax and the fixer chain](json-and-presets) for the fixer pipeline.
+`V6Fix` (introduced with [V6](v6)) adds `generateWhen: null` to existing lake objects; all other fields are preserved unchanged, so upgraded old presets keep their V3-converted functions while fresh V6+ defaults keep the V4+ vanilla-calibrated functions. See [JSON syntax and the fixer chain](json-and-presets) for the fixer pipeline and [`V4Fix.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V4Fix.java) / [`CustomGeneratorSettings.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java) for the two implementations.

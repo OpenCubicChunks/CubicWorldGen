@@ -17,7 +17,7 @@ Presets are JSON text, but the accepted syntax depends on the format generation 
 - **Blocks** (`BlockDesc`, used by lakes) are plain block ID strings such as `"minecraft:water"`; they refer to the block's default state.
 - **Biomes** (`BiomeDesc`) are registry IDs such as `"minecraft:desert"` or `"minecraft:mutated_redstone_taiga"`. The legacy top-level `biome` option is a numeric biome ID instead (`-1` means normal biome distribution).
 - **Enums** are uppercase strings: `INCLUDE`, `EXCLUDE`, `PERLIN_FLOW_NOISE`, `SIMPLEX_SPONGE_NOISE`, etc.
-- **Heights** in ore and lake probability math are usually normalized values relative to `expectedBaseHeight` and `expectedHeightVariation`, not absolute block Y. Absolute block coordinates (cube areas, bounds, conditions, replacer bounds) are integers in blocks or cubes as documented per field.
+- **Heights** in ore configs are usually normalized values relative to `expectedBaseHeight` and `expectedHeightVariation`, not absolute block Y. Lake `UserFunction`s are evaluated at actual block Y: `surfaceProbability` receives the found surface Y and `mainProbability` receives the population-position Y, and both V4+ default and V4Fix-converted lake functions store absolute Y points (the V4Fix conversion computes those points from the old expected-height model). Absolute block coordinates (cube areas, bounds, conditions, replacer bounds) are integers in blocks or cubes as documented per field.
 
 ## Defaults and omitted fields before V3
 
@@ -173,7 +173,7 @@ So `{}` is not rejected and is not treated as an empty V9 preset; it is upgraded
 
 `V4Fix` (in [`V4Fix.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V4Fix.java)) and the later fixers are `JsonTransformer`s too:
 
-- `V4Fix`: drops `v3fix`, sets `version: 4`, adds `cubicgen:surface_depth_limit: 9.0` to replacer defaults, converts `waterLakes`/`waterLakeRarity` into a water lake entry and `lavaLakes`/`lavaLakeRarity`/`aboveSeaLavaLakeRarity` into a sampled lava lake entry (see [lakes](lakes)), and recursively converts `cubeAreas` layers. V4+ layers cannot contain V3 or older layers.
+- `V4Fix`: drops `v3fix`, sets `version: 4`, adds `cubicgen:surface_depth_limit: 9.0` to replacer defaults, converts `waterLakes`/`waterLakeRarity` into a water lake entry and `lavaLakes`/`lavaLakeRarity`/`aboveSeaLavaLakeRarity` into a sampled lava lake entry using the old preset's fields and V3 probability model, and recursively converts `cubeAreas` layers. These converted lake functions are compatibility values meant to preserve V3 preset behavior; they are intentionally different from the new vanilla-calibrated V4+ default lake functions (see [defaults vs values converted from V3](lakes#defaults-vs-values-converted-from-v3)). V4+ layers cannot contain V3 or older layers.
 - `V5Fix`: drops `v3fix`, sets `version: 5`, converts ore `genInBlockstates` to `placeBlockWhen` (`null` stays `null`; an array becomes `{x:0,y:0,z:0,blocks:[...]}`) and adds `generateWhen: null` to both ore types; recursively fixes layers.
 - `V6Fix`: sets `version: 6`, adds `generateWhen: null` to every lake; recursively fixes layers.
 - `V7Fix`: sets `version: 7`, replaces `replacerConfig` with the eight-entry `replacers` list and drops `waterLevel`/`lavaOceans`; recursively fixes layers.

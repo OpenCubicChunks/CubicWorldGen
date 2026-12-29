@@ -7,7 +7,7 @@
   <meta name="description" content="V4 replaced the old waterLakes/lavaLakes booleans and rarities (still documented in terrain and structures) with a fully configurable lakes array. Each entry is a LakeConfig object">
   <meta name="theme-color" content="#2b6cb0">
   <title>Lakes (V4 and newer) · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=e0ed8fe260" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=1a41cf7ea4" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=e0ed8fe260">
+  <link rel="stylesheet" href="assets/css/style.css?v=1a41cf7ea4">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -172,20 +172,32 @@
 <li>If <code>random.nextFloat() &lt; probability</code> and (<code>generateWhen == null</code> or <code>generateWhen.canGenerate(random, world, pos)</code>), run <code>WorldGenLakes(block)</code> at the surface or population position.</li>
 </ol>
 <p>The probabilities are per-cube placement attempts; a probability of <code>1</code> means an attempt every cube, not every block.</p>
-<h2 id="default-presets">Default presets</h2>
+<h2 id="defaults-vs-values-converted-from-v3">Defaults vs values converted from V3</h2>
+<p>Fresh V4+ presets receive lake entries from <code>CustomGeneratorSettings.defaults()</code>, while presets upgraded by <code>V4Fix</code> receive entries synthesized from the old V3 fields. These are intentionally different:</p>
+<ul>
+<li><strong>V4+ defaults</strong> are new <code>UserFunction</code> tables sampled from vanilla lake probabilities at absolute block heights (roughly Y=0–128), with separate <code>surfaceProbability</code> and <code>mainProbability</code> curves. They are meant to match vanilla more accurately than the old V3-and-earlier lake generator could, and they are independent of the preset&rsquo;s <code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>, old lake rarities, and <code>waterLevel</code>.</li>
+<li><strong>V4Fix conversions</strong> are compatibility values meant to preserve each converted old preset&rsquo;s settings/behavior. They are built from the old <code>waterLakes</code>/<code>lavaLakes</code>, <code>*LakeRarity</code>, <code>aboveSeaLavaLakeRarity</code>, <code>expectedBaseHeight</code> and <code>expectedHeightVariation</code> fields using the old V3 probability model (a constant water-lake rate and the old arctan lava approximation), not the new V4 default curves. In particular, V3 had one probability roll per attempt with no surface/main split, so both converted <code>surfaceProbability</code> and <code>mainProbability</code> receive the same function; the new V4 defaults can use different curves for the two cases.</li>
+</ul>
+<p>Consequently, a V3 preset converted with its default old fields does <strong>not</strong> get the same <code>lakes</code> array as a freshly created V4+ default preset, even though both use the same V4 schema.</p>
+<h3 id="v4-default-lakes">V4+ default lakes</h3>
 <p><code>CustomGeneratorSettings.defaults()</code> (V4+) contains two lakes:</p>
 <ul>
-<li><strong>Water lake:</strong> block <code>minecraft:water</code>, biomes <code>minecraft:desert</code> and <code>minecraft:desert_hills</code> with <code>biomeSelect: EXCLUDE</code>, <code>surfaceProbability</code>: <code>[{y:-1,v:0.25},{y:0,v:0.25},{y:128,v:0.125},{y:129,v:0.125}]</code>, <code>mainProbability</code>: <code>[{y:0,v:1/64}]</code>.</li>
-<li><strong>Lava lake:</strong> block <code>minecraft:lava</code>, empty biome list with <code>biomeSelect: EXCLUDE</code>, both <code>surfaceProbability</code> and <code>mainProbability</code> use a sampled curve based on <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code> and vanilla ratios (<code>4/263</code> below y=7, <code>247/16306</code> around y=8 &hellip;). The exact points are generated in <code>defaults()</code>.</li>
+<li><strong>Water lake:</strong> block <code>minecraft:water</code>, biomes <code>minecraft:desert</code> and <code>minecraft:desert_hills</code> with <code>biomeSelect: EXCLUDE</code>; <code>mainProbability</code> is the constant <code>[{y:0,v:1/64}]</code>; <code>surfaceProbability</code> is <code>[{y:-1,v:0.25},{y:0,v:0.25},{y:128,v:0.125},{y:129,v:0.125}]</code> (0.25 at/below Y=0, linearly falling to 0.125 at Y=128, then constant). The source comments mark these as matching vanilla for Y=0–128.</li>
+<li><strong>Lava lake:</strong> block <code>minecraft:lava</code>, empty biome list with <code>biomeSelect: EXCLUDE</code>; both functions use absolute Y points sampled from vanilla probabilities rather than <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code>:</li>
+<li><code>mainProbability</code>: <code>(0, 4/263)</code>, <code>(7, 4/263)</code>, <code>(8, 247/16306)</code>, <code>(62, 193/16306)</code>, <code>(63, 48/40765)</code>, <code>(127, 32/40765)</code>, <code>(128, 32/40765)</code>.</li>
+<li><code>surfaceProbability</code>: <code>(-1, 19921/326120)</code>, <code>(0, 19921/326120)</code>, <code>(31, 1332/40765)</code>, <code>(63, 579/81530)</code>, <code>(95, 161/32612)</code>, <code>(127, 129/40765)</code>, <code>(128, 129/40765)</code>.</li>
 </ul>
-<h2 id="migration-from-old-lake-options">Migration from old lake options</h2>
+<p>The source comments describe the main curve as matching vanilla for Y=0–127 and the surface curve as sampled at vanilla Y=0, 31, 63, 95 and 127; probabilities near Y=256 are intentionally omitted because they are very low. The exact points are generated in <code>defaults()</code>.</p>
+<h3 id="editing-converted-lakes">Editing converted lakes</h3>
+<p>V4+ default lakes are calibrated against vanilla height-dependent lake placement rather than the V3 rarities. Editing a converted preset to &ldquo;reset&rdquo; its lakes therefore means replacing the V3-derived <code>UserFunction</code>s with these V4+ default functions (or with new custom functions). The V4+ schema has no <code>waterLakeRarity</code> or <code>lavaLakeRarity</code> fields; those exist only in the converted input.</p>
+<h2 id="values-converted-from-v3-and-older-presets">Values converted from V3 and older presets</h2>
 <p><code>V3LegacyFix</code>/<code>V4Fix</code> convert <a href="v3.html">V3</a> and older presets:</p>
 <ul>
-<li>If <code>waterLakes</code> is <code>true</code>, a water lake config is added with block <code>minecraft:water</code>, <code>biomeSelect: EXCLUDE</code>, biomes <code>desert</code>/<code>desert_hills</code>, and both <code>surfaceProbability</code> and <code>mainProbability</code> as a single point <code>{y: 0, v: 1 / waterLakeRarity}</code> (default rarity 4).</li>
-<li>If <code>lavaLakes</code> is <code>true</code>, a lava lake config is added with block <code>minecraft:lava</code>, <code>biomeSelect: EXCLUDE</code>, biomes <code>desert</code>/<code>desert_hills</code>, and a multi-point probability curve sampled from the old <code>lavaLakeRarity</code>, <code>aboveSeaLavaLakeRarity</code>, <code>expectedBaseHeight</code>, <code>expectedHeightVariation</code> values. The formula is <code>(atan(vanillaY * -0.0242676003062542 + 0.723583275161355) + PI/2) * 0.00599930877922822 / lavaLakeRarity</code>, divided by <code>aboveSeaLavaLakeRarity</code> when <code>y &gt; expectedBaseHeight</code>, sampled at exponential Y offsets around the expected base height.</li>
+<li>If <code>waterLakes</code> is <code>true</code>, a water lake config is added with block <code>minecraft:water</code>, <code>biomeSelect: EXCLUDE</code>, biomes <code>desert</code>/<code>desert_hills</code>, and both <code>surfaceProbability</code> and <code>mainProbability</code> as a single point <code>{y: 0, v: 1 / waterLakeRarity}</code> (default rarity 4 gives <code>v: 0.25</code>). This preserves the old per-attempt constant probability instead of the V4 default&rsquo;s height-dependent water curve.</li>
+<li>If <code>lavaLakes</code> is <code>true</code>, a lava lake config is added with block <code>minecraft:lava</code>, <code>biomeSelect: EXCLUDE</code>, biomes <code>desert</code>/<code>desert_hills</code> (as emitted by the current fixer), and both <code>surfaceProbability</code> and <code>mainProbability</code> set to the same multi-point curve sampled from the old <code>lavaLakeRarity</code>, <code>aboveSeaLavaLakeRarity</code>, <code>expectedBaseHeight</code>, <code>expectedHeightVariation</code> values. The formula is <code>(atan(vanillaY * -0.0242676003062542 + 0.723583275161355) + PI/2) * 0.00599930877922822 / lavaLakeRarity</code>, divided by <code>aboveSeaLavaLakeRarity</code> when <code>y &gt; expectedBaseHeight</code>, sampled at exponential Y offsets around the expected base height (plus points at <code>expectedBaseHeight - 1</code> and <code>+ 1</code>). This is the old V3 <code>DefaultDecorator.waterSourceProbabilityForY</code> arctan approximation, adapted to the old rarity fields; it is not the V4 default&rsquo;s fixed-Y vanilla table.</li>
 <li>If the corresponding boolean is <code>false</code>, no entry is added.</li>
 </ul>
-<p><code>V6Fix</code> (introduced with <a href="v6.html">V6</a>) adds <code>generateWhen: null</code> to existing lake objects; all other fields are preserved unchanged. See <a href="json-and-presets.html">JSON syntax and the fixer chain</a> for the fixer pipeline.</p>
+<p><code>V6Fix</code> (introduced with <a href="v6.html">V6</a>) adds <code>generateWhen: null</code> to existing lake objects; all other fields are preserved unchanged, so upgraded old presets keep their V3-converted functions while fresh V6+ defaults keep the V4+ vanilla-calibrated functions. See <a href="json-and-presets.html">JSON syntax and the fixer chain</a> for the fixer pipeline and <a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V4Fix.java"><code>V4Fix.java</code></a> / <a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java"><code>CustomGeneratorSettings.java</code></a> for the two implementations.</p>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -194,11 +206,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#algorithm">Algorithm</a></li><li><a href="#default-presets">Default presets</a></li><li><a href="#migration-from-old-lake-options">Migration from old lake options</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#algorithm">Algorithm</a></li><li><a href="#defaults-vs-values-converted-from-v3">Defaults vs values converted from V3</a><ul class="toc-list depth-1"><li><a href="#v4-default-lakes">V4+ default lakes</a></li><li><a href="#editing-converted-lakes">Editing converted lakes</a></li></ul></li><li><a href="#values-converted-from-v3-and-older-presets">Values converted from V3 and older presets</a></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=e0ed8fe260" defer></script>
+  <script src="assets/js/site.js?v=1a41cf7ea4" defer></script>
 </body>
 </html>
