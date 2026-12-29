@@ -25,6 +25,7 @@ package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui;
 
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.IDragTickable;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UILayout;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.WrappedVanillaComponent;
 import net.malisis.core.client.gui.MalisisGui;
 import net.malisis.core.client.gui.component.UIComponent;
 import net.malisis.core.client.gui.component.container.UIContainer;
@@ -134,6 +135,9 @@ public abstract class ExtraGui extends MalisisGui {
         // layout() parent twice as re-layout for children may change result for the parent
         if (comp instanceof UILayout<?>) {
             ((UILayout<?>) comp).checkLayout();
+        }
+        if (comp instanceof WrappedVanillaComponent<?>) {
+            ((WrappedVanillaComponent<?>) comp).updateWrappedLayout();
         }
         if (comp instanceof UIContainer<?>) {
             UIContainer<?> cont = (UIContainer<?>) comp;

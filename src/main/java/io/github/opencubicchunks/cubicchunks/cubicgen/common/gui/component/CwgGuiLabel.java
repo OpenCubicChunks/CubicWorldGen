@@ -32,7 +32,9 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class CwgGuiLabel extends GuiLabel {
+public class CwgGuiLabel extends GuiLabel implements ICwgGuiComponent {
+
+    private boolean enabled = true;
 
     public static CwgGuiLabel create(String formatString,Type type, int x, int y, int width, int height, int color) {
         CwgGuiLabel label = new CwgGuiLabel(x, y, width, height, color);
@@ -62,6 +64,60 @@ public class CwgGuiLabel extends GuiLabel {
 
     private CwgGuiLabel(int x, int y, int width, int height, int color) {
         super(Minecraft.getMinecraft().fontRenderer, 0, x, y, width, height, color);
+    }
+
+    @Override public int getX() {
+        return x;
+    }
+
+    @Override public int getY() {
+        return y;
+    }
+
+    @Override public int getWidth() {
+        return width;
+    }
+
+    @Override public int getHeight() {
+        return height;
+    }
+
+    @Override public void setX(int x) {
+        this.x = x;
+    }
+
+    @Override public void setY(int y) {
+        this.y = y;
+    }
+
+    @Override public void setWidth(int width) {
+        this.width = width;
+    }
+
+    @Override public void setHeight(int height) {
+        this.height = height;
+    }
+
+    @Override public boolean isEnabled() {
+        return enabled;
+    }
+
+    @Override public boolean isVisible() {
+        return visible;
+    }
+
+    @Override public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    @Override public void setVisible(boolean visible) {
+        this.visible = visible;
+    }
+
+    @Override public void drawBackground(Minecraft mc, int mouseX, int mouseY, float partialTick) {
+        if (visible) {
+            drawLabel(mc, mouseX, mouseY);
+        }
     }
 
     @Override public void addLine(String line) {

@@ -24,6 +24,8 @@
 package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.gui.Gui;
 
 import java.util.ArrayList;
@@ -123,7 +125,12 @@ public abstract class CwgGuiComponent extends Gui implements ICwgGuiComponent {
 
     @Override public void drawForeground(Minecraft mc, int mouseX, int mouseY, float partialTick) {
         if (hovered && !tooltipLines.isEmpty()) {
-            Minecraft.getMinecraft().currentScreen.drawHoveringText(tooltipLines, mouseX, mouseY);
+            try {
+                Minecraft.getMinecraft().currentScreen.drawHoveringText(tooltipLines, mouseX, mouseY);
+            } finally {
+                RenderHelper.disableStandardItemLighting();
+                GlStateManager.disableRescaleNormal();
+            }
         }
     }
 

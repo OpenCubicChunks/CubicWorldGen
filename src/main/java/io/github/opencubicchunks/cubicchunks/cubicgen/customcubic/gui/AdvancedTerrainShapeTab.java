@@ -47,6 +47,7 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGu
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiDropdownMenu;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSlider;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiTextArea;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiVerticalTableLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIVerticalTableLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.JsonObjectView;
@@ -256,21 +257,22 @@ class AdvancedTerrainShapeTab {
         gridY = -1;
         final float biomeCount = ForgeRegistries.BIOMES.getValues().size();
 
-        UIContainer<?> settingsContrainer = new UIVerticalTableLayout<>(gui, 4)
-                .setInsets(1, 1, 0, 0)
-                .add(wrap(gui, keepPreviewVisible = checkBox("keep_preview_visible", true)),
-                        new UIVerticalTableLayout.GridLocation(0, ++gridY, 4))
-                .add(wrap(gui, showPreview = checkBox("show_preview", true)),
-                        new UIVerticalTableLayout.GridLocation(0, ++gridY, 4))
-                .add(wrap(gui, biomeScaleSlider = CwgGuiFactory.invertedPositiveExponentialSlider(-10, -6, 64, "biome_scale")),
-                        new UIVerticalTableLayout.GridLocation(0, ++gridY, 4))
-                .add(wrap(gui, biomeOffsetSlider = slider(0, biomeCount, 0, "biome_offset")),
-                        new UIVerticalTableLayout.GridLocation(0, ++gridY, 4))
-                .add(wrap(gui, lockXZ = checkBox("lock_xz_together", true)),
-                        new UIVerticalTableLayout.GridLocation(0, ++gridY, 4))
-                .add(wrap(gui, horizontalAxis = makeUISelect(gui, Arrays.asList(EnumFacing.Axis.X, EnumFacing.Axis.Z))
-                                .setLabelFunction(axis -> I18n.format(vanillaText("preview_horizontal_axis")) + ": " + axis)),
-                        new UIVerticalTableLayout.GridLocation(0, ++gridY, 4));
+        CwgGuiVerticalTableLayout<?> settingsContrainer = new CwgGuiVerticalTableLayout<>(4);
+        settingsContrainer.setInsets(1, 1, 0, 0);
+        settingsContrainer
+                .add(keepPreviewVisible = checkBox("keep_preview_visible", true),
+                        new CwgGuiVerticalTableLayout.GridLocation(0, ++gridY, 4))
+                .add(showPreview = checkBox("show_preview", true),
+                        new CwgGuiVerticalTableLayout.GridLocation(0, ++gridY, 4))
+                .add(biomeScaleSlider = CwgGuiFactory.invertedPositiveExponentialSlider(-10, -6, 64, "biome_scale"),
+                        new CwgGuiVerticalTableLayout.GridLocation(0, ++gridY, 4))
+                .add(biomeOffsetSlider = slider(0, biomeCount, 0, "biome_offset"),
+                        new CwgGuiVerticalTableLayout.GridLocation(0, ++gridY, 4))
+                .add(lockXZ = checkBox("lock_xz_together", true),
+                        new CwgGuiVerticalTableLayout.GridLocation(0, ++gridY, 4))
+                .add(horizontalAxis = makeUISelect(gui, Arrays.asList(EnumFacing.Axis.X, EnumFacing.Axis.Z))
+                                .setLabelFunction(axis -> I18n.format(vanillaText("preview_horizontal_axis")) + ": " + axis),
+                        new CwgGuiVerticalTableLayout.GridLocation(0, ++gridY, 4));
         settingsContrainer.setSize(settingsSize, previewHeight);
 
 
@@ -284,7 +286,7 @@ class AdvancedTerrainShapeTab {
         UITerrainPreview.TerrainPreviewDataAccess dataAccess = makeDataAccess();
         previewSplitView.add(preview = new UITerrainPreview(gui, dataAccess).setSize(UIComponent.INHERITED - settingsSize, UIComponent.INHERITED),
                 UISplitLayout.Pos.FIRST);
-        previewSplitView.add(settingsContrainer, UISplitLayout.Pos.SECOND);
+        previewSplitView.add(wrap(gui, settingsContrainer), UISplitLayout.Pos.SECOND);
 
         UISplitLayout<?> rootSplit = new UISplitLayout<>(gui, UISplitLayout.Type.STACKED, previewSplitView, table);
         rootSplit.setSize(UIComponent.INHERITED, UIComponent.INHERITED).setMinimumUserComponentSize(UISplitLayout.Pos.SECOND, 64);

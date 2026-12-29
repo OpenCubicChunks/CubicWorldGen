@@ -220,7 +220,6 @@ public class CwgGuiRangeSlider<T> extends CwgGuiComponent {
 
         // Draw the two handles.
         GlStateManager.enableBlend();
-        GlStateManager.enableTexture2D();
         mc.getTextureManager().bindTexture(WIDGETS_TEXTURE);
         drawHandle(mc, x + minSliderX, y, height, sliderPair.minSliderWidth(),
                 isHovered() && sliderPair.isMinFocused(),
@@ -235,12 +234,8 @@ public class CwgGuiRangeSlider<T> extends CwgGuiComponent {
             int textX = x + (width - font.getStringWidth(str)) / 2;
             int textY = y + (height - 8) / 2;
             int textColor = isHovered() ? 0xFFFED89F : 0xFFFFFFFF;
-            GlStateManager.enableBlend();
-            GlStateManager.enableTexture2D();
             font.drawStringWithShadow(str, textX, textY, textColor);
         }
-        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-        GlStateManager.enableTexture2D();
         GlStateManager.disableBlend();
     }
 
@@ -259,6 +254,7 @@ public class CwgGuiRangeSlider<T> extends CwgGuiComponent {
         GlStateManager.enableBlend();
         GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.DST_COLOR, GlStateManager.DestFactor.ZERO,
                 GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
+        GlStateManager.shadeModel(GL11.GL_SMOOTH);
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder buffer = tessellator.getBuffer();
         buffer.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
@@ -267,6 +263,7 @@ public class CwgGuiRangeSlider<T> extends CwgGuiComponent {
         buffer.pos(right, top, zLevel).color(r2, g2, b2, 1.0F).endVertex();
         buffer.pos(left, top, zLevel).color(r1, g1, b1, 1.0F).endVertex();
         tessellator.draw();
+        GlStateManager.shadeModel(GL11.GL_FLAT);
         GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
                 GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         GlStateManager.enableTexture2D();

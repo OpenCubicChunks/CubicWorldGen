@@ -587,7 +587,6 @@ public class CwgGuiDropdownMenu<T> extends CwgGuiComponent {
         int textColor = isEnabled() ? NORMAL_TEXT_COLOR : DISABLED_TEXT_COLOR;
 
         GlStateManager.enableBlend();
-        GlStateManager.enableTexture2D();
         font.drawStringWithShadow(label, x + 3, y + (height - 8) / 2, textColor);
         GlStateManager.disableBlend();
 
@@ -751,7 +750,6 @@ public class CwgGuiDropdownMenu<T> extends CwgGuiComponent {
             int textAreaWidth = width - 8 - (owner.getMaxOptionOffset() > 0 ? SCROLLBAR_WIDTH + 2 : 0);
             textAreaWidth = Math.max(0, textAreaWidth);
             GlStateManager.enableBlend();
-            GlStateManager.enableTexture2D();
             for (int i = 0; i < visible; i++) {
                 int optionIndex = start + i;
                 if (optionIndex >= owner.options.size()) {
@@ -777,7 +775,7 @@ public class CwgGuiDropdownMenu<T> extends CwgGuiComponent {
             }
             GlStateManager.disableBlend();
             drawScrollbar(x, y, width, height, visible);
-        }
+            }
 
         private void drawScrollbar(int x, int y, int width, int height, int visible) {
             int maxOffset = owner.getMaxOptionOffset();

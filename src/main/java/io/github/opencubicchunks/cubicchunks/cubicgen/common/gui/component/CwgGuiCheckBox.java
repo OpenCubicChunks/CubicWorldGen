@@ -29,7 +29,7 @@ import net.minecraftforge.fml.client.config.GuiCheckBox;
 
 import java.util.function.Consumer;
 
-public class CwgGuiCheckBox extends GuiCheckBox {
+public class CwgGuiCheckBox extends GuiCheckBox implements ICwgGuiComponent {
 
     private Consumer<CwgGuiCheckBox> clickHandler = x -> {};
 
@@ -47,6 +47,70 @@ public class CwgGuiCheckBox extends GuiCheckBox {
 
     public void onClick(Consumer<CwgGuiCheckBox> action) {
         this.clickHandler = action;
+    }
+
+    @Override public int getX() {
+        return x;
+    }
+
+    @Override public int getY() {
+        return y;
+    }
+
+    @Override public int getWidth() {
+        return width;
+    }
+
+    @Override public int getHeight() {
+        return height;
+    }
+
+    @Override public void setX(int x) {
+        this.x = x;
+    }
+
+    @Override public void setY(int y) {
+        this.y = y;
+    }
+
+    @Override public void setWidth(int width) {
+        this.width = width;
+    }
+
+    @Override public void setHeight(int height) {
+        this.height = height;
+    }
+
+    @Override public boolean isEnabled() {
+        return enabled;
+    }
+
+    @Override public boolean isVisible() {
+        return visible;
+    }
+
+    @Override public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    @Override public void setVisible(boolean visible) {
+        this.visible = visible;
+    }
+
+    @Override public void drawBackground(Minecraft mc, int mouseX, int mouseY, float partialTick) {
+        drawButton(mc, mouseX, mouseY, partialTick);
+    }
+
+    @Override public boolean onMousePressed(Minecraft mc, int mouseX, int mouseY, int mouseButton) {
+        return mouseButton == 0 && mousePressed(mc, mouseX, mouseY);
+    }
+
+    @Override public boolean onMouseReleased(Minecraft mc, int mouseX, int mouseY, int mouseButton) {
+        if (mouseButton == 0) {
+            mouseReleased(mouseX, mouseY);
+            return true;
+        }
+        return false;
     }
 
     @Override public boolean mousePressed(Minecraft mc, int mouseX, int mouseY) {

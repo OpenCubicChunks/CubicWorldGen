@@ -28,7 +28,6 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.DrawUtils;
 import io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.CustomGeneratorSettings;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
-import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.util.math.MathHelper;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.Display;
@@ -501,9 +500,7 @@ public class CwgGuiUserFunctionEdit extends CwgGuiComponent {
 
     @Override public void drawBackground(Minecraft mc, int mouseX, int mouseY, float partialTick) {
 
-        GlStateManager.disableTexture2D();
         drawRect(getX(), getY(), getX() + getWidth(), getY() + getHeight(), 0x32FFFFFF);
-        GlStateManager.enableTexture2D();
 
         float xAxisY = (float) DrawUtils.yToPos(getHeight(), 0,
                 flipXY ? -xOffset() : yOffset(),

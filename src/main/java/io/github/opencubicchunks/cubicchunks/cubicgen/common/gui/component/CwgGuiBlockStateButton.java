@@ -30,7 +30,6 @@ import java.util.stream.Collectors;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.DummyWorld;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper.BlockStateDesc;
 import net.minecraft.client.renderer.BufferBuilder;
-import net.minecraft.client.renderer.RenderHelper;
 import org.lwjgl.opengl.GL11;
 
 import net.minecraft.block.state.IBlockState;
@@ -84,7 +83,10 @@ public class CwgGuiBlockStateButton extends CwgGuiComponent {
             return;
         }
         IBlockState state = blockState.getBlockState();
-        RenderHelper.disableStandardItemLighting();
+        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+        GlStateManager.enableBlend();
+        GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
+                GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         GlStateManager.enableDepth();
         GlStateManager.enableRescaleNormal();
 
@@ -113,9 +115,8 @@ public class CwgGuiBlockStateButton extends CwgGuiComponent {
         }
         GlStateManager.popMatrix();
         GlStateManager.disableRescaleNormal();
-
+        GlStateManager.disableBlend();
         GlStateManager.enableDepth();
-        GlStateManager.enableLighting();
     }
 
 

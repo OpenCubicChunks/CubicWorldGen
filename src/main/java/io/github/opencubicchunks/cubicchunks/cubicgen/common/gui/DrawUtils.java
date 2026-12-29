@@ -127,13 +127,12 @@ public class DrawUtils {
             font.drawString(formatted, posX + strPos, posY + height - 10, 0xFFFFFFFF);
         }
 
-        GlStateManager.disableTexture2D();
         for (int i = 0; i < count; i++) {
             double x = start + i * increment;
             int pos = (int) xToPos(width, x, offsetX, scaleX);
             drawRectF(posX + pos, posY + height - 1, posX + pos + 1, posY + height + 1, 0xFFFFFFFF);
         }
-        GlStateManager.enableTexture2D();
+        GlStateManager.disableBlend();
     }
 
 
@@ -166,11 +165,10 @@ public class DrawUtils {
             font.drawString(formatFloatY(y), posX + 10, posY + yDrawStr, 0xFFFFFFFF);
         }
 
-        GlStateManager.disableTexture2D();
         for (float pos : yMarkYCoords) {
             DrawUtils.drawLineF(posX, posY + pos, posX + 4, posY + pos, 0xFFFFFFFF, 1f);
         }
-        GlStateManager.enableTexture2D();
+        GlStateManager.disableBlend();
     }
 
 

@@ -37,7 +37,6 @@ import blue.endless.jankson.JsonArray;
 import blue.endless.jankson.JsonNull;
 import blue.endless.jankson.JsonObject;
 import blue.endless.jankson.JsonPrimitive;
-import io.github.opencubicchunks.cubicchunks.cubicgen.asm.mixin.common.IUIContainer;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiBlockStateButton;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiButton;
@@ -45,9 +44,9 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGu
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSlider;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIList;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiRangeSlider;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiVerticalTableLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIVerticalTableLayout;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.WrappedVanillaComponent;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.CustomGenSettingsSerialization;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.JsonObjectView;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.fixer.JsonTransformer;
@@ -58,7 +57,6 @@ import net.malisis.core.client.gui.component.container.UIContainer;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.DoubleSupplier;
@@ -207,7 +205,7 @@ public class CaveSettingsTab {
         private final CwgGuiSlider caveFloorDepth;
 
         private final Set<CwgGuiBlockStateButton> replacedBlocks = new HashSet<>();
-        UIVerticalTableLayout<?> replacedArea;
+        CwgGuiVerticalTableLayout<?> replacedArea;
         private final CwgGuiButton addReplaceableBtn;
 
         private final CwgGuiButton deleteBtn;
@@ -259,37 +257,39 @@ public class CaveSettingsTab {
             );
 
 
-            UIVerticalTableLayout<?> mainArea = new UIVerticalTableLayout<>(gui, 6).autoFitToContent(true);
-            replacedArea = new UIVerticalTableLayout<>(gui, 1).setLeftPadding(5);
+            CwgGuiVerticalTableLayout<?> mainArea = new CwgGuiVerticalTableLayout<>(6);
+            mainArea.autoFitToContent(true);
+            replacedArea = new CwgGuiVerticalTableLayout<>(1);
+            replacedArea.setLeftPadding(5);
 
             setupMainArea(mainArea);
             setupReplacedArea(gui, conf);
             setupSharedArea(gui, mainArea, replacedArea);
         }
 
-        private void setupMainArea(UIVerticalTableLayout<?> mainArea) {
+        private void setupMainArea(CwgGuiVerticalTableLayout<?> mainArea) {
             int y = -1;
-            mainArea.add(wrap(getGui(), this.caveBlock), new GridLocation(0, ++y, 1));
-            mainArea.add(wrap(getGui(), this.caveBlockLabel), new GridLocation(1, y, 4));
-            mainArea.add(wrap(getGui(), this.caveCubeHeight), new GridLocation(0, ++y, 6));
-            mainArea.add(wrap(getGui(), this.caveRarity), new GridLocation(0, ++y, 3));
-            mainArea.add(wrap(getGui(), this.maxInitNodes), new GridLocation(3, y, 3));
-            mainArea.add(wrap(getGui(), this.largeNodeRarity), new GridLocation(0, ++y, 3));
-            mainArea.add(wrap(getGui(), this.largeNodeMaxBranches), new GridLocation(3, y, 3));
-            mainArea.add(wrap(getGui(), this.bigCaveRarity), new GridLocation(0, ++y, 3));
-            mainArea.add(wrap(getGui(), this.caveSizeAdd), new GridLocation(3, y, 3));
-            mainArea.add(wrap(getGui(), this.steepStepRarity), new GridLocation(0, ++y, 3));
-            mainArea.add(wrap(getGui(), this.flattenFactor), new GridLocation(3, y, 3));
-            mainArea.add(wrap(getGui(), this.steeperFlattenFactor), new GridLocation(0, ++y, 3));
-            mainArea.add(wrap(getGui(), this.carveStepRarity), new GridLocation(3, y, 3));
-            mainArea.add(wrap(getGui(), this.directionChangeFactor), new GridLocation(0, ++y, 6));
-            mainArea.add(wrap(getGui(), this.prevHorizDirectionChangeWeight), new GridLocation(0, ++y, 6));
-            mainArea.add(wrap(getGui(), this.prevVertDirectionChangeWeight), new GridLocation(0, ++y, 6));
-            mainArea.add(wrap(getGui(), this.maxAddDirectionChangeHoriz), new GridLocation(0, ++y, 6));
-            mainArea.add(wrap(getGui(), this.maxAddDirectionChangeVert), new GridLocation(0, ++y, 6));
-            mainArea.add(wrap(getGui(), this.caveFloorDepth), new GridLocation(0, ++y, 3));
-            mainArea.add(wrap(getGui(), this.addReplaceableBtn), new GridLocation(3, y, 2));
-            mainArea.add(wrap(getGui(), this.deleteBtn), new GridLocation(5, y, 1));
+            mainArea.add(this.caveBlock, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 1));
+            mainArea.add(this.caveBlockLabel, new CwgGuiVerticalTableLayout.GridLocation(1, y, 4));
+            mainArea.add(this.caveCubeHeight, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 6));
+            mainArea.add(this.caveRarity, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 3));
+            mainArea.add(this.maxInitNodes, new CwgGuiVerticalTableLayout.GridLocation(3, y, 3));
+            mainArea.add(this.largeNodeRarity, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 3));
+            mainArea.add(this.largeNodeMaxBranches, new CwgGuiVerticalTableLayout.GridLocation(3, y, 3));
+            mainArea.add(this.bigCaveRarity, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 3));
+            mainArea.add(this.caveSizeAdd, new CwgGuiVerticalTableLayout.GridLocation(3, y, 3));
+            mainArea.add(this.steepStepRarity, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 3));
+            mainArea.add(this.flattenFactor, new CwgGuiVerticalTableLayout.GridLocation(3, y, 3));
+            mainArea.add(this.steeperFlattenFactor, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 3));
+            mainArea.add(this.carveStepRarity, new CwgGuiVerticalTableLayout.GridLocation(3, y, 3));
+            mainArea.add(this.directionChangeFactor, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 6));
+            mainArea.add(this.prevHorizDirectionChangeWeight, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 6));
+            mainArea.add(this.prevVertDirectionChangeWeight, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 6));
+            mainArea.add(this.maxAddDirectionChangeHoriz, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 6));
+            mainArea.add(this.maxAddDirectionChangeVert, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 6));
+            mainArea.add(this.caveFloorDepth, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 3));
+            mainArea.add(this.addReplaceableBtn, new CwgGuiVerticalTableLayout.GridLocation(3, y, 2));
+            mainArea.add(this.deleteBtn, new CwgGuiVerticalTableLayout.GridLocation(5, y, 1));
         }
 
         private void setupReplacedArea(ExtraGui gui, JsonObjectView conf) {
@@ -301,8 +301,9 @@ public class CaveSettingsTab {
             }
         }
 
-        private void setupSharedArea(ExtraGui gui, UIVerticalTableLayout<?> mainArea, UIVerticalTableLayout<?> replacedArea) {
-            UISplitLayout<?> split = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE, mainArea, replacedArea)
+        private void setupSharedArea(ExtraGui gui, CwgGuiVerticalTableLayout<?> mainArea, CwgGuiVerticalTableLayout<?> replacedArea) {
+            UISplitLayout<?> split = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE,
+                    wrap(gui, mainArea), wrap(gui, replacedArea))
                     .autoFitToContent(true)
                     .setSizeOf(UISplitLayout.Pos.SECOND, CwgGuiBlockStateButton.PADDED_SIZE)
                     .userResizable(false)
@@ -310,7 +311,7 @@ public class CaveSettingsTab {
                     .setBottomPadding(10);
             this.autoFitToContent(true);
             this.add(split);
-            replacedArea.setHeightFunc(() -> ((UIContainer<?>) Objects.requireNonNull(split.getFirst())).getContentHeight());
+            replacedArea.setHeightFunc(mainArea::getContentHeight);
         }
 
         private void addReplaceableBlock(ExtraGui gui, BlockStateDesc blockState) {
@@ -327,15 +328,11 @@ public class CaveSettingsTab {
                 }).display();
             });
             replacedBlocks.add(newButton);
-            replacedArea.add(wrap(gui, newButton));
+            replacedArea.add(newButton);
         }
 
         private void removeReplaceableBlock(CwgGuiBlockStateButton button) {
-            // TODO: this is slow
-            UIComponent<?> component = ((IUIContainer) replacedArea).getComponents().stream()
-                    .filter(x -> x instanceof WrappedVanillaComponent && ((WrappedVanillaComponent<?>) x).get() == button)
-                    .findAny().get();
-            replacedArea.remove(component);
+            replacedArea.remove(button);
             replacedBlocks.remove(button);
         }
 

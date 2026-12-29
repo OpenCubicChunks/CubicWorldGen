@@ -123,7 +123,7 @@ public class CustomCubicGui extends ExtraGui {
         this.caveSettings = new CaveSettingsTab(this, jsonView,advancedterrainShapeSettings.getExpectedBaseHeight(), advancedterrainShapeSettings.getExpectedHeightVariation());
 
         tabs = makeTabContainer();
-        tabs.addTab(inPanel(this, basicSettings.getContainer()), vanillaText("basic_tab_title"));
+        tabs.addTab(inPanel(this, wrap(this, basicSettings.getContainer())), vanillaText("basic_tab_title"));
         tabs.addTab(inPanel(this, oreSettings.getContainer()), vanillaText("ores_tab_title"));
         tabs.addTab(inPanel(this, lakeSettings.getContainer()), vanillaText("lake_tab_title"));
         tabs.addTab(inPanel(this, caveSettings.getContainer()), vanillaText("cave_tab_title"));

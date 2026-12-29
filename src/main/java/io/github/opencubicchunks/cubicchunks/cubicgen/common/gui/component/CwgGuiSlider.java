@@ -34,7 +34,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 // TODO: fix vanilla rendering for large widths
-public class CwgGuiSlider extends GuiButtonExt {
+public class CwgGuiSlider extends GuiButtonExt implements ICwgGuiComponent {
 
     private final Function<Double, String> valueToString;
     private final Converter<Double, Double> positionToValue;
@@ -72,6 +72,70 @@ public class CwgGuiSlider extends GuiButtonExt {
 
     public void setSliderValue(double sliderValue) {
         this.sliderValue = sliderValue;
+    }
+
+    @Override public int getX() {
+        return x;
+    }
+
+    @Override public int getY() {
+        return y;
+    }
+
+    @Override public int getWidth() {
+        return width;
+    }
+
+    @Override public int getHeight() {
+        return height;
+    }
+
+    @Override public void setX(int x) {
+        this.x = x;
+    }
+
+    @Override public void setY(int y) {
+        this.y = y;
+    }
+
+    @Override public void setWidth(int width) {
+        this.width = width;
+    }
+
+    @Override public void setHeight(int height) {
+        this.height = height;
+    }
+
+    @Override public boolean isEnabled() {
+        return enabled;
+    }
+
+    @Override public boolean isVisible() {
+        return visible;
+    }
+
+    @Override public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    @Override public void setVisible(boolean visible) {
+        this.visible = visible;
+    }
+
+    @Override public void drawBackground(Minecraft mc, int mouseX, int mouseY, float partialTick) {
+        drawButton(mc, mouseX, mouseY, partialTick);
+    }
+
+    @Override public boolean onMousePressed(Minecraft mc, int mouseX, int mouseY, int mouseButton) {
+        return mouseButton == 0 && mousePressed(mc, mouseX, mouseY);
+    }
+
+    @Override public boolean onMouseReleased(Minecraft mc, int mouseX, int mouseY, int mouseButton) {
+        if (mouseButton == 0) {
+            mouseReleased(mouseX, mouseY);
+            return true;
+        }
+        return false;
     }
 
     @Override protected int getHoverState(boolean mouseOver) {

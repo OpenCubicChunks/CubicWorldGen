@@ -45,6 +45,7 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGu
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiDropdownMenu;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiUserFunctionEdit;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiVerticalTableLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIList;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIProbabilityDistributionEditor;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout;
@@ -199,7 +200,7 @@ public class LakeSettingsTab {
         private final CwgGuiDropdownMenu<CustomGeneratorSettings.FilterType> biomeSelectMode;
         private final CwgGuiButton selectAllBiomesBtn;
         private final CwgGuiButton invertBiomeSelection;
-        private final UIVerticalTableLayout<?> biomeTable;
+        private final CwgGuiVerticalTableLayout<?> biomeTable;
         private final Consumer<UILakeEntry> deleteFunc;
         private final ArrayList<String> biomes;
         private final Map<CwgGuiCheckBox, String> biomeCheckBoxes;
@@ -243,16 +244,17 @@ public class LakeSettingsTab {
             gridY++;
             this.add(wrap(gui, biomeSelectionLabel = label(LEFT_ALIGN, "select_biomes_label")), new GridLocation(0, gridY, 6));
 
-            UIContainer<?> biomeSelectionLeft = new UIVerticalTableLayout<>(gui, 1)
-                    .setInsets(1, 1, 0, 0);
+            CwgGuiVerticalTableLayout<?> biomeSelectionLeft = new CwgGuiVerticalTableLayout<>(1);
+            biomeSelectionLeft.setInsets(1, 1, 0, 0);
             biomeSelectionLeft.add(
-                    wrap(gui, biomeSelectMode = makeUISelect(gui, Arrays.asList(CustomGeneratorSettings.FilterType.values()))),
-                    wrap(gui, selectAllBiomesBtn = button("select_all")),
-                    wrap(gui, invertBiomeSelection = button("invert_selection"))
+                    biomeSelectMode = makeUISelect(gui, Arrays.asList(CustomGeneratorSettings.FilterType.values())),
+                    selectAllBiomesBtn = button("select_all"),
+                    invertBiomeSelection = button("invert_selection")
             );
             biomeSelectMode.select(CustomGeneratorSettings.FilterType.valueOf(conf.getString("biomeSelect")));
 
-            biomeTable = new UIVerticalTableLayout<>(gui, 3).setScrollbarOffset(-1);
+            biomeTable = new CwgGuiVerticalTableLayout<>(3);
+            biomeTable.setScrollbarOffset(-1);
 
             List<String> selectedBiomes = ((JsonArray) conf.get("biomes")).stream()
                     .map(e -> ((JsonPrimitive) e).asString())
@@ -267,9 +269,10 @@ public class LakeSettingsTab {
             for (String biome : biomes) {
                 CwgGuiCheckBox checkbox = makeBiomeCheckbox(biome, selectedBiomes.contains(biome));
                 biomeCheckBoxes.put(checkbox, biome);
-                biomeTable.add(wrap(gui, checkbox));
+                biomeTable.add(checkbox);
             }
-            biomeSelectionSplit = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE, biomeSelectionLeft, biomeTable);
+            biomeSelectionSplit = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE,
+                    wrap(gui, biomeSelectionLeft), wrap(gui, biomeTable));
             biomeSelectionSplit.setSize(10, 62);
 
             gridY++;

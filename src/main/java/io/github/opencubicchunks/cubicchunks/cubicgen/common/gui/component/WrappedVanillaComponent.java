@@ -23,7 +23,6 @@
  */
 package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component;
 
-import io.github.opencubicchunks.cubicchunks.cubicgen.asm.mixin.common.accessor.IGuiLabel;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import net.malisis.core.client.gui.ClipArea;
 import net.malisis.core.client.gui.GuiRenderer;
@@ -32,11 +31,10 @@ import net.malisis.core.client.gui.component.IClipable;
 import net.malisis.core.client.gui.component.UIComponent;
 import net.malisis.core.client.gui.component.container.UIContainer;
 import net.malisis.core.client.gui.component.decoration.UITooltip;
+import net.malisis.core.client.gui.event.component.SpaceChangeEvent;
 import net.malisis.core.util.MouseButton;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiLabel;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderHelper;
 import org.lwjgl.opengl.GL11;
@@ -72,42 +70,6 @@ public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<Wr
     private final MouseDragHandler mouseDragged;
     private final MouseScrollHandler mouseScroll;
     private final KeyHandler keyHandler;
-
-    public static <T extends GuiButton> WrappedVanillaComponent<T> of(MalisisGui gui, T btn) {
-        return new WrappedVanillaComponent<>(
-                gui, btn,
-                () -> btn.x, () -> btn.y, x -> btn.x = x, y -> btn.y = y,
-                btn::getButtonWidth, () -> btn.height, btn::setWidth, height -> btn.height = height,
-                () -> btn.enabled, val -> btn.enabled = val, () -> btn.visible,
-                btn::drawButton,
-                (mc, mouseX, mouseY, partialTick) -> btn.drawButtonForegroundLayer(mouseX, mouseY),
-                (mc, mouseX, mouseY, button) -> {
-                    if (button == 0) {
-                        return btn.mousePressed(mc, mouseX, mouseY);
-                    }
-                    return false;
-                },
-                (mc, mouseX, mouseY, button) -> {
-                    if (button == 0) {
-                        btn.mouseReleased(mouseX, mouseY);
-                        return true;
-                    }
-                    return false;
-                },
-                MouseDragHandler.NULL, MouseScrollHandler.NULL, KeyHandler.NULL
-        );
-    }
-
-    public static <T extends GuiLabel> WrappedVanillaComponent<T> of(MalisisGui gui, T lbl) {
-        return new WrappedVanillaComponent<>(
-                gui, lbl,
-                () -> lbl.x, () -> lbl.y, x -> lbl.x = x, y -> lbl.y = y,
-                ((IGuiLabel) lbl)::getWidth, ((IGuiLabel) lbl)::getHeight, ((IGuiLabel) lbl)::setWidth, ((IGuiLabel) lbl)::setHeight,
-                () -> lbl.visible, val -> lbl.visible = val, () -> lbl.visible,
-                (mc, mouseX, mouseY, partialTick) -> lbl.drawLabel(mc, mouseX, mouseY),
-                GuiRender.NULL, MouseHandler.NULL, MouseHandler.NULL, MouseDragHandler.NULL, MouseScrollHandler.NULL, KeyHandler.NULL
-        );
-    }
 
     public static <T extends Gui & ICwgGuiComponent> WrappedVanillaComponent<T> of(MalisisGui gui, T comp) {
         // this local variable IS necessary because due to JAVAC bug, JVM's lambda metafactory freaks out with "T extends Gui & ICwgGuiComponent"
@@ -183,6 +145,46 @@ public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<Wr
         return vanillaComponent;
     }
 
+    /**
+     * Updates pure Cwg layouts during the old MalisisCore layout pass. Without this, layouts wrapped as a
+     * leaf component would not get a chance to calculate their content size before the parent layout uses it.
+     */
+    public void updateWrappedLayout() {
+        if (!(vanillaComponent instanceof CwgGuiLayout<?>)) {
+            return;
+        }
+        int oldWidth = getWidth();
+        int oldHeight = getHeight();
+
+        float offsetX = 0;
+        float offsetY = 0;
+        if (getParent() instanceof UIContainer<?>) {
+            UIContainer<?> parent = (UIContainer<?>) getParent();
+            offsetX = parent.getOffsetX();
+            offsetY = parent.getOffsetY();
+            if (Float.isNaN(offsetX)) {
+                offsetX = 0;
+            }
+            if (Float.isNaN(offsetY)) {
+                offsetY = 0;
+            }
+        }
+
+        setX.accept((int) (screenX() - offsetX));
+        setY.accept((int) (screenY() - offsetY));
+        setWidth.accept(getWidth());
+        setHeight.accept(getHeight());
+
+        CwgGuiLayout<?> layout = (CwgGuiLayout<?>) vanillaComponent;
+        layout.checkLayout();
+
+        int newWidth = getWidth();
+        int newHeight = getHeight();
+        if (newWidth != oldWidth || newHeight != oldHeight) {
+            fireEvent(new SpaceChangeEvent.SizeChangeEvent<>(self(), newWidth, newHeight));
+        }
+    }
+
     public WrappedVanillaComponent<T> setEnabled(boolean enabled) {
         return super.setEnabled(enabled);
     }
@@ -200,9 +202,43 @@ public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<Wr
 
     @Override public WrappedVanillaComponent<T> setSize(int width, int height) {
         super.setSize(width, height);
-        setWidth.accept(getWidth());
-        setHeight.accept(getHeight());
+        setWidth.accept(width);
+        setHeight.accept(height);
         return self();
+    }
+
+    @Override public int getWidth() {
+        if (vanillaComponent instanceof CwgGuiLayout<?>) {
+            CwgGuiLayout<?> layout = (CwgGuiLayout<?>) vanillaComponent;
+            if (layout.isWidthContentDriven()) {
+                int width = layout.getWidth();
+                if (width > 0) {
+                    return width;
+                }
+            }
+            // For non-content-driven layouts, use the UIComponent width so inherited/relative sizes keep
+            // following the parent container when the GUI resolution/scale changes.
+            return super.getWidth();
+        }
+        int width = getWidth.getAsInt();
+        return width > 0 ? width : super.getWidth();
+    }
+
+    @Override public int getHeight() {
+        if (vanillaComponent instanceof CwgGuiLayout<?>) {
+            CwgGuiLayout<?> layout = (CwgGuiLayout<?>) vanillaComponent;
+            if (layout.isHeightContentDriven()) {
+                int height = layout.getHeight();
+                if (height > 0) {
+                    return height;
+                }
+            }
+            // For non-content-driven layouts, use the UIComponent height so inherited/relative sizes keep
+            // following the parent container when the GUI resolution/scale changes.
+            return super.getHeight();
+        }
+        int height = getHeight.getAsInt();
+        return height > 0 ? height : super.getHeight();
     }
 
     @Override public void setParent(UIComponent<?> parent) {

@@ -106,11 +106,13 @@ public final class UIFlatTerrainLayer extends UIVerticalTableLayout<UIFlatTerrai
         blockstateContainer.add(wrap(gui, blockInfo).setPosition(CwgGuiBlockStateButton.PADDED_SIZE, 0));
         blockstateContainer.setSize(0, CwgGuiBlockStateButton.PADDED_SIZE); // width set by layout
 
-        UIVerticalTableLayout<?> buttonsContainer = new UIVerticalTableLayout<>(gui, 1).autoFitToContent(true);
-        buttonsContainer.add(wrap(gui, addLayer), new GridLocation(0, 0, 1));
-        buttonsContainer.add(wrap(gui, removeLayer), new GridLocation(0,  1, 1));
+        CwgGuiVerticalTableLayout<?> buttonsContainer = new CwgGuiVerticalTableLayout<>(1);
+        buttonsContainer.autoFitToContent(true);
+        buttonsContainer.add(addLayer, new CwgGuiVerticalTableLayout.GridLocation(0, 0, 1));
+        buttonsContainer.add(removeLayer, new CwgGuiVerticalTableLayout.GridLocation(0, 1, 1));
 
-        UILayout<?> blockstateButtonsSplit = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE, blockstateContainer, buttonsContainer)
+        UILayout<?> blockstateButtonsSplit = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE,
+                blockstateContainer, wrap(gui, buttonsContainer))
                 .userResizable(false).setSizeOf(UISplitLayout.Pos.SECOND, BTN_WIDTH).autoFitToContent(true);
 
         UISplitLayout<?> fromLayout = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE,

@@ -1136,7 +1136,6 @@ public class CwgGuiTextArea extends CwgGuiComponent {
         drawSelection(font);
         // Gui.drawRect() disables blending when it finishes. Font rendering needs blending enabled.
         GlStateManager.enableBlend();
-        GlStateManager.enableTexture2D();
         if (multiLine) {
             drawMultilineText(font, color);
         } else {
@@ -1148,7 +1147,6 @@ public class CwgGuiTextArea extends CwgGuiComponent {
         if (multiLine) {
             drawScrollbar();
         }
-        GlStateManager.enableTexture2D();
         GlStateManager.disableBlend();
     }
 
