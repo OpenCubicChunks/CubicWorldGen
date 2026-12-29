@@ -6,6 +6,7 @@ Introduced in CubicChunks `0.0.842.0` (`25f83145`, “Add biome block replacer c
 | --- | --- |
 | Shipped by | CubicChunks `1.12.2-0.0.842.0`-`0.0.843.0` |
 | Reference snapshot | `8751d1f1a9ab74a251218023c8f6b5762a54c20c` (`1.12.2-0.0.843.0`) |
+| Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/8751d1f1a9ab74a251218023c8f6b5762a54c20c/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
 | Storage | `level.dat` `generatorOptions` |
 | `version` field | none |
 

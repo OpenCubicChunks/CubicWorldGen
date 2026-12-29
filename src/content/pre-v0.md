@@ -6,7 +6,7 @@ The earliest CustomCubic configuration, shipped inside **CubicChunks** before th
 | --- | --- |
 | Shipped by | CubicChunks up to `1.12.2-0.0.803.0-SNAPSHOT` |
 | Reference snapshot | `23eb8377502d08fa0459effe61413399c24c94f3` (`1.12.2-0.0.803.0`, 2018-01-13) |
-| Source | `cubicchunks-worldgen-generator-custom/CustomGeneratorSettings.java` in CubicChunks |
+| Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/23eb8377502d08fa0459effe61413399c24c94f3/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
 | `version` field | none |
 | Storage | `level.dat` `generatorOptions` |
 
