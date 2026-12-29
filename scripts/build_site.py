@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -86,6 +87,19 @@ def collect_sources() -> dict[str, Path]:
     for path in sorted(CONTENT.rglob("*.md")):
         sources[path.stem.lower()] = path
     return sources
+
+
+def compute_build_id() -> str:
+    """Short content hash used to bust browser/CDN caches for assets and search index."""
+    digest = hashlib.sha256()
+    for base in (CONTENT, SRC_ASSETS):
+        for path in sorted(base.rglob("*")):
+            if path.is_file():
+                digest.update(path.relative_to(ROOT).as_posix().encode("utf-8"))
+                digest.update(b"\0")
+                digest.update(path.read_bytes())
+    digest.update(Path(__file__).read_bytes())
+    return digest.hexdigest()[:10]
 
 
 def copy_source_assets() -> None:
@@ -204,6 +218,7 @@ def template(
     toc_html: str = "",
     page_class: str = "",
     canonical: str = "",
+    build_id: str = "",
 ) -> str:
     page_title = SITE_TITLE if title == SITE_TITLE else f"{title} · {SITE_TITLE}"
     breadcrumb = ['<a href="index.html">Home</a>']
@@ -226,8 +241,9 @@ def template(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{html.escape(description, quote=True)}">
   <meta name="theme-color" content="#2b6cb0">
+  <meta name="cwg-build" content="{build_id}">
   <title>{html.escape(page_title)}</title>
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v={build_id}" type="image/svg+xml">
   <script>
     (() => {{
       try {{
@@ -237,7 +253,7 @@ def template(
       }} catch (e) {{}}
     }})();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v={build_id}">
 </head>
 <body class="{page_class}">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -293,7 +309,7 @@ def template(
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/site.js?v={build_id}" defer></script>
 </body>
 </html>
 '''
@@ -301,6 +317,7 @@ def template(
 
 def build() -> None:
     sources = collect_sources()
+    build_id = compute_build_id()
     slug_map = {key: page_file(key) for key in sources}
 
     titles: dict[str, str] = {}
@@ -375,6 +392,7 @@ def build() -> None:
             breadcrumb_group=group_for.get(key, ""),
             toc_html=toc_html,
             page_class="page-home" if key == "home" else "page-doc",
+            build_id=build_id,
         )
         (ROOT / page_file(key)).write_text(out, encoding="utf-8")
 
@@ -411,10 +429,11 @@ def build() -> None:
         active_slug="",
         breadcrumb_group="",
         page_class="page-search",
+        build_id=build_id,
     )
     search_html = search_html.replace(
-        '<script src="assets/js/site.js" defer></script>',
-        '<script src="assets/js/search-index.js" defer></script>\n  <script src="assets/js/site.js" defer></script>',
+        f'<script src="assets/js/site.js?v={build_id}" defer></script>',
+        f'<script src="assets/js/search-index.js?v={build_id}" defer></script>\n  <script src="assets/js/site.js?v={build_id}" defer></script>',
     )
     (ROOT / "search.html").write_text(search_html, encoding="utf-8")
 
@@ -434,6 +453,7 @@ def build() -> None:
         description="Page not found in the CubicWorldGen documentation.",
         body=not_found_body,
         page_class="page-error",
+        build_id=build_id,
     )
     (ROOT / "404.html").write_text(not_found, encoding="utf-8")
 
