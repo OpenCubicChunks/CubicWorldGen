@@ -5,7 +5,7 @@ Ores are split into two lists:
 - `standardOres` — uniformly distributed ores (`StandardOreConfig`)
 - `periodicGaussianOres` — periodic bell-curve distributed ores (`PeriodicGaussianOreConfig`)
 
-Both lists are JSON arrays of objects. In all versions each entry is processed for every cube in which the cube's biome passes the entry's biome restriction; `spawnTries` random attempts are made. Height bounds and normalization use the shared [expected heights](terrain-and-structures#terrain-shape-options) from the parent settings.
+Both lists are JSON arrays of objects. In all versions each entry is processed for every cube in which the cube's biome passes the entry's biome restriction; `spawnTries` random attempts are made. Height bounds and normalization use the shared [expected heights](terrain-shape#terrain-shape-options) from the parent settings.
 
 ## In plain terms
 

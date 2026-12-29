@@ -7,7 +7,7 @@
   <meta name="description" content="The earliest CustomCubic configuration, shipped inside CubicChunks before the advanced ore config was added.">
   <meta name="theme-color" content="#2b6cb0">
   <title>Pre-V0 preset format · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +81,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
 <li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="World and structure options">World and structure options</a></li>
+<li><a class="nav-link" href="terrain-shape.html" data-title="Terrain shape and noise">Terrain shape and noise</a></li>
 <li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
 <li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
 <li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
@@ -118,14 +119,14 @@
 <li><strong>Ore heights are scaled by <code>heightFactor</code>/<code>heightOffset</code>,</strong> not by the later <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code> settings.</li>
 </ul>
 <p><strong>Used by:</strong> CubicChunks <code>1.12.2-0.0.803.0-SNAPSHOT</code> and earlier.</p>
-<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states and biomes</a>, <a href="terrain-and-structures.html">terrain and structures</a> (including exact noise/height option semantics), and <a href="ores.html">ores</a>.</p>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states and biomes</a>, <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>, and <a href="ores.html">ores</a>.</p>
 <h2 id="missing-in-pre-v0">Missing in Pre-V0</h2>
 <ul>
 <li>No <code>version</code> field.</li>
 <li>No <code>standardOres</code> / <code>periodicGaussianOres</code> arrays.</li>
 <li>No <code>cubeAreas</code>.</li>
 <li>No <code>replacerConfig</code>; the biome replacer config is built internally from <code>waterLevel</code>, <code>heightFactor</code>, <code>heightOffset</code> and hard-coded defaults (the later explicit format is described in <a href="legacy-replacer-config.html">legacy replacer config</a>).</li>
-<li>No <code>expectedBaseHeight</code> / <code>expectedHeightVariation</code> / <code>actualHeight</code>; the generation range is derived from terrain shape parameters (see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>).</li>
+<li>No <code>expectedBaseHeight</code> / <code>expectedHeightVariation</code> / <code>actualHeight</code>; the generation range is derived from terrain shape parameters (see <a href="terrain-shape.html#actualheight-and-world-height-range">actualHeight and world height range</a>).</li>
 </ul>
 <h2 id="pre-v0-range-notes">Pre-V0 range notes</h2>
 <ul>
@@ -321,7 +322,7 @@
 <h3 id="omitted-field-behavior">Omitted-field behavior</h3>
 <p>Pre-V0 deserializes with Gson&rsquo;s default reflective adapter into <code>CustomGeneratorSettings</code>, whose public no-arg constructor initializes every field (including all legacy per-ore fields). Thus every top-level field listed below is technically optional; omitting it gives the table default, and <code>{}</code> behaves the same as the empty <code>generatorOptions</code> string. However, CWG&rsquo;s own Gson serialization wrote every field, so real-world Pre-V0 presets were complete objects like the full default preset in the example—omission was not used by generated presets. The earliest builds before CubicChunks <code>0.0.680.0</code> also did not have <code>alternateStrongholdsPositions</code>; omitting it in later builds gives its default <code>false</code>.</p>
 <h3 id="top-level-options">Top-level options</h3>
-<p>All fields below are top-level keys in the JSON object. The world, old lake and terrain/noise fields have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for the exact meanings.</p>
+<p>All fields below are top-level keys in the JSON object. The world, old lake and terrain/noise fields have the same semantics as in later versions; see <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a> for the exact meanings.</p>
 <h4 id="world-and-structure-options">World and structure options</h4>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -641,13 +642,13 @@
 <td><code>specialHeightVariationFactorBelowAverageY</code></td>
 <td>float</td>
 <td><code>0.25</code></td>
-<td>Volatility multiplier below the terrain height.</td>
+<td>Height variation multiplier below the average height; smaller values flatten low/walkable terrain while letting hills rise taller. Matches vanilla&rsquo;s <code>d1 *= 4</code> below average (equivalent to <code>0.25</code>).</td>
 </tr>
 <tr>
 <td><code>heightVariationOffset</code></td>
 <td>float</td>
 <td><code>0</code></td>
-<td>Offset added to volatility.</td>
+<td>Offset added to height variation.</td>
 </tr>
 <tr>
 <td><code>heightFactor</code></td>
@@ -801,7 +802,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>See <a href="terrain-and-structures.html">terrain and structures</a> for exact semantics of these terrain and noise options, and <a href="blocks-and-biomes.html">block states and biomes</a> for the <code>biome</code> option.</p>
+<p>See <a href="terrain-shape.html">terrain shape and noise options</a> for exact semantics of these terrain and noise options, and <a href="blocks-and-biomes.html">block states and biomes</a> for the <code>biome</code> option.</p>
 <h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -850,6 +851,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
 </body>
 </html>

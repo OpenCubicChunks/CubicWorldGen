@@ -7,7 +7,7 @@
   <meta name="description" content="V7 replaced the legacy replacerConfig map with the flexible, ordered replacers array and removed the obsolete top-level waterLevel and lavaOceans options.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V7 — ordered replacer list · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +81,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
 <li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="World and structure options">World and structure options</a></li>
+<li><a class="nav-link" href="terrain-shape.html" data-title="Terrain shape and noise">Terrain shape and noise</a></li>
 <li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
 <li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
 <li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
@@ -110,7 +111,7 @@
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>V7 replaces the old fixed <code>replacerConfig</code> settings with an ordered <code>replacers</code> list, which makes surface and filler rules easier to customize and reorder. It also removes the top-level <code>waterLevel</code> and <code>lavaOceans</code> options and allows short block names such as <code>"stone"</code> instead of full <code>Name</code>/<code>Properties</code> objects.</p>
 <p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.170.0</code>–<code>1.12.2-0.0.181.0</code>.</p>
-<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="caves.html">caves</a>, <a href="replacers.html">replacers</a>, <a href="legacy-replacer-config.html">legacy replacer configuration</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="caves.html">caves</a>, <a href="replacers.html">replacers</a>, <a href="legacy-replacer-config.html">legacy replacer configuration</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
 <h2 id="changes-from-v6">Changes from V6</h2>
 <ul>
 <li><strong>Replaced <code>replacerConfig</code> with <code>replacers</code>:</strong> each element is a typed replacer config object (<code>densityRange</code>, <code>mainSurface</code>, <code>depthBasedSurface</code>, <code>mesaSurface</code>, <code>noiseBasedSurfaceDecoration</code>, <code>randomYGradient</code>). See <a href="replacers.html">replacers</a>. This also abandoned the legacy <code>defaults</code>/<code>overrides</code> split: the ordered list is edited directly, with no hidden generated-default layer or linked GUI values. <code>V7Fix</code> still reads old options from <code>overrides</code> first and then <code>defaults</code> (<code>getOldReplacerOption</code>); see <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">legacy replacer config history</a>.</li>
@@ -785,7 +786,7 @@
 </details>
 <h2 id="technical-reference">Technical reference</h2>
 <h3 id="complete-top-level-schema">Complete top-level schema</h3>
-<p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states may use the <a href="blocks-and-biomes.html">string shorthand</a> from V7 onward, ore entries and conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes and their probability functions follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, replacers follow <a href="replacers.html">replacers</a>, layers follow <a href="cube-areas.html">cube areas</a>, and legacy replacer configs are converted from <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
+<p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a> for their exact meanings. Block states may use the <a href="blocks-and-biomes.html">string shorthand</a> from V7 onward, ore entries and conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes and their probability functions follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, replacers follow <a href="replacers.html">replacers</a>, layers follow <a href="cube-areas.html">cube areas</a>, and legacy replacer configs are converted from <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -896,7 +897,7 @@
 <td><code>actualHeight</code></td>
 <td>float</td>
 <td><code>256</code></td>
-<td>Advertised generation height upper bound; see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
+<td>Advertised generation height upper bound; see <a href="terrain-shape.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
 </tr>
 <tr>
 <td><code>heightVariationFactor</code></td>
@@ -908,7 +909,7 @@
 <td><code>specialHeightVariationFactorBelowAverageY</code></td>
 <td>float</td>
 <td><code>0.25</code></td>
-<td>Below-surface variation factor.</td>
+<td>Height variation multiplier below the average height; smaller values flatten low/walkable terrain while letting hills rise taller. Matches vanilla&rsquo;s <code>d1 *= 4</code> below average (equivalent to <code>0.25</code>).</td>
 </tr>
 <tr>
 <td><code>heightVariationOffset</code></td>
@@ -1134,6 +1135,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
 </body>
 </html>

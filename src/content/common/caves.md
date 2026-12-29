@@ -48,4 +48,4 @@ Note: `caves` existed as an array with the fields above except `caveBlock`, `cav
 3. Generates large nodes with probability `1 / largeNodeRarity`, adds up to `largeNodeMaxBranches` sub-branches, generates a main branch with probability `1 / bigCaveRarity` for a bigger cave, and walks each branch with flattened direction changes and periodic carving.
 4. Replaces only blocks in `isBlockReplaceable` with `caveBlock` inside the carved ellipsoids.
 
-Ravines remain controlled only by the top-level `ravines` boolean in [terrain and structures](terrain-and-structures); there is no per-ravine config object in any preset version.
+Ravines remain controlled only by the top-level `ravines` boolean in [world and structure options](terrain-and-structures); there is no per-ravine config object in any preset version.

@@ -7,7 +7,7 @@
   <meta name="description" content="V9 is the current preset format. It adds configurable terrain noise sampling intervals and switches the remaining float config fields to double.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V9 — noise sample scales and double precision · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +81,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
 <li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="World and structure options">World and structure options</a></li>
+<li><a class="nav-link" href="terrain-shape.html" data-title="Terrain shape and noise">Terrain shape and noise</a></li>
 <li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
 <li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
 <li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
@@ -110,7 +111,7 @@
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>V9 is the current format and the recommended choice for new presets. It adds three terrain noise sampling settings (<code>noiseSampleSizeX/Y/Z</code>) and keeps decimal settings with double precision instead of single precision. Older presets are converted automatically when loaded.</p>
 <p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.227.0</code>–<code>1.12.2-0.0.232.0</code> (current).</p>
-<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="caves.html">caves</a>, <a href="replacers.html">replacers</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="caves.html">caves</a>, <a href="replacers.html">replacers</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
 <h2 id="changes-from-v8">Changes from V8</h2>
 <ul>
 <li>
@@ -120,7 +121,7 @@
 <li><code>noiseSampleSizeY</code> (int, default <code>8</code>)</li>
 <li><code>noiseSampleSizeZ</code> (int, default <code>4</code>)</li>
 </ul>
-<p>Allowed values are <code>1, 2, 4, 8, 16</code> (enforced by <code>CustomGeneratorSettings.validate()</code>; invalid values throw <code>IllegalArgumentException</code>). The generator evaluates <code>16 / sampleSize</code> noise samples per cube on each axis; smaller steps give finer terrain at higher cost. A value of <code>16</code> means one sample per cube axis; <code>1</code> means one sample per block. See <a href="terrain-and-structures.html#v9-sampling-options">terrain and structures</a> for the exact semantics of these sampling fields.</p>
+<p>Allowed values are <code>1, 2, 4, 8, 16</code> (enforced by <code>CustomGeneratorSettings.validate()</code>; invalid values throw <code>IllegalArgumentException</code>). The generator evaluates <code>16 / sampleSize</code> noise samples per cube on each axis; smaller steps give finer terrain at higher cost. A value of <code>16</code> means one sample per cube axis; <code>1</code> means one sample per block. See <a href="terrain-shape.html#v9-sampling-options">terrain shape and noise options</a> for the exact semantics of these sampling fields.</p>
 </li>
 <li>
 <p>Switched floating-point config fields from Java <code>float</code> to <code>double</code>: top-level terrain/noise parameters (<code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>, <code>actualHeight</code>, <code>heightVariationFactor</code>, <code>specialHeightVariationFactorBelowAverageY</code>, <code>heightVariationOffset</code>, <code>heightFactor</code>, <code>heightOffset</code>, depth/selector/low/high <code>*Factor</code>, <code>*Offset</code>, <code>*Frequency*</code> fields), cave fields (<code>flattenFactor</code>, <code>steeperFlattenFactor</code>, <code>directionChangeFactor</code>, <code>prevHorizDirectionChangeWeight</code>, <code>prevVertDirectionChangeWeight</code>, <code>maxAddDirectionChangeHoriz</code>, <code>maxAddDirectionChangeVert</code>), ore fields (<code>spawnProbability</code>, <code>minHeight</code>, <code>maxHeight</code>, <code>heightMean</code>, <code>heightStdDeviation</code>, <code>heightSpacing</code>), <code>UserFunction</code> points (<code>y</code>, <code>v</code>), and lake/user-function math. The JSON representation remains a JSON number; integer fields (<code>*Octaves</code>, counts, <code>caveRarity</code>, etc.) remain ints.</p>
@@ -792,7 +793,7 @@
 </details>
 <h2 id="technical-reference">Technical reference</h2>
 <h3 id="complete-top-level-schema">Complete top-level schema</h3>
-<p>The terrain/noise options below (including the noise sampling fields) have exact semantics documented in <a href="terrain-and-structures.html">terrain and structures</a>. Block states may use the <a href="blocks-and-biomes.html">string shorthand</a>, ore entries and conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes and their probability functions follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, caves follow <a href="caves.html">caves</a>, replacers follow <a href="replacers.html">replacers</a>, and layers follow <a href="cube-areas.html">cube areas</a>.</p>
+<p>The terrain/noise options below (including the noise sampling fields) have exact semantics documented in <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>. Block states may use the <a href="blocks-and-biomes.html">string shorthand</a>, ore entries and conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes and their probability functions follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, caves follow <a href="caves.html">caves</a>, replacers follow <a href="replacers.html">replacers</a>, and layers follow <a href="cube-areas.html">cube areas</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -903,7 +904,7 @@
 <td><code>actualHeight</code></td>
 <td>double</td>
 <td><code>256</code></td>
-<td>Advertised generation height upper bound; see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
+<td>Advertised generation height upper bound; see <a href="terrain-shape.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
 </tr>
 <tr>
 <td><code>heightVariationFactor</code></td>
@@ -915,7 +916,7 @@
 <td><code>specialHeightVariationFactorBelowAverageY</code></td>
 <td>double</td>
 <td><code>0.25</code></td>
-<td>Below-surface variation factor.</td>
+<td>Height variation multiplier below the average height; smaller values flatten low/walkable terrain while letting hills rise taller. Matches vanilla&rsquo;s <code>d1 *= 4</code> below average (equivalent to <code>0.25</code>).</td>
 </tr>
 <tr>
 <td><code>heightVariationOffset</code></td>
@@ -1083,19 +1084,19 @@
 <td><code>noiseSampleSizeX</code></td>
 <td>int</td>
 <td><code>4</code></td>
-<td>X block interval between terrain noise samples in a cube; allowed <code>1,2,4,8,16</code>. See <a href="terrain-and-structures.html#v9-sampling-options">V9 sampling options</a>.</td>
+<td>X block interval between terrain noise samples in a cube; allowed <code>1,2,4,8,16</code>. See <a href="terrain-shape.html#v9-sampling-options">V9 sampling options</a>.</td>
 </tr>
 <tr>
 <td><code>noiseSampleSizeY</code></td>
 <td>int</td>
 <td><code>8</code></td>
-<td>Y block interval between terrain noise samples; allowed <code>1,2,4,8,16</code>. See <a href="terrain-and-structures.html#v9-sampling-options">V9 sampling options</a>.</td>
+<td>Y block interval between terrain noise samples; allowed <code>1,2,4,8,16</code>. See <a href="terrain-shape.html#v9-sampling-options">V9 sampling options</a>.</td>
 </tr>
 <tr>
 <td><code>noiseSampleSizeZ</code></td>
 <td>int</td>
 <td><code>4</code></td>
-<td>Z block interval between terrain noise samples; allowed <code>1,2,4,8,16</code>. See <a href="terrain-and-structures.html#v9-sampling-options">V9 sampling options</a>.</td>
+<td>Z block interval between terrain noise samples; allowed <code>1,2,4,8,16</code>. See <a href="terrain-shape.html#v9-sampling-options">V9 sampling options</a>.</td>
 </tr>
 <tr>
 <td><code>cubeAreas</code></td>
@@ -1113,7 +1114,7 @@
 <li><code>0.0.232.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/28802333f5c7baa10b93cc7c8c3d5fc698e1c858"><code>2880233</code></a>): cache size adjustment in <code>CustomTerrainGenerator</code> (no format change); current reference snapshot.</li>
 </ul>
 <h3 id="migration-from-v8">Migration from V8</h3>
-<p><code>V9Fix</code> passes all V8 fields through, adds <code>noiseSampleSizeX: 4</code>, <code>noiseSampleSizeY: 8</code>, <code>noiseSampleSizeZ: 4</code>, and recursively fixes <code>cubeAreas</code> layers. Numeric JSON values remain valid; the only conversion is Java precision internally. Remember the version-writing bug noted above when inspecting presets converted by the shipped <code>0.0.227.0</code>-<code>0.0.232.0</code> fixer. See <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a> for the fixer pipeline and version field details, and <a href="terrain-and-structures.html#v9-sampling-options">V9 sampling options</a> for the exact sampling semantics.</p>
+<p><code>V9Fix</code> passes all V8 fields through, adds <code>noiseSampleSizeX: 4</code>, <code>noiseSampleSizeY: 8</code>, <code>noiseSampleSizeZ: 4</code>, and recursively fixes <code>cubeAreas</code> layers. Numeric JSON values remain valid; the only conversion is Java precision internally. Remember the version-writing bug noted above when inspecting presets converted by the shipped <code>0.0.227.0</code>-<code>0.0.232.0</code> fixer. See <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a> for the fixer pipeline and version field details, and <a href="terrain-shape.html#v9-sampling-options">V9 sampling options</a> for the exact sampling semantics.</p>
 <h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -1162,6 +1163,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <meta name="description" content="V3 introduced explicit versioning, the external preset file, and the first unified legacy fixer. It is the bridge between the old level.dat formats and the Jankson-based V4+ format">
   <meta name="theme-color" content="#2b6cb0">
   <title>V3 — external preset file and unified fixer · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +81,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
 <li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="World and structure options">World and structure options</a></li>
+<li><a class="nav-link" href="terrain-shape.html" data-title="Terrain shape and noise">Terrain shape and noise</a></li>
 <li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
 <li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
 <li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
@@ -110,7 +111,7 @@
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>V3 gives every preset a <code>version</code> field and moves the preset out of Minecraft&rsquo;s <code>level.dat</code> into its own file. It stops minimizing saved output: every option is written explicitly, while old presets and older partial layers are upgraded by the fixer. It is the bridge between the old formats and the modern V4+ layout.</p>
 <p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.35.0</code>–<code>1.12.2-0.0.68.0</code>.</p>
-<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="lakes.html">lakes</a> (migration of the old lake options), <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>, <a href="ores.html">ores</a>, <a href="lakes.html">lakes</a> (migration of the old lake options), <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <h2 id="changes-from-v25">Changes from V2.5</h2>
 <ul>
 <li>Added top-level <code>version</code> field, fixed to <code>3</code>.</li>
@@ -388,7 +389,7 @@
 <h3 id="why-v3-was-introduced">Why V3 was introduced</h3>
 <p>V3 was motivated by the <code>level.dat</code> size problem: V2.5&rsquo;s minimized serialization and parent-relative layer inheritance worked around the 65,535-byte NBT string limit (Java string serialization uses a 16-bit length), but the compressed format was unmaintainable and a usability nightmare. Moving the preset to its own file removed the limit, so minimization was dropped and every option became explicit.</p>
 <h3 id="complete-top-level-schema">Complete top-level schema</h3>
-<p>The terrain/noise and old lake/structure options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a>, ore entries follow <a href="ores.html">ores</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
+<p>The terrain/noise and old lake/structure options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a>, ore entries follow <a href="ores.html">ores</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -535,7 +536,7 @@
 <td><code>actualHeight</code></td>
 <td>float</td>
 <td><code>256</code></td>
-<td>Advertised generation height upper bound; see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
+<td>Advertised generation height upper bound; see <a href="terrain-shape.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
 </tr>
 <tr>
 <td><code>heightVariationFactor</code></td>
@@ -547,7 +548,7 @@
 <td><code>specialHeightVariationFactorBelowAverageY</code></td>
 <td>float</td>
 <td><code>0.25</code></td>
-<td>Below-surface variation factor.</td>
+<td>Height variation multiplier below the average height; smaller values flatten low/walkable terrain while letting hills rise taller. Matches vanilla&rsquo;s <code>d1 *= 4</code> below average (equivalent to <code>0.25</code>).</td>
 </tr>
 <tr>
 <td><code>heightVariationOffset</code></td>
@@ -725,7 +726,7 @@
 <h3 id="migration-notes">Migration notes</h3>
 <ul>
 <li>Current fixer treats any preset with <code>version &lt;= 3</code> and no <code>v3fix</code> as legacy input for <code>V3LegacyFix</code>, except that V3-or-older layers inside a V4+ preset are rejected.</li>
-<li>When <code>V3LegacyFix</code> has to derive a missing <code>actualHeight</code>, it uses <code>heightOffset + heightVariationOffset + max(heightFactor * 2 + heightVariationOffset, heightFactor + heightVariationOffset * 2)</code> (falling back to <code>256</code> if the three inputs are absent). Because that formula uses <code>heightVariationOffset</code> where the pre-V1 <code>getRealMaxHeight()</code> used <code>heightVariationFactor</code>, see <a href="json-and-presets.html#derived-expected-heights">derived expected heights</a> and <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</li>
+<li>When <code>V3LegacyFix</code> has to derive a missing <code>actualHeight</code>, it uses <code>heightOffset + heightVariationOffset + max(heightFactor * 2 + heightVariationOffset, heightFactor + heightVariationOffset * 2)</code> (falling back to <code>256</code> if the three inputs are absent). Because that formula uses <code>heightVariationOffset</code> where the pre-V1 <code>getRealMaxHeight()</code> used <code>heightVariationFactor</code>, see <a href="json-and-presets.html#derived-expected-heights">derived expected heights</a> and <a href="terrain-shape.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</li>
 <li>V4Fix converts V3 to V4 (lakes, no minimization, no inheritance, object fields converted to Jankson classes). See <a href="v4.html">V4</a>.</li>
 </ul>
 <h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
@@ -776,6 +777,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
 </body>
 </html>

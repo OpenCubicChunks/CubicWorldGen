@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="These are the top-level options shared by most pre-V7 formats (and, where noted, V4+). “Type” is the JSON type; versions before V9 store many doubles as Java float internally, but ">
+  <meta name="description" content="These are the top-level world and structure options shared by most pre-V7 formats (and, where noted, V4+). “Type” is the JSON type; versions before V9 store many doubles as Java fl">
   <meta name="theme-color" content="#2b6cb0">
-  <title>Terrain, world shape and structure options · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
+  <title>World and structure options · CubicWorldGen Documentation</title>
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +81,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
 <li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link active" href="terrain-and-structures.html" data-title="Terrain, world shape and structures" aria-current="page">Terrain, world shape and structures</a></li>
+<li><a class="nav-link active" href="terrain-and-structures.html" data-title="World and structure options" aria-current="page">World and structure options</a></li>
+<li><a class="nav-link" href="terrain-shape.html" data-title="Terrain shape and noise">Terrain shape and noise</a></li>
 <li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
 <li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
 <li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
@@ -102,19 +103,14 @@
     <main class="main" id="main-content">
       <div class="main-inner">
         <div class="content-column">
-          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="crumb-sep">/</span> <span>Shared documentation</span> <span class="crumb-sep">/</span> <span>Terrain, world shape and structure options</span></nav>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="crumb-sep">/</span> <span>Shared documentation</span> <span class="crumb-sep">/</span> <span>World and structure options</span></nav>
           <article class="markdown-body">
-<h1 id="terrain-world-shape-and-structure-options">Terrain, world shape and structure options</h1>
-<p>These are the top-level options shared by most pre-V7 formats (and, where noted, V4+). “Type” is the JSON type; versions before V9 store many doubles as Java <code>float</code> internally, but the JSON representation is the same number. The same options can also be overridden per <a href="cube-areas.html">cube area layer</a>.</p>
-<details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#worldstructure-options">World/structure options</a></li><li><a href="#terrain-shape-options">Terrain shape options</a></li><li><a href="#v9-sampling-options">V9 sampling options</a></li><li><a href="#technical-details">Technical details</a><ol><li><a href="#how-terrain-height-is-calculated">How terrain height is calculated</a></li><li><a href="#actualheight-and-world-height-range">actualHeight and world height range</a></li></ol></li></ol></nav></details>
+<h1 id="world-and-structure-options">World and structure options</h1>
+<p>These are the top-level world and structure options shared by most pre-V7 formats (and, where noted, V4+). “Type” is the JSON type; versions before V9 store many doubles as Java <code>float</code> internally, but the JSON representation is the same number. The same options can also be overridden per <a href="cube-areas.html">cube area layer</a>.</p>
+<details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#worldstructure-options">World/structure options</a></li><li><a href="#related-pages">Related pages</a></li></ol></nav></details>
 <h2 id="in-plain-terms">In plain terms</h2>
-<p>This page lists the main settings that control <strong>what the world is like</strong>: sea level, caves, structures, biomes, and the overall shape of the terrain. Most players can leave these at their defaults or adjust them with the in-game customization screen; the tables are a reference for what each option does.</p>
-<ul>
-<li><strong>World/structure options</strong> decide things like sea level, whether caves and ravines exist, strongholds, and (in older versions) the old lake settings.</li>
-<li><strong>Terrain shape options</strong> describe the height and roughness of the landscape. For example, <code>heightOffset</code> is roughly the base ground height and <code>heightFactor</code> controls how much biome height changes it. <code>actualHeight</code> is only a reported height limit; it does not cut terrain off (see Technical details).</li>
-<li><strong>V9 sampling options</strong> trade terrain detail for speed: smaller sample sizes make smoother, more detailed terrain but take more work to generate.</li>
-</ul>
-<p>The exact formulas and implementation notes are collected under <a href="#technical-details">Technical details</a> at the bottom of this page.</p>
+<p>This page covers the settings that decide <strong>what exists in the world</strong>: sea level (in older versions), caves on/off, structures such as strongholds and ravines, and the biome source. In the CustomCubic GUI, most of these appear on the <strong>Basic settings</strong> tab (Page 1 of 5). Some vanilla structure checkboxes are kept for compatibility but are not implemented by the CWG 1.12 generator, as noted in the table.</p>
+<p>Terrain height, roughness, noise, and the live terrain preview have their own <strong>Advanced settings</strong> tab in the GUI and are documented separately on <strong><a href="terrain-shape.html">Terrain shape and noise options</a></strong>.</p>
 <h2 id="worldstructure-options">World/structure options</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -276,306 +272,13 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="terrain-shape-options">Terrain shape options</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Option</th>
-<th>Type</th>
-<th>Default</th>
-<th>Present in</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>expectedBaseHeight</code></td>
-<td>float (double in V9)</td>
-<td><code>64</code></td>
-<td>V1 through V9</td>
-<td>Expected terrain base height in blocks. Normalizes <a href="ores.html">ore</a>/<a href="lakes.html">lake</a> height fields (<code>blockY = value * expectedHeightVariation + expectedBaseHeight</code>), controls stronghold/ravine height band and is used by the GUI preview.</td>
-</tr>
-<tr>
-<td><code>expectedHeightVariation</code></td>
-<td>float (double in V9)</td>
-<td><code>64</code></td>
-<td>V1 through V9</td>
-<td>Expected terrain height variation in blocks; scale for normalized <a href="ores.html">ore</a>/<a href="lakes.html">lake</a> heights and stronghold/ravine placement.</td>
-</tr>
-<tr>
-<td><code>actualHeight</code></td>
-<td>float (double in V9)</td>
-<td><code>256</code></td>
-<td>V1 through V9</td>
-<td>Advertised generation height upper bound. <code>CustomCubicWorldType.calculateGenerationHeightRange</code> returns <code>[0, (int) actualHeight]</code>; this is not a terrain clamp or the CC build-height limit. See <a href="#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
-</tr>
-<tr>
-<td><code>heightVariationFactor</code></td>
-<td>float (double in V9)</td>
-<td><code>64</code></td>
-<td>Pre-V0 through V9</td>
-<td>Amplitude of the vertical terrain variation (volatility) noise. Inverted/negative values are supported by the generator.</td>
-</tr>
-<tr>
-<td><code>specialHeightVariationFactorBelowAverageY</code></td>
-<td>float (double in V9)</td>
-<td><code>0.25</code></td>
-<td>Pre-V0 through V9</td>
-<td>Multiplier applied to volatility where the block Y is below the computed terrain height (<code>height &gt; y</code>), making caves/underside variation smaller.</td>
-</tr>
-<tr>
-<td><code>heightVariationOffset</code></td>
-<td>float (double in V9)</td>
-<td><code>0</code></td>
-<td>Pre-V0 through V9</td>
-<td>Offset added to the volatility term.</td>
-</tr>
-<tr>
-<td><code>heightFactor</code></td>
-<td>float (double in V9)</td>
-<td><code>64</code></td>
-<td>Pre-V0 through V9</td>
-<td>Scale of the biome base-height contribution to terrain height (<code>biomeHeight * heightFactor + heightOffset</code>). In pre-V1 this is also the scale for normalized ore heights.</td>
-</tr>
-<tr>
-<td><code>heightOffset</code></td>
-<td>float (double in V9)</td>
-<td><code>64</code></td>
-<td>Pre-V0 through V9</td>
-<td>Base terrain height in blocks (<code>height</code> term offset). In pre-V1 this is also the offset for normalized ore heights.</td>
-</tr>
-<tr>
-<td><code>depthNoiseFactor</code></td>
-<td>float (double in V9)</td>
-<td><code>1.024</code> (<code>VANILLA_DEPTH_NOISE_FACTOR</code>)</td>
-<td>Pre-V0 through V9</td>
-<td>Multiplier for the 2D depth/random-height noise.</td>
-</tr>
-<tr>
-<td><code>depthNoiseOffset</code></td>
-<td>float (double in V9)</td>
-<td><code>0</code></td>
-<td>Pre-V0 through V9</td>
-<td>Offset for the depth noise.</td>
-</tr>
-<tr>
-<td><code>depthNoiseFrequencyX</code></td>
-<td>float (double in V9)</td>
-<td><code>0.00152587890625</code></td>
-<td>Pre-V0 through V9</td>
-<td>Depth noise frequency on X (frequency is in block space; value is vanilla frequency divided by octave scale and <code>4</code>).</td>
-</tr>
-<tr>
-<td><code>depthNoiseFrequencyZ</code></td>
-<td>float (double in V9)</td>
-<td><code>0.00152587890625</code></td>
-<td>Pre-V0 through V9</td>
-<td>Depth noise frequency on Z.</td>
-</tr>
-<tr>
-<td><code>depthNoiseOctaves</code></td>
-<td>int</td>
-<td><code>16</code></td>
-<td>Pre-V0 through V9</td>
-<td>Number of Perlin octaves for depth noise.</td>
-</tr>
-<tr>
-<td><code>selectorNoiseFactor</code></td>
-<td>float (double in V9)</td>
-<td><code>12.75</code></td>
-<td>Pre-V0 through V9</td>
-<td>Multiplier for the selector noise (chooses interpolation between low and high terrain noise).</td>
-</tr>
-<tr>
-<td><code>selectorNoiseOffset</code></td>
-<td>float (double in V9)</td>
-<td><code>0.5</code></td>
-<td>Pre-V0 through V9</td>
-<td>Offset for selector noise; result is clamped to <code>[0, 1]</code> after applying factor and offset.</td>
-</tr>
-<tr>
-<td><code>selectorNoiseFrequencyX</code></td>
-<td>float (double in V9)</td>
-<td><code>0.01670927734375</code></td>
-<td>Pre-V0 through V9</td>
-<td>Selector noise frequency on X.</td>
-</tr>
-<tr>
-<td><code>selectorNoiseFrequencyY</code></td>
-<td>float (double in V9)</td>
-<td><code>0.008354638671875</code></td>
-<td>Pre-V0 through V9</td>
-<td>Selector noise frequency on Y.</td>
-</tr>
-<tr>
-<td><code>selectorNoiseFrequencyZ</code></td>
-<td>float (double in V9)</td>
-<td><code>0.01670927734375</code></td>
-<td>Pre-V0 through V9</td>
-<td>Selector noise frequency on Z.</td>
-</tr>
-<tr>
-<td><code>selectorNoiseOctaves</code></td>
-<td>int</td>
-<td><code>8</code></td>
-<td>Pre-V0 through V9</td>
-<td>Selector noise Perlin octaves.</td>
-</tr>
-<tr>
-<td><code>lowNoiseFactor</code></td>
-<td>float (double in V9)</td>
-<td><code>1</code></td>
-<td>Pre-V0 through V9</td>
-<td>Multiplier for the low terrain noise.</td>
-</tr>
-<tr>
-<td><code>lowNoiseOffset</code></td>
-<td>float (double in V9)</td>
-<td><code>0</code></td>
-<td>Pre-V0 through V9</td>
-<td>Offset for the low terrain noise.</td>
-</tr>
-<tr>
-<td><code>lowNoiseFrequencyX</code></td>
-<td>float (double in V9)</td>
-<td><code>0.005221649169921875</code></td>
-<td>Pre-V0 through V9</td>
-<td>Low terrain noise frequency on X.</td>
-</tr>
-<tr>
-<td><code>lowNoiseFrequencyY</code></td>
-<td>float (double in V9)</td>
-<td><code>0.0026108245849609375</code></td>
-<td>Pre-V0 through V9</td>
-<td>Low terrain noise frequency on Y.</td>
-</tr>
-<tr>
-<td><code>lowNoiseFrequencyZ</code></td>
-<td>float (double in V9)</td>
-<td><code>0.005221649169921875</code></td>
-<td>Pre-V0 through V9</td>
-<td>Low terrain noise frequency on Z.</td>
-</tr>
-<tr>
-<td><code>lowNoiseOctaves</code></td>
-<td>int</td>
-<td><code>16</code></td>
-<td>Pre-V0 through V9</td>
-<td>Low terrain noise Perlin octaves.</td>
-</tr>
-<tr>
-<td><code>highNoiseFactor</code></td>
-<td>float (double in V9)</td>
-<td><code>1</code></td>
-<td>Pre-V0 through V9</td>
-<td>Multiplier for the high terrain noise.</td>
-</tr>
-<tr>
-<td><code>highNoiseOffset</code></td>
-<td>float (double in V9)</td>
-<td><code>0</code></td>
-<td>Pre-V0 through V9</td>
-<td>Offset for the high terrain noise.</td>
-</tr>
-<tr>
-<td><code>highNoiseFrequencyX</code></td>
-<td>float (double in V9)</td>
-<td><code>0.005221649169921875</code></td>
-<td>Pre-V0 through V9</td>
-<td>High terrain noise frequency on X.</td>
-</tr>
-<tr>
-<td><code>highNoiseFrequencyY</code></td>
-<td>float (double in V9)</td>
-<td><code>0.0026108245849609375</code></td>
-<td>Pre-V0 through V9</td>
-<td>High terrain noise frequency on Y.</td>
-</tr>
-<tr>
-<td><code>highNoiseFrequencyZ</code></td>
-<td>float (double in V9)</td>
-<td><code>0.005221649169921875</code></td>
-<td>Pre-V0 through V9</td>
-<td>High terrain noise frequency on Z.</td>
-</tr>
-<tr>
-<td><code>highNoiseOctaves</code></td>
-<td>int</td>
-<td><code>16</code></td>
-<td>Pre-V0 through V9</td>
-<td>High terrain noise Perlin octaves.</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="v9-sampling-options">V9 sampling options</h2>
-<p>Added in V9 (<code>CWG 0.0.227.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/a81a5f891b299dc8c9400b16a1b1efa6c3ee7c6f"><code>a81a5f89</code></a>):</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Option</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>noiseSampleSizeX</code></td>
-<td>int</td>
-<td><code>4</code></td>
-<td>Horizontal X block interval between terrain noise samples inside a cube. Must be <code>1, 2, 4, 8</code> or <code>16</code>; smaller values produce more detailed terrain at higher CPU cost. <code>16 / noiseSampleSizeX</code> samples are evaluated per cube.</td>
-</tr>
-<tr>
-<td><code>noiseSampleSizeY</code></td>
-<td>int</td>
-<td><code>8</code></td>
-<td>Vertical block interval between terrain noise samples inside a cube. Allowed values as above.</td>
-</tr>
-<tr>
-<td><code>noiseSampleSizeZ</code></td>
-<td>int</td>
-<td><code>4</code></td>
-<td>Horizontal Z block interval between terrain noise samples inside a cube. Allowed values as above.</td>
-</tr>
-</tbody>
-</table></div>
-<p><code>CustomGeneratorSettings.validate()</code> rejects any other sample size with <code>IllegalArgumentException</code>; see <a href="json-and-presets.html#validation-and-errors">validation and errors</a>. V9Fix sets these fields to the defaults when converting an older preset.</p>
-<h2 id="technical-details">Technical details</h2>
-<h3 id="how-terrain-height-is-calculated">How terrain height is calculated</h3>
-<p>The density is computed in the generator as:</p>
-<p><code>selector.clamp(0, 1).lerp(low, high) + depthNoise -&gt; multiplied by volatility + height -&gt; subtract signed volatility * y</code></p>
-<p>where <code>height = biomeHeight * heightFactor + heightOffset</code> and <code>volatility = biomeVolatility * (y below terrain ? specialHeightVariationFactorBelowAverageY : 1) * heightVariationFactor + heightVariationOffset</code>.</p>
-<h3 id="actualheight-and-world-height-range">actualHeight and world height range</h3>
-<p><code>actualHeight</code> (V1+) is an <strong>advertised generation-height bound</strong>, not a terrain-generation limit. It does not clamp terrain, ore/lake heights, caves or replacers, and it is separate from CubicChunks&rsquo; configured build-height bounds (<code>minHeight</code>/<code>maxHeight</code> in <code>WorldSavedCubicChunksData</code>). The cube world can still contain cubes below Y=0 or above <code>actualHeight</code>.</p>
-<h4 id="how-the-value-is-used">How the value is used</h4>
+<h2 id="related-pages">Related pages</h2>
 <ul>
-<li><strong>CWG world type:</strong> <a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomCubicWorldType.java"><code>CustomCubicWorldType.calculateGenerationHeightRange</code></a> returns <code>new IntRange(0, (int) opts.actualHeight)</code> (with a <code>TODO</code> about minimum height). The cast truncates fractions toward zero (<code>272.25</code> becomes <code>272</code>); JSON may contain fractional values (several CWG test presets do, for example <code>449.5999755859375</code>). <code>CustomGeneratorSettings.validate()</code> validates only the V9 <code>noiseSampleSize*</code> fields, so <code>actualHeight</code> has no range check. No other CWG generator code reads it; besides the world type, it is only read by the GUI and legacy fixer.</li>
-<li><strong>CubicChunks world initialization:</strong> <code>CommonEventHandler.onWorldAttachCapabilities</code> starts with <code>[0, provider.getOriginalActualHeight()]</code> and replaces it with <code>calculateGenerationHeightRange(world)</code> only when the world type is an <code>ICubicWorldType</code> <strong>and</strong> <code>hasCubicGeneratorForWorld(world)</code> is true. Current <code>CustomCubicWorldType.hasCubicGeneratorForWorld</code> compares the dimension&rsquo;s provider class with the overworld provider&rsquo;s class (CWG commit <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/68c76c9ced698a29b1a87545b01cedba67672c9e"><code>68c76c9</code></a>, Feb 2020; earlier versions checked dimension ID <code>0</code>, then <code>WorldProviderSurface.class</code>). Thus the preset&rsquo;s <code>actualHeight</code> drives the generation range for overworld-like dimensions using the CustomCubic cube generator; the vanilla Nether/End and other compatibility dimensions keep their provider height (128 for the Nether, 256 for other vanilla providers unless a mod provider overrides <code>getActualHeight()</code>). CC <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/1128f2d2fb80ffe0c3c9b9fe63ffd9fda514d128"><code>1128f2d2</code></a> (Oct 2018) added the <code>hasCubicGeneratorForWorld</code> check to this generation-range calculation, fixing air above the Nether in CustomCubic worlds.</li>
-<li><strong>Stored and synced:</strong> <code>MixinWorld.initCubicWorld</code> stores the range as <code>minGenerationHeight</code>/<code>maxGenerationHeight</code> (separate from the <code>minHeight</code>/<code>maxHeight</code> build bounds), and <code>PacketCubicWorldData</code> sends both ranges to clients. <strong>Implementation caveat:</strong> the current packet constructor recomputes <code>calculateGenerationHeightRange(world)</code> for every <code>ICubicWorldType</code> without repeating the <code>hasCubicGeneratorForWorld</code> check, so the client&rsquo;s generation maximum can be <code>(int) actualHeight</code> even in a compatibility dimension where the server&rsquo;s range fell back to the provider height.</li>
-<li><strong><code>World.getActualHeight()</code> / <code>WorldProvider.getActualHeight()</code>:</strong> <code>MixinWorldProvider</code> injects into <code>getActualHeight</code>: for a cubic world whose world type is an <code>ICubicWorldType</code>, it returns <code>world.getMaxGenerationHeight()</code>; otherwise vanilla <code>WorldProvider</code> behavior remains (<code>nether ? 128 : 256</code>, or a mod provider&rsquo;s override). Its <code>getHeight()</code> is overwritten to return <code>world.getMaxHeight()</code> (the CubicChunks build-height max, from the saved height bounds, not <code>actualHeight</code>). Therefore vanilla and mod code calling <code>world.getActualHeight()</code> sees <code>(int) actualHeight</code> for CustomCubic generator dimensions, not necessarily how high the terrain was generated.</li>
-<li><strong>Compatibility generator:</strong> <code>VanillaCompatibilityGenerator.tryInit</code> uses <code>getMaxGenerationHeight()</code> as <code>worldHeightBlocks</code> when scanning the top and bottom block layers to mirror a vanilla generator (Nether, End, modded and other compatibility dimensions). <code>CustomTerrainGenerator</code> never reads <code>actualHeight</code>.</li>
+<li><a href="terrain-shape.html">Terrain shape and noise options</a> — terrain height, variation, noise layers, the live GUI preview, and generated example slices</li>
+<li><a href="caves.html">Caves</a> — V8+ configurable cave generator list</li>
+<li><a href="lakes.html">Lakes</a> — V4+ configurable lake list</li>
+<li><a href="cube-areas.html">Cube areas / layers</a> — override these options inside boxes</li>
 </ul>
-<p>Implementation note: <code>MixinWorldProvider.getOriginalActualHeight()</code> sets <code>getActualHeightForceOriginalFlag</code> and calls <code>getActualHeight()</code>, but the injected callback never checks that flag. It returns the provider&rsquo;s original height during world initialization only because <code>isCubicWorld()</code> is still false then; after initialization the method would return <code>maxGenerationHeight</code> like <code>getActualHeight()</code>. <code>CommonEventHandler</code> and <code>VanillaCubicWorldType.calculateGenerationHeightRange</code> are its only callers.</p>
-<h4 id="vanilla-getactualheight-callers-and-portal-behavior">Vanilla <code>getActualHeight</code> callers and portal behavior</h4>
-<p>In vanilla 1.12.2, <code>World.getActualHeight()</code> simply delegates to the provider. The decompiled/Forge 1.12.2 Minecraft sources have only two call sites:</p>
-<ul>
-<li><strong><code>net.minecraft.world.Teleporter</code>:</strong> <code>placeInExistingPortal</code> starts its existing-portal scan at <code>world.getActualHeight() - 1</code> relative to the entity; <code>makePortal</code> scans from <code>world.getActualHeight() - 1</code> down to <code>0</code> in both search loops and clamps the fallback portal Y to <code>[70, world.getActualHeight() - 10]</code>.</li>
-<li><strong><code>net.minecraft.item.ItemChorusFruit</code>:</strong> clamps the random teleport target to <code>[0, world.getActualHeight() - 1]</code>.</li>
-</ul>
-<p>CubicChunks 1.12.2 changes portal and teleport behavior for cubic worlds:</p>
-<ul>
-<li><strong><code>MixinTeleporter</code>:</strong> in <code>placeInExistingPortal</code>, the existing-portal scan starts at <code>entityY + 128</code> (replacing <code>actualHeight - 1 - entityY</code>) and stops at <code>floor(entityY - 128)</code> (replacing <code>0</code>). Its overwritten <code>makePortal</code> scans <code>entityY - 128</code> through <code>entityY + 128</code> in cubic worlds and creates the portal at the entity&rsquo;s Y if no space is found, without vanilla&rsquo;s <code>70..actualHeight-10</code> clamp. Therefore <strong>vanilla portal placement in a cubic world does not use <code>actualHeight</code> at all</strong>; changing <code>actualHeight</code> does not move the ±128 search window. In non-cubic worlds the mixin passes the vanilla <code>getActualHeight()</code> value through in <code>placeInExistingPortal</code>, while its overwritten <code>makePortal</code> scans <code>70..world.getActualHeight()-1</code> and also lacks vanilla&rsquo;s fallback clamp.</li>
-<li><strong><code>MixinBlockPortal_Size_HeightLimits</code>:</strong> replaces the portal-frame scan&rsquo;s hard-coded <code>0</code> lower limit with <code>ICubicWorld.getMinHeight()</code>, fixing portal creation below Y=0 (commit <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/a7089d684a3327a30636c64339fe5bbb40b4368e"><code>a7089d68</code></a>, Feb 2017). This is a build-height change, not an <code>actualHeight</code> change.</li>
-<li><strong><code>MixinItemChorusFruit</code>:</strong> redirects <code>World.getActualHeight()</code> to <code>world.getHeight()</code> (CubicChunks build-height max) in cubic worlds and replaces the <code>0</code> minimum with <code>getMinHeight()</code> (commit <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/6c36d54749c785cf8265855b94f68af0bf860fa5"><code>6c36d547</code></a>, Oct 2018). Chorus-fruit teleportation therefore also ignores <code>actualHeight</code> in cubic worlds.</li>
-</ul>
-<p><strong>Modded nether-style portals and teleporters:</strong> mods with their own portal logic often use <code>world.getActualHeight()</code> as the top of their scan range (or extend vanilla <code>Teleporter</code>). On the server, in CustomCubic generator dimensions that call now returns <code>(int) actualHeight</code>; setting <code>actualHeight</code> too low can make such mod code stop scanning below where its portals actually are, while raising it extends its scan range. In modded dimensions that use the compatibility generator (provider class not matching the overworld), <code>getActualHeight()</code> returns the provider&rsquo;s original height instead (for example 128 if the provider behaves like the Nether), not the CustomCubic preset value. Mods that inherit vanilla <code>Teleporter</code>&rsquo;s <code>placeInExistingPortal</code>/<code>makePortal</code> without overriding them get the ±128 cubic-world mixin behavior instead; mods overriding those methods can bypass it. The Teleporter mixin uses priority <code>900</code> for SecurityCraft compatibility (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/c4696fdd5e2061ce4a8aa6b3b1ed8c11336f4a9d"><code>c4696fdd</code></a>, Jul 2023).</p>
-<p>Historical compatibility context:</p>
-<ul>
-<li>Before commit <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/f179dbdc5c3ab214a45fc4a8d588ac941295d08f"><code>f179dbdc</code></a> (Aug 2017), CubicChunks overrode <code>WorldProvider.getActualHeight()</code> with hard-coded logic: <code>hasNoSky ? 128 : getHeight()</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/5d82c3eecd767677efc05dadfc62ab3dc06744f2"><code>5d82c3ee</code></a>, May 2017), then <code>hasNoSky ? 128 : dimension == 0 ? getHeight() : 256</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/85a538da4e11f6e024c1b79b0f76062dcb2fa6ab"><code>85a538da</code></a>, May 2017), with the comment that only the overworld should get the real value because mods may use it to choose their teleporter scan height. Modded no-sky/nether-like dimensions were therefore reported as 128 and other mod dimensions as 256 regardless of world height. <code>f179dbdc</code> introduced the per-world generation range (<code>getOriginalActualHeight()</code>, <code>calculateGenerationHeightRange</code>, <code>PacketCubicWorldData</code>, <code>getMaxGenerationHeight()</code>) and made <code>getActualHeight()</code> return it for cubic worlds with an <code>ICubicWorldType</code>; its commit message says it fixed mods freezing when returning to the overworld (listing #267 and issues in Cavern, Twilight Forest, AbyssalCraft and VoidCraft) and fixed the VanillaCubic generator being limited to 128.</li>
-<li>The first Teleporter mixin (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/c5b2e50b88caf508202f1ad2feac0b28e30dc306"><code>c5b2e50b</code></a>, May 2017) was added to fix server freezes when finding a portal back in the overworld: it redirected <code>WorldServer.getActualHeight()</code> in <code>makePortal</code> to <code>entityY + 128</code> and modified the zero constants to <code>entityY - 128</code>, already replacing <code>actualHeight</code> in cubic worlds. It was rewritten as the single <code>makePortal</code> overwrite in <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/9cc25e9d2a1975345ccc67c980bf6e7807e59d55"><code>9cc25e9d</code></a> (Feb 2019), and <code>isCubicWorld()</code> guards were added in <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/10fcd89c85106a901121c7654f573e0691a97fea"><code>10fcd89c</code></a> so non-cubic worlds keep vanilla bounds.</li>
-<li>Pre-V1/V0 had no <code>actualHeight</code> field: <code>CustomCubicWorldType.calculateGenerationHeightRange</code> returned <code>[getMinHeight(), getRealMaxHeight()]</code> computed from <code>heightOffset</code>, <code>heightFactor</code>, <code>heightVariationFactor</code> and <code>heightVariationOffset</code>, with <code>getRealMaxHeight() = heightOffset + heightVariationOffset + max(heightFactor * 2 + heightVariationFactor, heightFactor + heightVariationFactor * 2)</code>. <code>0.0.850.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/c751f6cd3e0a48298abb1a9490af12070c813be6"><code>c751f6cd</code></a>) added the <code>actualHeight</code> field/GUI but still used those helpers; <code>0.0.851.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/ce9870e49babfd9d071f774d90d9a3677a61e21f"><code>ce9870e4</code></a>) switched the range to <code>[0, (int) actualHeight]</code> and removed the helpers. The V1 data fixer&rsquo;s derived <code>actualHeight</code> has a formula quirk: it substitutes <code>heightVariationOffset</code> for <code>heightVariationFactor</code>; see <a href="json-and-presets.html#derived-expected-heights">derived expected heights</a>.</li>
-</ul>
-<p>GUI note: the Advanced Terrain Shape tab&rsquo;s <code>actualHeight</code> text field is saved directly. When <code>lock_expected_heights</code> is enabled (the default), changes copy <code>heightOffset</code> to <code>expectedBaseHeight</code>, <code>heightFactor</code> to <code>expectedHeightVariation</code>, and set <code>actualHeight</code> to <code>heightOffset + heightVariationOffset + max(heightFactor * 2 + heightVariationFactor, heightFactor + heightVariationFactor * 2)</code> — the pre-V1 <code>getRealMaxHeight()</code> formula (with <code>heightVariationFactor</code>, unlike the legacy fixer). The lock is only a GUI convenience; it does not clamp or derive anything else at runtime.</p>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -584,11 +287,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#worldstructure-options">World/structure options</a></li><li><a href="#terrain-shape-options">Terrain shape options</a></li><li><a href="#v9-sampling-options">V9 sampling options</a></li><li><a href="#technical-details">Technical details</a><ul class="toc-list depth-1"><li><a href="#how-terrain-height-is-calculated">How terrain height is calculated</a></li><li><a href="#actualheight-and-world-height-range">actualHeight and world height range</a></li></ul></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#worldstructure-options">World/structure options</a></li><li><a href="#related-pages">Related pages</a></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
 </body>
 </html>

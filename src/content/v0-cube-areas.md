@@ -8,7 +8,7 @@ This revision adds **cube areas**: box-shaped regions (measured in cubes, 16×16
 
 **Used by:** CubicChunks `1.12.2-0.0.839.0`–`1.12.2-0.0.841.0`.
 
-Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states, blocks, biomes and biome filters](blocks-and-biomes), [terrain, world shape and structure options](terrain-and-structures), [ores](ores), and [cube areas / layers](cube-areas).
+Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states, blocks, biomes and biome filters](blocks-and-biomes), [world and structure options](terrain-and-structures) and [terrain shape and noise options](terrain-shape), [ores](ores), and [cube areas / layers](cube-areas).
 
 ## Changes from the first V0
 
@@ -460,7 +460,7 @@ When **reading hand-written JSON**, root omitted fields use the `CustomGenerator
 
 ### Complete top-level schema
 
-The terrain/noise and old lake/structure fields below have the same semantics as in later versions; see [terrain and structures](terrain-and-structures) for them, [ores](ores) for the ore entries, and [cube areas](cube-areas) for layer behavior.
+The terrain/noise and old lake/structure fields below have the same semantics as in later versions; see [world and structure options](terrain-and-structures) and [terrain shape and noise options](terrain-shape) for them, [ores](ores) for the ore entries, and [cube areas](cube-areas) for layer behavior.
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -484,7 +484,7 @@ The terrain/noise and old lake/structure fields below have the same semantics as
 | `standardOres` | array | empty list if omitted by hand (`defaults()` has 13 entries; CWG writes all 13) | Uniform ores; fields `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`. See [ores](ores). |
 | `periodicGaussianOres` | array | empty list if omitted by hand (`defaults()` has 1 lapis entry; CWG writes it) | Periodic ores; same plus `heightMean`, `heightStdDeviation`, `heightSpacing`. See [ores](ores). |
 | `heightVariationFactor` | float | `64` | Terrain variation amplitude. |
-| `specialHeightVariationFactorBelowAverageY` | float | `0.25` | Below-surface variation factor. |
+| `specialHeightVariationFactorBelowAverageY` | float | `0.25` | Height variation multiplier below the average height; smaller values flatten low/walkable terrain while letting hills rise taller. Matches vanilla's `d1 *= 4` below average (equivalent to `0.25`). |
 | `heightVariationOffset` | float | `0` | Variation offset. |
 | `heightFactor` | float | `64` | Biome height scale / ore height scale. |
 | `heightOffset` | float | `64` | Terrain base height / ore height offset. |

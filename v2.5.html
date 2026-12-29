@@ -7,7 +7,7 @@
   <meta name="description" content="V2.5 is the last V2-era layout before V3. It keeps the V2 schema exactly, but serializer output omits values equal to defaults so presets fit into the level.dat generatorOptions st">
   <meta name="theme-color" content="#2b6cb0">
   <title>V2.5 — minimized preset serialization · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +81,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
 <li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="World and structure options">World and structure options</a></li>
+<li><a class="nav-link" href="terrain-shape.html" data-title="Terrain shape and noise">Terrain shape and noise</a></li>
 <li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
 <li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
 <li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
@@ -110,7 +111,7 @@
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>V2.5 keeps the same JSON fields as V2 but saves smaller files by omitting values equal to defaults and by storing cube-area layers relative to their parent. It was a short-lived workaround for Minecraft&rsquo;s world-info string size limit; V3 replaced it with a separate preset file.</p>
 <p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.30.0</code>–<code>1.12.2-0.0.34.0</code>.</p>
-<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="lakes.html">lakes</a> (migration of the old lake options), <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>, <a href="ores.html">ores</a>, <a href="lakes.html">lakes</a> (migration of the old lake options), <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <h2 id="changes-in-the-v25-range">Changes in the V2.5 range</h2>
 <ul>
 <li><strong><code>CWG 0.0.30.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/157604cf50fe4a8aadf382d438d689a15b9f2eaa"><code>157604cf</code></a>):</strong> custom <code>Serializer(minimize)</code> for <code>CustomGeneratorSettings</code> and <code>BiomeBlockReplacerConfig</code>.</li>
@@ -403,7 +404,7 @@
 </ul>
 <p>JSON syntax is still Gson lenient (<code>Infinity</code>, <code>-Infinity</code>, <code>NaN</code> accepted; see <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>), and <a href="blocks-and-biomes.html">block states</a> are still objects (<code>Name</code>/<code>Properties</code>).</p>
 <h3 id="complete-top-level-schema">Complete top-level schema</h3>
-<p>The V2.5 schema is identical to <a href="v2.html">V2</a>, with these fields all optional in JSON (omitted fields inherit from the parent/default). The terrain/noise and old lake/structure option semantics are documented in <a href="terrain-and-structures.html">terrain and structures</a>; ore entries follow <a href="ores.html">ores</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>. The <code>actualHeight</code> field is the advertised generation height upper bound; see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</p>
+<p>The V2.5 schema is identical to <a href="v2.html">V2</a>, with these fields all optional in JSON (omitted fields inherit from the parent/default). The terrain/noise and old lake/structure option semantics are documented in <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>; ore entries follow <a href="ores.html">ores</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>. The <code>actualHeight</code> field is the advertised generation height upper bound; see <a href="terrain-shape.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -723,6 +724,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
 </body>
 </html>

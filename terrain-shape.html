@@ -1,0 +1,595 @@
+<!-- GENERATED FILE: do not edit directly. Edit src/content/ and run scripts/build_site.py. -->
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="These are the terrain shape and noise settings shared by all preset versions (with version differences noted below). They match the Advanced settings tab (Page 5 of 5, AdvancedTerr">
+  <meta name="theme-color" content="#2b6cb0">
+  <title>Terrain shape and noise options · CubicWorldGen Documentation</title>
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("cwg-docs-theme");
+        if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
+</head>
+<body class="page-doc">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="brand-text"><strong>CubicWorldGen</strong><small>Documentation</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="header-link" href="search.html" aria-label="Search documentation" title="Search documentation">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.41-1.41-4.44-4.44A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
+        <span class="header-link-text">Search</span>
+      </a>
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-13a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Zm0 14a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm8-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM6 12a1 1 0 0 1-1 1H4a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm12.02-5.61a1 1 0 0 1 0 1.41l-.7.71a1 1 0 1 1-1.42-1.42l.71-.7a1 1 0 0 1 1.41 0ZM7.1 16.9a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.42l.7-.7a1 1 0 0 1 1.42 0Zm11.32.71a1 1 0 0 1-1.41 1.41l-.71-.7a1 1 0 0 1 1.42-1.42l.7.71ZM7.1 7.1a1 1 0 0 1-1.42 0l-.7-.71a1 1 0 0 1 1.41-1.41l.71.7a1 1 0 0 1 0 1.42Z"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.35 14.5A8.5 8.5 0 0 1 9.5 3.65a8.5 8.5 0 1 0 10.85 10.85Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <label class="sr-only" for="nav-filter">Filter navigation</label>
+        <input id="nav-filter" type="search" placeholder="Filter navigation…" autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" aria-label="Documentation navigation">
+        <div class="nav-group" data-nav-group>
+<div class="nav-group-title">Overview</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html" data-title="Home">Home</a></li>
+<li><a class="nav-link" href="preset-format.html" data-title="Preset format overview">Preset format overview</a></li>
+</ul></div>
+<div class="nav-group" data-nav-group>
+<div class="nav-group-title">Format versions</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="pre-v0.html" data-title="Pre-V0">Pre-V0</a></li>
+<li class="nav-subgroup">
+<div class="nav-subtitle">V0</div>
+<ul class="nav-sublist">
+<li><a class="nav-link" href="v0-advanced-ore-config.html" data-title="Advanced ore config">Advanced ore config</a></li>
+<li><a class="nav-link" href="v0-cube-areas.html" data-title="Cube areas">Cube areas</a></li>
+<li><a class="nav-link" href="v0-replacer-config.html" data-title="Replacer config">Replacer config</a></li>
+</ul></li>
+<li><a class="nav-link" href="v1.html" data-title="V1">V1</a></li>
+<li><a class="nav-link" href="v2.html" data-title="V2">V2</a></li>
+<li><a class="nav-link" href="v2.5.html" data-title="V2.5">V2.5</a></li>
+<li><a class="nav-link" href="v3.html" data-title="V3">V3</a></li>
+<li><a class="nav-link" href="v4.html" data-title="V4">V4</a></li>
+<li><a class="nav-link" href="v5.html" data-title="V5">V5</a></li>
+<li><a class="nav-link" href="v6.html" data-title="V6">V6</a></li>
+<li><a class="nav-link" href="v7.html" data-title="V7">V7</a></li>
+<li><a class="nav-link" href="v8.html" data-title="V8">V8</a></li>
+<li><a class="nav-link" href="v9.html" data-title="V9 (current)">V9 (current)</a></li>
+</ul></div>
+<div class="nav-group" data-nav-group>
+<div class="nav-group-title">Shared documentation</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
+<li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="World and structure options">World and structure options</a></li>
+<li><a class="nav-link active" href="terrain-shape.html" data-title="Terrain shape and noise" aria-current="page">Terrain shape and noise</a></li>
+<li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
+<li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
+<li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
+<li><a class="nav-link" href="generation-conditions.html" data-title="Generation conditions">Generation conditions</a></li>
+<li><a class="nav-link" href="caves.html" data-title="Caves">Caves</a></li>
+<li><a class="nav-link" href="replacers.html" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
+<li><a class="nav-link" href="legacy-replacer-config.html" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
+<li><a class="nav-link" href="cube-areas.html" data-title="Cube areas / layers">Cube areas / layers</a></li>
+</ul></div>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/OpenCubicChunks/CubicWorldGen" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/OpenCubicChunks/CubicWorldGen/wiki" target="_blank" rel="noopener">Legacy wiki ↗</a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main" id="main-content">
+      <div class="main-inner">
+        <div class="content-column">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="crumb-sep">/</span> <span>Shared documentation</span> <span class="crumb-sep">/</span> <span>Terrain shape and noise options</span></nav>
+          <article class="markdown-body">
+<h1 id="terrain-shape-and-noise-options">Terrain shape and noise options</h1>
+<p>These are the terrain shape and noise settings shared by all preset versions (with version differences noted below). They match the <strong>Advanced settings</strong> tab (Page 5 of 5, <code>AdvancedTerrainShapeTab</code> — the advanced terrain-shape tab) in the CustomCubic customization GUI. “Type” is the JSON type; versions before V9 store many doubles as Java <code>float</code> internally, but the JSON representation is the same number. The same options can also be set per <a href="cube-areas.html">cube area layer</a>.</p>
+<details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#how-the-noise-layers-combine">How the noise layers combine</a></li><li><a href="#how-this-reproduces-vanilla-terrain">How this reproduces vanilla terrain</a><ol><li><a href="#vanillas-backwards-perlin-octaves">Vanilla&amp;rsquo;s backwards Perlin octaves</a></li><li><a href="#known-vanilla-y-axis-noise-discontinuity-not-yet-reproduced">Known vanilla Y-axis noise discontinuity (not yet reproduced)</a></li></ol></li><li><a href="#live-terrain-preview-in-the-gui">Live terrain preview in the GUI</a></li><li><a href="#generated-example-slices">Generated example slices</a><ol><li><a href="#noise-layers-and-blending-flow">Noise layers and blending flow</a></li><li><a href="#biome-effect-on-the-final-density-and-terrain">Biome effect on the final density and terrain</a></li></ol></li><li><a href="#terrain-shape-options">Terrain shape options</a></li><li><a href="#v9-sampling-options">V9 sampling options</a></li><li><a href="#technical-details">Technical details</a><ol><li><a href="#how-terrain-height-is-calculated">How terrain height is calculated</a></li><li><a href="#actualheight-and-world-height-range">actualHeight and world height range</a></li><li><a href="#live-preview-implementation">Live preview implementation</a></li><li><a href="#how-the-example-slices-were-generated">How the example slices were generated</a></li></ol></li></ol></nav></details>
+<p>World and structure options (sea level, caves on/off, structures, biomes) are documented separately on <a href="terrain-and-structures.html">World and structure options</a>.</p>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>These settings control the <strong>shape of the landscape</strong>: its base height, how much it rises and falls, and the noise layers that make hills and valleys. Most players can leave the defaults alone or tune them with the in-game <strong>Advanced settings</strong> tab; the GUI includes a live preview so you can see the effect immediately.</p>
+<ul>
+<li><strong>Expected heights</strong> (<code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>) are the baseline height and typical height range used when scaling ore/lake heights, positioning strongholds/ravines, and explaining terrain height to the user. They do not themselves create terrain.</li>
+<li><strong>Height</strong> (<code>heightFactor</code>, <code>heightOffset</code>) sets the base terrain height from the biome&rsquo;s height and how strongly biome height affects it.</li>
+<li><strong>Height variation</strong> (<code>heightVariationFactor</code>, <code>heightVariationOffset</code>, <code>specialHeightVariationFactorBelowAverageY</code>) controls how strongly the noise pushes terrain up and down. Larger values make taller peaks and deeper valleys. <code>specialHeightVariationFactorBelowAverageY</code> applies below the computed average height: it scales variation down there, so low, walkable ground between hills stays flatter while hills can rise taller. Vanilla does this too: <code>ChunkGeneratorOverworld</code> multiplies its vertical term <code>d1</code> by 4 when <code>d1 &lt; 0</code>, which is equivalent to the default 0.25 here.</li>
+<li><strong>Noise layers</strong> are the raw patterns: <code>low</code> and <code>high</code> terrain noise are two 3D patterns, <code>selector</code> blends between them, and <code>depth</code> adds a slow 2D variation. Their combination is scaled by the biome&rsquo;s height variation and shifted by its base height to get the final density: positive density is solid terrain, negative is air.</li>
+<li><strong>Biome values matter a lot.</strong> A biome supplies both its base height and height variation. The generated slice below combines the three vanilla biomes with the highest height variation values — Mutated Savanna (<code>heightVariation</code> 1.225), Savanna Plateau M (1.2125001), and Stone Beach (0.8) — together with Ocean. Because the same noise is used throughout, the differences show how strongly the biome values affect the terrain.</li>
+<li><strong><code>actualHeight</code></strong> is only a reported upper height for compatibility code; it does not cut terrain off.</li>
+<li><strong>V9 sampling options</strong> trade terrain detail for generation speed.</li>
+<li><strong>Designed to match vanilla by default:</strong> the default noise and height math simplifies vanilla&rsquo;s complicated <code>ChunkGeneratorOverworld</code> density calculation to a simple surface height test: <code>y &lt; baseDensity * heightVariation + height</code>. See <a href="#how-this-reproduces-vanilla-terrain">How this reproduces vanilla terrain</a>.</li>
+</ul>
+<h2 id="how-the-noise-layers-combine">How the noise layers combine</h2>
+<p>The density calculation is easier to follow as a recipe:</p>
+<ol>
+<li><strong>Low noise</strong> and <strong>high noise</strong> are two independent smooth 3D noise fields (both with configurable factor, offset, frequency, and octaves).</li>
+<li><strong>Selector noise</strong> is a third noise field clamped to 0–1. At 0 it picks low noise; at 1 it picks high noise; values in between smoothly blend them.</li>
+<li><strong>Depth noise</strong> is a slow 2D noise field that only depends on horizontal position. It is transformed by a nonlinear curve and added to the blended noise.</li>
+<li>The result is multiplied by <strong>height variation</strong> (from the biome, scaled by <code>heightVariationFactor</code>; below the average height it is scaled down further so low/walkable ground stays flatter while hills can rise taller). Then <strong>height</strong> (from the biome, scaled by <code>heightFactor</code> plus <code>heightOffset</code>) is added, and <code>Y</code> is subtracted so density decreases as you go up. Positive density means solid terrain.</li>
+</ol>
+<p>The exact equations and all implementation details are under <a href="#technical-details">Technical details</a>. The <a href="#generated-example-slices">Generated example slices</a> section below shows each step as an image.</p>
+<h2 id="how-this-reproduces-vanilla-terrain">How this reproduces vanilla terrain</h2>
+<p>CWG&rsquo;s default terrain shape is derived from vanilla 1.12.2&rsquo;s <code>ChunkGeneratorOverworld</code>, but its density/height calculation is deliberately rewritten in a much simpler, easier-to-follow form. The defaults are intended to reproduce vanilla overworld results while exposing each part as an understandable preset option.</p>
+<p>In vanilla, <code>ChunkGeneratorOverworld.generateHeightmap</code> builds a 5×33×5 grid of density-like values per chunk (4-block X/Z spacing and 8-block Y spacing), and <code>setBlocksInChunk</code> trilinearly interpolates that grid. It sets stone when the interpolated value is <code>&gt; 0</code> and fills water below sea level otherwise. Most of the complexity is in how one grid value is assembled:</p>
+<ul>
+<li><strong>Biome blending:</strong> a 5×5 biome neighborhood is weighted by <code>10 / sqrt(dx² + dz² + 0.2) / (baseHeight + 2)</code> (with taller-than-center neighbors halved). After averaging, vanilla scales variation with <code>0.9 * variation + 0.1</code> and base height with <code>(4 * baseHeight - 1) / 8</code>.</li>
+<li><strong>Depth noise:</strong> a 16-octave noise value is divided by 8000 and passed through a piecewise curve (<code>* -0.3</code> when negative, then <code>* 3 - 2</code>, then <code>/ 2</code>, clamp at <code>-1</code>, <code>/ 1.4 / 2</code> if negative, or clamp at <code>1</code> and <code>/ 8</code> if positive).</li>
+<li><strong>Vertical shape:</strong> vanilla computes <code>d1 = ((yIndex - d0) * stretchY * 128 / 256) / variationScale</code>, where <code>d0</code> is built from vanilla&rsquo;s baseSize, biome height and depth noise. When <code>d1 &lt; 0</code> (below the average height), vanilla multiplies <code>d1</code> by <code>4</code>; this is the equivalent of <code>specialHeightVariationFactorBelowAverageY = 0.25</code> in CWG, flattening low/walkable ground while letting hills rise taller.</li>
+<li><strong>Selector and limits:</strong> <code>heightMap = clampedLerp(minLimitNoise / lowerLimitScale, maxLimitNoise / upperLimitScale, (mainNoise / 10 + 1) / 2) - d1</code>. Vanilla also fades the top few samples toward <code>-10</code> near its hard-coded 256-block world top.</li>
+</ul>
+<p>All of this is just a complicated way of asking whether a block is below the local terrain surface. CWG folds the constants and temporary variables into:</p>
+<pre><code class="language-text">density = baseDensity * heightVariation + height - y
+solid   = density &gt; 0
+</code></pre>
+<p>where <code>baseDensity</code> is the blended low/high noise chosen by the selector, plus depth noise; <code>height</code> is the biome base height converted to blocks; <code>heightVariation</code> is the biome height variation converted to blocks; and <code>y</code> is block Y. The default conversions <code>biomeHeightVanilla(h) = h * 17/64 - 1/256</code> and <code>biomeHeightVariationVanilla(v) = 2.4 * v + 4/15</code> are the rescalings that turn vanilla&rsquo;s biome numbers into those block-scale terms. The default frequencies, factors, offsets and depth transform in <code>ConversionUtils</code> correspond to vanilla&rsquo;s <code>ChunkGeneratorSettings</code> (coordinate/height scale 684.412, main noise scales 80/160/80, depth noise scale 200 and exponent 0.5, baseSize 8.5, stretchY 12, sea level 63).</p>
+<p>For normal settings <code>heightVariation</code> is positive, so the same test is simply:</p>
+<pre><code class="language-text">y &lt; baseDensity * heightVariation + height
+</code></pre>
+<p>In other words, the terrain surface is a <strong>height that changes with the noise</strong>: <code>height + baseDensity * heightVariation</code>. Everything below that surface has positive density and becomes solid; the selector just mixes two noise fields, and depth noise adds a slow horizontal bias. Vanilla&rsquo;s <code>d0</code>–<code>d9</code> intermediates, min/max limit interpolations, <code>stretchY</code> division and clamps all reduce to that one height comparison. CWG keeps the formula general by using <code>- signum(heightVariation) * y</code> (so custom negative height variation is possible) and by exposing the below-average multiplier <code>specialHeightVariationFactorBelowAverageY</code> (default <code>0.25</code>). That option matches vanilla&rsquo;s <code>if (d1 &lt; 0.0D) d1 *= 4.0D</code> behavior: below the average height, height variation is reduced to one quarter, making low/walkable ground between hills flatter while hills above average height can still grow taller.</p>
+<p>The remaining differences are intentional boundaries of the terrain-shape step rather than hidden math: vanilla&rsquo;s world-top fade above its 256-block limit is not baked in (CWG&rsquo;s vertical bounds are configurable), and caves, surface blocks, ores, lakes, structures and water placement are handled later by separate generators/replacers. V9&rsquo;s 4×8×4 sample spacing and trilinear interpolation mirror vanilla&rsquo;s 4×8×4 density grid.</p>
+<h3 id="vanillas-backwards-perlin-octaves">Vanilla&rsquo;s backwards Perlin octaves</h3>
+<p>Minecraft&rsquo;s Perlin noise (<code>NoiseGeneratorOctaves</code> / <code>NoiseGeneratorImproved</code>) scales octaves backwards compared with almost every other Perlin implementation. It starts with the specified frequency and amplitude 1, then every following octave <strong>halves the frequency and doubles the amplitude</strong>. For <code>n</code> octaves the amplitude weights are <code>1, 2, 4, ..., 2^(n-1)</code>: with 16 octaves the least significant (highest-frequency) octave has amplitude 1, the most significant (lowest-frequency) octave has amplitude <code>32768</code>, and the total possible amplitude is <code>2^16 - 1 = 65535</code> (the value returned by <code>ConversionUtils.maxValueMultipler</code>). The frequency passed to vanilla is the frequency of the amplitude-1 octave, not the lowest-frequency base octave.</p>
+<p>Flow-noise&rsquo;s Perlin module used by CWG follows the usual convention: its first octave has the lowest frequency and largest amplitude, and each next octave doubles frequency while halving amplitude. <code>ConversionUtils.frequencyFromVanilla(frequency, octaves)</code> therefore divides vanilla&rsquo;s specified frequency by <code>2^(octaves - 1)</code>. That makes CWG&rsquo;s first (lowest-frequency) octave match vanilla&rsquo;s last (lowest-frequency) octave, and lines up the remaining octaves in reverse order; <code>NoiseSource.PerlinBuilder.normalizeTo(-1, 1)</code> then normalizes the sum, and CWG&rsquo;s default factors/offsets match vanilla&rsquo;s overall scaling. This reversed octave layout is an old Notch-era Minecraft quirk, not standard Perlin behavior.</p>
+<h3 id="known-vanilla-y-axis-noise-discontinuity-not-yet-reproduced">Known vanilla Y-axis noise discontinuity (not yet reproduced)</h3>
+<p>Vanilla&rsquo;s <code>NoiseGeneratorImproved.populateNoiseArray</code> also has a long-standing noise bug. While stepping through Y samples, the cached Y-interpolated gradient terms are recomputed only at the start of a column or when the integer Y noise cell changes; within one Y cell the fractional Y coordinate changes without refreshing those terms. The result is a <strong>discontinuity along the Y axis at noise-grid cell boundaries</strong> instead of a continuous noise field. In normal vanilla terrain this quirk has become an expected feature: it produces the very specific flat overhangs at certain heights in biomes with high height variation.</p>
+<p>CWG&rsquo;s current terrain noise uses the continuous flow-noise Perlin implementation and <strong>does not reproduce this vanilla Y-axis bug</strong>. Reproducing vanilla&rsquo;s Y discontinuities is planned. Until then, CWG&rsquo;s default terrain matches vanilla&rsquo;s noise frequencies, reversed octave scaling and simplified density formula, but not those exact vanilla Y-boundary overhang artifacts; the generated slice images also use flow-noise and do not show them.</p>
+<h2 id="live-terrain-preview-in-the-gui">Live terrain preview in the GUI</h2>
+<p>The <strong>Advanced settings</strong> tab (Page 5 of 5; <code>AdvancedTerrainShapeTab</code>) includes a real-time vertical terrain preview above or beside the terrain shape sliders. It is drawn by <code>UITerrainPreview</code> and the GLSL fragment shader <code>custom-cubic-preview.fsh</code>.</p>
+<p>What the preview shows and how to use it:</p>
+<ul>
+<li>It draws a vertical slice of terrain density using the <strong>current slider values</strong> and updates immediately as you move the expected heights, height factor/offset, height variation, and depth/selector/low/high noise sliders. The shader reads the live slider values on every frame.</li>
+<li><strong>Gray</strong> pixels are solid terrain (density &gt; 0); <strong>blue</strong> pixels are air/water at or below the preview water level; transparent/black pixels are air above it. Axis ticks show block coordinates.</li>
+<li>Preview controls: <strong>Show preview</strong> toggles the preview; <strong>Keep preview visible</strong> pins it while you scroll the settings; <strong>Preview biome size</strong> and <strong>Preview biome offset</strong> place biome bands along the horizontal axis; <strong>Set period Z=X</strong> locks the Z noise periods to the X periods; <strong>Show horizontal axis</strong> switches the horizontal direction between X and Z. Mouse drag pans the view and the mouse wheel zooms around the cursor.</li>
+<li><strong>Lock expected heights</strong> (checked by default) derives the expected-height fields from the height sliders: <code>expectedBaseHeight</code> from <code>heightOffset</code>, <code>expectedHeightVariation</code> from <code>heightFactor</code>, and <code>actualHeight</code> from <code>heightOffset + heightVariationOffset + max(2 * heightFactor + heightVariationFactor, heightFactor + 2 * heightVariationFactor)</code>. The fields update when the height factor/offset sliders change or the lock checkbox is toggled.</li>
+<li>The preview shows density terrain only, not caves, ores, structures, lakes, or later replacer surface/water decoration.</li>
+<li>Preview biomes are the registered biomes arranged in registry order along the horizontal axis, with green boundary lines and names; it does not generate a real world biome layout. Biome height and height variation are converted with the same <code>ConversionUtils</code> formulas as the world generator.</li>
+<li>Implementation notes and approximations are under <a href="#live-preview-implementation">Technical details</a>.</li>
+</ul>
+<h2 id="generated-example-slices">Generated example slices</h2>
+<p>The diagrams below use the actual terrain density calculation from CWG 1.12.2 (V9 defaults), generated by the standalone Java project in <code>src/noise-visualizer/</code>. Each image is a vertical slice in the XY plane at Z=0, <strong>X from -512 to 511</strong> and <strong>Y from -48 to 292</strong> (one block per pixel, 1024×341 — about 2/3 of the previous height), using fixed world seed <strong>123456</strong> and CWG&rsquo;s exact default noise settings, including <code>ConversionUtils.initFlowNoiseHack()</code>.</p>
+<ul>
+<li>Signed panels are centered on zero: <strong>red</strong> is above the center, <strong>blue</strong> is below it, and <strong>black</strong> is the center, scaled by each panel&rsquo;s largest distance from the center. The <strong>selector noise</strong> panel is centered on <strong>0.5</strong> instead, so blue is below 0.5, red is above 0.5, and black is at 0.5.</li>
+<li>The biome example combines <strong>Ocean</strong> and the three registered vanilla biomes with the highest <code>heightVariation</code> values — <strong>Mutated Savanna</strong> (<code>mutated_savanna</code>, 1.225), <strong>Savanna Plateau M</strong> (<code>mutated_savanna_rock</code>, 1.2125001), and <strong>Stone Beach</strong> (<code>stone_beach</code>, 0.8) — in one slice. Its density is shown first, then an arrow leads to the terrain with gray solid, blue water at or below Y=63, and black air. Density and terrain include V9&rsquo;s block-level <strong>4×8×4 sample-grid trilinear interpolation</strong>, and biome boundaries use CWG&rsquo;s actual <code>BiomeSource</code> smoothing.</li>
+</ul>
+<h3 id="noise-layers-and-blending-flow">Noise layers and blending flow</h3>
+<p>Low noise, selector noise, and high noise feed into the blended low/high result. The selector decides the blend: near 0 it picks low noise, near 1 it picks high noise, and 0.5 is the midpoint of the color scale.</p>
+<div class="noise-flow">
+<div class="flow-inputs">
+<figure class="slice-card">
+<img src="assets/img/terrain-shape/01-low-noise.png" alt="Low terrain noise vertical slice">
+<figcaption><strong>1. Low noise</strong> — one of the two 3D terrain noise fields, after its factor and offset. Values here range from -0.405 to +0.418.</figcaption>
+</figure>
+<figure class="slice-card">
+<img src="assets/img/terrain-shape/02-selector-noise.png" alt="Selector noise vertical slice centered at 0.5">
+<figcaption><strong>2. Selector noise</strong> — after multiplying by its factor, adding its offset, and clamping to 0–1. Blue is below 0.5, red is above 0.5, and black is the 0.5 midpoint. It chooses how much low versus high noise to blend at each point.</figcaption>
+</figure>
+<figure class="slice-card">
+<img src="assets/img/terrain-shape/03-high-noise.png" alt="High terrain noise vertical slice">
+<figcaption><strong>3. High noise</strong> — the second 3D terrain noise field. It uses a different random seed from low noise; values range from -0.458 to +0.437.</figcaption>
+</figure>
+</div>
+<div class="flow-arrows" aria-hidden="true">
+<svg class="flow-arrow-svg" viewBox="0 0 100 70" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4 L78 60"/><path d="M58 60 L78 60 L76 40"/></svg>
+<svg class="flow-arrow-svg" viewBox="0 0 100 70" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 4 L50 62"/><path d="M36 48 L50 62 L64 48"/></svg>
+<svg class="flow-arrow-svg" viewBox="0 0 100 70" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M80 4 L22 60"/><path d="M42 60 L22 60 L24 40"/></svg>
+</div>
+<figure class="slice-card flow-result">
+<img src="assets/img/terrain-shape/04-low-high-mix.png" alt="Low and high noise blended by selector">
+<figcaption><strong>4. Low/high mix</strong> — <code>low + selector × (high - low)</code>: where the selector is 0 the result is low noise, and where it is 1 it is high noise. Range: -0.458 to +0.411.</figcaption>
+</figure>
+</div>
+
+<p>Next, the long-wavelength depth noise is added to the blended result:</p>
+<div class="depth-merge">
+<div class="depth-side">
+<figure class="slice-card depth-card">
+<img src="assets/img/terrain-shape/05-depth-noise.png" alt="Depth noise vertical slice">
+<figcaption><strong>5. Depth noise</strong> — the slow 2D noise layer after CWG's nonlinear transform. It is the same at every Y in a column, so it appears as vertical bands. Here its values are all slightly negative (-0.0190 to -0.0150), making the whole panel blue.</figcaption>
+</figure>
+<div class="depth-plus" aria-hidden="true">+</div>
+</div>
+<div class="depth-arrow-col" aria-hidden="true">
+<svg viewBox="0 0 40 170" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 L20 148"/><path d="M9 132 L20 150 L31 132"/></svg>
+<span>with depth noise</span>
+</div>
+<div></div>
+</div>
+<div class="depth-result">
+<figure class="slice-card flow-result">
+<img src="assets/img/terrain-shape/06-mix-plus-depth.png" alt="Mixed low/high noise plus depth noise">
+<figcaption><strong>6. Mix + depth</strong> — combining the blended low/high noise (step 4) with the depth noise gives the raw density signal that is then scaled by biome height variation and shaped by height and Y. Range: -0.477 to +0.392.</figcaption>
+</figure>
+</div>
+
+<h3 id="biome-effect-on-the-final-density-and-terrain">Biome effect on the final density and terrain</h3>
+<p>This single example puts Ocean and the three high-heightVariation biomes into one slice. The same raw noise from step 6 is used everywhere; only each biome&rsquo;s base height and height variation change, and CWG&rsquo;s real <code>BiomeSource</code> smoothing blends the biome boundaries (5×5 section neighborhood with <code>smoothRadius=2</code>, height-preference halving, conversion, and 4-block section interpolation). The signed density field is shown first, followed by an arrow to the final terrain cutoff. These two images use the same Y -48..292 range (1024×341) as the noise-layer images above; thin semi-transparent white vertical bars mark raw biome transitions and biome names are centered at the top of each biome range.</p>
+<p>Raw biome bands from left to right: Ocean (<code>ocean</code>, -512 to -288), Mutated Savanna (<code>mutated_savanna</code>, -288 to -64), Savanna Plateau M (<code>mutated_savanna_rock</code>, -64 to 224), and Stone Beach (<code>stone_beach</code>, 224 to 511). Ocean provides the open-water region; the other three are the vanilla biomes with the highest <code>heightVariation</code> values (1.225, 1.2125001, and 0.8). Blue water fills air at or below Y=63, matching the default density-range water replacer.</p>
+<div class="flow-biome-single">
+<figure class="slice-card flow-result multi-biome-figure">
+<img src="assets/img/terrain-shape/07-multi-biome-density.png" alt="Density values across Ocean, Mutated Savanna, Savanna Plateau M and Stone Beach">
+<figcaption><strong>7. Multi-biome density</strong> — signed density field for the combined biomes after V9's 4×8×4 sample-grid interpolation. Values range from -304.28 to +132.89; red is above zero, blue is below zero, black is zero.</figcaption>
+</figure>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4 L20 40"/><path d="M10 30 L20 40 L30 30"/></svg></div>
+<figure class="slice-card flow-result multi-biome-figure">
+<img src="assets/img/terrain-shape/08-multi-biome-terrain.png" alt="Terrain across Ocean, Mutated Savanna, Savanna Plateau M and Stone Beach with water at Y=63">
+<figcaption><strong>8. Multi-biome terrain</strong> — gray where density > 0, blue water in air at or below Y=63, and black air above it. 36.57% of this slice is solid and 1.31% is water; terrain height and height variation transition smoothly across biome boundaries.</figcaption>
+</figure>
+</div>
+
+<h2 id="terrain-shape-options">Terrain shape options</h2>
+<p>In the GUI, the tab groups these options as <strong>Expected heights</strong> (<code>actualHeight</code>, <code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>), <strong>Height variation</strong> (<code>heightVariationFactor</code>, <code>specialHeightVariationFactorBelowAverageY</code>, <code>heightVariationOffset</code>), <strong>Height</strong> (<code>heightFactor</code>, <code>heightOffset</code>), and the four noise groups <strong>Depth noise</strong>, <strong>Selector noise</strong>, <strong>Low noise</strong>, and <strong>High noise</strong> (each with Factor, Offset, Period X/Y/Z, and Octaves). The JSON fields above store <em>frequency</em>; the GUI sliders edit the reciprocal <em>period</em> (<code>1 / frequency</code>).</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Present in</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expectedBaseHeight</code></td>
+<td>float (double in V9)</td>
+<td><code>64</code></td>
+<td>V1 through V9</td>
+<td>Expected terrain base height in blocks. Normalizes <a href="ores.html">ore</a>/<a href="lakes.html">lake</a> height fields (<code>blockY = value * expectedHeightVariation + expectedBaseHeight</code>), controls stronghold/ravine height band and is used by the GUI preview.</td>
+</tr>
+<tr>
+<td><code>expectedHeightVariation</code></td>
+<td>float (double in V9)</td>
+<td><code>64</code></td>
+<td>V1 through V9</td>
+<td>Expected terrain height variation in blocks; scale for normalized <a href="ores.html">ore</a>/<a href="lakes.html">lake</a> heights and stronghold/ravine placement.</td>
+</tr>
+<tr>
+<td><code>actualHeight</code></td>
+<td>float (double in V9)</td>
+<td><code>256</code></td>
+<td>V1 through V9</td>
+<td>Advertised generation height upper bound. <code>CustomCubicWorldType.calculateGenerationHeightRange</code> returns <code>[0, (int) actualHeight]</code>; this is not a terrain clamp or the CC build-height limit. See <a href="#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
+</tr>
+<tr>
+<td><code>heightVariationFactor</code></td>
+<td>float (double in V9)</td>
+<td><code>64</code></td>
+<td>Pre-V0 through V9</td>
+<td>Amplitude of the terrain height variation noise: how strongly noise pushes terrain height up and down. Inverted/negative values are supported by the generator.</td>
+</tr>
+<tr>
+<td><code>specialHeightVariationFactorBelowAverageY</code></td>
+<td>float (double in V9)</td>
+<td><code>0.25</code></td>
+<td>Pre-V0 through V9</td>
+<td>Multiplier applied to height variation when block Y is below the computed average height (<code>height &gt; y</code>). Smaller values flatten low/walkable terrain between hills while allowing hills to rise taller. Vanilla&rsquo;s <code>ChunkGeneratorOverworld.generateHeightmap</code> multiplies its vertical term <code>d1</code> by <code>4</code> when <code>d1 &lt; 0</code>, which is equivalent to the <code>0.25</code> default here.</td>
+</tr>
+<tr>
+<td><code>heightVariationOffset</code></td>
+<td>float (double in V9)</td>
+<td><code>0</code></td>
+<td>Pre-V0 through V9</td>
+<td>Offset added to the height variation term.</td>
+</tr>
+<tr>
+<td><code>heightFactor</code></td>
+<td>float (double in V9)</td>
+<td><code>64</code></td>
+<td>Pre-V0 through V9</td>
+<td>Scale of the biome base-height contribution to terrain height (<code>biomeHeight * heightFactor + heightOffset</code>). In pre-V1 this is also the scale for normalized ore heights.</td>
+</tr>
+<tr>
+<td><code>heightOffset</code></td>
+<td>float (double in V9)</td>
+<td><code>64</code></td>
+<td>Pre-V0 through V9</td>
+<td>Base terrain height in blocks (<code>height</code> term offset). In pre-V1 this is also the offset for normalized ore heights.</td>
+</tr>
+<tr>
+<td><code>depthNoiseFactor</code></td>
+<td>float (double in V9)</td>
+<td><code>1.024</code> (<code>VANILLA_DEPTH_NOISE_FACTOR</code>)</td>
+<td>Pre-V0 through V9</td>
+<td>Multiplier for the 2D depth/random-height noise.</td>
+</tr>
+<tr>
+<td><code>depthNoiseOffset</code></td>
+<td>float (double in V9)</td>
+<td><code>0</code></td>
+<td>Pre-V0 through V9</td>
+<td>Offset for the depth noise.</td>
+</tr>
+<tr>
+<td><code>depthNoiseFrequencyX</code></td>
+<td>float (double in V9)</td>
+<td><code>0.00152587890625</code></td>
+<td>Pre-V0 through V9</td>
+<td>Depth noise frequency on X (frequency is in block space; value is vanilla frequency divided by octave scale and <code>4</code>).</td>
+</tr>
+<tr>
+<td><code>depthNoiseFrequencyZ</code></td>
+<td>float (double in V9)</td>
+<td><code>0.00152587890625</code></td>
+<td>Pre-V0 through V9</td>
+<td>Depth noise frequency on Z.</td>
+</tr>
+<tr>
+<td><code>depthNoiseOctaves</code></td>
+<td>int</td>
+<td><code>16</code></td>
+<td>Pre-V0 through V9</td>
+<td>Number of Perlin octaves for depth noise.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseFactor</code></td>
+<td>float (double in V9)</td>
+<td><code>12.75</code></td>
+<td>Pre-V0 through V9</td>
+<td>Multiplier for the selector noise (chooses interpolation between low and high terrain noise).</td>
+</tr>
+<tr>
+<td><code>selectorNoiseOffset</code></td>
+<td>float (double in V9)</td>
+<td><code>0.5</code></td>
+<td>Pre-V0 through V9</td>
+<td>Offset for selector noise; result is clamped to <code>[0, 1]</code> after applying factor and offset.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseFrequencyX</code></td>
+<td>float (double in V9)</td>
+<td><code>0.01670927734375</code></td>
+<td>Pre-V0 through V9</td>
+<td>Selector noise frequency on X.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseFrequencyY</code></td>
+<td>float (double in V9)</td>
+<td><code>0.008354638671875</code></td>
+<td>Pre-V0 through V9</td>
+<td>Selector noise frequency on Y.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseFrequencyZ</code></td>
+<td>float (double in V9)</td>
+<td><code>0.01670927734375</code></td>
+<td>Pre-V0 through V9</td>
+<td>Selector noise frequency on Z.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseOctaves</code></td>
+<td>int</td>
+<td><code>8</code></td>
+<td>Pre-V0 through V9</td>
+<td>Selector noise Perlin octaves.</td>
+</tr>
+<tr>
+<td><code>lowNoiseFactor</code></td>
+<td>float (double in V9)</td>
+<td><code>1</code></td>
+<td>Pre-V0 through V9</td>
+<td>Multiplier for the low terrain noise.</td>
+</tr>
+<tr>
+<td><code>lowNoiseOffset</code></td>
+<td>float (double in V9)</td>
+<td><code>0</code></td>
+<td>Pre-V0 through V9</td>
+<td>Offset for the low terrain noise.</td>
+</tr>
+<tr>
+<td><code>lowNoiseFrequencyX</code></td>
+<td>float (double in V9)</td>
+<td><code>0.005221649169921875</code></td>
+<td>Pre-V0 through V9</td>
+<td>Low terrain noise frequency on X.</td>
+</tr>
+<tr>
+<td><code>lowNoiseFrequencyY</code></td>
+<td>float (double in V9)</td>
+<td><code>0.0026108245849609375</code></td>
+<td>Pre-V0 through V9</td>
+<td>Low terrain noise frequency on Y.</td>
+</tr>
+<tr>
+<td><code>lowNoiseFrequencyZ</code></td>
+<td>float (double in V9)</td>
+<td><code>0.005221649169921875</code></td>
+<td>Pre-V0 through V9</td>
+<td>Low terrain noise frequency on Z.</td>
+</tr>
+<tr>
+<td><code>lowNoiseOctaves</code></td>
+<td>int</td>
+<td><code>16</code></td>
+<td>Pre-V0 through V9</td>
+<td>Low terrain noise Perlin octaves.</td>
+</tr>
+<tr>
+<td><code>highNoiseFactor</code></td>
+<td>float (double in V9)</td>
+<td><code>1</code></td>
+<td>Pre-V0 through V9</td>
+<td>Multiplier for the high terrain noise.</td>
+</tr>
+<tr>
+<td><code>highNoiseOffset</code></td>
+<td>float (double in V9)</td>
+<td><code>0</code></td>
+<td>Pre-V0 through V9</td>
+<td>Offset for the high terrain noise.</td>
+</tr>
+<tr>
+<td><code>highNoiseFrequencyX</code></td>
+<td>float (double in V9)</td>
+<td><code>0.005221649169921875</code></td>
+<td>Pre-V0 through V9</td>
+<td>High terrain noise frequency on X.</td>
+</tr>
+<tr>
+<td><code>highNoiseFrequencyY</code></td>
+<td>float (double in V9)</td>
+<td><code>0.0026108245849609375</code></td>
+<td>Pre-V0 through V9</td>
+<td>High terrain noise frequency on Y.</td>
+</tr>
+<tr>
+<td><code>highNoiseFrequencyZ</code></td>
+<td>float (double in V9)</td>
+<td><code>0.005221649169921875</code></td>
+<td>Pre-V0 through V9</td>
+<td>High terrain noise frequency on Z.</td>
+</tr>
+<tr>
+<td><code>highNoiseOctaves</code></td>
+<td>int</td>
+<td><code>16</code></td>
+<td>Pre-V0 through V9</td>
+<td>High terrain noise Perlin octaves.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="v9-sampling-options">V9 sampling options</h2>
+<p>Added in V9 (<code>CWG 0.0.227.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/a81a5f891b299dc8c9400b16a1b1efa6c3ee7c6f"><code>a81a5f89</code></a>):</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>noiseSampleSizeX</code></td>
+<td>int</td>
+<td><code>4</code></td>
+<td>Horizontal X block interval between terrain noise samples inside a cube. Must be <code>1, 2, 4, 8</code> or <code>16</code>; smaller values produce more detailed terrain at higher CPU cost. <code>16 / noiseSampleSizeX</code> samples are evaluated per cube.</td>
+</tr>
+<tr>
+<td><code>noiseSampleSizeY</code></td>
+<td>int</td>
+<td><code>8</code></td>
+<td>Vertical block interval between terrain noise samples inside a cube. Allowed values as above.</td>
+</tr>
+<tr>
+<td><code>noiseSampleSizeZ</code></td>
+<td>int</td>
+<td><code>4</code></td>
+<td>Horizontal Z block interval between terrain noise samples inside a cube. Allowed values as above.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>CustomGeneratorSettings.validate()</code> rejects any other sample size with <code>IllegalArgumentException</code>; see <a href="json-and-presets.html#validation-and-errors">validation and errors</a>. V9Fix sets these fields to the defaults when converting an older preset.</p>
+<h2 id="technical-details">Technical details</h2>
+<h3 id="how-terrain-height-is-calculated">How terrain height is calculated</h3>
+<p>The generator combines the noise layers into a density value. See <a href="#how-this-reproduces-vanilla-terrain">How this reproduces vanilla terrain</a> for how this simplifies vanilla&rsquo;s <code>ChunkGeneratorOverworld</code> math. In compact form:</p>
+<p><code>density = (mix + depthNoise) * heightVariation + height - signum(heightVariation) * y</code></p>
+<p>where:</p>
+<ul>
+<li><code>height = biomeHeight * heightFactor + heightOffset</code></li>
+<li><code>heightVariation = biomeHeightVariation * (height &gt; y ? specialHeightVariationFactorBelowAverageY : 1) * heightVariationFactor + heightVariationOffset</code></li>
+<li><code>mix = lowNoise + selectorValue * (highNoise - lowNoise)</code> (selector 0 = low, 1 = high)</li>
+<li><code>selectorValue = clamp(selectorNoise * selectorNoiseFactor + selectorNoiseOffset, 0, 1)</code></li>
+<li><code>lowNoise</code>/<code>highNoise</code> are normalized flow-noise Perlin values multiplied by their factor and offset.</li>
+<li><code>depthNoise</code> is computed from the 2D normalized Perlin value <code>raw = perlin * depthNoiseFactor + depthNoiseOffset</code>, transformed by:<ul>
+<li>if <code>raw &lt; 0</code>, multiply by <code>-0.3</code></li>
+<li>multiply by <code>3</code>, subtract <code>2</code>, clamp to <code>[-2, 1]</code></li>
+<li>if <code>raw &lt; 0</code>, divide by <code>5.6</code>; if <code>raw &gt; 0</code>, divide by <code>8</code></li>
+<li>multiply by <code>0.2 * 17 / 64</code></li>
+</ul>
+</li>
+<li><code>biomeHeight</code> and <code>biomeHeightVariation</code> come from the biome via <code>ConversionUtils.biomeHeightVanilla(baseHeight)</code> and <code>ConversionUtils.biomeHeightVariationVanilla(heightVariation)</code> (plus biome blending in <code>BiomeSource</code>).</li>
+<li>The normalized Perlin noise is flow-noise&rsquo;s <code>Perlin</code> module with the V9 default frequencies/octaves, normalized to <code>[-1, 1]</code>; the <code>CustomCubicMod</code> pre-init calls <code>ConversionUtils.initFlowNoiseHack()</code> before any noise is generated, which changes the gradient vector table used by flow-noise.</li>
+<li>The <code>height &gt; y</code> branch in <code>heightVariation</code> is the below-average flattening: below the computed average height, noise variation is scaled by <code>specialHeightVariationFactorBelowAverageY</code> (default <code>0.25</code>), so walkable ground between hills stays flatter while hills can rise taller. Vanilla&rsquo;s <code>ChunkGeneratorOverworld.generateHeightmap</code> multiplies its vertical term <code>d1</code> by <code>4</code> when <code>d1 &lt; 0</code> (below average height), which is equivalent to that <code>0.25</code> variation factor.</li>
+</ul>
+<p>The horizontal and vertical noise sampling intervals in V9 are controlled by <code>noiseSampleSizeX/Y/Z</code>; the generator evaluates the density at cube grid points and interpolates between them.</p>
+<h3 id="actualheight-and-world-height-range">actualHeight and world height range</h3>
+<p><code>actualHeight</code> (V1+) is an <strong>advertised generation-height bound</strong>, not a terrain-generation limit. It does not clamp terrain, ore/lake heights, caves or replacers, and it is separate from CubicChunks&rsquo; configured build-height bounds (<code>minHeight</code>/<code>maxHeight</code> in <code>WorldSavedCubicChunksData</code>). The cube world can still contain cubes below Y=0 or above <code>actualHeight</code>.</p>
+<h4 id="how-the-value-is-used">How the value is used</h4>
+<ul>
+<li><strong>CWG world type:</strong> <a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomCubicWorldType.java"><code>CustomCubicWorldType.calculateGenerationHeightRange</code></a> returns <code>new IntRange(0, (int) opts.actualHeight)</code> (with a <code>TODO</code> about minimum height). The cast truncates fractions toward zero (<code>272.25</code> becomes <code>272</code>); JSON may contain fractional values (several CWG test presets do, for example <code>449.5999755859375</code>). <code>CustomGeneratorSettings.validate()</code> validates only the V9 <code>noiseSampleSize*</code> fields, so <code>actualHeight</code> has no range check. No other CWG generator code reads it; besides the world type, it is only read by the GUI and legacy fixer.</li>
+<li><strong>CubicChunks world initialization:</strong> <code>CommonEventHandler.onWorldAttachCapabilities</code> starts with <code>[0, provider.getOriginalActualHeight()]</code> and replaces it with <code>calculateGenerationHeightRange(world)</code> only when the world type is an <code>ICubicWorldType</code> <strong>and</strong> <code>hasCubicGeneratorForWorld(world)</code> is true. Current <code>CustomCubicWorldType.hasCubicGeneratorForWorld</code> compares the dimension&rsquo;s provider class with the overworld provider&rsquo;s class (CWG commit <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/68c76c9ced698a29b1a87545b01cedba67672c9e"><code>68c76c9</code></a>, Feb 2020; earlier versions checked dimension ID <code>0</code>, then <code>WorldProviderSurface.class</code>). Thus the preset&rsquo;s <code>actualHeight</code> drives the generation range for overworld-like dimensions using the CustomCubic cube generator; the vanilla Nether/End and other compatibility dimensions keep their provider height (128 for the Nether, 256 for other vanilla providers unless a mod provider overrides <code>getActualHeight()</code>). CC <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/1128f2d2fb80ffe0c3c9b9fe63ffd9fda514d128"><code>1128f2d2</code></a> (Oct 2018) added the <code>hasCubicGeneratorForWorld</code> check to this generation-range calculation, fixing air above the Nether in CustomCubic worlds.</li>
+<li><strong>Stored and synced:</strong> <code>MixinWorld.initCubicWorld</code> stores the range as <code>minGenerationHeight</code>/<code>maxGenerationHeight</code> (separate from the <code>minHeight</code>/<code>maxHeight</code> build bounds), and <code>PacketCubicWorldData</code> sends both ranges to clients. <strong>Implementation caveat:</strong> the current packet constructor recomputes <code>calculateGenerationHeightRange(world)</code> for every <code>ICubicWorldType</code> without repeating the <code>hasCubicGeneratorForWorld</code> check, so the client&rsquo;s generation maximum can be <code>(int) actualHeight</code> even in a compatibility dimension where the server&rsquo;s range fell back to the provider height.</li>
+<li><strong><code>World.getActualHeight()</code> / <code>WorldProvider.getActualHeight()</code>:</strong> <code>MixinWorldProvider</code> injects into <code>getActualHeight</code>: for a cubic world whose world type is an <code>ICubicWorldType</code>, it returns <code>world.getMaxGenerationHeight()</code>; otherwise vanilla <code>WorldProvider</code> behavior remains (<code>nether ? 128 : 256</code>, or a mod provider&rsquo;s override). Its <code>getHeight()</code> is overwritten to return <code>world.getMaxHeight()</code> (the CubicChunks build-height max, from the saved height bounds, not <code>actualHeight</code>). Therefore vanilla and mod code calling <code>world.getActualHeight()</code> sees <code>(int) actualHeight</code> for CustomCubic generator dimensions, not necessarily how high the terrain was generated.</li>
+<li><strong>Compatibility generator:</strong> <code>VanillaCompatibilityGenerator.tryInit</code> uses <code>getMaxGenerationHeight()</code> as <code>worldHeightBlocks</code> when scanning the top and bottom block layers to mirror a vanilla generator (Nether, End, modded and other compatibility dimensions). <code>CustomTerrainGenerator</code> never reads <code>actualHeight</code>.</li>
+</ul>
+<p>Implementation note: <code>MixinWorldProvider.getOriginalActualHeight()</code> sets <code>getActualHeightForceOriginalFlag</code> and calls <code>getActualHeight()</code>, but the injected callback never checks that flag. It returns the provider&rsquo;s original height during world initialization only because <code>isCubicWorld()</code> is still false then; after initialization the method would return <code>maxGenerationHeight</code> like <code>getActualHeight()</code>. <code>CommonEventHandler</code> and <code>VanillaCubicWorldType.calculateGenerationHeightRange</code> are its only callers.</p>
+<h4 id="vanilla-getactualheight-callers-and-portal-behavior">Vanilla <code>getActualHeight</code> callers and portal behavior</h4>
+<p>In vanilla 1.12.2, <code>World.getActualHeight()</code> simply delegates to the provider. The decompiled/Forge 1.12.2 Minecraft sources have only two call sites:</p>
+<ul>
+<li><strong><code>net.minecraft.world.Teleporter</code>:</strong> <code>placeInExistingPortal</code> starts its existing-portal scan at <code>world.getActualHeight() - 1</code> relative to the entity; <code>makePortal</code> scans from <code>world.getActualHeight() - 1</code> down to <code>0</code> in both search loops and clamps the fallback portal Y to <code>[70, world.getActualHeight() - 10]</code>.</li>
+<li><strong><code>net.minecraft.item.ItemChorusFruit</code>:</strong> clamps the random teleport target to <code>[0, world.getActualHeight() - 1]</code>.</li>
+</ul>
+<p>CubicChunks 1.12.2 changes portal and teleport behavior for cubic worlds:</p>
+<ul>
+<li><strong><code>MixinTeleporter</code>:</strong> in <code>placeInExistingPortal</code>, the existing-portal scan starts at <code>entityY + 128</code> (replacing <code>actualHeight - 1 - entityY</code>) and stops at <code>floor(entityY - 128)</code> (replacing <code>0</code>). Its overwritten <code>makePortal</code> scans <code>entityY - 128</code> through <code>entityY + 128</code> in cubic worlds and creates the portal at the entity&rsquo;s Y if no space is found, without vanilla&rsquo;s <code>70..actualHeight-10</code> clamp. Therefore <strong>vanilla portal placement in a cubic world does not use <code>actualHeight</code> at all</strong>; changing <code>actualHeight</code> does not move the ±128 search window. In non-cubic worlds the mixin passes the vanilla <code>getActualHeight()</code> value through in <code>placeInExistingPortal</code>, while its overwritten <code>makePortal</code> scans <code>70..world.getActualHeight()-1</code> and also lacks vanilla&rsquo;s fallback clamp.</li>
+<li><strong><code>MixinBlockPortal_Size_HeightLimits</code>:</strong> replaces the portal-frame scan&rsquo;s hard-coded <code>0</code> lower limit with <code>ICubicWorld.getMinHeight()</code>, fixing portal creation below Y=0 (commit <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/a7089d684a3327a30636c64339fe5bbb40b4368e"><code>a7089d68</code></a>, Feb 2017). This is a build-height change, not an <code>actualHeight</code> change.</li>
+<li><strong><code>MixinItemChorusFruit</code>:</strong> redirects <code>World.getActualHeight()</code> to <code>world.getHeight()</code> (CubicChunks build-height max) in cubic worlds and replaces the <code>0</code> minimum with <code>getMinHeight()</code> (commit <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/6c36d54749c785cf8265855b94f68af0bf860fa5"><code>6c36d547</code></a>, Oct 2018). Chorus-fruit teleportation therefore also ignores <code>actualHeight</code> in cubic worlds.</li>
+</ul>
+<p><strong>Modded nether-style portals and teleporters:</strong> mods with their own portal logic often use <code>world.getActualHeight()</code> as the top of their scan range (or extend vanilla <code>Teleporter</code>). On the server, in CustomCubic generator dimensions that call now returns <code>(int) actualHeight</code>; setting <code>actualHeight</code> too low can make such mod code stop scanning below where its portals actually are, while raising it extends its scan range. In modded dimensions that use the compatibility generator (provider class not matching the overworld), <code>getActualHeight()</code> returns the provider&rsquo;s original height instead (for example 128 if the provider behaves like the Nether), not the CustomCubic preset value. Mods that inherit vanilla <code>Teleporter</code>&rsquo;s <code>placeInExistingPortal</code>/<code>makePortal</code> without overriding them get the ±128 cubic-world mixin behavior instead; mods overriding those methods can bypass it. The Teleporter mixin uses priority <code>900</code> for SecurityCraft compatibility (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/c4696fdd5e2061ce4a8aa6b3b1ed8c11336f4a9d"><code>c4696fdd</code></a>, Jul 2023).</p>
+<p>Historical compatibility context:</p>
+<ul>
+<li>Before commit <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/f179dbdc5c3ab214a45fc4a8d588ac941295d08f"><code>f179dbdc</code></a> (Aug 2017), CubicChunks overrode <code>WorldProvider.getActualHeight()</code> with hard-coded logic: <code>hasNoSky ? 128 : getHeight()</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/5d82c3eecd767677efc05dadfc62ab3dc06744f2"><code>5d82c3ee</code></a>, May 2017), then <code>hasNoSky ? 128 : dimension == 0 ? getHeight() : 256</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/85a538da4e11f6e024c1b79b0f76062dcb2fa6ab"><code>85a538da</code></a>, May 2017), with the comment that only the overworld should get the real value because mods may use it to choose their teleporter scan height. Modded no-sky/nether-like dimensions were therefore reported as 128 and other mod dimensions as 256 regardless of world height. <code>f179dbdc</code> introduced the per-world generation range (<code>getOriginalActualHeight()</code>, <code>calculateGenerationHeightRange</code>, <code>PacketCubicWorldData</code>, <code>getMaxGenerationHeight()</code>) and made <code>getActualHeight()</code> return it for cubic worlds with an <code>ICubicWorldType</code>; its commit message says it fixed mods freezing when returning to the overworld (listing #267 and issues in Cavern, Twilight Forest, AbyssalCraft and VoidCraft) and fixed the VanillaCubic generator being limited to 128.</li>
+<li>The first Teleporter mixin (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/c5b2e50b88caf508202f1ad2feac0b28e30dc306"><code>c5b2e50b</code></a>, May 2017) was added to fix server freezes when finding a portal back in the overworld: it redirected <code>WorldServer.getActualHeight()</code> in <code>makePortal</code> to <code>entityY + 128</code> and modified the zero constants to <code>entityY - 128</code>, already replacing <code>actualHeight</code> in cubic worlds. It was rewritten as the single <code>makePortal</code> overwrite in <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/9cc25e9d2a1975345ccc67c980bf6e7807e59d55"><code>9cc25e9d</code></a> (Feb 2019), and <code>isCubicWorld()</code> guards were added in <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/10fcd89c85106a901121c7654f573e0691a97fea"><code>10fcd89c</code></a> so non-cubic worlds keep vanilla bounds.</li>
+<li>Pre-V1/V0 had no <code>actualHeight</code> field: <code>CustomCubicWorldType.calculateGenerationHeightRange</code> returned <code>[getMinHeight(), getRealMaxHeight()]</code> computed from <code>heightOffset</code>, <code>heightFactor</code>, <code>heightVariationFactor</code> and <code>heightVariationOffset</code>, with <code>getRealMaxHeight() = heightOffset + heightVariationOffset + max(heightFactor * 2 + heightVariationFactor, heightFactor + heightVariationFactor * 2)</code>. <code>0.0.850.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/c751f6cd3e0a48298abb1a9490af12070c813be6"><code>c751f6cd</code></a>) added the <code>actualHeight</code> field/GUI but still used those helpers; <code>0.0.851.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/ce9870e49babfd9d071f774d90d9a3677a61e21f"><code>ce9870e4</code></a>) switched the range to <code>[0, (int) actualHeight]</code> and removed the helpers. The V1 data fixer&rsquo;s derived <code>actualHeight</code> has a formula quirk: it substitutes <code>heightVariationOffset</code> for <code>heightVariationFactor</code>; see <a href="json-and-presets.html#derived-expected-heights">derived expected heights</a>.</li>
+</ul>
+<p>GUI note: the Advanced Terrain Shape tab&rsquo;s <code>actualHeight</code> text field is saved directly. When <code>lock_expected_heights</code> is enabled (the default), changes copy <code>heightOffset</code> to <code>expectedBaseHeight</code>, <code>heightFactor</code> to <code>expectedHeightVariation</code>, and set <code>actualHeight</code> to <code>heightOffset + heightVariationOffset + max(heightFactor * 2 + heightVariationFactor, heightFactor + heightVariationFactor * 2)</code> — the pre-V1 <code>getRealMaxHeight()</code> formula (with <code>heightVariationFactor</code>, unlike the legacy fixer). The lock is only a GUI convenience; it does not clamp or derive anything else at runtime.</p>
+<h3 id="live-preview-implementation">Live preview implementation</h3>
+<p>The preview lives in <code>UITerrainPreview</code> and <code>src/main/resources/assets/cubicgen/shaders/program/custom-cubic-preview.fsh</code>; the Advanced settings tab supplies live slider values through <code>TerrainPreviewDataAccess</code>.</p>
+<ul>
+<li>The fragment shader computes a density slice from the same conceptual inputs as the terrain generator: selector, low, high, and depth noise, biome height/height variation, height factor/offset, height variation factor/offset/special factor, and noise factors/offsets/frequencies/octaves. It interpolates the result over fixed 4-block X and 8-block Y steps (matching V9&rsquo;s default sample sizes, but it does not currently react to changed <code>noiseSampleSize*</code> values).</li>
+<li>The shader uses a precomputed tileable 256×256 noise texture (four channels for selector/low/high/depth, generated once with world seed <code>123456</code> and <code>NoiseQuality.BEST</code>), not the world&rsquo;s real seed or the full 3D generator. It caps displayed noise at <code>MAX_OCTAVES = 12</code> (the GUI still allows up to 16 octaves). It is a fast visual approximation, while the generated slice images above come directly from the full Java noise calculation.</li>
+<li>Biomes are packed into a 1-pixel-tall data texture in Forge registry order, using <code>ConversionUtils.biomeHeightVanilla</code> and <code>biomeHeightVariationVanilla</code>. The preview places those biomes sequentially along the chosen horizontal axis (with fixed 5-tap blending weights) and draws biome names/green boundaries when zoomed in; it is not the world&rsquo;s generated biome layout. <code>biomeScale</code> changes biome width on screen and <code>biomeOffset</code> shifts the sequence.</li>
+<li>The GUI constructs <code>AdvancedTerrainShapeTab</code> with a hard-coded water-level supplier <code>() -&gt; 63</code> (marked <code>TODO: preview</code> in <code>CustomCubicGui</code>), so the blue preview water level currently stays at 63 regardless of preset fields.</li>
+<li>The shader draws solid terrain gray when density &gt; 0, blue when density &lt;= 0 and block Y is at or below the preview water level, and transparent/black otherwise. It does not show caves, ores, structures, or replacer surface decoration.</li>
+</ul>
+<h3 id="how-the-example-slices-were-generated">How the example slices were generated</h3>
+<p>The images in <a href="#generated-example-slices">Generated example slices</a> were produced by the standalone Gradle project <code>src/noise-visualizer/</code> (<code>TerrainShapeSlices.java</code>). It depends on the same <code>com.flowpowered:flow-noise:1.0.1-SNAPSHOT</code> library as CWG and mirrors <code>CustomTerrainGenerator.initGenerator</code>, <code>NoiseSource.PerlinBuilder</code>, <code>IBuilder</code> operations, and the V9 defaults.</p>
+<ul>
+<li>Coordinates: <code>X = -512..511</code>, <code>Y = -48..292</code>, <code>Z = 0</code>, one block per pixel for all images (1024×341, about 2/3 of the prior 512-pixel height).</li>
+<li>V9 sample-grid lerp: final density is evaluated at 4-block X, 8-block Y, 4-block Z sample points (<code>noiseSampleSizeX/Y/Z</code> defaults) and trilinearly interpolated to every block using the same layout as <code>IBuilder.forEachScaled</code>. Density and terrain images use this block-level interpolation (at Z=0 the Z fraction is 0); raw noise-layer images show the continuous noise functions.</li>
+<li>Seed: <code>123456</code>, consumed by <code>new Random(seed)</code> in the same order as <code>CustomTerrainGenerator</code>: selector, low, high, depth.</li>
+<li>Flow-noise hack: before creating any noise modules, it runs the exact equivalent of <code>ConversionUtils.initFlowNoiseHack()</code> — <code>Random(123456789)</code> picks 256 gradients from Minecraft&rsquo;s <code>NoiseGeneratorImproved</code> <code>GRAD_X/Y/Z</code> arrays and writes their halves into <code>Utils.RANDOM_VECTORS</code>. This changes every Perlin sample in CWG and in these images.</li>
+<li>Biomes: one combined slice with raw biome bands Ocean (<code>ocean</code>: <code>baseHeight -1.0</code>, <code>heightVariation 0.1</code>, X -512..-288), Mutated Savanna (<code>mutated_savanna</code>: <code>0.3625</code>, <code>1.225</code>, -288..-64), Savanna Plateau M (<code>mutated_savanna_rock</code>: <code>1.05</code>, <code>1.2125001</code>, -64..224), and Stone Beach (<code>stone_beach</code>: <code>0.1</code>, <code>0.8</code>, 224..511). The last three are the three registered vanilla 1.12.2 biomes with the highest <code>heightVariation</code>.</li>
+<li>Biome transitions: <code>MultiBiomeSampler</code> mirrors <code>BiomeSource.generateBiomeTerrainData</code> and <code>getHeight</code>/<code>getVolatility</code>: 5×5 section neighborhood (<code>smoothRadius=2</code>), weights <code>10/sqrt(dx²+dz²+0.2)/(baseHeight+2)</code> with taller-than-center neighbors halved, conversion through <code>biomeHeightVanilla</code>/<code>biomeHeightVariationVanilla</code>, and bilinear section lookup on the 4-block grid. Final density is then sampled on the 4×8×4 V9 grid and trilinearly interpolated to blocks. Thin semi-transparent white vertical bars mark the raw biome boundaries at X = -288, -64, and 224, and labels are centered in the ranges at the top of each image.</li>
+<li>Color scale: each signed noise/density panel is normalized independently around its center so patterns remain visible; red = above center, blue = below center, black = center. The center is 0 for low, high, mix, depth, mix+depth and density panels, and 0.5 for selector noise. Terrain panels are thresholded at density &gt; 0: gray = solid, black = air; the combined biome terrain additionally fills air at Y&lt;=63 with blue water.</li>
+</ul>
+          </article>
+          <footer class="page-footer">
+            <span>CubicWorldGen Configuration Documentation</span>
+            <a href="#main-content">Back to top ↑</a>
+          </footer>
+        </div>
+        <aside class="toc" aria-label="On this page">
+  <div class="toc-title">On this page</div>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#how-the-noise-layers-combine">How the noise layers combine</a></li><li><a href="#how-this-reproduces-vanilla-terrain">How this reproduces vanilla terrain</a><ul class="toc-list depth-1"><li><a href="#vanillas-backwards-perlin-octaves">Vanilla&rsquo;s backwards Perlin octaves</a></li><li><a href="#known-vanilla-y-axis-noise-discontinuity-not-yet-reproduced">Known vanilla Y-axis noise discontinuity (not yet reproduced)</a></li></ul></li><li><a href="#live-terrain-preview-in-the-gui">Live terrain preview in the GUI</a></li><li><a href="#generated-example-slices">Generated example slices</a><ul class="toc-list depth-1"><li><a href="#noise-layers-and-blending-flow">Noise layers and blending flow</a></li><li><a href="#biome-effect-on-the-final-density-and-terrain">Biome effect on the final density and terrain</a></li></ul></li><li><a href="#terrain-shape-options">Terrain shape options</a></li><li><a href="#v9-sampling-options">V9 sampling options</a></li><li><a href="#technical-details">Technical details</a><ul class="toc-list depth-1"><li><a href="#how-terrain-height-is-calculated">How terrain height is calculated</a></li><li><a href="#actualheight-and-world-height-range">actualHeight and world height range</a></li><li><a href="#live-preview-implementation">Live preview implementation</a></li><li><a href="#how-the-example-slices-were-generated">How the example slices were generated</a></li></ul></li></ul>
+</aside>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
+</body>
+</html>

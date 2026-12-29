@@ -7,7 +7,7 @@
   <meta name="description" content="Introduced in CubicChunks 0.0.804.0 (afb73688, “WIP advanced ore generation config”) and present at the reference snapshot 0.0.838.0 (0ae747d9). There is still no version field.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V0 (first revision) — advanced ore configuration · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +81,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
 <li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="World and structure options">World and structure options</a></li>
+<li><a class="nav-link" href="terrain-shape.html" data-title="Terrain shape and noise">Terrain shape and noise</a></li>
 <li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
 <li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
 <li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
@@ -110,14 +111,14 @@
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>This revision tidied up ore settings by moving them into two lists: <code>standardOres</code> and <code>periodicGaussianOres</code>. Each list entry describes one ore: what block it places, which biomes allow it, how big it is, and its height range. The format still has no <code>version</code> field, and older worlds are converted automatically.</p>
 <p><strong>Used by:</strong> CubicChunks <code>1.12.2-0.0.804.0</code>–<code>1.12.2-0.0.838.0</code>.</p>
-<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, and <a href="lakes.html">lakes</a> (migration of the old lake options).</p>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>, <a href="ores.html">ores</a>, and <a href="lakes.html">lakes</a> (migration of the old lake options).</p>
 <h2 id="changes-from-pre-v0">Changes from Pre-V0</h2>
 <ul>
 <li>Removed all 14 top-level ore field groups (<code>dirtSpawnSize</code>, &hellip;).</li>
 <li>Added <code>standardOres</code> and <code>periodicGaussianOres</code> arrays. Each item carries its own block state and optional biome list.</li>
 <li>Added a Gson data fixer (<code>registerDataFixers</code>, fix version <code>-1</code>) that converts old top-level ore fields into the new arrays for existing worlds.</li>
 <li>Everything else (world options, terrain shape, old lake/structure options) is unchanged.</li>
-<li>There is still no <code>actualHeight</code> option: <code>calculateGenerationHeightRange</code> uses <code>[getMinHeight(), getRealMaxHeight()]</code> computed from the terrain shape parameters (see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>).</li>
+<li>There is still no <code>actualHeight</code> option: <code>calculateGenerationHeightRange</code> uses <code>[getMinHeight(), getRealMaxHeight()]</code> computed from the terrain shape parameters (see <a href="terrain-shape.html#actualheight-and-world-height-range">actualHeight and world height range</a>).</li>
 </ul>
 <h2 id="feature-fragments">Feature fragments</h2>
 <p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
@@ -371,7 +372,7 @@
 </ul>
 <p>See <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
 <h3 id="top-level-options">Top-level options</h3>
-<p>The world, old lake and terrain/noise options below have the exact same semantics as later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for the full meanings and the noise calculation.</p>
+<p>The world, old lake and terrain/noise options below have the exact same semantics as later versions; see <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a> for the full meanings and the noise calculation.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -506,13 +507,13 @@
 <td><code>specialHeightVariationFactorBelowAverageY</code></td>
 <td>float</td>
 <td><code>0.25</code></td>
-<td>Volatility multiplier below terrain height.</td>
+<td>Height variation multiplier below the average height; smaller values flatten low/walkable terrain while letting hills rise taller. Matches vanilla&rsquo;s <code>d1 *= 4</code> below average (equivalent to <code>0.25</code>).</td>
 </tr>
 <tr>
 <td><code>heightVariationOffset</code></td>
 <td>float</td>
 <td><code>0</code></td>
-<td>Volatility offset.</td>
+<td>Height variation offset.</td>
 </tr>
 <tr>
 <td><code>heightFactor</code></td>
@@ -725,6 +726,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
 </body>
 </html>

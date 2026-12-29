@@ -7,7 +7,7 @@
   <meta name="description" content="Introduced in CubicChunks 0.0.842.0 (25f83145, “Add biome block replacer customization”), present at reference snapshot 0.0.843.0 (8751d1f1).">
   <meta name="theme-color" content="#2b6cb0">
   <title>V0 (third revision) — biome replacer config · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +81,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
 <li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="World and structure options">World and structure options</a></li>
+<li><a class="nav-link" href="terrain-shape.html" data-title="Terrain shape and noise">Terrain shape and noise</a></li>
 <li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
 <li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
 <li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
@@ -110,7 +111,7 @@
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>This revision adds the old <code>replacerConfig</code> object for tuning how the generator chooses surface and filler blocks. It is the predecessor of the modern <a href="replacers.html">replacers</a> list added in V7. The format still has no version field, and layers remain full settings copies.</p>
 <p><strong>Used by:</strong> CubicChunks <code>1.12.2-0.0.842.0</code>–<code>1.12.2-0.0.843.0</code>.</p>
-<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="legacy-replacer-config.html">legacy replacer configuration</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>, <a href="ores.html">ores</a>, <a href="legacy-replacer-config.html">legacy replacer configuration</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
 <h2 id="changes-from-the-second-v0">Changes from the second V0</h2>
 <p>Added one top-level option:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
@@ -383,7 +384,7 @@
 </ul>
 <p>See <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
 <h3 id="complete-top-level-schema">Complete top-level schema</h3>
-<p>All options from <a href="v0-cube-areas.html">V0 cube areas</a> are present, with these updates. The terrain/noise and old lake/structure option semantics are documented in <a href="terrain-and-structures.html">terrain and structures</a>; block states use the <a href="blocks-and-biomes.html">object form</a>.</p>
+<p>All options from <a href="v0-cube-areas.html">V0 cube areas</a> are present, with these updates. The terrain/noise and old lake/structure option semantics are documented in <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>; block states use the <a href="blocks-and-biomes.html">object form</a>.</p>
 <ul>
 <li><code>replacerConfig</code> is added as described above.</li>
 <li><code>heightFactor</code> and <code>heightOffset</code> still control both terrain and the default <code>height_scale</code>/<code>height_offset</code> of the replacer config.</li>
@@ -710,6 +711,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
 </body>
 </html>

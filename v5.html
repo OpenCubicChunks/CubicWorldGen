@@ -7,7 +7,7 @@
   <meta name="description" content="V5 replaced vanilla WorldGenMinable with a custom ore vein generator and replaced ore genInBlockstates with the general placeBlockWhen condition, and added generateWhen to both ore">
   <meta name="theme-color" content="#2b6cb0">
   <title>V5 — generation conditions for ores · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +81,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
 <li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="World and structure options">World and structure options</a></li>
+<li><a class="nav-link" href="terrain-shape.html" data-title="Terrain shape and noise">Terrain shape and noise</a></li>
 <li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
 <li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
 <li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
@@ -110,7 +111,7 @@
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>V5 changes how ores are generated. A new vein generator replaces vanilla&rsquo;s simple vein placement, and the old list of replaceable blocks (<code>genInBlockstates</code>) becomes two flexible rules: <code>placeBlockWhen</code> (checked for each block inside a vein) and <code>generateWhen</code> (checked once before a vein is placed). Other V4 settings are unchanged.</p>
 <p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.105.0</code>–<code>1.12.2-0.0.150.0</code>.</p>
-<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <h2 id="changes-from-v4">Changes from V4</h2>
 <ul>
 <li><strong>New ore vein generator:</strong> <code>DefaultDecorator.Ores</code> switched from vanilla <code>WorldGenMinable</code> to the new <a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/19841ddb6fd4ffb78958b4e3deb3886413558578/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/populator/CustomVeinGenerator.java">CustomVeinGenerator</a> (<code>CWG 0.0.105.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/248e8ada1cc1c1f21d02a389e771630aea67a9e5"><code>248e8ad</code></a>). <code>spawnSize</code> is now interpreted as the custom generator&rsquo;s <code>stepCount</code> (number of ellipsoid steps along the vein path) rather than vanilla <code>WorldGenMinable</code>&rsquo;s block count. With <code>placeBlockWhen == null</code>, the default replacement rule remains natural stone variants only.</li>
@@ -470,7 +471,7 @@
 </details>
 <h2 id="technical-reference">Technical reference</h2>
 <h3 id="complete-top-level-schema">Complete top-level schema</h3>
-<p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a> in V5, ore entries and their conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
+<p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a> in V5, ore entries and their conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -593,7 +594,7 @@
 <td><code>actualHeight</code></td>
 <td>float</td>
 <td><code>256</code></td>
-<td>Advertised generation height upper bound; see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
+<td>Advertised generation height upper bound; see <a href="terrain-shape.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
 </tr>
 <tr>
 <td><code>heightVariationFactor</code></td>
@@ -605,7 +606,7 @@
 <td><code>specialHeightVariationFactorBelowAverageY</code></td>
 <td>float</td>
 <td><code>0.25</code></td>
-<td>Below-surface variation factor.</td>
+<td>Height variation multiplier below the average height; smaller values flatten low/walkable terrain while letting hills rise taller. Matches vanilla&rsquo;s <code>d1 *= 4</code> below average (equivalent to <code>0.25</code>).</td>
 </tr>
 <tr>
 <td><code>heightVariationOffset</code></td>
@@ -843,6 +844,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
 </body>
 </html>

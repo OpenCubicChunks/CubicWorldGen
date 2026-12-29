@@ -7,7 +7,7 @@
   <meta name="description" content="Introduced in CubicChunks 0.0.839.0 (39a018e2, “Support specifying different worldgen config for different cube-coord areas”), present at reference snapshot 0.0.841.0 (118cb85a).">
   <meta name="theme-color" content="#2b6cb0">
   <title>V0 (second revision) — cube areas / layers · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +81,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
 <li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="World and structure options">World and structure options</a></li>
+<li><a class="nav-link" href="terrain-shape.html" data-title="Terrain shape and noise">Terrain shape and noise</a></li>
 <li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
 <li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
 <li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
@@ -110,7 +111,7 @@
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>This revision adds <strong>cube areas</strong>: box-shaped regions (measured in cubes, 16×16×16 blocks each) where a different copy of the world settings applies. It lets one world use different terrain, ore, or lake rules in different places. Each layer is a complete settings object, not a small patch to the main settings.</p>
 <p><strong>Used by:</strong> CubicChunks <code>1.12.2-0.0.839.0</code>–<code>1.12.2-0.0.841.0</code>.</p>
-<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>, <a href="ores.html">ores</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
 <h2 id="changes-from-the-first-v0">Changes from the first V0</h2>
 <p>Added one top-level option:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
@@ -559,7 +560,7 @@
 <p>CWG&rsquo;s Gson serializer wrote every non-null field of the root and of every <code>cubeAreas</code> layer, including the complete ore lists and each layer&rsquo;s own empty <code>cubeAreas</code> map. Pre-V2.5 serialization was not minimized, so real-world layered presets contained full duplicate settings objects in every layer, like the example below; layers were not written as partial overrides. An empty <code>cubeAreas</code> map serializes as <code>{}</code> (not <code>[]</code>) because of Gson&rsquo;s map handling.</p>
 <p>When <strong>reading hand-written JSON</strong>, root omitted fields use the <code>CustomGeneratorSettings</code> field initializers (table defaults), except <code>standardOres</code>/<code>periodicGaussianOres</code>, which default to <strong>empty lists</strong>. <code>cubeAreas</code> defaults to an empty map when omitted. Each layer is decoded as an independent <code>CustomGeneratorSettings</code> by Gson: omitted layer fields use the same constructor defaults (including empty ore lists), <strong>not</strong> values inherited from the root parent; layers are not merged with their parent in this version. Ore entries have the <code>Unsafe</code> omission quirk described in <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>: missing non-null fields inside an ore object become <code>0</code>/<code>0.0</code>/<code>null</code>, so list every non-null field explicitly (<code>biomes</code> is omitted when null).</p>
 <h3 id="complete-top-level-schema">Complete top-level schema</h3>
-<p>The terrain/noise and old lake/structure fields below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for them, <a href="ores.html">ores</a> for the ore entries, and <a href="cube-areas.html">cube areas</a> for layer behavior.</p>
+<p>The terrain/noise and old lake/structure fields below have the same semantics as in later versions; see <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a> for them, <a href="ores.html">ores</a> for the ore entries, and <a href="cube-areas.html">cube areas</a> for layer behavior.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -694,7 +695,7 @@
 <td><code>specialHeightVariationFactorBelowAverageY</code></td>
 <td>float</td>
 <td><code>0.25</code></td>
-<td>Below-surface variation factor.</td>
+<td>Height variation multiplier below the average height; smaller values flatten low/walkable terrain while letting hills rise taller. Matches vanilla&rsquo;s <code>d1 *= 4</code> below average (equivalent to <code>0.25</code>).</td>
 </tr>
 <tr>
 <td><code>heightVariationOffset</code></td>
@@ -908,6 +909,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
 </body>
 </html>

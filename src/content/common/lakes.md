@@ -1,6 +1,6 @@
 # Lakes (V4 and newer)
 
-[V4](v4) replaced the old `waterLakes`/`lavaLakes` booleans and rarities (still documented in [terrain and structures](terrain-and-structures)) with a fully configurable `lakes` array. Each entry is a `LakeConfig` object. The entries are evaluated in `PrePopulator.generate` for every cube.
+[V4](v4) replaced the old `waterLakes`/`lavaLakes` booleans and rarities (still documented in [world and structure options](terrain-and-structures)) with a fully configurable `lakes` array. Each entry is a `LakeConfig` object. The entries are evaluated in `PrePopulator.generate` for every cube.
 
 ## In plain terms
 

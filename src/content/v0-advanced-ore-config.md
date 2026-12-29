@@ -8,7 +8,7 @@ This revision tidied up ore settings by moving them into two lists: `standardOre
 
 **Used by:** CubicChunks `1.12.2-0.0.804.0`–`1.12.2-0.0.838.0`.
 
-Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states, blocks, biomes and biome filters](blocks-and-biomes), [terrain, world shape and structure options](terrain-and-structures), [ores](ores), and [lakes](lakes) (migration of the old lake options).
+Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states, blocks, biomes and biome filters](blocks-and-biomes), [world and structure options](terrain-and-structures) and [terrain shape and noise options](terrain-shape), [ores](ores), and [lakes](lakes) (migration of the old lake options).
 
 ## Changes from Pre-V0
 
@@ -16,7 +16,7 @@ Shared documentation: [JSON syntax, storage and the fixer chain](json-and-preset
 - Added `standardOres` and `periodicGaussianOres` arrays. Each item carries its own block state and optional biome list.
 - Added a Gson data fixer (`registerDataFixers`, fix version `-1`) that converts old top-level ore fields into the new arrays for existing worlds.
 - Everything else (world options, terrain shape, old lake/structure options) is unchanged.
-- There is still no `actualHeight` option: `calculateGenerationHeightRange` uses `[getMinHeight(), getRealMaxHeight()]` computed from the terrain shape parameters (see [actualHeight and world height range](terrain-and-structures#actualheight-and-world-height-range)).
+- There is still no `actualHeight` option: `calculateGenerationHeightRange` uses `[getMinHeight(), getRealMaxHeight()]` computed from the terrain shape parameters (see [actualHeight and world height range](terrain-shape#actualheight-and-world-height-range)).
 
 ## Feature fragments
 
@@ -287,7 +287,7 @@ See [defaults and omitted fields before V3](json-and-presets#defaults-and-omitte
 
 ### Top-level options
 
-The world, old lake and terrain/noise options below have the exact same semantics as later versions; see [terrain and structures](terrain-and-structures) for the full meanings and the noise calculation.
+The world, old lake and terrain/noise options below have the exact same semantics as later versions; see [world and structure options](terrain-and-structures) and [terrain shape and noise options](terrain-shape) for the full meanings and the noise calculation.
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -311,8 +311,8 @@ The world, old lake and terrain/noise options below have the exact same semantic
 | `standardOres` | array of `StandardOreConfig` | empty list if omitted by hand; `defaults()` has 13 entries and CWG writes all 13 | Uniform-distribution ore list. See [ores](ores). Per-item fields: `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`. |
 | `periodicGaussianOres` | array of `PeriodicGaussianOreConfig` | empty list if omitted by hand; `defaults()` has 1 lapis entry and CWG writes it | Periodic bell-curve ore list. Same fields as `standardOres` plus `heightMean`, `heightStdDeviation`, `heightSpacing`. |
 | `heightVariationFactor` | float | `64` | Vertical variation amplitude. |
-| `specialHeightVariationFactorBelowAverageY` | float | `0.25` | Volatility multiplier below terrain height. |
-| `heightVariationOffset` | float | `0` | Volatility offset. |
+| `specialHeightVariationFactorBelowAverageY` | float | `0.25` | Height variation multiplier below the average height; smaller values flatten low/walkable terrain while letting hills rise taller. Matches vanilla's `d1 *= 4` below average (equivalent to `0.25`). |
+| `heightVariationOffset` | float | `0` | Height variation offset. |
 | `heightFactor` | float | `64` | Biome height scale; also scales ore heights in V0. |
 | `heightOffset` | float | `64` | Base terrain height; also offsets ore heights in V0. |
 | `depthNoiseFactor` | float | `1.024` | Depth noise multiplier. |

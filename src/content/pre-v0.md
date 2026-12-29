@@ -16,7 +16,7 @@ What makes Pre-V0 different:
 
 **Used by:** CubicChunks `1.12.2-0.0.803.0-SNAPSHOT` and earlier.
 
-Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states and biomes](blocks-and-biomes), [terrain and structures](terrain-and-structures) (including exact noise/height option semantics), and [ores](ores).
+Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states and biomes](blocks-and-biomes), [world and structure options](terrain-and-structures) and [terrain shape and noise options](terrain-shape), and [ores](ores).
 
 ## Missing in Pre-V0
 
@@ -24,7 +24,7 @@ Shared documentation: [JSON syntax, storage and the fixer chain](json-and-preset
 - No `standardOres` / `periodicGaussianOres` arrays.
 - No `cubeAreas`.
 - No `replacerConfig`; the biome replacer config is built internally from `waterLevel`, `heightFactor`, `heightOffset` and hard-coded defaults (the later explicit format is described in [legacy replacer config](legacy-replacer-config)).
-- No `expectedBaseHeight` / `expectedHeightVariation` / `actualHeight`; the generation range is derived from terrain shape parameters (see [actualHeight and world height range](terrain-and-structures#actualheight-and-world-height-range)).
+- No `expectedBaseHeight` / `expectedHeightVariation` / `actualHeight`; the generation range is derived from terrain shape parameters (see [actualHeight and world height range](terrain-shape#actualheight-and-world-height-range)).
 
 ## Pre-V0 range notes
 
@@ -243,7 +243,7 @@ Pre-V0 deserializes with Gson's default reflective adapter into `CustomGenerator
 
 ### Top-level options
 
-All fields below are top-level keys in the JSON object. The world, old lake and terrain/noise fields have the same semantics as in later versions; see [terrain and structures](terrain-and-structures) for the exact meanings.
+All fields below are top-level keys in the JSON object. The world, old lake and terrain/noise fields have the same semantics as in later versions; see [world and structure options](terrain-and-structures) and [terrain shape and noise options](terrain-shape) for the exact meanings.
 
 #### World and structure options
 
@@ -316,8 +316,8 @@ The fixed block and biome assignments and default values were hard-coded:
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `heightVariationFactor` | float | `64` | Vertical terrain variation amplitude. |
-| `specialHeightVariationFactorBelowAverageY` | float | `0.25` | Volatility multiplier below the terrain height. |
-| `heightVariationOffset` | float | `0` | Offset added to volatility. |
+| `specialHeightVariationFactorBelowAverageY` | float | `0.25` | Height variation multiplier below the average height; smaller values flatten low/walkable terrain while letting hills rise taller. Matches vanilla's `d1 *= 4` below average (equivalent to `0.25`). |
+| `heightVariationOffset` | float | `0` | Offset added to height variation. |
 | `heightFactor` | float | `64` | Scale of biome height contribution (`height = biomeHeight * heightFactor + heightOffset`). Also used to scale ore heights pre-V1. |
 | `heightOffset` | float | `64` | Base terrain height. Also used as ore height base pre-V1. |
 | `depthNoiseFactor` | float | `1.024` | Depth noise multiplier. |
@@ -344,7 +344,7 @@ The fixed block and biome assignments and default values were hard-coded:
 | `highNoiseFrequencyZ` | float | `0.005221649169921875` | High noise Z frequency. |
 | `highNoiseOctaves` | int | `16` | High noise octaves. |
 
-See [terrain and structures](terrain-and-structures) for exact semantics of these terrain and noise options, and [block states and biomes](blocks-and-biomes) for the `biome` option.
+See [terrain shape and noise options](terrain-shape) for exact semantics of these terrain and noise options, and [block states and biomes](blocks-and-biomes) for the `biome` option.
 
 ### Version metadata and source links
 

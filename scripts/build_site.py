@@ -64,7 +64,8 @@ NAV = [
         [
             {"slug": "json-and-presets", "label": "JSON syntax, storage and fixers"},
             {"slug": "blocks-and-biomes", "label": "Block states, blocks, biomes and filters"},
-            {"slug": "terrain-and-structures", "label": "Terrain, world shape and structures"},
+            {"slug": "terrain-and-structures", "label": "World and structure options"},
+            {"slug": "terrain-shape", "label": "Terrain shape and noise"},
             {"slug": "ores", "label": "Ores"},
             {"slug": "user-functions", "label": "User functions"},
             {"slug": "lakes", "label": "Lakes"},
@@ -114,17 +115,18 @@ def copy_source_assets() -> None:
         rel = src.relative_to(SRC_ASSETS)
         dest = ASSETS / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
-        text = src.read_text(encoding="utf-8")
-        banner = (
-            f"GENERATED FILE — source: src/assets/{rel.as_posix()}. "
-            "Rebuild with scripts/build_site.py."
-        )
-        if src.suffix == ".css":
-            dest.write_text(f"/* {banner} */\n{text}", encoding="utf-8")
-        elif src.suffix == ".js":
-            dest.write_text(f"/* {banner} */\n{text}", encoding="utf-8")
-        elif src.suffix == ".svg":
-            dest.write_text(f"<!-- {banner} -->\n{text}", encoding="utf-8")
+        if src.suffix in {".css", ".js", ".svg"}:
+            text = src.read_text(encoding="utf-8")
+            banner = (
+                f"GENERATED FILE — source: src/assets/{rel.as_posix()}. "
+                "Rebuild with scripts/build_site.py."
+            )
+            if src.suffix == ".css":
+                dest.write_text(f"/* {banner} */\n{text}", encoding="utf-8")
+            elif src.suffix == ".js":
+                dest.write_text(f"/* {banner} */\n{text}", encoding="utf-8")
+            else:
+                dest.write_text(f"<!-- {banner} -->\n{text}", encoding="utf-8")
         else:
             shutil.copy2(src, dest)
 

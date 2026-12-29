@@ -17,7 +17,8 @@ The parts of the format that are shared by several versions are documented separ
 
 - [JSON syntax, storage and the fixer chain](json-and-presets)
 - [Block states, blocks, biomes and biome filters](blocks-and-biomes)
-- [Terrain, world shape and structure options](terrain-and-structures)
+- [World and structure options](terrain-and-structures)
+- [Terrain shape and noise options](terrain-shape)
 - [Ores](ores)
 - [User functions](user-functions)
 - [Lakes](lakes)
@@ -33,7 +34,7 @@ A CustomCubic preset is a JSON object; see [JSON syntax, storage and the fixer c
 
 - **[Pre-V0](pre-v0)** had one group of options per vanilla ore.
 - **[V0](v0-advanced-ore-config)** replaced those with `standardOres` and `periodicGaussianOres` ([ores](ores)), added `cubeAreas` ([cube areas](cube-areas)), then added `replacerConfig` ([legacy replacer configuration](legacy-replacer-config)).
-- **[V1](v1)** added `expectedBaseHeight`, `expectedHeightVariation`, `actualHeight` ([terrain and structures](terrain-and-structures#actualheight-and-world-height-range)) and `genInBlockstates` for ores.
+- **[V1](v1)** added `expectedBaseHeight`, `expectedHeightVariation`, `actualHeight` ([terrain shape and noise options](terrain-shape#actualheight-and-world-height-range)) and `genInBlockstates` for ores.
 - **[V2](v2)** moved the mod to the `cubicgen` namespace; replacer option keys changed from `cubicchunks:*` to `cubicgen:*`.
 - **[V2.5](v2.5)** added minimized serialization (omitting values equal to defaults).
 - **[V3](v3)** added the `version: 3` field, the external `custom_generator_settings.json` file, layer inheritance and the first unified fixer.
@@ -42,7 +43,7 @@ A CustomCubic preset is a JSON object; see [JSON syntax, storage and the fixer c
 - **[V6](v6)** added `generateWhen` to lake entries.
 - **[V7](v7)** replaced `replacerConfig` with the ordered `replacers` array ([replacers](replacers)) and removed the top-level `waterLevel` and `lavaOceans` fields.
 - **[V8](v8)** replaced the `caves` boolean with a `caves` array of configurable cave generators ([caves](caves)).
-- **[V9](v9)** added `noiseSampleSizeX/Y/Z` ([terrain and structures](terrain-and-structures#v9-sampling-options)) and switched floating point settings from `float` to `double`.
+- **[V9](v9)** added `noiseSampleSizeX/Y/Z` ([terrain shape and noise options](terrain-shape#v9-sampling-options)) and switched floating point settings from `float` to `double`.
 
 See the individual version pages for the complete option tables, defaults, examples and exact build numbers.
 

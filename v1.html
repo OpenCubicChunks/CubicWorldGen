@@ -7,7 +7,7 @@
   <meta name="description" content="V1 is the last CustomCubic preset format shipped in CubicChunks before the generator moved to the CubicWorldGen module. It has no version field yet.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V1 — genInBlockstates and expected heights · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +81,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
 <li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="World and structure options">World and structure options</a></li>
+<li><a class="nav-link" href="terrain-shape.html" data-title="Terrain shape and noise">Terrain shape and noise</a></li>
 <li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
 <li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
 <li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
@@ -110,7 +111,7 @@
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>V1 adds expected-height settings that scale ore and lake heights (<code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>), an <code>actualHeight</code> value used to report generation height, and <code>genInBlockstates</code> to choose which blocks an ore can replace. It is the last layout shipped inside CubicChunks before the generator moved to its own CubicWorldGen mod.</p>
 <p><strong>Used by:</strong> CubicChunks <code>1.12.2-0.0.844.0</code>–<code>1.12.2-0.0.852.0</code>; early CubicWorldGen <code>0.0.0.0</code>–<code>0.0.11.0</code> used the same layout before the namespace change.</p>
-<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="lakes.html">lakes</a> (migration of the old lake options), <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>, <a href="ores.html">ores</a>, <a href="lakes.html">lakes</a> (migration of the old lake options), <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <h2 id="changes-in-the-v1-range">Changes in the V1 range</h2>
 <ul>
 <li><strong><code>CC 0.0.844.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/1e62eb8a9b16906cd8697d89fbd3dae19853a664"><code>1e62eb8a</code></a>):</strong> added <code>genInBlockstates</code> to both <code>StandardOreConfig</code> and <code>PeriodicGaussianOreConfig</code>. It is an array of block states (or <code>null</code> for the vanilla default natural-stone replacement).</li>
@@ -150,7 +151,7 @@
 <td><code>actualHeight</code></td>
 <td>float</td>
 <td><code>256</code></td>
-<td>Advertised generation height upper bound (<code>calculateGenerationHeightRange</code> returns <code>[0, (int) actualHeight]</code>). See <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
+<td>Advertised generation height upper bound (<code>calculateGenerationHeightRange</code> returns <code>[0, (int) actualHeight]</code>). See <a href="terrain-shape.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -189,7 +190,7 @@
   ...
 }
 </code></pre>
-<p><code>expectedBaseHeight</code> and <code>expectedHeightVariation</code> replace <code>heightFactor</code>/<code>heightOffset</code> for ore and lake height math: a normalized height <code>h</code> becomes <code>round(h * expectedHeightVariation + expectedBaseHeight)</code> blocks. <code>actualHeight</code> only advertises the generation height upper bound (<code>calculateGenerationHeightRange</code> returns <code>[0, (int) actualHeight]</code>); it does not clamp terrain or extend the CubicChunks build height, and it affects <code>World.getActualHeight()</code> seen by compatibility code and modded portal/teleporter logic. See <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>. The full default preset above uses <code>64.0</code>, <code>64.0</code> and <code>256.0</code>.</p>
+<p><code>expectedBaseHeight</code> and <code>expectedHeightVariation</code> replace <code>heightFactor</code>/<code>heightOffset</code> for ore and lake height math: a normalized height <code>h</code> becomes <code>round(h * expectedHeightVariation + expectedBaseHeight)</code> blocks. <code>actualHeight</code> only advertises the generation height upper bound (<code>calculateGenerationHeightRange</code> returns <code>[0, (int) actualHeight]</code>); it does not clamp terrain or extend the CubicChunks build height, and it affects <code>World.getActualHeight()</code> seen by compatibility code and modded portal/teleporter logic. See <a href="terrain-shape.html#actualheight-and-world-height-range">actualHeight and world height range</a>. The full default preset above uses <code>64.0</code>, <code>64.0</code> and <code>256.0</code>.</p>
 <h3 id="ore-geninblockstates">Ore <code>genInBlockstates</code></h3>
 <pre><code class="language-json">{
   ...
@@ -435,7 +436,7 @@
 <p>For <code>replacerConfig</code>, omitting the whole field uses the full <code>BiomeBlockReplacerConfig.defaults()</code> from its field initializer. When present, the custom deserializer creates an empty config and requires both <code>"defaults"</code> and <code>"overrides"</code>; all required option keys must be listed—omitted option keys are not filled from built-in defaults in V1. The example includes the complete built-in defaults.</p>
 <p>See <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
 <h3 id="complete-top-level-schema">Complete top-level schema</h3>
-<p>The terrain/noise and old lake/structure options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a>, ore entries follow <a href="ores.html">ores</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
+<p>The terrain/noise and old lake/structure options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a>, ore entries follow <a href="ores.html">ores</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -576,7 +577,7 @@
 <td><code>actualHeight</code></td>
 <td>float</td>
 <td><code>256</code></td>
-<td>Advertised generation height upper bound; see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
+<td>Advertised generation height upper bound; see <a href="terrain-shape.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
 </tr>
 <tr>
 <td><code>heightVariationFactor</code></td>
@@ -588,7 +589,7 @@
 <td><code>specialHeightVariationFactorBelowAverageY</code></td>
 <td>float</td>
 <td><code>0.25</code></td>
-<td>Below-surface variation factor.</td>
+<td>Height variation multiplier below the average height; smaller values flatten low/walkable terrain while letting hills rise taller. Matches vanilla&rsquo;s <code>d1 *= 4</code> below average (equivalent to <code>0.25</code>).</td>
 </tr>
 <tr>
 <td><code>heightVariationOffset</code></td>
@@ -814,6 +815,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
 </body>
 </html>

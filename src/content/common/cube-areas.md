@@ -37,7 +37,7 @@ The snippet above is intentionally abridged to show the shape; CWG itself wrote 
 Each entry is `[bounds, settings]`:
 
 - **Bounds** (`IntAABB`): `minX`, `minY`, `minZ`, `maxX`, `maxY`, `maxZ` are integers in cube coordinates. The bounds are inclusive: `x >= minX && x <= maxX && y >= minY && y <= maxY && z >= minZ && z <= maxZ` (`IntAABB.contains`).
-- **Settings** (`CustomGeneratorSettings`): a nested preset object. The layer has the same top-level schema as the parent preset (see [Preset format](Preset-Format) and the [common option documentation](terrain-and-structures)). Depending on version, missing fields either inherit from the parent (V2.5/V3) or fall back to the standard defaults (earlier Gson parsing and V4+). The example above uses the [ore format](ores) and [block states](blocks-and-biomes).
+- **Settings** (`CustomGeneratorSettings`): a nested preset object. The layer has the same top-level schema as the parent preset (see [Preset format](Preset-Format) and the [common option documentation](terrain-and-structures) and [terrain shape and noise options](terrain-shape)). Depending on version, missing fields either inherit from the parent (V2.5/V3) or fall back to the standard defaults (earlier Gson parsing and V4+). The example above uses the [ore format](ores) and [block states](blocks-and-biomes).
 
 ## Technical details
 
@@ -56,4 +56,4 @@ Each entry is `[bounds, settings]`:
 
 `CustomTerrainGenerator.init` creates a child `CustomTerrainGenerator` for each layer, using the layer's settings and a biome provider built from the layer's `biome`/`biomeSize`/`riverSize`. During `generateCube`, `populate` and structure generation, it iterates the layer map and uses the first layer whose `IntAABB.contains(cubeX, cubeY, cubeZ)` returns true; otherwise it uses the main settings. Overlapping layers therefore have unspecified/iteration-order-dependent behavior in older versions (HashMap) and array order in V4+ (`List`); avoid overlapping cube areas.
 
-A layer is a full generator settings object, so it can override any top-level option ([ores](ores), [lakes](lakes), [replacers](replacers), [terrain and structures](terrain-and-structures), [caves](caves) in V8+, etc.) but only inside its cube-coordinate box. Biomes are generated per-layer (`fillCubeBiomes = !isMainLayer` fills 3D cube biomes from the layer's biome source); see [block states and biomes](blocks-and-biomes).
+A layer is a full generator settings object, so it can override any top-level option ([ores](ores), [lakes](lakes), [replacers](replacers), [world and structure options](terrain-and-structures) and [terrain shape and noise options](terrain-shape), [caves](caves) in V8+, etc.) but only inside its cube-coordinate box. Biomes are generated per-layer (`fillCubeBiomes = !isMainLayer` fills 3D cube biomes from the layer's biome source); see [block states and biomes](blocks-and-biomes).

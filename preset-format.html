@@ -7,7 +7,7 @@
   <meta name="description" content="This documentation describes every JSON format version of the CustomCubic world type preset used by Cubic World Generation (CWG) for Minecraft 1.12.2. The format grew out of the Cu">
   <meta name="theme-color" content="#2b6cb0">
   <title>CubicWorldGen CustomCubic preset format · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +81,8 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
 <li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="World and structure options">World and structure options</a></li>
+<li><a class="nav-link" href="terrain-shape.html" data-title="Terrain shape and noise">Terrain shape and noise</a></li>
 <li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
 <li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
 <li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
@@ -120,7 +121,8 @@
 <ul>
 <li><a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a></li>
 <li><a href="blocks-and-biomes.html">Block states, blocks, biomes and biome filters</a></li>
-<li><a href="terrain-and-structures.html">Terrain, world shape and structure options</a></li>
+<li><a href="terrain-and-structures.html">World and structure options</a></li>
+<li><a href="terrain-shape.html">Terrain shape and noise options</a></li>
 <li><a href="ores.html">Ores</a></li>
 <li><a href="user-functions.html">User functions</a></li>
 <li><a href="lakes.html">Lakes</a></li>
@@ -135,7 +137,7 @@
 <ul>
 <li><strong><a href="pre-v0.html">Pre-V0</a></strong> had one group of options per vanilla ore.</li>
 <li><strong><a href="v0-advanced-ore-config.html">V0</a></strong> replaced those with <code>standardOres</code> and <code>periodicGaussianOres</code> (<a href="ores.html">ores</a>), added <code>cubeAreas</code> (<a href="cube-areas.html">cube areas</a>), then added <code>replacerConfig</code> (<a href="legacy-replacer-config.html">legacy replacer configuration</a>).</li>
-<li><strong><a href="v1.html">V1</a></strong> added <code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>, <code>actualHeight</code> (<a href="terrain-and-structures.html#actualheight-and-world-height-range">terrain and structures</a>) and <code>genInBlockstates</code> for ores.</li>
+<li><strong><a href="v1.html">V1</a></strong> added <code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>, <code>actualHeight</code> (<a href="terrain-shape.html#actualheight-and-world-height-range">terrain shape and noise options</a>) and <code>genInBlockstates</code> for ores.</li>
 <li><strong><a href="v2.html">V2</a></strong> moved the mod to the <code>cubicgen</code> namespace; replacer option keys changed from <code>cubicchunks:*</code> to <code>cubicgen:*</code>.</li>
 <li><strong><a href="v2.5.html">V2.5</a></strong> added minimized serialization (omitting values equal to defaults).</li>
 <li><strong><a href="v3.html">V3</a></strong> added the <code>version: 3</code> field, the external <code>custom_generator_settings.json</code> file, layer inheritance and the first unified fixer.</li>
@@ -144,7 +146,7 @@
 <li><strong><a href="v6.html">V6</a></strong> added <code>generateWhen</code> to lake entries.</li>
 <li><strong><a href="v7.html">V7</a></strong> replaced <code>replacerConfig</code> with the ordered <code>replacers</code> array (<a href="replacers.html">replacers</a>) and removed the top-level <code>waterLevel</code> and <code>lavaOceans</code> fields.</li>
 <li><strong><a href="v8.html">V8</a></strong> replaced the <code>caves</code> boolean with a <code>caves</code> array of configurable cave generators (<a href="caves.html">caves</a>).</li>
-<li><strong><a href="v9.html">V9</a></strong> added <code>noiseSampleSizeX/Y/Z</code> (<a href="terrain-and-structures.html#v9-sampling-options">terrain and structures</a>) and switched floating point settings from <code>float</code> to <code>double</code>.</li>
+<li><strong><a href="v9.html">V9</a></strong> added <code>noiseSampleSizeX/Y/Z</code> (<a href="terrain-shape.html#v9-sampling-options">terrain shape and noise options</a>) and switched floating point settings from <code>float</code> to <code>double</code>.</li>
 </ul>
 <p>See the individual version pages for the complete option tables, defaults, examples and exact build numbers.</p>
 <h2 id="version-history-and-source-snapshots">Version history and source snapshots</h2>
@@ -259,6 +261,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
 </body>
 </html>

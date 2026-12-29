@@ -1084,3 +1084,197 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   color: var(--accent-strong);
   text-decoration: underline;
 }
+
+.slice-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  margin: 16px 0 24px;
+}
+
+.noise-flow {
+  margin: 18px 0 26px;
+}
+
+.flow-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.flow-arrows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  height: 70px;
+  margin: 2px 0;
+  color: var(--accent);
+}
+
+.flow-arrow-svg {
+  width: 120px;
+  height: 68px;
+  justify-self: center;
+}
+
+.slice-card.flow-result {
+  width: min(100%, 720px);
+  margin: 0 auto;
+}
+
+.depth-merge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  margin: 2px 0 8px;
+}
+
+.depth-side {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.slice-card.depth-card {
+  width: min(100%, 290px);
+  padding: 8px;
+}
+
+.depth-card figcaption {
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+
+.depth-plus {
+  color: var(--accent);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.depth-arrow-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--accent);
+}
+
+.depth-arrow-col svg {
+  width: 40px;
+  height: 165px;
+}
+
+.depth-arrow-col span {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.depth-result {
+  margin-bottom: 26px;
+}
+
+.slice-card.flow-result.multi-biome-figure {
+  width: min(100%, 960px);
+}
+
+.flow-biome-single {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 18px 0 26px;
+}
+
+.flow-biome-single .flow-arrow {
+  margin: 2px 0;
+}
+
+.flow-biome-single .flow-arrow svg {
+  width: 42px;
+  height: 50px;
+}
+
+.flow-biomes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin: 18px 0 26px;
+}
+
+.flow-biome {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.flow-arrow {
+  display: flex;
+  justify-content: center;
+  color: var(--accent);
+}
+
+.flow-arrow svg {
+  width: 38px;
+  height: 46px;
+}
+
+@media (max-width: 860px) {
+  .flow-inputs,
+  .flow-biomes {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-arrows {
+    display: none;
+  }
+
+  .depth-merge {
+    grid-template-columns: 1fr;
+  }
+
+  .depth-side {
+    justify-content: center;
+  }
+
+  .slice-card.depth-card {
+    width: min(100%, 240px);
+  }
+
+  .depth-arrow-col svg {
+    height: 90px;
+  }
+}
+
+.slice-card {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+}
+
+.slice-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #000;
+}
+
+.slice-card figcaption {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.slice-card figcaption strong {
+  color: var(--text);
+}

@@ -7,7 +7,7 @@
   <meta name="description" content="A preset is simply a JSON text file containing the world-generation settings. Most people edit it through the in-game customization screen; this page is for understanding the file ">
   <meta name="theme-color" content="#2b6cb0">
   <title>JSON syntax, storage and the fixer chain · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=eea48aab6e" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=eea48aab6e">
+  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +81,8 @@
 <ul class="nav-list">
 <li><a class="nav-link active" href="json-and-presets.html" data-title="JSON syntax, storage and fixers" aria-current="page">JSON syntax, storage and fixers</a></li>
 <li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="World and structure options">World and structure options</a></li>
+<li><a class="nav-link" href="terrain-shape.html" data-title="Terrain shape and noise">Terrain shape and noise</a></li>
 <li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
 <li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
 <li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
@@ -293,7 +294,7 @@
 <li><code>expectedHeightVariation</code> falls back to <code>heightFactor</code> (or <code>64</code> if neither exists).</li>
 <li><code>actualHeight</code> is computed as <code>heightOffset + heightVariationOffset + max(heightFactor * 2 + heightVariationOffset, heightFactor + heightVariationOffset * 2)</code> when <code>heightOffset</code>, <code>heightVariationOffset</code> and <code>heightFactor</code> exist (in the current object or inherited parent); otherwise it defaults to <code>256</code>. Newer <code>actualHeight</code>/expected values already present are preserved.</li>
 </ul>
-<p>The legacy <code>actualHeight</code> formula has a quirk: <code>V3LegacyFix.computeDefaultActualHeight</code> (and the original V1 data fixer in CC <code>0.0.851.0</code>, <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/ce9870e49babfd9d071f774d90d9a3677a61e21f"><code>ce9870e4</code></a>) uses <code>heightVariationOffset</code> where the pre-V1 <code>CustomGeneratorSettings.getRealMaxHeight()</code> and the GUI&rsquo;s <code>lock_expected_heights</code> helper use <code>heightVariationFactor</code>. As a result, missing <code>actualHeight</code> is derived from <code>heightVariationOffset</code> rather than the terrain&rsquo;s height variation amplitude; with the default terrain values (<code>heightOffset = heightFactor = 64</code>, <code>heightVariationOffset = 0</code>) this fixer formula yields <code>192</code>, while the pre-V1/GUI formula yields <code>256</code>. The fixer only derives the value when converting legacy input (including legacy layers, with inherited parent values); an explicit <code>actualHeight</code> in the preset is preserved. See <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a> for how the value is consumed.</p>
+<p>The legacy <code>actualHeight</code> formula has a quirk: <code>V3LegacyFix.computeDefaultActualHeight</code> (and the original V1 data fixer in CC <code>0.0.851.0</code>, <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/ce9870e49babfd9d071f774d90d9a3677a61e21f"><code>ce9870e4</code></a>) uses <code>heightVariationOffset</code> where the pre-V1 <code>CustomGeneratorSettings.getRealMaxHeight()</code> and the GUI&rsquo;s <code>lock_expected_heights</code> helper use <code>heightVariationFactor</code>. As a result, missing <code>actualHeight</code> is derived from <code>heightVariationOffset</code> rather than the terrain&rsquo;s height variation amplitude; with the default terrain values (<code>heightOffset = heightFactor = 64</code>, <code>heightVariationOffset = 0</code>) this fixer formula yields <code>192</code>, while the pre-V1/GUI formula yields <code>256</code>. The fixer only derives the value when converting legacy input (including legacy layers, with inherited parent values); an explicit <code>actualHeight</code> in the preset is preserved. See <a href="terrain-shape.html#actualheight-and-world-height-range">actualHeight and world height range</a> for how the value is consumed.</p>
 <h4 id="legacy-per-ore-fields">Legacy per-ore fields</h4>
 <p>Before V0&rsquo;s first revision, each ore had top-level fields named <code>&lt;prefix&gt;SpawnSize</code>, <code>&lt;prefix&gt;SpawnTries</code>, <code>&lt;prefix&gt;SpawnProbability</code>, <code>&lt;prefix&gt;SpawnMinHeight</code> and <code>&lt;prefix&gt;SpawnMaxHeight</code>. The fixer recognizes these prefixes:</p>
 <p><code>dirt</code>, <code>gravel</code>, <code>granite</code>, <code>diorite</code>, <code>andesite</code>, <code>coalOre</code>, <code>ironOre</code>, <code>goldOre</code>, <code>redstoneOre</code>, <code>diamondOre</code>, <code>hillsEmeraldOre</code>, <code>hillsSilverfishStone</code>, <code>mesaAddedGoldOre</code></p>
@@ -363,7 +364,7 @@
 <ul>
 <li>From <code>0.0.141.0</code> invalid presets throw an error instead of partially loading.</li>
 <li>V9 checks <code>noiseSampleSizeX</code>, <code>noiseSampleSizeY</code> and <code>noiseSampleSizeZ</code>; each must be one of <code>1, 2, 4, 8, 16</code>.</li>
-<li><code>actualHeight</code> is not range-checked; <code>calculateGenerationHeightRange</code> later truncates it to <code>int</code> when building <code>[0, (int) actualHeight]</code> (see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>).</li>
+<li><code>actualHeight</code> is not range-checked; <code>calculateGenerationHeightRange</code> later truncates it to <code>int</code> when building <code>[0, (int) actualHeight]</code> (see <a href="terrain-shape.html#actualheight-and-world-height-range">actualHeight and world height range</a>).</li>
 <li>Unknown block/biome IDs are not fatal: <code>BlockStateDesc</code>, <code>BlockDesc</code> and <code>BiomeDesc</code> preserve the descriptor so the preset can still be saved, but resolve to <code>null</code> at runtime and the affected feature is skipped or falls back as described in <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>.</li>
 </ul>
           </article>
@@ -379,6 +380,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=eea48aab6e" defer></script>
+  <script src="assets/js/site.js?v=548e3482e8" defer></script>
 </body>
 </html>

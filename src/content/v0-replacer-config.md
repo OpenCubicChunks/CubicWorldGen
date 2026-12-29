@@ -8,7 +8,7 @@ This revision adds the old `replacerConfig` object for tuning how the generator 
 
 **Used by:** CubicChunks `1.12.2-0.0.842.0`–`1.12.2-0.0.843.0`.
 
-Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states, blocks, biomes and biome filters](blocks-and-biomes), [terrain, world shape and structure options](terrain-and-structures), [ores](ores), [legacy replacer configuration](legacy-replacer-config), and [cube areas / layers](cube-areas).
+Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states, blocks, biomes and biome filters](blocks-and-biomes), [world and structure options](terrain-and-structures) and [terrain shape and noise options](terrain-shape), [ores](ores), [legacy replacer configuration](legacy-replacer-config), and [cube areas / layers](cube-areas).
 
 ## Changes from the second V0
 
@@ -283,7 +283,7 @@ See [defaults and omitted fields before V3](json-and-presets#defaults-and-omitte
 
 ### Complete top-level schema
 
-All options from [V0 cube areas](v0-cube-areas) are present, with these updates. The terrain/noise and old lake/structure option semantics are documented in [terrain and structures](terrain-and-structures); block states use the [object form](blocks-and-biomes).
+All options from [V0 cube areas](v0-cube-areas) are present, with these updates. The terrain/noise and old lake/structure option semantics are documented in [world and structure options](terrain-and-structures) and [terrain shape and noise options](terrain-shape); block states use the [object form](blocks-and-biomes).
 
 - `replacerConfig` is added as described above.
 - `heightFactor` and `heightOffset` still control both terrain and the default `height_scale`/`height_offset` of the replacer config.

@@ -27,7 +27,8 @@ These pages explain settings shared by several format versions:
 
 - [JSON syntax, storage and the fixer chain](json-and-presets)
 - [Block states, blocks, biomes and biome filters](blocks-and-biomes)
-- [Terrain, world shape and structure options](terrain-and-structures)
+- [World and structure options](terrain-and-structures)
+- [Terrain shape and noise options](terrain-shape)
 - [Ores](ores)
 - [User functions](user-functions)
 - [Lakes](lakes)
