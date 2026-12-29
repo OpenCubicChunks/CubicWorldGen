@@ -6,9 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Introduced in CubicChunks 0.0.842.0 (25f83145, “Add biome block replacer customization”), present at reference snapshot 0.0.843.0 (8751d1f1).">
   <meta name="theme-color" content="#2b6cb0">
-  <meta name="cwg-build" content="0c6b85572f">
   <title>V0 (third revision) — biome replacer config · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=0c6b85572f" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=62c0eb091f" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -18,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=0c6b85572f">
+  <link rel="stylesheet" href="assets/css/style.css?v=62c0eb091f">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -26,12 +25,12 @@
     <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    <a class="brand" href="index.html?v=0c6b85572f">
+    <a class="brand" href="index.html">
       <span class="brand-mark" aria-hidden="true">◈</span>
       <span class="brand-text"><strong>CubicWorldGen</strong><small>Documentation</small></span>
     </a>
     <div class="header-actions">
-      <a class="header-link" href="search.html?v=0c6b85572f" aria-label="Search documentation" title="Search documentation">
+      <a class="header-link" href="search.html" aria-label="Search documentation" title="Search documentation">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.41-1.41-4.44-4.44A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
         <span class="header-link-text">Search</span>
       </a>
@@ -52,45 +51,45 @@
         <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Overview</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="index.html?v=0c6b85572f" data-title="Home">Home</a></li>
-<li><a class="nav-link" href="preset-format.html?v=0c6b85572f" data-title="Preset format overview">Preset format overview</a></li>
+<li><a class="nav-link" href="index.html" data-title="Home">Home</a></li>
+<li><a class="nav-link" href="preset-format.html" data-title="Preset format overview">Preset format overview</a></li>
 </ul></div>
 <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Format versions</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="pre-v0.html?v=0c6b85572f" data-title="Pre-V0">Pre-V0</a></li>
+<li><a class="nav-link" href="pre-v0.html" data-title="Pre-V0">Pre-V0</a></li>
 <li class="nav-subgroup">
 <div class="nav-subtitle">V0</div>
 <ul class="nav-sublist">
-<li><a class="nav-link" href="v0-advanced-ore-config.html?v=0c6b85572f" data-title="Advanced ore config">Advanced ore config</a></li>
-<li><a class="nav-link" href="v0-cube-areas.html?v=0c6b85572f" data-title="Cube areas">Cube areas</a></li>
-<li><a class="nav-link active" href="v0-replacer-config.html?v=0c6b85572f" data-title="Replacer config" aria-current="page">Replacer config</a></li>
+<li><a class="nav-link" href="v0-advanced-ore-config.html" data-title="Advanced ore config">Advanced ore config</a></li>
+<li><a class="nav-link" href="v0-cube-areas.html" data-title="Cube areas">Cube areas</a></li>
+<li><a class="nav-link active" href="v0-replacer-config.html" data-title="Replacer config" aria-current="page">Replacer config</a></li>
 </ul></li>
-<li><a class="nav-link" href="v1.html?v=0c6b85572f" data-title="V1">V1</a></li>
-<li><a class="nav-link" href="v2.html?v=0c6b85572f" data-title="V2">V2</a></li>
-<li><a class="nav-link" href="v2.5.html?v=0c6b85572f" data-title="V2.5">V2.5</a></li>
-<li><a class="nav-link" href="v3.html?v=0c6b85572f" data-title="V3">V3</a></li>
-<li><a class="nav-link" href="v4.html?v=0c6b85572f" data-title="V4">V4</a></li>
-<li><a class="nav-link" href="v5.html?v=0c6b85572f" data-title="V5">V5</a></li>
-<li><a class="nav-link" href="v6.html?v=0c6b85572f" data-title="V6">V6</a></li>
-<li><a class="nav-link" href="v7.html?v=0c6b85572f" data-title="V7">V7</a></li>
-<li><a class="nav-link" href="v8.html?v=0c6b85572f" data-title="V8">V8</a></li>
-<li><a class="nav-link" href="v9.html?v=0c6b85572f" data-title="V9 (current)">V9 (current)</a></li>
+<li><a class="nav-link" href="v1.html" data-title="V1">V1</a></li>
+<li><a class="nav-link" href="v2.html" data-title="V2">V2</a></li>
+<li><a class="nav-link" href="v2.5.html" data-title="V2.5">V2.5</a></li>
+<li><a class="nav-link" href="v3.html" data-title="V3">V3</a></li>
+<li><a class="nav-link" href="v4.html" data-title="V4">V4</a></li>
+<li><a class="nav-link" href="v5.html" data-title="V5">V5</a></li>
+<li><a class="nav-link" href="v6.html" data-title="V6">V6</a></li>
+<li><a class="nav-link" href="v7.html" data-title="V7">V7</a></li>
+<li><a class="nav-link" href="v8.html" data-title="V8">V8</a></li>
+<li><a class="nav-link" href="v9.html" data-title="V9 (current)">V9 (current)</a></li>
 </ul></div>
 <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Shared documentation</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="json-and-presets.html?v=0c6b85572f" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
-<li><a class="nav-link" href="blocks-and-biomes.html?v=0c6b85572f" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html?v=0c6b85572f" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
-<li><a class="nav-link" href="ores.html?v=0c6b85572f" data-title="Ores">Ores</a></li>
-<li><a class="nav-link" href="user-functions.html?v=0c6b85572f" data-title="User functions">User functions</a></li>
-<li><a class="nav-link" href="lakes.html?v=0c6b85572f" data-title="Lakes">Lakes</a></li>
-<li><a class="nav-link" href="generation-conditions.html?v=0c6b85572f" data-title="Generation conditions">Generation conditions</a></li>
-<li><a class="nav-link" href="caves.html?v=0c6b85572f" data-title="Caves">Caves</a></li>
-<li><a class="nav-link" href="replacers.html?v=0c6b85572f" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
-<li><a class="nav-link" href="legacy-replacer-config.html?v=0c6b85572f" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
-<li><a class="nav-link" href="cube-areas.html?v=0c6b85572f" data-title="Cube areas / layers">Cube areas / layers</a></li>
+<li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
+<li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
+<li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
+<li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
+<li><a class="nav-link" href="generation-conditions.html" data-title="Generation conditions">Generation conditions</a></li>
+<li><a class="nav-link" href="caves.html" data-title="Caves">Caves</a></li>
+<li><a class="nav-link" href="replacers.html" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
+<li><a class="nav-link" href="legacy-replacer-config.html" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
+<li><a class="nav-link" href="cube-areas.html" data-title="Cube areas / layers">Cube areas / layers</a></li>
 </ul></div>
       </nav>
       <div class="sidebar-footer">
@@ -103,7 +102,7 @@
     <main class="main" id="main-content">
       <div class="main-inner">
         <div class="content-column">
-          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html?v=0c6b85572f">Home</a> <span class="crumb-sep">/</span> <span>Format versions</span> <span class="crumb-sep">/</span> <span>V0 (third revision) — biome replacer config</span></nav>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="crumb-sep">/</span> <span>Format versions</span> <span class="crumb-sep">/</span> <span>V0 (third revision) — biome replacer config</span></nav>
           <article class="markdown-body">
 <h1 id="v0-third-revision-biome-replacer-config">V0 (third revision) — biome replacer config</h1>
 <p>Introduced in CubicChunks <code>0.0.842.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/25f83145ad109508e4cb4a5131e2ec6a51517507"><code>25f83145</code></a>, “Add biome block replacer customization”), present at reference snapshot <code>0.0.843.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/8751d1f1a9ab74a251218023c8f6b5762a54c20c"><code>8751d1f1</code></a>).</p>
@@ -141,7 +140,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Shared documentation: <a href="json-and-presets.html?v=0c6b85572f">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html?v=0c6b85572f">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html?v=0c6b85572f">terrain, world shape and structure options</a>, <a href="ores.html?v=0c6b85572f">ores</a>, <a href="legacy-replacer-config.html?v=0c6b85572f">legacy replacer configuration</a>, and <a href="cube-areas.html?v=0c6b85572f">cube areas / layers</a>.</p>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="legacy-replacer-config.html">legacy replacer configuration</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
 <h2 id="omitted-field-behavior">Omitted-field behavior</h2>
 <p>CWG&rsquo;s Gson serializer wrote every non-null field, including the full default <code>replacerConfig</code> (all 11 built-in options and an empty <code>overrides</code> object), all ore lists, and <code>cubeAreas: {}</code> when empty. Real-world presets of this era therefore contained the complete structure shown in the example below; CWG did not minimize output until V2.5. Gson omits null fields, so <code>biomes</code> is absent on unrestricted ore entries.</p>
 <p>When <strong>reading hand-written JSON</strong>, Gson uses <code>CustomGeneratorSettings</code>&rsquo;s no-arg constructor for root fields, so omitted world/terrain fields use the table defaults, except <code>standardOres</code>/<code>periodicGaussianOres</code>, which default to <strong>empty lists</strong>, and <code>cubeAreas</code>, which defaults to an empty map. Layers decoded from <code>cubeAreas</code> use the same constructor defaults, not parent inheritance. Ore entries have the Gson <code>Unsafe</code> omission quirk (<code>0</code>/<code>0.0</code>/<code>null</code> for missing fields); list all non-null ore fields explicitly.</p>
@@ -150,7 +149,7 @@
 <li>If the whole <code>replacerConfig</code> field is omitted, the field initializer <code>BiomeBlockReplacerConfig.defaults()</code> supplies the full built-in option defaults.</li>
 <li>If <code>replacerConfig</code> is present, its custom Gson deserializer creates a new <strong>empty</strong> <code>BiomeBlockReplacerConfig</code> and reads only the entries present in <code>defaults</code> and <code>overrides</code>. Both <code>"defaults"</code> and <code>"overrides"</code> objects must be present, and omitting individual option keys leaves them missing (provider lookups can then fail); include all built-in default options as in the example below.</li>
 </ul>
-<p>See <a href="json-and-presets.html?v=0c6b85572f#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
+<p>See <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
 <h2 id="changes-from-the-second-v0">Changes from the second V0</h2>
 <p>Added one top-level option:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
@@ -167,13 +166,13 @@
 <td><code>replacerConfig</code></td>
 <td>object <code>{ "defaults": {...}, "overrides": {...} }</code></td>
 <td>built-in defaults of all replacer providers</td>
-<td>Configuration for the fixed biome block replacer providers. Keys use the <code>cubicchunks:</code> namespace in this version. See <a href="legacy-replacer-config.html?v=0c6b85572f">legacy replacer config</a>.</td>
+<td>Configuration for the fixed biome block replacer providers. Keys use the <code>cubicchunks:</code> namespace in this version. See <a href="legacy-replacer-config.html">legacy replacer config</a>.</td>
 </tr>
 </tbody>
 </table></div>
 <p><code>CustomGeneratorSettings</code> now has a <code>BiomeBlockReplacerConfig</code> field with a custom Gson serializer/deserializer. <code>createBiomeBlockReplacerConfig()</code> sets defaults <code>cubicchunks:water_level</code>, <code>cubicchunks:height_scale</code>, <code>cubicchunks:height_offset</code> from the top-level <code>waterLevel</code>, <code>heightFactor</code> (in V0; <code>expectedHeightVariation</code> from V1 onward) and <code>heightOffset</code> (in V0; <code>expectedBaseHeight</code> from V1 onward).</p>
 <h2 id="complete-top-level-schema">Complete top-level schema</h2>
-<p>All options from <a href="v0-cube-areas.html?v=0c6b85572f">V0 cube areas</a> are present, with these updates. The terrain/noise and old lake/structure option semantics are documented in <a href="terrain-and-structures.html?v=0c6b85572f">terrain and structures</a>; block states use the <a href="blocks-and-biomes.html?v=0c6b85572f">object form</a>.</p>
+<p>All options from <a href="v0-cube-areas.html">V0 cube areas</a> are present, with these updates. The terrain/noise and old lake/structure option semantics are documented in <a href="terrain-and-structures.html">terrain and structures</a>; block states use the <a href="blocks-and-biomes.html">object form</a>.</p>
 <ul>
 <li><code>replacerConfig</code> is added as described above.</li>
 <li><code>heightFactor</code> and <code>heightOffset</code> still control both terrain and the default <code>height_scale</code>/<code>height_offset</code> of the replacer config.</li>
@@ -277,12 +276,12 @@
 <tr>
 <td><code>standardOres</code></td>
 <td>array</td>
-<td>empty list if omitted by hand (<code>defaults()</code> has 13 ores; CWG writes all 13; fields: <code>blockstate</code>, <code>biomes</code>, <code>spawnSize</code>, <code>spawnTries</code>, <code>spawnProbability</code>, <code>minHeight</code>, <code>maxHeight</code>; see <a href="ores.html?v=0c6b85572f">ores</a>)</td>
+<td>empty list if omitted by hand (<code>defaults()</code> has 13 ores; CWG writes all 13; fields: <code>blockstate</code>, <code>biomes</code>, <code>spawnSize</code>, <code>spawnTries</code>, <code>spawnProbability</code>, <code>minHeight</code>, <code>maxHeight</code>; see <a href="ores.html">ores</a>)</td>
 </tr>
 <tr>
 <td><code>periodicGaussianOres</code></td>
 <td>array</td>
-<td>empty list if omitted by hand (<code>defaults()</code> has 1 lapis entry; CWG writes it; same plus <code>heightMean</code>, <code>heightStdDeviation</code>, <code>heightSpacing</code>; see <a href="ores.html?v=0c6b85572f">ores</a>)</td>
+<td>empty list if omitted by hand (<code>defaults()</code> has 1 lapis entry; CWG writes it; same plus <code>heightMean</code>, <code>heightStdDeviation</code>, <code>heightSpacing</code>; see <a href="ores.html">ores</a>)</td>
 </tr>
 <tr>
 <td><code>heightVariationFactor</code></td>
@@ -427,12 +426,12 @@
 <tr>
 <td><code>cubeAreas</code></td>
 <td>array</td>
-<td>empty; see <a href="cube-areas.html?v=0c6b85572f">cube areas</a></td>
+<td>empty; see <a href="cube-areas.html">cube areas</a></td>
 </tr>
 <tr>
 <td><code>replacerConfig</code></td>
 <td>object</td>
-<td>built-in defaults; see <a href="legacy-replacer-config.html?v=0c6b85572f">legacy replacer configuration</a></td>
+<td>built-in defaults; see <a href="legacy-replacer-config.html">legacy replacer configuration</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -451,7 +450,7 @@
 <li><code>cubicchunks:ocean_block</code> (block-state object, default <code>minecraft:water</code> default state)</li>
 <li><code>cubicchunks:terrain_fill_block</code> (block-state object, default <code>minecraft:stone</code> default state)</li>
 </ul>
-<p><code>surface_depth_limit</code> is not present in this revision (it was added in V4 with default <code>9.0</code>). Note that in this revision the <code>overrides</code> map had reversed precedence in <code>BiomeBlockReplacerConfig.getValue</code> (<code>defaults</code> won over <code>overrides</code>); this was fixed in CC <code>0.0.849.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/03b8ac1ca22b6cc4a8f58ec777abcb098825ac71"><code>03b8ac1c</code></a>). Value type conventions and semantics are the same as in the <a href="legacy-replacer-config.html?v=0c6b85572f">legacy replacer config</a> page.</p>
+<p><code>surface_depth_limit</code> is not present in this revision (it was added in V4 with default <code>9.0</code>). Note that in this revision the <code>overrides</code> map had reversed precedence in <code>BiomeBlockReplacerConfig.getValue</code> (<code>defaults</code> won over <code>overrides</code>); this was fixed in CC <code>0.0.849.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/03b8ac1ca22b6cc4a8f58ec777abcb098825ac71"><code>03b8ac1c</code></a>). Value type conventions and semantics are the same as in the <a href="legacy-replacer-config.html">legacy replacer config</a> page.</p>
 <h2 id="example-complete-default-preset">Example: complete default preset</h2>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
@@ -677,6 +676,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=0c6b85572f" defer></script>
+  <script src="assets/js/site.js?v=62c0eb091f" defer></script>
 </body>
 </html>

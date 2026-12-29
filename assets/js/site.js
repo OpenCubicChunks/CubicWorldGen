@@ -28,27 +28,6 @@
     });
   }
 
-  // If this HTML page came from a stale browser cache after a new deploy, reload it.
-  const buildMeta = document.querySelector('meta[name="cwg-build"]');
-  if (buildMeta && buildMeta.content && location.protocol.startsWith("http")) {
-    fetch(`version.json?ts=${Date.now()}`, { cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((version) => {
-        if (!version || !version.build || version.build === buildMeta.content) return;
-        const reloadKey = "cwg-build-reload";
-        if (sessionStorage.getItem(reloadKey) === version.build) return;
-        try {
-          sessionStorage.setItem(reloadKey, version.build);
-        } catch (error) {
-          return;
-        }
-        const target = new URL(location.href);
-        target.searchParams.set("v", version.build);
-        location.replace(target.toString());
-      })
-      .catch(() => {});
-  }
-
   // Mobile navigation
   const body = document.body;
   const navToggle = document.getElementById("nav-toggle");

@@ -6,9 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="V7 replaced the legacy replacerConfig map with the flexible, ordered replacers array and removed the obsolete top-level waterLevel and lavaOceans options.">
   <meta name="theme-color" content="#2b6cb0">
-  <meta name="cwg-build" content="0c6b85572f">
   <title>V7 — ordered replacer list · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=0c6b85572f" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=62c0eb091f" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -18,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=0c6b85572f">
+  <link rel="stylesheet" href="assets/css/style.css?v=62c0eb091f">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -26,12 +25,12 @@
     <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    <a class="brand" href="index.html?v=0c6b85572f">
+    <a class="brand" href="index.html">
       <span class="brand-mark" aria-hidden="true">◈</span>
       <span class="brand-text"><strong>CubicWorldGen</strong><small>Documentation</small></span>
     </a>
     <div class="header-actions">
-      <a class="header-link" href="search.html?v=0c6b85572f" aria-label="Search documentation" title="Search documentation">
+      <a class="header-link" href="search.html" aria-label="Search documentation" title="Search documentation">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.41-1.41-4.44-4.44A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
         <span class="header-link-text">Search</span>
       </a>
@@ -52,45 +51,45 @@
         <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Overview</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="index.html?v=0c6b85572f" data-title="Home">Home</a></li>
-<li><a class="nav-link" href="preset-format.html?v=0c6b85572f" data-title="Preset format overview">Preset format overview</a></li>
+<li><a class="nav-link" href="index.html" data-title="Home">Home</a></li>
+<li><a class="nav-link" href="preset-format.html" data-title="Preset format overview">Preset format overview</a></li>
 </ul></div>
 <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Format versions</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="pre-v0.html?v=0c6b85572f" data-title="Pre-V0">Pre-V0</a></li>
+<li><a class="nav-link" href="pre-v0.html" data-title="Pre-V0">Pre-V0</a></li>
 <li class="nav-subgroup">
 <div class="nav-subtitle">V0</div>
 <ul class="nav-sublist">
-<li><a class="nav-link" href="v0-advanced-ore-config.html?v=0c6b85572f" data-title="Advanced ore config">Advanced ore config</a></li>
-<li><a class="nav-link" href="v0-cube-areas.html?v=0c6b85572f" data-title="Cube areas">Cube areas</a></li>
-<li><a class="nav-link" href="v0-replacer-config.html?v=0c6b85572f" data-title="Replacer config">Replacer config</a></li>
+<li><a class="nav-link" href="v0-advanced-ore-config.html" data-title="Advanced ore config">Advanced ore config</a></li>
+<li><a class="nav-link" href="v0-cube-areas.html" data-title="Cube areas">Cube areas</a></li>
+<li><a class="nav-link" href="v0-replacer-config.html" data-title="Replacer config">Replacer config</a></li>
 </ul></li>
-<li><a class="nav-link" href="v1.html?v=0c6b85572f" data-title="V1">V1</a></li>
-<li><a class="nav-link" href="v2.html?v=0c6b85572f" data-title="V2">V2</a></li>
-<li><a class="nav-link" href="v2.5.html?v=0c6b85572f" data-title="V2.5">V2.5</a></li>
-<li><a class="nav-link" href="v3.html?v=0c6b85572f" data-title="V3">V3</a></li>
-<li><a class="nav-link" href="v4.html?v=0c6b85572f" data-title="V4">V4</a></li>
-<li><a class="nav-link" href="v5.html?v=0c6b85572f" data-title="V5">V5</a></li>
-<li><a class="nav-link" href="v6.html?v=0c6b85572f" data-title="V6">V6</a></li>
-<li><a class="nav-link active" href="v7.html?v=0c6b85572f" data-title="V7" aria-current="page">V7</a></li>
-<li><a class="nav-link" href="v8.html?v=0c6b85572f" data-title="V8">V8</a></li>
-<li><a class="nav-link" href="v9.html?v=0c6b85572f" data-title="V9 (current)">V9 (current)</a></li>
+<li><a class="nav-link" href="v1.html" data-title="V1">V1</a></li>
+<li><a class="nav-link" href="v2.html" data-title="V2">V2</a></li>
+<li><a class="nav-link" href="v2.5.html" data-title="V2.5">V2.5</a></li>
+<li><a class="nav-link" href="v3.html" data-title="V3">V3</a></li>
+<li><a class="nav-link" href="v4.html" data-title="V4">V4</a></li>
+<li><a class="nav-link" href="v5.html" data-title="V5">V5</a></li>
+<li><a class="nav-link" href="v6.html" data-title="V6">V6</a></li>
+<li><a class="nav-link active" href="v7.html" data-title="V7" aria-current="page">V7</a></li>
+<li><a class="nav-link" href="v8.html" data-title="V8">V8</a></li>
+<li><a class="nav-link" href="v9.html" data-title="V9 (current)">V9 (current)</a></li>
 </ul></div>
 <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Shared documentation</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="json-and-presets.html?v=0c6b85572f" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
-<li><a class="nav-link" href="blocks-and-biomes.html?v=0c6b85572f" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html?v=0c6b85572f" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
-<li><a class="nav-link" href="ores.html?v=0c6b85572f" data-title="Ores">Ores</a></li>
-<li><a class="nav-link" href="user-functions.html?v=0c6b85572f" data-title="User functions">User functions</a></li>
-<li><a class="nav-link" href="lakes.html?v=0c6b85572f" data-title="Lakes">Lakes</a></li>
-<li><a class="nav-link" href="generation-conditions.html?v=0c6b85572f" data-title="Generation conditions">Generation conditions</a></li>
-<li><a class="nav-link" href="caves.html?v=0c6b85572f" data-title="Caves">Caves</a></li>
-<li><a class="nav-link" href="replacers.html?v=0c6b85572f" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
-<li><a class="nav-link" href="legacy-replacer-config.html?v=0c6b85572f" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
-<li><a class="nav-link" href="cube-areas.html?v=0c6b85572f" data-title="Cube areas / layers">Cube areas / layers</a></li>
+<li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
+<li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
+<li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
+<li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
+<li><a class="nav-link" href="generation-conditions.html" data-title="Generation conditions">Generation conditions</a></li>
+<li><a class="nav-link" href="caves.html" data-title="Caves">Caves</a></li>
+<li><a class="nav-link" href="replacers.html" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
+<li><a class="nav-link" href="legacy-replacer-config.html" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
+<li><a class="nav-link" href="cube-areas.html" data-title="Cube areas / layers">Cube areas / layers</a></li>
 </ul></div>
       </nav>
       <div class="sidebar-footer">
@@ -103,7 +102,7 @@
     <main class="main" id="main-content">
       <div class="main-inner">
         <div class="content-column">
-          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html?v=0c6b85572f">Home</a> <span class="crumb-sep">/</span> <span>Format versions</span> <span class="crumb-sep">/</span> <span>V7 — ordered replacer list</span></nav>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="crumb-sep">/</span> <span>Format versions</span> <span class="crumb-sep">/</span> <span>V7 — ordered replacer list</span></nav>
           <article class="markdown-body">
 <h1 id="v7-ordered-replacer-list">V7 — ordered replacer list</h1>
 <p>V7 replaced the legacy <code>replacerConfig</code> map with the flexible, ordered <code>replacers</code> array and removed the obsolete top-level <code>waterLevel</code> and <code>lavaOceans</code> options.</p>
@@ -141,19 +140,19 @@
 </tr>
 </tbody>
 </table></div>
-<p>Shared documentation: <a href="json-and-presets.html?v=0c6b85572f">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html?v=0c6b85572f">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html?v=0c6b85572f">terrain, world shape and structure options</a>, <a href="ores.html?v=0c6b85572f">ores</a>, <a href="user-functions.html?v=0c6b85572f">user functions</a>, <a href="lakes.html?v=0c6b85572f">lakes</a>, <a href="generation-conditions.html?v=0c6b85572f">generation conditions</a>, <a href="caves.html?v=0c6b85572f">caves</a>, <a href="replacers.html?v=0c6b85572f">replacers</a>, <a href="legacy-replacer-config.html?v=0c6b85572f">legacy replacer configuration</a>, and <a href="cube-areas.html?v=0c6b85572f">cube areas / layers</a>.</p>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="caves.html">caves</a>, <a href="replacers.html">replacers</a>, <a href="legacy-replacer-config.html">legacy replacer configuration</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
 <h2 id="changes-from-v6">Changes from V6</h2>
 <ul>
-<li><strong>Replaced <code>replacerConfig</code> with <code>replacers</code>:</strong> each element is a typed replacer config object (<code>densityRange</code>, <code>mainSurface</code>, <code>depthBasedSurface</code>, <code>mesaSurface</code>, <code>noiseBasedSurfaceDecoration</code>, <code>randomYGradient</code>). See <a href="replacers.html?v=0c6b85572f">replacers</a>.</li>
+<li><strong>Replaced <code>replacerConfig</code> with <code>replacers</code>:</strong> each element is a typed replacer config object (<code>densityRange</code>, <code>mainSurface</code>, <code>depthBasedSurface</code>, <code>mesaSurface</code>, <code>noiseBasedSurfaceDecoration</code>, <code>randomYGradient</code>). See <a href="replacers.html">replacers</a>.</li>
 <li><strong>Removed <code>waterLevel</code></strong> (ocean level is now <code>maxY</code> of the ocean <code>densityRange</code> replacer; surface/mesa use <code>oceanLevel</code>/<code>waterHeight</code> fields).</li>
 <li><strong>Removed <code>lavaOceans</code></strong> (the ocean replacer&rsquo;s <code>blockInRange</code> controls water vs lava).</li>
 <li><strong>Block-state shorthand:</strong> V7 accepts plain string block IDs as block states and emits them for default states (<code>"stone"</code>, <code>"water"</code>, etc.). Object form (<code>Name</code>/<code>Properties</code>) is still accepted.</li>
 <li><strong>No other schema changes:</strong> <code>caves</code> is still boolean, <code>lakes</code> still has <code>generateWhen</code>, ores still use <code>placeBlockWhen</code>/<code>generateWhen</code>, numeric fields are still floats, and <code>cubeAreas</code> has no inheritance.</li>
-<li><code>V7Fix</code> converts V6 -&gt; V7: it reads old <code>replacerConfig</code> defaults/overrides, drops <code>waterLevel</code>/<code>lavaOceans</code>/<code>replacerConfig</code>, and emits the eight default replacer entries (stone, main surface, mutated savanna, taiga, mesa, ocean, swamp, bedrock) in order using old option values. See <a href="replacers.html?v=0c6b85572f#v7fix-mapping-from-legacy-replacer-config">replacers</a>.</li>
+<li><code>V7Fix</code> converts V6 -&gt; V7: it reads old <code>replacerConfig</code> defaults/overrides, drops <code>waterLevel</code>/<code>lavaOceans</code>/<code>replacerConfig</code>, and emits the eight default replacer entries (stone, main surface, mutated savanna, taiga, mesa, ocean, swamp, bedrock) in order using old option values. See <a href="replacers.html#v7fix-mapping-from-legacy-replacer-config">replacers</a>.</li>
 <li>Fixer fixes in this range: <code>0.0.174.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/e1461b9bde6256079639cc21a4e587c0c6639d53"><code>e1461b9</code></a>) implemented <code>V7Fix</code>; <code>0.0.176.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/227d590ff13111e464aa70ad9180d93d9702090a"><code>227d590</code></a>) ensured <code>waterLevel</code>/<code>lavaOceans</code> are dropped; <code>0.0.178.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/974add4aa4ce7d5cfd3fddc1c5956a777ff2aaa6"><code>974add4</code></a>) added missing <code>maxDensity</code> for the stone replacer; <code>0.0.181.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/cb87d6aa037ff13c0a2d41630bc02ab06acfb78c"><code>cb87d6a</code></a>) fixed crashes when loading old presets.</li>
 </ul>
 <h2 id="complete-top-level-schema">Complete top-level schema</h2>
-<p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html?v=0c6b85572f">terrain and structures</a> for their exact meanings. Block states may use the <a href="blocks-and-biomes.html?v=0c6b85572f">string shorthand</a> from V7 onward, ore entries and conditions follow <a href="ores.html?v=0c6b85572f">ores</a> and <a href="generation-conditions.html?v=0c6b85572f">generation conditions</a>, lakes and their probability functions follow <a href="lakes.html?v=0c6b85572f">lakes</a> and <a href="user-functions.html?v=0c6b85572f">user functions</a>, replacers follow <a href="replacers.html?v=0c6b85572f">replacers</a>, layers follow <a href="cube-areas.html?v=0c6b85572f">cube areas</a>, and legacy replacer configs are converted from <a href="legacy-replacer-config.html?v=0c6b85572f">legacy replacer configuration</a>.</p>
+<p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states may use the <a href="blocks-and-biomes.html">string shorthand</a> from V7 onward, ore entries and conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes and their probability functions follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, replacers follow <a href="replacers.html">replacers</a>, layers follow <a href="cube-areas.html">cube areas</a>, and legacy replacer configs are converted from <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -174,7 +173,7 @@
 <td><code>caves</code></td>
 <td>boolean</td>
 <td><code>true</code></td>
-<td>Enables the single default cave generator (replaced by a configurable array in V8; see <a href="caves.html?v=0c6b85572f">caves</a>).</td>
+<td>Enables the single default cave generator (replaced by a configurable array in V8; see <a href="caves.html">caves</a>).</td>
 </tr>
 <tr>
 <td><code>strongholds</code></td>
@@ -216,7 +215,7 @@
 <td><code>lakes</code></td>
 <td>array</td>
 <td>default water + lava entries</td>
-<td>Fields: <code>block</code>, <code>biomes</code>, <code>biomeSelect</code>, <code>surfaceProbability</code>, <code>mainProbability</code>, <code>generateWhen</code>. See <a href="lakes.html?v=0c6b85572f">lakes</a>.</td>
+<td>Fields: <code>block</code>, <code>biomes</code>, <code>biomeSelect</code>, <code>surfaceProbability</code>, <code>mainProbability</code>, <code>generateWhen</code>. See <a href="lakes.html">lakes</a>.</td>
 </tr>
 <tr>
 <td><code>biome</code></td>
@@ -240,13 +239,13 @@
 <td><code>standardOres</code></td>
 <td>array</td>
 <td>default 13 entries</td>
-<td>Entries: <code>blockstate</code>, <code>biomes</code>, <code>placeBlockWhen</code>, <code>generateWhen</code>, <code>spawnSize</code>, <code>spawnTries</code>, <code>spawnProbability</code>, <code>minHeight</code>, <code>maxHeight</code>. See <a href="ores.html?v=0c6b85572f">ores</a>.</td>
+<td>Entries: <code>blockstate</code>, <code>biomes</code>, <code>placeBlockWhen</code>, <code>generateWhen</code>, <code>spawnSize</code>, <code>spawnTries</code>, <code>spawnProbability</code>, <code>minHeight</code>, <code>maxHeight</code>. See <a href="ores.html">ores</a>.</td>
 </tr>
 <tr>
 <td><code>periodicGaussianOres</code></td>
 <td>array</td>
 <td>default lapis entry</td>
-<td>Same plus <code>heightMean</code>, <code>heightStdDeviation</code>, <code>heightSpacing</code>. See <a href="ores.html?v=0c6b85572f">ores</a>.</td>
+<td>Same plus <code>heightMean</code>, <code>heightStdDeviation</code>, <code>heightSpacing</code>. See <a href="ores.html">ores</a>.</td>
 </tr>
 <tr>
 <td><code>expectedBaseHeight</code></td>
@@ -438,13 +437,13 @@
 <td><code>replacers</code></td>
 <td>array of replacer configs</td>
 <td>default 8-entry list</td>
-<td>Ordered block replacer chain; each object has <code>type</code>, <code>minY</code>, <code>maxY</code>, <code>biomeFilter</code> and type-specific fields. See <a href="replacers.html?v=0c6b85572f">replacers</a>.</td>
+<td>Ordered block replacer chain; each object has <code>type</code>, <code>minY</code>, <code>maxY</code>, <code>biomeFilter</code> and type-specific fields. See <a href="replacers.html">replacers</a>.</td>
 </tr>
 <tr>
 <td><code>cubeAreas</code></td>
 <td>array</td>
 <td>empty</td>
-<td>Independent layers; no inheritance. See <a href="cube-areas.html?v=0c6b85572f">cube areas</a>.</td>
+<td>Independent layers; no inheritance. See <a href="cube-areas.html">cube areas</a>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -494,7 +493,7 @@
 <h2 id="notes">Notes</h2>
 <ul>
 <li>In <code>V7Fix</code>, two depth-based replacer entries (mutated savanna and redwood taiga) use fixed threshold values derived from the old hard-coded surface replacers, and the swamp/bedrock entries use fixed defaults; only shared old config values (<code>water_level</code>, <code>biome_fill_*</code>, <code>mesa_depth</code>, <code>height_*</code>, <code>surface_depth_limit</code>, <code>ocean_block</code>, <code>terrain_fill_block</code>) are carried across.</li>
-<li>The V7 <code>replacers</code> default list is described in <a href="replacers.html?v=0c6b85572f">replacers</a>; <code>V7Fix</code> output is deterministic and preserves comments.</li>
+<li>The V7 <code>replacers</code> default list is described in <a href="replacers.html">replacers</a>; <code>V7Fix</code> output is deterministic and preserves comments.</li>
 </ul>
 <p>Not yet present: <code>caves</code> array with per-cave config (V8), <code>noiseSampleSizeX/Y/Z</code> and double precision (V9).</p>
           </article>
@@ -510,6 +509,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=0c6b85572f" defer></script>
+  <script src="assets/js/site.js?v=62c0eb091f" defer></script>
 </body>
 </html>
