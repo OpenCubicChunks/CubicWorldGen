@@ -2,22 +2,13 @@
 
 Introduced in CubicChunks `0.0.839.0` ([`39a018e2`](https://github.com/OpenCubicChunks/CubicChunks/commit/39a018e2b937fbc3265f0450a9c25f39ffa902b4), “Support specifying different worldgen config for different cube-coord areas”), present at reference snapshot `0.0.841.0` ([`118cb85a`](https://github.com/OpenCubicChunks/CubicChunks/tree/118cb85a2d623a57df32e7b55d00704174eef7a1)).
 
-| Property | Value |
-| --- | --- |
-| Shipped by | CubicChunks `1.12.2-0.0.839.0`–`1.12.2-0.0.841.0` |
-| Introduced | CubicChunks `1.12.2-0.0.839.0` ([`39a018e2b937fbc3265f0450a9c25f39ffa902b4`](https://github.com/OpenCubicChunks/CubicChunks/commit/39a018e2b937fbc3265f0450a9c25f39ffa902b4), `cubeAreas` layers) |
-| Reference snapshot | CubicChunks `1.12.2-0.0.841.0` ([`118cb85a2d623a57df32e7b55d00704174eef7a1`](https://github.com/OpenCubicChunks/CubicChunks/tree/118cb85a2d623a57df32e7b55d00704174eef7a1)) |
-| Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/118cb85a2d623a57df32e7b55d00704174eef7a1/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
-| Storage | `level.dat` `generatorOptions` |
-| `version` field | none |
+## In plain terms
+
+This revision adds **cube areas**: box-shaped regions (measured in cubes, 16×16×16 blocks each) where a different copy of the world settings applies. It lets one world use different terrain, ore, or lake rules in different places. Each layer is a complete settings object, not a small patch to the main settings.
+
+**Used by:** CubicChunks `1.12.2-0.0.839.0`–`1.12.2-0.0.841.0`.
 
 Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states, blocks, biomes and biome filters](blocks-and-biomes), [terrain, world shape and structure options](terrain-and-structures), [ores](ores), and [cube areas / layers](cube-areas).
-
-## Omitted-field behavior
-
-CWG's Gson serializer wrote every non-null field of the root and of every `cubeAreas` layer, including the complete ore lists and each layer's own empty `cubeAreas` map. Pre-V2.5 serialization was not minimized, so real-world layered presets contained full duplicate settings objects in every layer, like the example below; layers were not written as partial overrides. An empty `cubeAreas` map serializes as `{}` (not `[]`) because of Gson's map handling.
-
-When **reading hand-written JSON**, root omitted fields use the `CustomGeneratorSettings` field initializers (table defaults), except `standardOres`/`periodicGaussianOres`, which default to **empty lists**. `cubeAreas` defaults to an empty map when omitted. Each layer is decoded as an independent `CustomGeneratorSettings` by Gson: omitted layer fields use the same constructor defaults (including empty ore lists), **not** values inherited from the root parent; layers are not merged with their parent in this version. Ore entries have the `Unsafe` omission quirk described in [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3): missing non-null fields inside an ore object become `0`/`0.0`/`null`, so list every non-null field explicitly (`biomes` is omitted when null).
 
 ## Changes from the first V0
 
@@ -29,7 +20,41 @@ Added one top-level option:
 
 `CustomGeneratorSettings.gson()` now enables `enableComplexMapKeySerialization` so the `Map<IntAABB, CustomGeneratorSettings>` serializes as an array of `[key, value]` pairs. Inside each layer the full V0-first schema is available (all fields below). In this revision there is no minimization and no explicit partial-layer inheritance: Gson fills omitted fields with class defaults.
 
-## Complete top-level schema
+## Feature fragments
+
+`...` marks unchanged fields or elements; these fragments are excerpts, not complete presets. The first fragment isolates the cube-area pair already used in the example above.
+
+### Cube-area bounds and settings
+
+```json
+{
+  ...
+  "cubeAreas": [
+    [
+      { "minX": -8, "minY": 0, "minZ": -8, "maxX": 8, "maxY": 3, "maxZ": 8 },
+      {
+        ...
+        "waterLevel": 50,
+        "biome": 1,
+        ...
+      }
+    ]
+  ],
+  ...
+}
+```
+
+`cubeAreas` is a map from `IntAABB` bounds to a full `CustomGeneratorSettings` object, written by Gson with complex map keys as an array of `[bounds, settings]` pairs. Bounds are inclusive cube coordinates (`minX <= x <= maxX`, `minY <= y <= maxY`, `minZ <= z <= maxZ`); a layer's settings replace the root settings for every cube whose coordinates fall inside its box. The layer in the fragment is abbreviated with `...`: in this revision it must be a complete settings object (as in the full example above) and has no automatic inheritance from the root. The default empty `cubeAreas` map serializes as `{}`.
+
+## Technical reference
+
+### Omitted-field behavior
+
+CWG's Gson serializer wrote every non-null field of the root and of every `cubeAreas` layer, including the complete ore lists and each layer's own empty `cubeAreas` map. Pre-V2.5 serialization was not minimized, so real-world layered presets contained full duplicate settings objects in every layer, like the example below; layers were not written as partial overrides. An empty `cubeAreas` map serializes as `{}` (not `[]`) because of Gson's map handling.
+
+When **reading hand-written JSON**, root omitted fields use the `CustomGeneratorSettings` field initializers (table defaults), except `standardOres`/`periodicGaussianOres`, which default to **empty lists**. `cubeAreas` defaults to an empty map when omitted. Each layer is decoded as an independent `CustomGeneratorSettings` by Gson: omitted layer fields use the same constructor defaults (including empty ore lists), **not** values inherited from the root parent; layers are not merged with their parent in this version. Ore entries have the `Unsafe` omission quirk described in [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3): missing non-null fields inside an ore object become `0`/`0.0`/`null`, so list every non-null field explicitly (`biomes` is omitted when null).
+
+### Complete top-level schema
 
 The terrain/noise and old lake/structure fields below have the same semantics as in later versions; see [terrain and structures](terrain-and-structures) for them, [ores](ores) for the ore entries, and [cube areas](cube-areas) for layer behavior.
 
@@ -84,7 +109,7 @@ The terrain/noise and old lake/structure fields below have the same semantics as
 | `highNoiseOctaves` | int | `16` | High noise octaves. |
 | `cubeAreas` | array | empty | Layer overrides in cube coordinates. |
 
-## Example: complete preset with one full layer
+### Example: complete preset with one full layer
 
 Both the root and the layer are complete serialized settings objects in this period-accurate example; the layer differs only in `biome: 20` and includes its own full ore lists and empty `cubeAreas` map. Because there is no minimization or layer inheritance in this revision, a hand-written layer that omits fields gets constructor defaults (including empty ore lists), not the parent's values. Also still absent: `replacerConfig` (next revision), `expected*`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).
 
@@ -488,28 +513,13 @@ Both the root and the layer are complete serialized settings objects in this per
 }
 ```
 
-## Feature fragments
+### Version metadata and source links
 
-`...` marks unchanged fields or elements; these fragments are excerpts, not complete presets. The first fragment isolates the cube-area pair already used in the example above.
-
-### Cube-area bounds and settings
-
-```json
-{
-  ...
-  "cubeAreas": [
-    [
-      { "minX": -8, "minY": 0, "minZ": -8, "maxX": 8, "maxY": 3, "maxZ": 8 },
-      {
-        ...
-        "waterLevel": 50,
-        "biome": 1,
-        ...
-      }
-    ]
-  ],
-  ...
-}
-```
-
-`cubeAreas` is a map from `IntAABB` bounds to a full `CustomGeneratorSettings` object, written by Gson with complex map keys as an array of `[bounds, settings]` pairs. Bounds are inclusive cube coordinates (`minX <= x <= maxX`, `minY <= y <= maxY`, `minZ <= z <= maxZ`); a layer's settings replace the root settings for every cube whose coordinates fall inside its box. The layer in the fragment is abbreviated with `...`: in this revision it must be a complete settings object (as in the full example above) and has no automatic inheritance from the root. The default empty `cubeAreas` map serializes as `{}`.
+| Property | Value |
+| --- | --- |
+| Shipped by | CubicChunks `1.12.2-0.0.839.0`–`1.12.2-0.0.841.0` |
+| Introduced | CubicChunks `1.12.2-0.0.839.0` ([`39a018e2b937fbc3265f0450a9c25f39ffa902b4`](https://github.com/OpenCubicChunks/CubicChunks/commit/39a018e2b937fbc3265f0450a9c25f39ffa902b4), `cubeAreas` layers) |
+| Reference snapshot | CubicChunks `1.12.2-0.0.841.0` ([`118cb85a2d623a57df32e7b55d00704174eef7a1`](https://github.com/OpenCubicChunks/CubicChunks/tree/118cb85a2d623a57df32e7b55d00704174eef7a1)) |
+| Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/118cb85a2d623a57df32e7b55d00704174eef7a1/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
+| Storage | `level.dat` `generatorOptions` |
+| `version` field | none |

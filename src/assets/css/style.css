@@ -534,6 +534,101 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   position: relative;
 }
 
+.code-details {
+  margin: 0 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.code-details > summary {
+  padding: 10px 14px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  user-select: none;
+}
+
+.code-details > summary:hover {
+  color: var(--accent);
+}
+
+.code-details[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.code-details > .code-block {
+  margin: 0;
+}
+
+.code-details pre {
+  margin: 0;
+  border-radius: 0;
+}
+
+.section-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.section-controls button {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.section-controls button:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.markdown-body h2 {
+  padding-right: 42px;
+}
+
+.section-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  padding: 3px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.section-toggle:hover {
+  border-color: var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.section-toggle span {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.section-toggle[aria-expanded="false"] span {
+  transform: rotate(-90deg);
+}
+
+.section-content[hidden] {
+  display: none;
+}
+
 .copy-button {
   position: absolute;
   top: 9px;

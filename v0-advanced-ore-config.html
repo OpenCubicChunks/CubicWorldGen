@@ -7,7 +7,7 @@
   <meta name="description" content="Introduced in CubicChunks 0.0.804.0 (afb73688, “WIP advanced ore generation config”) and present at the reference snapshot 0.0.838.0 (0ae747d9). There is still no version field.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V0 (first revision) — advanced ore configuration · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,50 +106,10 @@
           <article class="markdown-body">
 <h1 id="v0-first-revision-advanced-ore-configuration">V0 (first revision) — advanced ore configuration</h1>
 <p>Introduced in CubicChunks <code>0.0.804.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/afb73688e4db4da2fef7d15636798ee448b41ad2"><code>afb73688</code></a>, “WIP advanced ore generation config”) and present at the reference snapshot <code>0.0.838.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/0ae747d9a52a825e363b453dd600524ea01a7bb2"><code>0ae747d9</code></a>). There is still no <code>version</code> field.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Shipped by</td>
-<td>CubicChunks <code>1.12.2-0.0.804.0</code>–<code>1.12.2-0.0.838.0</code></td>
-</tr>
-<tr>
-<td>Introduced</td>
-<td>CubicChunks <code>1.12.2-0.0.804.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/afb73688e4db4da2fef7d15636798ee448b41ad2"><code>afb73688e4db4da2fef7d15636798ee448b41ad2</code></a>, advanced ore configuration)</td>
-</tr>
-<tr>
-<td>Reference snapshot</td>
-<td>CubicChunks <code>1.12.2-0.0.838.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/0ae747d9a52a825e363b453dd600524ea01a7bb2"><code>0ae747d9a52a825e363b453dd600524ea01a7bb2</code></a>)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicChunks/blob/0ae747d9a52a825e363b453dd600524ea01a7bb2/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicChunks</td>
-</tr>
-<tr>
-<td>Storage</td>
-<td><code>level.dat</code> <code>generatorOptions</code></td>
-</tr>
-<tr>
-<td><code>version</code> field</td>
-<td>none</td>
-</tr>
-</tbody>
-</table></div>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>This revision tidied up ore settings by moving them into two lists: <code>standardOres</code> and <code>periodicGaussianOres</code>. Each list entry describes one ore: what block it places, which biomes allow it, how big it is, and its height range. The format still has no <code>version</code> field, and older worlds are converted automatically.</p>
+<p><strong>Used by:</strong> CubicChunks <code>1.12.2-0.0.804.0</code>–<code>1.12.2-0.0.838.0</code>.</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, and <a href="lakes.html">lakes</a> (migration of the old lake options).</p>
-<h2 id="omitted-field-behavior">Omitted-field behavior</h2>
-<p>CWG serialized presets with Gson&rsquo;s reflective adapter, which writes every non-null field. Real-world V0 presets therefore contained the complete root settings and the full 13-entry <code>standardOres</code> / 1-entry <code>periodicGaussianOres</code> lists, as in the example below; omission was not used by generated presets. Gson does omit null fields, so <code>biomes</code> is absent on unrestricted entries and <code>genInBlockstates</code> (V1 onward) is absent when null.</p>
-<p>When <strong>reading a hand-written</strong> preset, the behavior is different:</p>
-<ul>
-<li><code>CustomGeneratorSettings</code>&rsquo;s no-arg constructor runs the root field initializers, so omitted world/terrain fields use the table defaults.</li>
-<li><code>standardOres</code> and <code>periodicGaussianOres</code> are initialized as <strong>empty <code>ArrayList</code>s</strong>. Omitting either field (or an empty JSON object) gives an empty list, not the default ore lists; include the arrays explicitly.</li>
-<li><code>StandardOreConfig</code> and <code>PeriodicGaussianOreConfig</code> have no no-arg constructor, so Gson allocates them through <code>Unsafe</code> and skips field initializers. Missing fields inside an ore object become JVM defaults (<code>0</code>, <code>0.0</code>, <code>null</code>): e.g. omitted <code>spawnProbability</code> becomes <code>0.0</code> and omitted min/max heights become <code>0.0</code>. Write every non-null ore field explicitly; null-valued <code>biomes</code> may be omitted (Gson does not serialize null fields).</li>
-</ul>
-<p>See <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
 <h2 id="changes-from-pre-v0">Changes from Pre-V0</h2>
 <ul>
 <li>Removed all 14 top-level ore field groups (<code>dirtSpawnSize</code>, &hellip;).</li>
@@ -158,7 +118,61 @@
 <li>Everything else (world options, terrain shape, old lake/structure options) is unchanged.</li>
 <li>There is still no <code>actualHeight</code> option: <code>calculateGenerationHeightRange</code> uses <code>[getMinHeight(), getRealMaxHeight()]</code> computed from the terrain shape parameters (see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>).</li>
 </ul>
-<h2 id="top-level-options">Top-level options</h2>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="standard-ore-entry">Standard ore entry</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;standardOres&quot;: [
+    ...
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:iron_ore&quot; },
+      &quot;biomes&quot;: [&quot;minecraft:desert&quot;, &quot;minecraft:desert_hills&quot;],
+      &quot;spawnSize&quot;: 9,
+      &quot;spawnTries&quot;: 20,
+      &quot;spawnProbability&quot;: 0.25,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: 0.0
+    },
+    ...
+  ],
+  ...
+}
+</code></pre>
+<p><code>standardOres</code> replaces all legacy top-level ore fields. Each object supplies its own <code>blockstate</code> and optional <code>biomes</code> array (registry names); <code>biomes</code> omitted/empty means all biomes. <code>spawnSize</code>, <code>spawnTries</code>, <code>spawnProbability</code>, <code>minHeight</code> and <code>maxHeight</code> have the same roles as in Pre-V0, with heights normalized by <code>heightFactor</code>/<code>heightOffset</code> in this revision. The data fixer converts old worlds by building these objects from the legacy fields.</p>
+<h3 id="periodic-gaussian-ore-entry">Periodic gaussian ore entry</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;periodicGaussianOres&quot;: [
+    ...
+    {
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:lapis_ore&quot; },
+      &quot;spawnSize&quot;: 7,
+      &quot;spawnTries&quot;: 1,
+      &quot;spawnProbability&quot;: 0.93330777,
+      &quot;heightMean&quot;: -0.75,
+      &quot;heightStdDeviation&quot;: 0.11231705,
+      &quot;heightSpacing&quot;: 3.0,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: -0.5
+    },
+    ...
+  ],
+  ...
+}
+</code></pre>
+<p><code>periodicGaussianOres</code> holds ores placed with a repeating bell-curve height distribution. In addition to the standard ore fields it has <code>heightMean</code>, <code>heightStdDeviation</code> and <code>heightSpacing</code>; the attempt probability is multiplied by the bell-curve probability at the sampled Y, while <code>minHeight</code>/<code>maxHeight</code> still clamp the range.</p>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="omitted-field-behavior">Omitted-field behavior</h3>
+<p>CWG serialized presets with Gson&rsquo;s reflective adapter, which writes every non-null field. Real-world V0 presets therefore contained the complete root settings and the full 13-entry <code>standardOres</code> / 1-entry <code>periodicGaussianOres</code> lists, as in the example below; omission was not used by generated presets. Gson does omit null fields, so <code>biomes</code> is absent on unrestricted entries and <code>genInBlockstates</code> (V1 onward) is absent when null.</p>
+<p>When <strong>reading a hand-written</strong> preset, the behavior is different:</p>
+<ul>
+<li><code>CustomGeneratorSettings</code>&rsquo;s no-arg constructor runs the root field initializers, so omitted world/terrain fields use the table defaults.</li>
+<li><code>standardOres</code> and <code>periodicGaussianOres</code> are initialized as <strong>empty <code>ArrayList</code>s</strong>. Omitting either field (or an empty JSON object) gives an empty list, not the default ore lists; include the arrays explicitly.</li>
+<li><code>StandardOreConfig</code> and <code>PeriodicGaussianOreConfig</code> have no no-arg constructor, so Gson allocates them through <code>Unsafe</code> and skips field initializers. Missing fields inside an ore object become JVM defaults (<code>0</code>, <code>0.0</code>, <code>null</code>): e.g. omitted <code>spawnProbability</code> becomes <code>0.0</code> and omitted min/max heights become <code>0.0</code>. Write every non-null ore field explicitly; null-valued <code>biomes</code> may be omitted (Gson does not serialize null fields).</li>
+</ul>
+<p>See <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
+<h3 id="top-level-options">Top-level options</h3>
 <p>The world, old lake and terrain/noise options below have the exact same semantics as later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for the full meanings and the noise calculation.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -454,7 +468,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="ore-object-fields-in-v0">Ore object fields in V0</h2>
+<h3 id="ore-object-fields-in-v0">Ore object fields in V0</h3>
 <p>At this version ore veins are still generated with vanilla <code>WorldGenMinable</code>; <code>spawnSize</code> is its block count. The custom <code>CustomVeinGenerator</code> is introduced in <a href="v5.html">V5</a>.</p>
 <p>The shared field semantics and generation algorithm are documented in <a href="ores.html">ores</a>; block-state objects use the <a href="blocks-and-biomes.html">block state format</a>.</p>
 <ul>
@@ -463,8 +477,9 @@
 </ul>
 <p>There is no <code>genInBlockstates</code> yet; the vein generator always replaces natural stone variants. <code>placeBlockWhen</code>/<code>generateWhen</code> do not exist yet.</p>
 <p>The generated <code>CustomGeneratorSettings.defaults()</code> list contains 13 <code>standardOres</code> entries (dirt, gravel, granite, diorite, andesite, coal, iron, gold, redstone, diamond, emerald, silverfish stone, mesa gold) and one lapis <code>periodicGaussianOres</code> entry; these are not filled into missing JSON fields by Gson (see <a href="#omitted-field-behavior">omitted-field behavior</a>). In this snapshot the default iron entry was <code>spawnSize = 33</code>, <code>spawnTries = 10</code>, <code>spawnProbability = 256/64/(256/16)</code>; this bug was fixed in V1 (<code>CC 0.0.845.0</code>, <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/8e94b2178347c6305c49092141a757c0d9cda6e7"><code>8e94b217</code></a>) to match vanilla (<code>9</code>, <code>20</code>, same probability).</p>
-<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<h3 id="example-complete-default-preset">Example: complete default preset</h3>
 <p>This is the complete default preset serialized by CWG at the reference snapshot, including all 13 standard + 1 periodic entries (with the early-iron values <code>spawnSize: 33</code>, <code>spawnTries: 10</code>), all terrain/noise settings, and the full ore lists. Null <code>biomes</code> keys are absent because Gson omits null fields; restricted entries show their biome array after <code>blockstate</code>.</p>
+<details class="code-details"><summary>Show code example</summary>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
   &quot;caves&quot;: true,
@@ -658,52 +673,44 @@
   &quot;highNoiseOctaves&quot;: 16
 }
 </code></pre>
-<h2 id="feature-fragments">Feature fragments</h2>
-<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
-<h3 id="standard-ore-entry">Standard ore entry</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;standardOres&quot;: [
-    ...
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:iron_ore&quot; },
-      &quot;biomes&quot;: [&quot;minecraft:desert&quot;, &quot;minecraft:desert_hills&quot;],
-      &quot;spawnSize&quot;: 9,
-      &quot;spawnTries&quot;: 20,
-      &quot;spawnProbability&quot;: 0.25,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: 0.0
-    },
-    ...
-  ],
-  ...
-}
-</code></pre>
-<p><code>standardOres</code> replaces all legacy top-level ore fields. Each object supplies its own <code>blockstate</code> and optional <code>biomes</code> array (registry names); <code>biomes</code> omitted/empty means all biomes. <code>spawnSize</code>, <code>spawnTries</code>, <code>spawnProbability</code>, <code>minHeight</code> and <code>maxHeight</code> have the same roles as in Pre-V0, with heights normalized by <code>heightFactor</code>/<code>heightOffset</code> in this revision. The data fixer converts old worlds by building these objects from the legacy fields.</p>
-<h3 id="periodic-gaussian-ore-entry">Periodic gaussian ore entry</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;periodicGaussianOres&quot;: [
-    ...
-    {
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:lapis_ore&quot; },
-      &quot;spawnSize&quot;: 7,
-      &quot;spawnTries&quot;: 1,
-      &quot;spawnProbability&quot;: 0.93330777,
-      &quot;heightMean&quot;: -0.75,
-      &quot;heightStdDeviation&quot;: 0.11231705,
-      &quot;heightSpacing&quot;: 3.0,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: -0.5
-    },
-    ...
-  ],
-  ...
-}
-</code></pre>
-<p><code>periodicGaussianOres</code> holds ores placed with a repeating bell-curve height distribution. In addition to the standard ore fields it has <code>heightMean</code>, <code>heightStdDeviation</code> and <code>heightSpacing</code>; the attempt probability is multiplied by the bell-curve probability at the sampled Y, while <code>minHeight</code>/<code>maxHeight</code> still clamp the range.</p>
-<h2 id="not-present-yet">Not present yet</h2>
+</details>
+<h3 id="not-present-yet">Not present yet</h3>
 <p><code>cubeAreas</code> (added in the next V0 revision), <code>replacerConfig</code> (third V0 revision), <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code>/<code>actualHeight</code> and <code>genInBlockstates</code> (V1), <code>version</code> (V3).</p>
+<h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicChunks <code>1.12.2-0.0.804.0</code>–<code>1.12.2-0.0.838.0</code></td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>CubicChunks <code>1.12.2-0.0.804.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/afb73688e4db4da2fef7d15636798ee448b41ad2"><code>afb73688e4db4da2fef7d15636798ee448b41ad2</code></a>, advanced ore configuration)</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td>CubicChunks <code>1.12.2-0.0.838.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/0ae747d9a52a825e363b453dd600524ea01a7bb2"><code>0ae747d9a52a825e363b453dd600524ea01a7bb2</code></a>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicChunks/blob/0ae747d9a52a825e363b453dd600524ea01a7bb2/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicChunks</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>level.dat</code> <code>generatorOptions</code></td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -712,11 +719,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#changes-from-pre-v0">Changes from Pre-V0</a></li><li><a href="#top-level-options">Top-level options</a></li><li><a href="#ore-object-fields-in-v0">Ore object fields in V0</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#standard-ore-entry">Standard ore entry</a></li><li><a href="#periodic-gaussian-ore-entry">Periodic gaussian ore entry</a></li></ul></li><li><a href="#not-present-yet">Not present yet</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-pre-v0">Changes from Pre-V0</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#standard-ore-entry">Standard ore entry</a></li><li><a href="#periodic-gaussian-ore-entry">Periodic gaussian ore entry</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#top-level-options">Top-level options</a></li><li><a href="#ore-object-fields-in-v0">Ore object fields in V0</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#not-present-yet">Not present yet</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

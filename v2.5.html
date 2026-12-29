@@ -7,7 +7,7 @@
   <meta name="description" content="V2.5 is the last V2-era layout before V3. It keeps the V2 schema exactly, but serializer output omits values equal to defaults so presets fit into the level.dat generatorOptions st">
   <meta name="theme-color" content="#2b6cb0">
   <title>V2.5 — minimized preset serialization · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,43 +106,66 @@
           <article class="markdown-body">
 <h1 id="v25-minimized-preset-serialization">V2.5 — minimized preset serialization</h1>
 <p>V2.5 is the last V2-era layout before V3. It keeps the V2 schema exactly, but serializer output omits values equal to defaults so presets fit into the <code>level.dat</code> <code>generatorOptions</code> string limit.</p>
-<p>This was the first workaround for the NBT string size limit. The preset was still stored in <code>level.dat</code> like vanilla&rsquo;s customized world config, and Java&rsquo;s <code>DataInput</code>/<code>DataOutputStream</code> string serialization uses a 16-bit length field, limiting an NBT string to 65,535 bytes. Large layered presets using <code>cubeAreas</code>, most notably MineCrak&rsquo;s multi-layer preset, exceeded that limit. Omitting defaults and comparing layers relative to their parents reduced the size, but the implicit inheritance proved unmaintainable and difficult to use; V3 replaced it by moving the preset to a separate file and removing minimization.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Shipped by</td>
-<td>CubicWorldGen <code>1.12.2-0.0.30.0</code>–<code>1.12.2-0.0.34.0</code></td>
-</tr>
-<tr>
-<td>Introduced</td>
-<td>CubicWorldGen <code>1.12.2-0.0.30.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/157604cf50fe4a8aadf382d438d689a15b9f2eaa"><code>157604cf50fe4a8aadf382d438d689a15b9f2eaa</code></a>, preset minimization)</td>
-</tr>
-<tr>
-<td>Reference snapshot</td>
-<td>CubicWorldGen <code>1.12.2-0.0.34.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/2173d7da55d5e1a46a3dbc24d2f56bb79f8751f1"><code>2173d7da55d5e1a46a3dbc24d2f56bb79f8751f1</code></a>)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/2173d7da55d5e1a46a3dbc24d2f56bb79f8751f1/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
-</tr>
-<tr>
-<td>Storage</td>
-<td><code>level.dat</code> <code>generatorOptions</code></td>
-</tr>
-<tr>
-<td><code>version</code> field</td>
-<td>none</td>
-</tr>
-</tbody>
-</table></div>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>V2.5 keeps the same JSON fields as V2 but saves smaller files by omitting values equal to defaults and by storing cube-area layers relative to their parent. It was a short-lived workaround for Minecraft&rsquo;s world-info string size limit; V3 replaced it with a separate preset file.</p>
+<p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.30.0</code>–<code>1.12.2-0.0.34.0</code>.</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="lakes.html">lakes</a> (migration of the old lake options), <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
-<h2 id="omitted-field-behavior">Omitted-field behavior</h2>
+<h2 id="changes-in-the-v25-range">Changes in the V2.5 range</h2>
+<ul>
+<li><strong><code>CWG 0.0.30.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/157604cf50fe4a8aadf382d438d689a15b9f2eaa"><code>157604cf</code></a>):</strong> custom <code>Serializer(minimize)</code> for <code>CustomGeneratorSettings</code> and <code>BiomeBlockReplacerConfig</code>.</li>
+<li><strong><code>CWG 0.0.33.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/b37bb7ae3cba0ee369061b6a91227f5896babf16"><code>b37bb7ae</code></a>):</strong> fixed incorrect deserialization of presets with multiple <code>cubeAreas</code> layers.</li>
+<li><strong><code>CWG 0.0.34.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/2173d7da55d5e1a46a3dbc24d2f56bb79f8751f1"><code>2173d7da</code></a>):</strong> reference snapshot (only preview/noise fix; no format change).</li>
+</ul>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks omitted equal-to-default fields or surrounding entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="minimized-root-serialization">Minimized root serialization</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;waterLevel&quot;: 100,
+  &quot;lavaOceans&quot;: true,
+  &quot;expectedBaseHeight&quot;: 110.0,
+  &quot;expectedHeightVariation&quot;: 109.0,
+  ...
+}
+</code></pre>
+<p>The new-world GUI calls <code>toJson(true)</code>: <code>serializeWithDefault(src, CustomGeneratorSettings.defaults(), ...)</code> compares every public root field to <code>CustomGeneratorSettings.defaults()</code> and skips fields equal to the default. In the fragment only changed fields are written (an unmodified default preset minimizes to <code>{}</code>). On read, missing root fields are copied from <code>defaults()</code>, including the full default ore lists, so minimized presets behave like the complete preset above. The data fixer uses <code>toJson(false)</code> for full output and the new-world GUI uses <code>toJson(true)</code> for minimized output.</p>
+<h3 id="parent-relative-cubeareas-layers">Parent-relative <code>cubeAreas</code> layers</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;cubeAreas&quot;: [
+    ...
+    [
+      { &quot;minX&quot;: 0, &quot;minY&quot;: -4, &quot;minZ&quot;: 0, &quot;maxX&quot;: 3, &quot;maxY&quot;: 0, &quot;maxZ&quot;: 3 },
+      {
+        ...
+        &quot;biome&quot;: 1,
+        ...
+      }
+    ],
+    ...
+  ],
+  ...
+}
+</code></pre>
+<p>Each layer is serialized with its parent settings object as the default (<code>serializeWithDefault(entry.getValue(), src, ctx)</code>), so equal fields are omitted and only overrides are written; the layer entry itself is always emitted even if it is empty. During deserialization <code>deserializeWithDefault(value, parent, ctx)</code> uses the already-decoded parent as defaults, so an omitted layer field (such as <code>waterLevel</code>, the ore lists, or <code>replacerConfig</code>) inherits from the parent. In the example above only <code>biome</code> is written; every other layer field comes from the root. This is the first version with layer inheritance.</p>
+<h3 id="partial-replacerconfig-defaults">Partial <code>replacerConfig</code> defaults</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;replacerConfig&quot;: {
+    &quot;defaults&quot;: {
+      &quot;cubicgen:height_scale&quot;: 109.0
+    },
+    &quot;overrides&quot;: {}
+  },
+  ...
+}
+</code></pre>
+<p>Unlike V0 third/V1/V2, V2.5&rsquo;s replacer deserializer starts from <code>BiomeBlockReplacerConfig.defaults()</code> and overlays the supplied <code>defaults</code> and <code>overrides</code> maps, so partial <code>defaults</code> entries are valid and missing keys fall back to built-in defaults. Both <code>"defaults"</code> and <code>"overrides"</code> objects must still be present. When minimizing, entries in <code>defaults</code> equal to built-in defaults are omitted, while every entry in <code>overrides</code> is always written—a direct reflection of the original design intent that <code>defaults</code> was CWG-maintained and <code>overrides</code> was manually maintained. In practice preset authors edited <code>defaults</code> directly; see <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">Historical design: defaults vs overrides</a>.</p>
+<p>Still absent: <code>version</code> (V3), <code>lakes</code> (V4), <code>placeBlockWhen</code>/<code>generateWhen</code> (V5/V6), <code>replacers</code> (V7), <code>caves</code> array (V8), <code>noiseSampleSize*</code> (V9). V3 removes minimization again because external files no longer have the <code>level.dat</code> 64 KiB limit, but keeps partial-layer inheritance.</p>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="why-minimization-was-introduced">Why minimization was introduced</h3>
+<p>This was the first workaround for the NBT string size limit. The preset was still stored in <code>level.dat</code> like vanilla&rsquo;s customized world config, and Java&rsquo;s <code>DataInput</code>/<code>DataOutputStream</code> string serialization uses a 16-bit length field, limiting an NBT string to 65,535 bytes. Large layered presets using <code>cubeAreas</code>, most notably MineCrak&rsquo;s multi-layer preset, exceeded that limit. Omitting defaults and comparing layers relative to their parents reduced the size, but the implicit inheritance proved unmaintainable and difficult to use; V3 replaced it by moving the preset to a separate file and removing minimization.</p>
+<h3 id="omitted-field-behavior">Omitted-field behavior</h3>
 <p>V2.5 introduces the custom <code>Serializer(minimize)</code> whose <code>deserializeWithDefault</code> method controls omission semantics:</p>
 <ul>
 <li><strong>Root preset:</strong> missing fields are copied from <code>CustomGeneratorSettings.defaults()</code>. This means omitted <code>standardOres</code>/<code>periodicGaussianOres</code> become the full default lists (13 standard ores + 1 lapis periodic ore), not empty lists; all other root fields use their <code>defaults()</code> values. <code>cubeAreas</code> is always rebuilt from its JSON array, and an omitted/non-array <code>cubeAreas</code> becomes an empty map.</li>
@@ -151,13 +174,7 @@
 <li><strong><code>replacerConfig</code>:</strong> when omitted, the root field is copied from <code>defaults()</code> and contains the full built-in defaults. When present, its deserializer starts from <code>BiomeBlockReplacerConfig.defaults()</code> and overlays the provided maps, so partial <code>defaults</code> entries are valid in V2.5 (unlike V0 third/V1/V2). Both <code>"defaults"</code> and <code>"overrides"</code> keys are still required.</li>
 </ul>
 <p>See <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
-<h2 id="changes-in-the-v25-range">Changes in the V2.5 range</h2>
-<ul>
-<li><strong><code>CWG 0.0.30.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/157604cf50fe4a8aadf382d438d689a15b9f2eaa"><code>157604cf</code></a>):</strong> custom <code>Serializer(minimize)</code> for <code>CustomGeneratorSettings</code> and <code>BiomeBlockReplacerConfig</code>.</li>
-<li><strong><code>CWG 0.0.33.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/b37bb7ae3cba0ee369061b6a91227f5896babf16"><code>b37bb7ae</code></a>):</strong> fixed incorrect deserialization of presets with multiple <code>cubeAreas</code> layers.</li>
-<li><strong><code>CWG 0.0.34.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/2173d7da55d5e1a46a3dbc24d2f56bb79f8751f1"><code>2173d7da</code></a>):</strong> reference snapshot (only preview/noise fix; no format change).</li>
-</ul>
-<h2 id="serialization-behavior">Serialization behavior</h2>
+<h3 id="serialization-behavior">Serialization behavior</h3>
 <ul>
 <li><strong>Root settings:</strong> <code>serializeWithDefault(src, defaults, ctx)</code> iterates all public fields and skips any field whose value is <code>Objects.equal</code> to <code>CustomGeneratorSettings.defaults()</code> when minimizing. The new-world GUI uses <code>toJson(true)</code> (minimize) when writing generator options; the data fixer uses <code>toJson(false)</code> for full output.</li>
 <li><strong>Layers (<code>cubeAreas</code>):</strong> each layer is serialized with the parent settings object as its default, and is always written (as an entry in the <code>cubeAreas</code> array) even if all fields are omitted. This means a layer containing only changed fields inherits everything else from its parent.</li>
@@ -167,7 +184,7 @@
 <li><strong>Before V2.5:</strong> there was no minimization at all—<code>toJson()</code> used Gson&rsquo;s reflective serializer and wrote every non-null root and nested field, including all ore lists and every layer as a complete settings object. The pre-V2.5 version pages show those complete period-accurate default presets. V2.5 is the first format where normal GUI output (<code>toJson(true)</code>) omits defaults.</li>
 </ul>
 <p>JSON syntax is still Gson lenient (<code>Infinity</code>, <code>-Infinity</code>, <code>NaN</code> accepted; see <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>), and <a href="blocks-and-biomes.html">block states</a> are still objects (<code>Name</code>/<code>Properties</code>).</p>
-<h2 id="complete-top-level-schema">Complete top-level schema</h2>
+<h3 id="complete-top-level-schema">Complete top-level schema</h3>
 <p>The V2.5 schema is identical to <a href="v2.html">V2</a>, with these fields all optional in JSON (omitted fields inherit from the parent/default). The terrain/noise and old lake/structure option semantics are documented in <a href="terrain-and-structures.html">terrain and structures</a>; ore entries follow <a href="ores.html">ores</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>. The <code>actualHeight</code> field is the advertised generation height upper bound; see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -440,8 +457,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<h3 id="example-complete-default-preset">Example: complete default preset</h3>
 <p>This is the full serialization of the default settings (<code>toJson(false)</code> / data-fixer output). The V2.5 schema is identical to V2 and has no <code>version</code> field; <code>cubeAreas</code> is always written as an array by the custom serializer (empty by default), and the full V2.5 replacer config and ore lists are present.</p>
+<details class="code-details"><summary>Show code example</summary>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
   &quot;caves&quot;: true,
@@ -655,52 +673,42 @@
   }
 }
 </code></pre>
-<h2 id="feature-fragments">Feature fragments</h2>
-<p><code>...</code> marks omitted equal-to-default fields or surrounding entries; these fragments are excerpts, not complete presets.</p>
-<h3 id="minimized-root-serialization">Minimized root serialization</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;waterLevel&quot;: 100,
-  &quot;lavaOceans&quot;: true,
-  &quot;expectedBaseHeight&quot;: 110.0,
-  &quot;expectedHeightVariation&quot;: 109.0,
-  ...
-}
-</code></pre>
-<p>The new-world GUI calls <code>toJson(true)</code>: <code>serializeWithDefault(src, CustomGeneratorSettings.defaults(), ...)</code> compares every public root field to <code>CustomGeneratorSettings.defaults()</code> and skips fields equal to the default. In the fragment only changed fields are written (an unmodified default preset minimizes to <code>{}</code>). On read, missing root fields are copied from <code>defaults()</code>, including the full default ore lists, so minimized presets behave like the complete preset above. The data fixer uses <code>toJson(false)</code> for full output and the new-world GUI uses <code>toJson(true)</code> for minimized output.</p>
-<h3 id="parent-relative-cubeareas-layers">Parent-relative <code>cubeAreas</code> layers</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;cubeAreas&quot;: [
-    ...
-    [
-      { &quot;minX&quot;: 0, &quot;minY&quot;: -4, &quot;minZ&quot;: 0, &quot;maxX&quot;: 3, &quot;maxY&quot;: 0, &quot;maxZ&quot;: 3 },
-      {
-        ...
-        &quot;biome&quot;: 1,
-        ...
-      }
-    ],
-    ...
-  ],
-  ...
-}
-</code></pre>
-<p>Each layer is serialized with its parent settings object as the default (<code>serializeWithDefault(entry.getValue(), src, ctx)</code>), so equal fields are omitted and only overrides are written; the layer entry itself is always emitted even if it is empty. During deserialization <code>deserializeWithDefault(value, parent, ctx)</code> uses the already-decoded parent as defaults, so an omitted layer field (such as <code>waterLevel</code>, the ore lists, or <code>replacerConfig</code>) inherits from the parent. In the example above only <code>biome</code> is written; every other layer field comes from the root. This is the first version with layer inheritance.</p>
-<h3 id="partial-replacerconfig-defaults">Partial <code>replacerConfig</code> defaults</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;replacerConfig&quot;: {
-    &quot;defaults&quot;: {
-      &quot;cubicgen:height_scale&quot;: 109.0
-    },
-    &quot;overrides&quot;: {}
-  },
-  ...
-}
-</code></pre>
-<p>Unlike V0 third/V1/V2, V2.5&rsquo;s replacer deserializer starts from <code>BiomeBlockReplacerConfig.defaults()</code> and overlays the supplied <code>defaults</code> and <code>overrides</code> maps, so partial <code>defaults</code> entries are valid and missing keys fall back to built-in defaults. Both <code>"defaults"</code> and <code>"overrides"</code> objects must still be present. When minimizing, entries in <code>defaults</code> equal to built-in defaults are omitted, while every entry in <code>overrides</code> is always written—a direct reflection of the original design intent that <code>defaults</code> was CWG-maintained and <code>overrides</code> was manually maintained. In practice preset authors edited <code>defaults</code> directly; see <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">Historical design: defaults vs overrides</a>.</p>
-<p>Still absent: <code>version</code> (V3), <code>lakes</code> (V4), <code>placeBlockWhen</code>/<code>generateWhen</code> (V5/V6), <code>replacers</code> (V7), <code>caves</code> array (V8), <code>noiseSampleSize*</code> (V9). V3 removes minimization again because external files no longer have the <code>level.dat</code> 64 KiB limit, but keeps partial-layer inheritance.</p>
+</details>
+<h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicWorldGen <code>1.12.2-0.0.30.0</code>–<code>1.12.2-0.0.34.0</code></td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>CubicWorldGen <code>1.12.2-0.0.30.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/157604cf50fe4a8aadf382d438d689a15b9f2eaa"><code>157604cf50fe4a8aadf382d438d689a15b9f2eaa</code></a>, preset minimization)</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td>CubicWorldGen <code>1.12.2-0.0.34.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/2173d7da55d5e1a46a3dbc24d2f56bb79f8751f1"><code>2173d7da55d5e1a46a3dbc24d2f56bb79f8751f1</code></a>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/2173d7da55d5e1a46a3dbc24d2f56bb79f8751f1/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>level.dat</code> <code>generatorOptions</code></td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -709,11 +717,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#changes-in-the-v25-range">Changes in the V2.5 range</a></li><li><a href="#serialization-behavior">Serialization behavior</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#minimized-root-serialization">Minimized root serialization</a></li><li><a href="#parent-relative-cubeareas-layers">Parent-relative cubeAreas layers</a></li><li><a href="#partial-replacerconfig-defaults">Partial replacerConfig defaults</a></li></ul></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-in-the-v25-range">Changes in the V2.5 range</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#minimized-root-serialization">Minimized root serialization</a></li><li><a href="#parent-relative-cubeareas-layers">Parent-relative cubeAreas layers</a></li><li><a href="#partial-replacerconfig-defaults">Partial replacerConfig defaults</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#why-minimization-was-introduced">Why minimization was introduced</a></li><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#serialization-behavior">Serialization behavior</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

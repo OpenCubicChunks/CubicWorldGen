@@ -7,7 +7,7 @@
   <meta name="description" content="V1 is the last CustomCubic preset format shipped in CubicChunks before the generator moved to the CubicWorldGen module. It has no version field yet.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V1 — genInBlockstates and expected heights · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,46 +106,10 @@
           <article class="markdown-body">
 <h1 id="v1-geninblockstates-and-expected-heights">V1 — genInBlockstates and expected heights</h1>
 <p>V1 is the last CustomCubic preset format shipped in CubicChunks before the generator moved to the CubicWorldGen module. It has no <code>version</code> field yet.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Shipped by</td>
-<td>CubicChunks <code>1.12.2-0.0.844.0</code>–<code>1.12.2-0.0.852.0</code>; early CubicWorldGen <code>0.0.0.0</code>–<code>0.0.11.0</code> used the same layout before the namespace change</td>
-</tr>
-<tr>
-<td>Introduced</td>
-<td>CubicChunks <code>1.12.2-0.0.844.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/1e62eb8a9b16906cd8697d89fbd3dae19853a664"><code>1e62eb8a9b16906cd8697d89fbd3dae19853a664</code></a>, <code>genInBlockstates</code> for ores)</td>
-</tr>
-<tr>
-<td>Reference snapshot</td>
-<td>CubicChunks <code>1.12.2-0.0.852.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/ce517cf58c88b2a0165365e807dd95c4702525cf"><code>ce517cf58c88b2a0165365e807dd95c4702525cf</code></a>)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicChunks/blob/ce517cf58c88b2a0165365e807dd95c4702525cf/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicChunks</td>
-</tr>
-<tr>
-<td>Storage</td>
-<td><code>level.dat</code> <code>generatorOptions</code></td>
-</tr>
-<tr>
-<td><code>version</code> field</td>
-<td>none</td>
-</tr>
-</tbody>
-</table></div>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>V1 adds expected-height settings that scale ore and lake heights (<code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>), an <code>actualHeight</code> value used to report generation height, and <code>genInBlockstates</code> to choose which blocks an ore can replace. It is the last layout shipped inside CubicChunks before the generator moved to its own CubicWorldGen mod.</p>
+<p><strong>Used by:</strong> CubicChunks <code>1.12.2-0.0.844.0</code>–<code>1.12.2-0.0.852.0</code>; early CubicWorldGen <code>0.0.0.0</code>–<code>0.0.11.0</code> used the same layout before the namespace change.</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="lakes.html">lakes</a> (migration of the old lake options), <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
-<h2 id="omitted-field-behavior">Omitted-field behavior</h2>
-<p>CWG&rsquo;s Gson serializer wrote every non-null field, including the full <code>defaults()</code> ore lists, expected heights, empty <code>cubeAreas: {}</code>, and complete 11-key <code>replacerConfig</code>. Real-world V1 presets were complete objects like the example below, not minimal overrides; CWG did not minimize output until V2.5. Gson omits null fields, so <code>biomes</code> (where unrestricted) and <code>genInBlockstates</code> (which defaults to null) are absent from the serialized default entries.</p>
-<p>When <strong>reading hand-written JSON</strong>, Gson uses the <code>CustomGeneratorSettings</code> no-arg constructor for root fields: omitted world/terrain fields use the table defaults, and omitted <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code>/<code>actualHeight</code> use their field initializers <code>64</code>/<code>64</code>/<code>256</code>. <code>standardOres</code> and <code>periodicGaussianOres</code> are initialized as <strong>empty lists</strong>, so omitting them gives no ores (not the default ore lists); <code>cubeAreas</code> defaults to an empty map. Layers are independent constructor-initialized settings, not inherited from the parent. Within an ore entry, Gson allocates <code>StandardOreConfig</code>/<code>PeriodicGaussianOreConfig</code> via <code>Unsafe</code> (no no-arg constructor), so omitted fields become <code>0</code>/<code>0.0</code>/<code>null</code> instead of their initializer defaults; include every non-null ore field explicitly, and set <code>genInBlockstates</code> to <code>null</code> or an array as intended.</p>
-<p>For <code>replacerConfig</code>, omitting the whole field uses the full <code>BiomeBlockReplacerConfig.defaults()</code> from its field initializer. When present, the custom deserializer creates an empty config and requires both <code>"defaults"</code> and <code>"overrides"</code>; all required option keys must be listed—omitted option keys are not filled from built-in defaults in V1. The example includes the complete built-in defaults.</p>
-<p>See <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
 <h2 id="changes-in-the-v1-range">Changes in the V1 range</h2>
 <ul>
 <li><strong><code>CC 0.0.844.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/1e62eb8a9b16906cd8697d89fbd3dae19853a664"><code>1e62eb8a</code></a>):</strong> added <code>genInBlockstates</code> to both <code>StandardOreConfig</code> and <code>PeriodicGaussianOreConfig</code>. It is an array of block states (or <code>null</code> for the vanilla default natural-stone replacement).</li>
@@ -213,7 +177,46 @@
 <li>Default iron ore is now <code>spawnSize 9</code>, <code>spawnTries 20</code> (previously <code>33</code>/<code>10</code> in the first V0 revision).</li>
 <li><code>createBiomeBlockReplacerConfig()</code> now sets replacer <code>defaults</code> entries <code>height_scale</code> from <code>expectedHeightVariation</code> and <code>height_offset</code> from <code>expectedBaseHeight</code> (in V0 these came from <code>heightFactor</code>/<code>heightOffset</code>), alongside <code>water_level</code> from <code>waterLevel</code>. These are exactly the linked values the <code>defaults</code>/<code>overrides</code> split was designed around: CWG refreshes <code>defaults</code>, while <code>overrides</code> was meant for manual changes (and now actually wins after the CC <code>0.0.849.0</code> precedence fix). See <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">Historical design: defaults vs overrides</a>.</li>
 </ul>
-<h2 id="complete-top-level-schema">Complete top-level schema</h2>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="expected-heights">Expected heights</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;expectedBaseHeight&quot;: 100.0,
+  &quot;expectedHeightVariation&quot;: 128.0,
+  &quot;actualHeight&quot;: 320.0,
+  ...
+}
+</code></pre>
+<p><code>expectedBaseHeight</code> and <code>expectedHeightVariation</code> replace <code>heightFactor</code>/<code>heightOffset</code> for ore and lake height math: a normalized height <code>h</code> becomes <code>round(h * expectedHeightVariation + expectedBaseHeight)</code> blocks. <code>actualHeight</code> only advertises the generation height upper bound (<code>calculateGenerationHeightRange</code> returns <code>[0, (int) actualHeight]</code>); it does not clamp terrain or extend the CubicChunks build height, and it affects <code>World.getActualHeight()</code> seen by compatibility code and modded portal/teleporter logic. See <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>. The full default preset above uses <code>64.0</code>, <code>64.0</code> and <code>256.0</code>.</p>
+<h3 id="ore-geninblockstates">Ore <code>genInBlockstates</code></h3>
+<pre><code class="language-json">{
+  ...
+  &quot;standardOres&quot;: [
+    ...
+    {
+      ...
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:gold_ore&quot; },
+      &quot;biomes&quot;: [&quot;minecraft:mesa&quot;, &quot;minecraft:mesa_rock&quot;],
+      &quot;genInBlockstates&quot;: [
+        { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;stone&quot; } },
+        { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;granite&quot; } }
+      ],
+      ...
+    },
+    ...
+  ],
+  ...
+}
+</code></pre>
+<p><code>genInBlockstates</code> is an array of block-state objects passed to vanilla <code>WorldGenMinable</code> as the set of blocks the vein may replace. <code>null</code> (and therefore an omitted key in Gson output) means the vanilla default: natural stone variants only. It exists on both <code>StandardOreConfig</code> and <code>PeriodicGaussianOreConfig</code>. <code>biomes</code> is an array of biome registry names; omitting it leaves the entry unrestricted.</p>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="omitted-field-behavior">Omitted-field behavior</h3>
+<p>CWG&rsquo;s Gson serializer wrote every non-null field, including the full <code>defaults()</code> ore lists, expected heights, empty <code>cubeAreas: {}</code>, and complete 11-key <code>replacerConfig</code>. Real-world V1 presets were complete objects like the example below, not minimal overrides; CWG did not minimize output until V2.5. Gson omits null fields, so <code>biomes</code> (where unrestricted) and <code>genInBlockstates</code> (which defaults to null) are absent from the serialized default entries.</p>
+<p>When <strong>reading hand-written JSON</strong>, Gson uses the <code>CustomGeneratorSettings</code> no-arg constructor for root fields: omitted world/terrain fields use the table defaults, and omitted <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code>/<code>actualHeight</code> use their field initializers <code>64</code>/<code>64</code>/<code>256</code>. <code>standardOres</code> and <code>periodicGaussianOres</code> are initialized as <strong>empty lists</strong>, so omitting them gives no ores (not the default ore lists); <code>cubeAreas</code> defaults to an empty map. Layers are independent constructor-initialized settings, not inherited from the parent. Within an ore entry, Gson allocates <code>StandardOreConfig</code>/<code>PeriodicGaussianOreConfig</code> via <code>Unsafe</code> (no no-arg constructor), so omitted fields become <code>0</code>/<code>0.0</code>/<code>null</code> instead of their initializer defaults; include every non-null ore field explicitly, and set <code>genInBlockstates</code> to <code>null</code> or an array as intended.</p>
+<p>For <code>replacerConfig</code>, omitting the whole field uses the full <code>BiomeBlockReplacerConfig.defaults()</code> from its field initializer. When present, the custom deserializer creates an empty config and requires both <code>"defaults"</code> and <code>"overrides"</code>; all required option keys must be listed—omitted option keys are not filled from built-in defaults in V1. The example includes the complete built-in defaults.</p>
+<p>See <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
+<h3 id="complete-top-level-schema">Complete top-level schema</h3>
 <p>The terrain/noise and old lake/structure options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a>, ore entries follow <a href="ores.html">ores</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -539,8 +542,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<h3 id="example-complete-default-preset">Example: complete default preset</h3>
 <p>This is the complete default serialized preset at the reference snapshot. Every <code>standardOres</code> and <code>periodicGaussianOres</code> entry has <code>biomes</code> and <code>genInBlockstates</code> set to <code>null</code>, so those keys are absent in the output (Gson omits null fields). The example also includes the complete 11-key <code>cubicchunks:</code> replacer config, the default iron values (<code>spawnSize: 9</code>, <code>spawnTries: 20</code>), and expected heights <code>64/64/256</code>.</p>
+<details class="code-details"><summary>Show code example</summary>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
   &quot;caves&quot;: true,
@@ -754,45 +758,48 @@
   }
 }
 </code></pre>
-<h2 id="feature-fragments">Feature fragments</h2>
-<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
-<h3 id="expected-heights">Expected heights</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;expectedBaseHeight&quot;: 100.0,
-  &quot;expectedHeightVariation&quot;: 128.0,
-  &quot;actualHeight&quot;: 320.0,
-  ...
-}
-</code></pre>
-<p><code>expectedBaseHeight</code> and <code>expectedHeightVariation</code> replace <code>heightFactor</code>/<code>heightOffset</code> for ore and lake height math: a normalized height <code>h</code> becomes <code>round(h * expectedHeightVariation + expectedBaseHeight)</code> blocks. <code>actualHeight</code> only advertises the generation height upper bound (<code>calculateGenerationHeightRange</code> returns <code>[0, (int) actualHeight]</code>); it does not clamp terrain or extend the CubicChunks build height, and it affects <code>World.getActualHeight()</code> seen by compatibility code and modded portal/teleporter logic. See <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>. The full default preset above uses <code>64.0</code>, <code>64.0</code> and <code>256.0</code>.</p>
-<h3 id="ore-geninblockstates">Ore <code>genInBlockstates</code></h3>
-<pre><code class="language-json">{
-  ...
-  &quot;standardOres&quot;: [
-    ...
-    {
-      ...
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:gold_ore&quot; },
-      &quot;biomes&quot;: [&quot;minecraft:mesa&quot;, &quot;minecraft:mesa_rock&quot;],
-      &quot;genInBlockstates&quot;: [
-        { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;stone&quot; } },
-        { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;granite&quot; } }
-      ],
-      ...
-    },
-    ...
-  ],
-  ...
-}
-</code></pre>
-<p><code>genInBlockstates</code> is an array of block-state objects passed to vanilla <code>WorldGenMinable</code> as the set of blocks the vein may replace. <code>null</code> (and therefore an omitted key in Gson output) means the vanilla default: natural stone variants only. It exists on both <code>StandardOreConfig</code> and <code>PeriodicGaussianOreConfig</code>. <code>biomes</code> is an array of biome registry names; omitting it leaves the entry unrestricted.</p>
-<h2 id="migration-notes">Migration notes</h2>
+</details>
+<h3 id="migration-notes">Migration notes</h3>
 <ul>
 <li>The old data fixers (<code>registerDataFixers</code>) run at fix versions <code>-1</code>, <code>0</code>, <code>1</code>, <code>2</code>; they add <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code>/<code>actualHeight</code>, <code>cubeAreas</code>, <code>replacerConfig</code>, and convert legacy ore fields to arrays if needed.</li>
 <li>V2 continues the same schema with a namespace change; V3 later adds explicit <code>version: 3</code>.</li>
 <li>Still absent: <code>version</code>, <code>lakes</code> array, <code>placeBlockWhen</code>/<code>generateWhen</code>, <code>replacers</code>, cave array, noise sample sizes.</li>
 </ul>
+<h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicChunks <code>1.12.2-0.0.844.0</code>–<code>1.12.2-0.0.852.0</code>; early CubicWorldGen <code>0.0.0.0</code>–<code>0.0.11.0</code> used the same layout before the namespace change</td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>CubicChunks <code>1.12.2-0.0.844.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/1e62eb8a9b16906cd8697d89fbd3dae19853a664"><code>1e62eb8a9b16906cd8697d89fbd3dae19853a664</code></a>, <code>genInBlockstates</code> for ores)</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td>CubicChunks <code>1.12.2-0.0.852.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/ce517cf58c88b2a0165365e807dd95c4702525cf"><code>ce517cf58c88b2a0165365e807dd95c4702525cf</code></a>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicChunks/blob/ce517cf58c88b2a0165365e807dd95c4702525cf/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicChunks</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>level.dat</code> <code>generatorOptions</code></td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -801,11 +808,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#changes-in-the-v1-range">Changes in the V1 range</a></li><li><a href="#changes-from-the-third-v0">Changes from the third V0</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#expected-heights">Expected heights</a></li><li><a href="#ore-geninblockstates">Ore genInBlockstates</a></li></ul></li><li><a href="#migration-notes">Migration notes</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-in-the-v1-range">Changes in the V1 range</a></li><li><a href="#changes-from-the-third-v0">Changes from the third V0</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#expected-heights">Expected heights</a></li><li><a href="#ore-geninblockstates">Ore genInBlockstates</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#migration-notes">Migration notes</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

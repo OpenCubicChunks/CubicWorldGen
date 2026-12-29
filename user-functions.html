@@ -7,7 +7,7 @@
   <meta name="description" content="Introduced with V4 lakes (CWG 0.0.69.0, 99ed381d), UserFunction is a piecewise-linear function from a vertical coordinate (usually block Y) to a value (usually a probability).">
   <meta name="theme-color" content="#2b6cb0">
   <title>User functions · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,9 @@
           <article class="markdown-body">
 <h1 id="user-functions">User functions</h1>
 <p>Introduced with <a href="v4.html">V4</a> <a href="lakes.html">lakes</a> (<code>CWG 0.0.69.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/99ed381dc5817d49aa897eaec47c36acc876f886"><code>99ed381d</code></a>), <code>UserFunction</code> is a piecewise-linear function from a vertical coordinate (usually block Y) to a value (usually a probability).</p>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>A user function is a simple way to describe how a value changes with height. It is a list of points: at height <code>y</code>, use value <code>v</code>. Between listed heights the game blends smoothly from one value to the next; with one point the value is constant.</p>
+<p>Lakes use these functions for probabilities at different heights, and V7+ replacers use one for the random bedrock gradient. The JSON format and examples are below; evaluation details are under Technical details.</p>
 <h2 id="json-format">JSON format</h2>
 <p>A user function is a JSON array of points:</p>
 <pre><code class="language-json">[
@@ -135,7 +138,13 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="evaluation-semantics">Evaluation semantics</h2>
+<h2 id="uses">Uses</h2>
+<ul>
+<li><strong>Lake <code>surfaceProbability</code> and <code>mainProbability</code></strong> — see <a href="lakes.html">lakes</a>. Fresh V4+ default lakes use new vanilla-calibrated absolute-Y functions, while entries created by <code>V4Fix</code> from old presets use compatibility functions derived from the old rarities/expected heights; these are intentionally different (see <a href="lakes.html#defaults-vs-values-converted-from-v3">defaults vs values converted from V3</a>).</li>
+<li><strong>Replacer <code>randomYGradient.probabilityFunction</code></strong> — see <a href="replacers.html">replacers</a>. The replacer uses the value at block Y: <code>&gt;= 1</code> always places the block, <code>&lt;= 0</code> never places it, and otherwise compares a deterministic per-coordinate hash roll against the probability.</li>
+</ul>
+<h2 id="technical-details">Technical details</h2>
+<h3 id="evaluation-semantics">Evaluation semantics</h3>
 <p><code>UserFunction.getValue(y)</code>:</p>
 <ul>
 <li>returns <code>0</code> when the array is empty;</li>
@@ -143,11 +152,6 @@
 <li>otherwise linearly interpolates between the two points bracketing <code>y</code> (the implementation walks the sorted array and uses <code>lerp(unlerp(y, e1.y, e2.y), e1.v, e2.v)</code>). There is no clamping of the result; behavior outside the sampled range follows the first/last segment.</li>
 </ul>
 <p>The GUI editor keeps points sorted and requires at least one suitable point for meaningful probabilities. For probability functions, a missing or empty function yields probability 0 (lake entries never generate). Values above <code>1</code> act like <code>1</code> for random comparisons; negative values act like <code>0</code>.</p>
-<h2 id="uses">Uses</h2>
-<ul>
-<li><strong>Lake <code>surfaceProbability</code> and <code>mainProbability</code></strong> — see <a href="lakes.html">lakes</a>. Fresh V4+ default lakes use new vanilla-calibrated absolute-Y functions, while entries created by <code>V4Fix</code> from old presets use compatibility functions derived from the old rarities/expected heights; these are intentionally different (see <a href="lakes.html#defaults-vs-values-converted-from-v3">defaults vs values converted from V3</a>).</li>
-<li><strong>Replacer <code>randomYGradient.probabilityFunction</code></strong> — see <a href="replacers.html">replacers</a>. The replacer uses the value at block Y: <code>&gt;= 1</code> always places the block, <code>&lt;= 0</code> never places it, and otherwise compares a deterministic per-coordinate hash roll against the probability.</li>
-</ul>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -156,11 +160,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#json-format">JSON format</a></li><li><a href="#evaluation-semantics">Evaluation semantics</a></li><li><a href="#uses">Uses</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#json-format">JSON format</a></li><li><a href="#uses">Uses</a></li><li><a href="#technical-details">Technical details</a><ul class="toc-list depth-1"><li><a href="#evaluation-semantics">Evaluation semantics</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

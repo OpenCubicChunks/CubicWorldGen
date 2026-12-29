@@ -7,7 +7,7 @@
   <meta name="description" content="cubeAreas lets a preset override generator settings inside axis-aligned boxes measured in cube coordinates (a cube is 16×16×16 blocks). It was added in the second V0 revision (CC 0">
   <meta name="theme-color" content="#2b6cb0">
   <title>Cube areas / layers · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,9 @@
           <article class="markdown-body">
 <h1 id="cube-areas-layers">Cube areas / layers</h1>
 <p><code>cubeAreas</code> lets a preset override generator settings inside axis-aligned boxes measured in <strong>cube coordinates</strong> (a cube is 16×16×16 blocks). It was added in the <a href="v0-cube-areas.html">second V0 revision</a> (<code>CC 0.0.839.0</code>, <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/39a018e2b937fbc3265f0450a9c25f39ffa902b4"><code>39a018e2</code></a>).</p>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>Cube areas let a preset use different generator settings in different parts of the world. Each area is a box measured in cubes (a cube is 16×16×16 blocks), and each box has its own complete copy of the settings: terrain, ores, lakes, and so on can all differ there.</p>
+<p>The idea is simple: pick a box, give it the same kind of settings as the main preset, and the game uses that copy inside the box. Do not overlap boxes unless you do not mind which one wins; compatibility and implementation details are under Technical details.</p>
 <h2 id="json-format">JSON format</h2>
 <p><code>cubeAreas</code> is an array of two-element arrays:</p>
 <pre><code class="language-json">&quot;cubeAreas&quot;: [
@@ -132,7 +135,8 @@
 <li><strong>Bounds</strong> (<code>IntAABB</code>): <code>minX</code>, <code>minY</code>, <code>minZ</code>, <code>maxX</code>, <code>maxY</code>, <code>maxZ</code> are integers in cube coordinates. The bounds are inclusive: <code>x &gt;= minX &amp;&amp; x &lt;= maxX &amp;&amp; y &gt;= minY &amp;&amp; y &lt;= maxY &amp;&amp; z &gt;= minZ &amp;&amp; z &lt;= maxZ</code> (<code>IntAABB.contains</code>).</li>
 <li><strong>Settings</strong> (<code>CustomGeneratorSettings</code>): a nested preset object. The layer has the same top-level schema as the parent preset (see <a href="preset-format.html">Preset format</a> and the <a href="terrain-and-structures.html">common option documentation</a>). Depending on version, missing fields either inherit from the parent (V2.5/V3) or fall back to the standard defaults (earlier Gson parsing and V4+). The example above uses the <a href="ores.html">ore format</a> and <a href="blocks-and-biomes.html">block states</a>.</li>
 </ul>
-<h2 id="version-behavior">Version behavior</h2>
+<h2 id="technical-details">Technical details</h2>
+<h3 id="version-behavior">Version behavior</h3>
 <ul>
 <li><strong>Second/third V0, V1, V2:</strong> <code>cubeAreas</code> is serialized by Gson with <code>enableComplexMapKeySerialization</code>, which produces the same array-of-pairs shape for a non-empty map; an empty map serializes as <code>{}</code>. CWG wrote values as full settings objects (including each layer&rsquo;s own empty/nested <code>cubeAreas</code> map and, from V0 third, its full <code>replacerConfig</code>). Hand-written layers with missing fields deserialize to Java field defaults (including empty ore lists), not the parent.</li>
 <li><strong>V2.5 (<code>CWG 0.0.30.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/157604cf50fe4a8aadf382d438d689a15b9f2eaa"><code>157604cf</code></a>):</strong> custom <code>Serializer</code> added (see <a href="v2.5.html">V2.5</a>):<ul>
@@ -145,7 +149,7 @@
 <li><strong>V4 and newer (<code>CWG 0.0.69.0</code> onward):</strong> <code>cubeAreas</code> is a <code>CubeAreas</code> wrapper around <code>List&lt;Map.Entry&lt;IntAABB, CustomGeneratorSettings&gt;&gt;</code>. Layers are deserialized with normal <code>CustomGeneratorSettings</code> defaults; <strong>inheritance across layers was intentionally removed</strong>. Each layer must be a complete preset, or omitted fields take standard defaults rather than parent values. <code>V4Fix</code> converts each V3 layer through the fixer chain; V4+ presets cannot contain V3 or older layers (<code>UnsupportedPresetException</code>). See <a href="v4.html">V4</a>.</li>
 <li><strong><code>CWG 0.0.113.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/0cd8600e3a743761c85eb19b034e832c4cca51bf"><code>0cd8600</code></a>):</strong> old presets with <code>cubeAreas</code> serialized as <code>{}</code> instead of <code>[]</code> are tolerated by the fixer (replaces with an empty array and notes the old value in a comment).</li>
 </ul>
-<h2 id="runtime-semantics">Runtime semantics</h2>
+<h3 id="runtime-semantics">Runtime semantics</h3>
 <p><code>CustomTerrainGenerator.init</code> creates a child <code>CustomTerrainGenerator</code> for each layer, using the layer&rsquo;s settings and a biome provider built from the layer&rsquo;s <code>biome</code>/<code>biomeSize</code>/<code>riverSize</code>. During <code>generateCube</code>, <code>populate</code> and structure generation, it iterates the layer map and uses the first layer whose <code>IntAABB.contains(cubeX, cubeY, cubeZ)</code> returns true; otherwise it uses the main settings. Overlapping layers therefore have unspecified/iteration-order-dependent behavior in older versions (HashMap) and array order in V4+ (<code>List</code>); avoid overlapping cube areas.</p>
 <p>A layer is a full generator settings object, so it can override any top-level option (<a href="ores.html">ores</a>, <a href="lakes.html">lakes</a>, <a href="replacers.html">replacers</a>, <a href="terrain-and-structures.html">terrain and structures</a>, <a href="caves.html">caves</a> in V8+, etc.) but only inside its cube-coordinate box. Biomes are generated per-layer (<code>fillCubeBiomes = !isMainLayer</code> fills 3D cube biomes from the layer&rsquo;s biome source); see <a href="blocks-and-biomes.html">block states and biomes</a>.</p>
           </article>
@@ -156,11 +160,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#json-format">JSON format</a></li><li><a href="#version-behavior">Version behavior</a></li><li><a href="#runtime-semantics">Runtime semantics</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#json-format">JSON format</a></li><li><a href="#technical-details">Technical details</a><ul class="toc-list depth-1"><li><a href="#version-behavior">Version behavior</a></li><li><a href="#runtime-semantics">Runtime semantics</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

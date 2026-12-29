@@ -2,6 +2,12 @@
 
 [V4](v4) replaced the old `waterLakes`/`lavaLakes` booleans and rarities (still documented in [terrain and structures](terrain-and-structures)) with a fully configurable `lakes` array. Each entry is a `LakeConfig` object. The entries are evaluated in `PrePopulator.generate` for every cube.
 
+## In plain terms
+
+Lakes are small pools of water or lava placed during world generation. In V4 and newer, each entry in the `lakes` list describes one kind of lake: what liquid it places, which biomes allow it, and how likely it is at different heights.
+
+The two `UserFunction` tables (`surfaceProbability` and `mainProbability`) are simple lists of height/probability points; the game smoothly connects the points. The default lakes are tuned to vanilla Minecraft, while old presets converted from V3 keep their old custom probabilities. See the comparison below.
+
 | Field | Type | Default | Present in | Description |
 | --- | --- | --- | --- | --- |
 | `block` | [BlockDesc](blocks-and-biomes#blockdesc-blocks) (block ID string) | required (`null` if omitted; entry skipped) | V4 onward | Block/liquid placed by the lake generator (`WorldGenLakes`). Unknown blocks skip the entry. Typical values are `"minecraft:water"` and `"minecraft:lava"`. |
@@ -10,19 +16,6 @@
 | `surfaceProbability` | [UserFunction](user-functions) | no field initializer (required in practice; always written by defaults/fixers) | V4 onward | Probability function evaluated at the surface Y when a surface block is found in the cube. An empty array `[]` would evaluate to probability 0. |
 | `mainProbability` | [UserFunction](user-functions) | no field initializer (required in practice; always written by defaults/fixers) | V4 onward | Probability function evaluated at the random population position's Y when no surface block is found for this attempt. An empty array `[]` would evaluate to probability 0. |
 | `generateWhen` | [GenerationCondition](generation-conditions) or `null` | `null` (always allowed) | V6 onward | Extra condition checked after the probability roll succeeds. In V6 the position given to the condition is the surface `BlockPos` if a surface was found, otherwise the random population `BlockPos`. See [generation conditions](generation-conditions). |
-
-## Algorithm
-
-For each cube and each lake entry:
-
-1. Skip the entry if `block`'s block does not exist.
-2. Skip the entry if `biomeSelect.isAllowed(biomes, currentBiome)` is false (`INCLUDE` requires the biome in the set, `EXCLUDE` requires it not to be in the set).
-3. Pick a random `populationPos` in the cube.
-4. Find the surface for that X/Z column: the highest non-air block (`getSurfaceForCube(..., !isAir)`).
-5. If a surface exists, draw `surfaceProbability.getValue(surface.getY())`; otherwise draw `mainProbability.getValue(populationPos.getY())`.
-6. If `random.nextFloat() < probability` and (`generateWhen == null` or `generateWhen.canGenerate(random, world, pos)`), run `WorldGenLakes(block)` at the surface or population position.
-
-The probabilities are per-cube placement attempts; a probability of `1` means an attempt every cube, not every block.
 
 ## Defaults vs values converted from V3
 
@@ -53,7 +46,26 @@ V4+ default lakes are calibrated against vanilla height-dependent lake placement
 `V3LegacyFix`/`V4Fix` convert [V3](v3) and older presets:
 
 - If `waterLakes` is `true`, a water lake config is added with block `minecraft:water`, `biomeSelect: EXCLUDE`, biomes `desert`/`desert_hills`, and both `surfaceProbability` and `mainProbability` as a single point `{y: 0, v: 1 / waterLakeRarity}` (default rarity 4 gives `v: 0.25`). This preserves the old per-attempt constant probability instead of the V4 default's height-dependent water curve.
-- If `lavaLakes` is `true`, a lava lake config is added with block `minecraft:lava`, `biomeSelect: EXCLUDE`, biomes `desert`/`desert_hills` (as emitted by the current fixer), and both `surfaceProbability` and `mainProbability` set to the same multi-point curve sampled from the old `lavaLakeRarity`, `aboveSeaLavaLakeRarity`, `expectedBaseHeight`, `expectedHeightVariation` values. The formula is `(atan(vanillaY * -0.0242676003062542 + 0.723583275161355) + PI/2) * 0.00599930877922822 / lavaLakeRarity`, divided by `aboveSeaLavaLakeRarity` when `y > expectedBaseHeight`, sampled at exponential Y offsets around the expected base height (plus points at `expectedBaseHeight - 1` and `+ 1`). This is the old V3 `DefaultDecorator.waterSourceProbabilityForY` arctan approximation, adapted to the old rarity fields; it is not the V4 default's fixed-Y vanilla table.
+- If `lavaLakes` is `true`, a lava lake config is added with block `minecraft:lava`, `biomeSelect: EXCLUDE`, biomes `desert`/`desert_hills` (as emitted by the current fixer), and both `surfaceProbability` and `mainProbability` set to the same multi-point curve sampled from the old `lavaLakeRarity`, `aboveSeaLavaLakeRarity`, `expectedBaseHeight`, `expectedHeightVariation` values. The probability comes from the old V3 arctan approximation, adapted to the old rarity fields and sampled at exponential Y offsets around the expected base height (plus points at `expectedBaseHeight - 1` and `+ 1`); see [V3 lava probability conversion formula](#v3-lava-probability-conversion-formula).
 - If the corresponding boolean is `false`, no entry is added.
 
 `V6Fix` (introduced with [V6](v6)) adds `generateWhen: null` to existing lake objects; all other fields are preserved unchanged, so upgraded old presets keep their V3-converted functions while fresh V6+ defaults keep the V4+ vanilla-calibrated functions. See [JSON syntax and the fixer chain](json-and-presets) for the fixer pipeline and [`V4Fix.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V4Fix.java) / [`CustomGeneratorSettings.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java) for the two implementations.
+
+## Technical details
+
+### V3 lava probability conversion formula
+
+The converted lava-lake probability curve is `(atan(vanillaY * -0.0242676003062542 + 0.723583275161355) + PI/2) * 0.00599930877922822 / lavaLakeRarity`, divided by `aboveSeaLavaLakeRarity` when `y > expectedBaseHeight`. It samples points at exponential Y offsets around the expected base height (plus `expectedBaseHeight - 1` and `+ 1`). This is the old V3 `DefaultDecorator.waterSourceProbabilityForY` arctan approximation, adapted to the old rarity fields; it is not the V4 default's fixed-Y vanilla table.
+
+### Algorithm
+
+For each cube and each lake entry:
+
+1. Skip the entry if `block`'s block does not exist.
+2. Skip the entry if `biomeSelect.isAllowed(biomes, currentBiome)` is false (`INCLUDE` requires the biome in the set, `EXCLUDE` requires it not to be in the set).
+3. Pick a random `populationPos` in the cube.
+4. Find the surface for that X/Z column: the highest non-air block (`getSurfaceForCube(..., !isAir)`).
+5. If a surface exists, draw `surfaceProbability.getValue(surface.getY())`; otherwise draw `mainProbability.getValue(populationPos.getY())`.
+6. If `random.nextFloat() < probability` and (`generateWhen == null` or `generateWhen.canGenerate(random, world, pos)`), run `WorldGenLakes(block)` at the surface or population position.
+
+The probabilities are per-cube placement attempts; a probability of `1` means an attempt every cube, not every block.

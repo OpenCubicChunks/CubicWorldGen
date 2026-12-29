@@ -2,6 +2,12 @@
 
 Starting with [V7](v7) (`CWG 0.0.170.0`, [`6e2d0280`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/6e2d02805e6e293516715d0837c8883f8d4fdbfb)), the fixed [`replacerConfig`](legacy-replacer-config) map was replaced by an ordered JSON array named `replacers`. Each element is a replacer config object selected by its `type` field. This change gave up the old `defaults`/`overrides` split that separated CWG-maintained/GUI-linked values from manual edits (see [why that split existed](legacy-replacer-config#historical-design-defaults-vs-overrides)). V7Fix converts V6 presets to this list, reading old option values from `overrides` first and then `defaults`.
 
+## In plain terms
+
+Replacers are the steps that decide which block ends up at each position while terrain is generated. In V7 and newer they are written as an ordered list: each entry gets the block chosen by the previous entry, may replace it, and passes the result on. That is how the generator places stone, surface blocks, ocean water, and bedrock.
+
+The order matters, and each replacer only runs inside its chosen biome(s) and height range. The tables below are the full field reference; conversion details for very old presets are at the bottom.
+
 ## How the replacer chain works
 
 For every block position in a generated cube, `CustomTerrainGenerator.getBlock` starts with `previousBlock = minecraft:air` and runs the replacer list in array order. For each replacer index `i`:
@@ -152,7 +158,9 @@ Implemented by `NoiseBasedSurfaceDecoration`. Places `groundBlock` just below th
 
 Generated default swamp entry: `minY: 63`, `maxY: 64`, `biomeFilter: allOf [includeClass RAW_WITH_SUBCLASSES net.minecraft.world.biome.BiomeSwamp]`, `surfaceDensityThreshold: 0`, `groundBlock: "water"`, `featureBlock: "waterlily"`, `noiseSource: "GRASS_COLOR_NOISE"`, `noiseFreqX: 0.25`, `noiseFreqY: 0`, `noiseFreqZ: 0.25`, `noiseFactor: 1`, `noiseOffset: 0`, `customNoiseSeed: 0`, `customNoiseOctaves: 0`, `featureMinNoise: 0`, `featureMaxNoise: 0.12`, `groundMinNoise: 0`, `groundMaxNoise: Infinity`.
 
-## V7Fix mapping from legacy replacer config
+## Technical details
+
+### V7Fix mapping from legacy replacer config
 
 `V7Fix` turns each old [`replacerConfig`](legacy-replacer-config) into the eight default replacer entries above in this exact order:
 

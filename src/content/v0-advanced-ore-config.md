@@ -2,18 +2,79 @@
 
 Introduced in CubicChunks `0.0.804.0` ([`afb73688`](https://github.com/OpenCubicChunks/CubicChunks/tree/afb73688e4db4da2fef7d15636798ee448b41ad2), “WIP advanced ore generation config”) and present at the reference snapshot `0.0.838.0` ([`0ae747d9`](https://github.com/OpenCubicChunks/CubicChunks/tree/0ae747d9a52a825e363b453dd600524ea01a7bb2)). There is still no `version` field.
 
-| Property | Value |
-| --- | --- |
-| Shipped by | CubicChunks `1.12.2-0.0.804.0`–`1.12.2-0.0.838.0` |
-| Introduced | CubicChunks `1.12.2-0.0.804.0` ([`afb73688e4db4da2fef7d15636798ee448b41ad2`](https://github.com/OpenCubicChunks/CubicChunks/commit/afb73688e4db4da2fef7d15636798ee448b41ad2), advanced ore configuration) |
-| Reference snapshot | CubicChunks `1.12.2-0.0.838.0` ([`0ae747d9a52a825e363b453dd600524ea01a7bb2`](https://github.com/OpenCubicChunks/CubicChunks/tree/0ae747d9a52a825e363b453dd600524ea01a7bb2)) |
-| Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/0ae747d9a52a825e363b453dd600524ea01a7bb2/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
-| Storage | `level.dat` `generatorOptions` |
-| `version` field | none |
+## In plain terms
+
+This revision tidied up ore settings by moving them into two lists: `standardOres` and `periodicGaussianOres`. Each list entry describes one ore: what block it places, which biomes allow it, how big it is, and its height range. The format still has no `version` field, and older worlds are converted automatically.
+
+**Used by:** CubicChunks `1.12.2-0.0.804.0`–`1.12.2-0.0.838.0`.
 
 Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states, blocks, biomes and biome filters](blocks-and-biomes), [terrain, world shape and structure options](terrain-and-structures), [ores](ores), and [lakes](lakes) (migration of the old lake options).
 
-## Omitted-field behavior
+## Changes from Pre-V0
+
+- Removed all 14 top-level ore field groups (`dirtSpawnSize`, ...).
+- Added `standardOres` and `periodicGaussianOres` arrays. Each item carries its own block state and optional biome list.
+- Added a Gson data fixer (`registerDataFixers`, fix version `-1`) that converts old top-level ore fields into the new arrays for existing worlds.
+- Everything else (world options, terrain shape, old lake/structure options) is unchanged.
+- There is still no `actualHeight` option: `calculateGenerationHeightRange` uses `[getMinHeight(), getRealMaxHeight()]` computed from the terrain shape parameters (see [actualHeight and world height range](terrain-and-structures#actualheight-and-world-height-range)).
+
+## Feature fragments
+
+`...` marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.
+
+### Standard ore entry
+
+```json
+{
+  ...
+  "standardOres": [
+    ...
+    {
+      "blockstate": { "Name": "minecraft:iron_ore" },
+      "biomes": ["minecraft:desert", "minecraft:desert_hills"],
+      "spawnSize": 9,
+      "spawnTries": 20,
+      "spawnProbability": 0.25,
+      "minHeight": -Infinity,
+      "maxHeight": 0.0
+    },
+    ...
+  ],
+  ...
+}
+```
+
+`standardOres` replaces all legacy top-level ore fields. Each object supplies its own `blockstate` and optional `biomes` array (registry names); `biomes` omitted/empty means all biomes. `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight` and `maxHeight` have the same roles as in Pre-V0, with heights normalized by `heightFactor`/`heightOffset` in this revision. The data fixer converts old worlds by building these objects from the legacy fields.
+
+### Periodic gaussian ore entry
+
+```json
+{
+  ...
+  "periodicGaussianOres": [
+    ...
+    {
+      "blockstate": { "Name": "minecraft:lapis_ore" },
+      "spawnSize": 7,
+      "spawnTries": 1,
+      "spawnProbability": 0.93330777,
+      "heightMean": -0.75,
+      "heightStdDeviation": 0.11231705,
+      "heightSpacing": 3.0,
+      "minHeight": -Infinity,
+      "maxHeight": -0.5
+    },
+    ...
+  ],
+  ...
+}
+```
+
+`periodicGaussianOres` holds ores placed with a repeating bell-curve height distribution. In addition to the standard ore fields it has `heightMean`, `heightStdDeviation` and `heightSpacing`; the attempt probability is multiplied by the bell-curve probability at the sampled Y, while `minHeight`/`maxHeight` still clamp the range.
+
+## Technical reference
+
+### Omitted-field behavior
 
 CWG serialized presets with Gson's reflective adapter, which writes every non-null field. Real-world V0 presets therefore contained the complete root settings and the full 13-entry `standardOres` / 1-entry `periodicGaussianOres` lists, as in the example below; omission was not used by generated presets. Gson does omit null fields, so `biomes` is absent on unrestricted entries and `genInBlockstates` (V1 onward) is absent when null.
 
@@ -25,15 +86,7 @@ When **reading a hand-written** preset, the behavior is different:
 
 See [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3).
 
-## Changes from Pre-V0
-
-- Removed all 14 top-level ore field groups (`dirtSpawnSize`, ...).
-- Added `standardOres` and `periodicGaussianOres` arrays. Each item carries its own block state and optional biome list.
-- Added a Gson data fixer (`registerDataFixers`, fix version `-1`) that converts old top-level ore fields into the new arrays for existing worlds.
-- Everything else (world options, terrain shape, old lake/structure options) is unchanged.
-- There is still no `actualHeight` option: `calculateGenerationHeightRange` uses `[getMinHeight(), getRealMaxHeight()]` computed from the terrain shape parameters (see [actualHeight and world height range](terrain-and-structures#actualheight-and-world-height-range)).
-
-## Top-level options
+### Top-level options
 
 The world, old lake and terrain/noise options below have the exact same semantics as later versions; see [terrain and structures](terrain-and-structures) for the full meanings and the noise calculation.
 
@@ -87,7 +140,7 @@ The world, old lake and terrain/noise options below have the exact same semantic
 | `highNoiseFrequencyZ` | float | `0.005221649169921875` | High noise Z frequency. |
 | `highNoiseOctaves` | int | `16` | High noise octaves. |
 
-## Ore object fields in V0
+### Ore object fields in V0
 
 At this version ore veins are still generated with vanilla `WorldGenMinable`; `spawnSize` is its block count. The custom `CustomVeinGenerator` is introduced in [V5](v5).
 
@@ -100,7 +153,7 @@ There is no `genInBlockstates` yet; the vein generator always replaces natural s
 
 The generated `CustomGeneratorSettings.defaults()` list contains 13 `standardOres` entries (dirt, gravel, granite, diorite, andesite, coal, iron, gold, redstone, diamond, emerald, silverfish stone, mesa gold) and one lapis `periodicGaussianOres` entry; these are not filled into missing JSON fields by Gson (see [omitted-field behavior](#omitted-field-behavior)). In this snapshot the default iron entry was `spawnSize = 33`, `spawnTries = 10`, `spawnProbability = 256/64/(256/16)`; this bug was fixed in V1 (`CC 0.0.845.0`, [`8e94b217`](https://github.com/OpenCubicChunks/CubicChunks/commit/8e94b2178347c6305c49092141a757c0d9cda6e7)) to match vanilla (`9`, `20`, same probability).
 
-## Example: complete default preset
+### Example: complete default preset
 
 This is the complete default preset serialized by CWG at the reference snapshot, including all 13 standard + 1 periodic entries (with the early-iron values `spawnSize: 33`, `spawnTries: 10`), all terrain/noise settings, and the full ore lists. Null `biomes` keys are absent because Gson omits null fields; restricted entries show their biome array after `blockstate`.
 
@@ -299,60 +352,17 @@ This is the complete default preset serialized by CWG at the reference snapshot,
 }
 ```
 
-## Feature fragments
-
-`...` marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.
-
-### Standard ore entry
-
-```json
-{
-  ...
-  "standardOres": [
-    ...
-    {
-      "blockstate": { "Name": "minecraft:iron_ore" },
-      "biomes": ["minecraft:desert", "minecraft:desert_hills"],
-      "spawnSize": 9,
-      "spawnTries": 20,
-      "spawnProbability": 0.25,
-      "minHeight": -Infinity,
-      "maxHeight": 0.0
-    },
-    ...
-  ],
-  ...
-}
-```
-
-`standardOres` replaces all legacy top-level ore fields. Each object supplies its own `blockstate` and optional `biomes` array (registry names); `biomes` omitted/empty means all biomes. `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight` and `maxHeight` have the same roles as in Pre-V0, with heights normalized by `heightFactor`/`heightOffset` in this revision. The data fixer converts old worlds by building these objects from the legacy fields.
-
-### Periodic gaussian ore entry
-
-```json
-{
-  ...
-  "periodicGaussianOres": [
-    ...
-    {
-      "blockstate": { "Name": "minecraft:lapis_ore" },
-      "spawnSize": 7,
-      "spawnTries": 1,
-      "spawnProbability": 0.93330777,
-      "heightMean": -0.75,
-      "heightStdDeviation": 0.11231705,
-      "heightSpacing": 3.0,
-      "minHeight": -Infinity,
-      "maxHeight": -0.5
-    },
-    ...
-  ],
-  ...
-}
-```
-
-`periodicGaussianOres` holds ores placed with a repeating bell-curve height distribution. In addition to the standard ore fields it has `heightMean`, `heightStdDeviation` and `heightSpacing`; the attempt probability is multiplied by the bell-curve probability at the sampled Y, while `minHeight`/`maxHeight` still clamp the range.
-
-## Not present yet
+### Not present yet
 
 `cubeAreas` (added in the next V0 revision), `replacerConfig` (third V0 revision), `expectedBaseHeight`/`expectedHeightVariation`/`actualHeight` and `genInBlockstates` (V1), `version` (V3).
+
+### Version metadata and source links
+
+| Property | Value |
+| --- | --- |
+| Shipped by | CubicChunks `1.12.2-0.0.804.0`–`1.12.2-0.0.838.0` |
+| Introduced | CubicChunks `1.12.2-0.0.804.0` ([`afb73688e4db4da2fef7d15636798ee448b41ad2`](https://github.com/OpenCubicChunks/CubicChunks/commit/afb73688e4db4da2fef7d15636798ee448b41ad2), advanced ore configuration) |
+| Reference snapshot | CubicChunks `1.12.2-0.0.838.0` ([`0ae747d9a52a825e363b453dd600524ea01a7bb2`](https://github.com/OpenCubicChunks/CubicChunks/tree/0ae747d9a52a825e363b453dd600524ea01a7bb2)) |
+| Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/0ae747d9a52a825e363b453dd600524ea01a7bb2/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
+| Storage | `level.dat` `generatorOptions` |
+| `version` field | none |

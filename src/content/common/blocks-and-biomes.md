@@ -1,5 +1,11 @@
 # Block states, blocks, biomes and biome filters
 
+## In plain terms
+
+Blocks and biomes are referred to by names such as `minecraft:stone` or `minecraft:desert`. In V7 and newer, a plain block name like `"stone"` is enough for a block in its default state; older versions require an object with a `Name` and optional `Properties`.
+
+This page explains the different name formats, what happens when a name is unknown, and how the biome filters used by replacers work. If you are only changing simple options in the GUI, you normally do not need to write these objects by hand.
+
 ## BlockStateDesc (block states)
 
 A block state appears in [ores](ores), [replacer settings](replacers), [cave replaceable blocks](caves), [generation conditions](generation-conditions), and several replacer fields.
@@ -30,16 +36,6 @@ Starting with V7 (`CWG 0.0.170.0`), a block state can also be written as a plain
 ```
 
 This is equivalent to the object form with no `Properties`. CWG's serializer uses the string form whenever no non-default properties are needed. `minecraft:` is optional for vanilla blocks; modded IDs keep their namespace (for example `"mymod:custom_block"`).
-
-### Notes and error behavior
-
-- In V0-V6 the jankson/Gson deserializers for block states in presets require an object (`Name`/`Properties`); do not use the plain string shorthand there. (The [legacy replacer config](legacy-replacer-config) in V0.3-V6 also stores block states as objects.)
-- A block ID that does not exist resolves to `null`. Uses differ:
-    - [ores](ores): the ore entry is skipped if `blockstate.getBlockState() == null`;
-    - [lakes](lakes): the lake entry is skipped if its `BlockDesc` block is unknown;
-    - [replacers](replacers): `blockInRange`, `blockOutOfRange`, `overrides`, `blockToPlace`, `groundBlock`, `featureBlock` and similar treat an unknown block as `null` (usually meaning “do nothing” or fall back to the biome/default block);
-    - `isBlockReplaceable` entries with unknown block IDs are ignored (see [caves](caves));
-    - [generation conditions](generation-conditions) matching unknown block states never match.
 
 ## BlockDesc (blocks)
 
@@ -77,11 +73,23 @@ Values:
 
 For an empty list: `INCLUDE` matches nothing; `EXCLUDE` matches everything.
 
-## Biome filters (V7+)
+## Technical details
+
+### Notes and error behavior
+
+- In V0-V6 the jankson/Gson deserializers for block states in presets require an object (`Name`/`Properties`); do not use the plain string shorthand there. (The [legacy replacer config](legacy-replacer-config) in V0.3-V6 also stores block states as objects.)
+- A block ID that does not exist resolves to `null`. Uses differ:
+    - [ores](ores): the ore entry is skipped if `blockstate.getBlockState() == null`;
+    - [lakes](lakes): the lake entry is skipped if its `BlockDesc` block is unknown;
+    - [replacers](replacers): `blockInRange`, `blockOutOfRange`, `overrides`, `blockToPlace`, `groundBlock`, `featureBlock` and similar treat an unknown block as `null` (usually meaning “do nothing” or fall back to the biome/default block);
+    - `isBlockReplaceable` entries with unknown block IDs are ignored (see [caves](caves));
+    - [generation conditions](generation-conditions) matching unknown block states never match.
+
+### Biome filters (V7+)
 
 [Replacer configs](replacers) use a `biomeFilter` field (`BiomeFilter`, nullable). If `biomeFilter` is `null`, the replacer applies to every biome. Otherwise the filter is a JSON object with a `type` discriminator:
 
-### `include` / `exclude`
+#### `include` / `exclude`
 
 ```json
 { "type": "include", "biomes": ["minecraft:desert", "minecraft:desert_hills"] }
@@ -93,7 +101,7 @@ For an empty list: `INCLUDE` matches nothing; `EXCLUDE` matches everything.
 - `exclude`: passes if the biome is not in `biomes`.
 - Unknown biome names simply never match.
 
-### `includeClass` / `excludeClass`
+#### `includeClass` / `excludeClass`
 
 ```json
 {
@@ -112,7 +120,7 @@ For an empty list: `INCLUDE` matches nothing; `EXCLUDE` matches everything.
 - `includeClass`: passes if any listed class matches.
 - `excludeClass`: passes if no listed class matches.
 
-### Composite filters
+#### Composite filters
 
 ```json
 {

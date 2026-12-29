@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="This site documents the CustomCubic preset format used by Cubic World Generation (CWG) for Minecraft 1.12.2.">
+  <meta name="description" content="This site explains the CustomCubic world settings used by Cubic World Generation (CWG) for Minecraft 1.12.2. The settings control things like terrain height and shape, ores, lakes,">
   <meta name="theme-color" content="#2b6cb0">
   <title>Home · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -105,15 +105,25 @@
           <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a></nav>
           <article class="markdown-body">
 <h1 id="welcome-to-the-cubicworldgen-documentation">Welcome to the CubicWorldGen documentation!</h1>
-<p>This site documents the <strong>CustomCubic</strong> preset format used by Cubic World Generation (CWG) for Minecraft 1.12.2.</p>
-<h2 id="start-here">Start here</h2>
+<p>This site explains the <strong>CustomCubic</strong> world settings used by Cubic World Generation (CWG) for Minecraft 1.12.2. The settings control things like terrain height and shape, ores, lakes, caves, and which blocks appear at the surface.</p>
+<h2 id="new-here-start-with-this">New here? Start with this</h2>
 <ul>
-<li><a href="preset-format.html">Preset format overview</a> — version history and format comparison</li>
-<li><a href="v9.html">V9</a> — the current preset format</li>
+<li><strong>If you just want to change world generation in game:</strong> use the customization screen when creating a world. It edits the same settings described here for you.</li>
+<li><strong>If you have an existing world or preset file:</strong> you usually do <strong>not</strong> need to convert it yourself. CWG upgrades older presets automatically when the world loads. See <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a> for the plain-language explanation.</li>
+<li><strong>If you are writing a new preset or need the latest options:</strong> start with <a href="v9.html">V9</a>, the current format. The <a href="preset-format.html">Preset format overview</a> explains how the versions differ.</li>
+<li><strong>If you do not know programming:</strong> read the “In plain terms” section at the top of each page first. Detailed fields, JSON examples, and code/implementation notes are lower down and can be expanded when needed.</li>
+</ul>
+<h2 id="a-preset-in-one-minute">A preset in one minute</h2>
+<p>A preset is simply a saved settings file. It says how high and rough the terrain should be, what ores and lakes may appear, how caves behave, and so on. The game reads the settings when it creates the world.</p>
+<p>Older versions of CWG used different layouts for the same ideas. Each version page below describes one layout and what changed from the previous one. You only need an old version page when inspecting an old world or a preset made by an old version.</p>
+<h2 id="format-pages">Format pages</h2>
+<ul>
+<li><a href="preset-format.html">Preset format overview</a> — how the format versions relate, with source links for each version</li>
+<li><a href="v9.html">V9</a> — current format, recommended for new presets</li>
 <li>Older formats: <a href="pre-v0.html">Pre-V0</a>, <a href="v0-advanced-ore-config.html">V0 (advanced ore config)</a>, <a href="v0-cube-areas.html">V0 (cube areas)</a>, <a href="v0-replacer-config.html">V0 (replacer config)</a>, <a href="v1.html">V1</a>, <a href="v2.html">V2</a>, <a href="v2.5.html">V2.5</a>, <a href="v3.html">V3</a>, <a href="v4.html">V4</a>, <a href="v5.html">V5</a>, <a href="v6.html">V6</a>, <a href="v7.html">V7</a>, <a href="v8.html">V8</a></li>
 </ul>
 <h2 id="common-documentation">Common documentation</h2>
-<p>Field semantics shared by multiple format versions are documented separately:</p>
+<p>These pages explain settings shared by several format versions:</p>
 <ul>
 <li><a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a></li>
 <li><a href="blocks-and-biomes.html">Block states, blocks, biomes and biome filters</a></li>
@@ -137,6 +147,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A block state appears in ores, replacer settings, cave replaceable blocks, generation conditions, and several replacer fields.">
+  <meta name="description" content="Blocks and biomes are referred to by names such as minecraft:stone or minecraft:desert. In V7 and newer, a plain block name like &quot;stone&quot; is enough for a block in its default state;">
   <meta name="theme-color" content="#2b6cb0">
   <title>Block states, blocks, biomes and biome filters · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -105,6 +105,9 @@
           <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="crumb-sep">/</span> <span>Shared documentation</span> <span class="crumb-sep">/</span> <span>Block states, blocks, biomes and biome filters</span></nav>
           <article class="markdown-body">
 <h1 id="block-states-blocks-biomes-and-biome-filters">Block states, blocks, biomes and biome filters</h1>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>Blocks and biomes are referred to by names such as <code>minecraft:stone</code> or <code>minecraft:desert</code>. In V7 and newer, a plain block name like <code>"stone"</code> is enough for a block in its default state; older versions require an object with a <code>Name</code> and optional <code>Properties</code>.</p>
+<p>This page explains the different name formats, what happens when a name is unknown, and how the biome filters used by replacers work. If you are only changing simple options in the GUI, you normally do not need to write these objects by hand.</p>
 <h2 id="blockstatedesc-block-states">BlockStateDesc (block states)</h2>
 <p>A block state appears in <a href="ores.html">ores</a>, <a href="replacers.html">replacer settings</a>, <a href="caves.html">cave replaceable blocks</a>, <a href="generation-conditions.html">generation conditions</a>, and several replacer fields.</p>
 <h3 id="object-form-all-versions">Object form (all versions)</h3>
@@ -126,18 +129,6 @@
 <pre><code class="language-json">&quot;stone&quot;
 </code></pre>
 <p>This is equivalent to the object form with no <code>Properties</code>. CWG&rsquo;s serializer uses the string form whenever no non-default properties are needed. <code>minecraft:</code> is optional for vanilla blocks; modded IDs keep their namespace (for example <code>"mymod:custom_block"</code>).</p>
-<h3 id="notes-and-error-behavior">Notes and error behavior</h3>
-<ul>
-<li>In V0-V6 the jankson/Gson deserializers for block states in presets require an object (<code>Name</code>/<code>Properties</code>); do not use the plain string shorthand there. (The <a href="legacy-replacer-config.html">legacy replacer config</a> in V0.3-V6 also stores block states as objects.)</li>
-<li>A block ID that does not exist resolves to <code>null</code>. Uses differ:<ul>
-<li><a href="ores.html">ores</a>: the ore entry is skipped if <code>blockstate.getBlockState() == null</code>;</li>
-<li><a href="lakes.html">lakes</a>: the lake entry is skipped if its <code>BlockDesc</code> block is unknown;</li>
-<li><a href="replacers.html">replacers</a>: <code>blockInRange</code>, <code>blockOutOfRange</code>, <code>overrides</code>, <code>blockToPlace</code>, <code>groundBlock</code>, <code>featureBlock</code> and similar treat an unknown block as <code>null</code> (usually meaning “do nothing” or fall back to the biome/default block);</li>
-<li><code>isBlockReplaceable</code> entries with unknown block IDs are ignored (see <a href="caves.html">caves</a>);</li>
-<li><a href="generation-conditions.html">generation conditions</a> matching unknown block states never match.</li>
-</ul>
-</li>
-</ul>
 <h2 id="blockdesc-blocks">BlockDesc (blocks)</h2>
 <p><a href="lakes.html">Lakes</a> use a plain block ID string instead of a state descriptor:</p>
 <pre><code class="language-json">&quot;block&quot;: &quot;minecraft:water&quot;
@@ -174,9 +165,22 @@
 </tbody>
 </table></div>
 <p>For an empty list: <code>INCLUDE</code> matches nothing; <code>EXCLUDE</code> matches everything.</p>
-<h2 id="biome-filters-v7">Biome filters (V7+)</h2>
+<h2 id="technical-details">Technical details</h2>
+<h3 id="notes-and-error-behavior">Notes and error behavior</h3>
+<ul>
+<li>In V0-V6 the jankson/Gson deserializers for block states in presets require an object (<code>Name</code>/<code>Properties</code>); do not use the plain string shorthand there. (The <a href="legacy-replacer-config.html">legacy replacer config</a> in V0.3-V6 also stores block states as objects.)</li>
+<li>A block ID that does not exist resolves to <code>null</code>. Uses differ:<ul>
+<li><a href="ores.html">ores</a>: the ore entry is skipped if <code>blockstate.getBlockState() == null</code>;</li>
+<li><a href="lakes.html">lakes</a>: the lake entry is skipped if its <code>BlockDesc</code> block is unknown;</li>
+<li><a href="replacers.html">replacers</a>: <code>blockInRange</code>, <code>blockOutOfRange</code>, <code>overrides</code>, <code>blockToPlace</code>, <code>groundBlock</code>, <code>featureBlock</code> and similar treat an unknown block as <code>null</code> (usually meaning “do nothing” or fall back to the biome/default block);</li>
+<li><code>isBlockReplaceable</code> entries with unknown block IDs are ignored (see <a href="caves.html">caves</a>);</li>
+<li><a href="generation-conditions.html">generation conditions</a> matching unknown block states never match.</li>
+</ul>
+</li>
+</ul>
+<h3 id="biome-filters-v7">Biome filters (V7+)</h3>
 <p><a href="replacers.html">Replacer configs</a> use a <code>biomeFilter</code> field (<code>BiomeFilter</code>, nullable). If <code>biomeFilter</code> is <code>null</code>, the replacer applies to every biome. Otherwise the filter is a JSON object with a <code>type</code> discriminator:</p>
-<h3 id="include-exclude"><code>include</code> / <code>exclude</code></h3>
+<h4 id="include-exclude"><code>include</code> / <code>exclude</code></h4>
 <pre><code class="language-json">{ &quot;type&quot;: &quot;include&quot;, &quot;biomes&quot;: [&quot;minecraft:desert&quot;, &quot;minecraft:desert_hills&quot;] }
 { &quot;type&quot;: &quot;exclude&quot;, &quot;biomes&quot;: [&quot;minecraft:redwood_taiga&quot;] }
 </code></pre>
@@ -186,7 +190,7 @@
 <li><code>exclude</code>: passes if the biome is not in <code>biomes</code>.</li>
 <li>Unknown biome names simply never match.</li>
 </ul>
-<h3 id="includeclass-excludeclass"><code>includeClass</code> / <code>excludeClass</code></h3>
+<h4 id="includeclass-excludeclass"><code>includeClass</code> / <code>excludeClass</code></h4>
 <pre><code class="language-json">{
   &quot;type&quot;: &quot;includeClass&quot;,
   &quot;classNames&quot;: [&quot;net.minecraft.world.biome.BiomeMesa&quot;],
@@ -205,7 +209,7 @@
 <li><code>includeClass</code>: passes if any listed class matches.</li>
 <li><code>excludeClass</code>: passes if no listed class matches.</li>
 </ul>
-<h3 id="composite-filters">Composite filters</h3>
+<h4 id="composite-filters">Composite filters</h4>
 <pre><code class="language-json">{
   &quot;type&quot;: &quot;allOf&quot;,
   &quot;filters&quot;: [
@@ -228,11 +232,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#blockstatedesc-block-states">BlockStateDesc (block states)</a><ul class="toc-list depth-1"><li><a href="#object-form-all-versions">Object form (all versions)</a></li><li><a href="#string-shorthand-v7-and-newer">String shorthand (V7 and newer)</a></li><li><a href="#notes-and-error-behavior">Notes and error behavior</a></li></ul></li><li><a href="#blockdesc-blocks">BlockDesc (blocks)</a></li><li><a href="#biomedesc-biomes">BiomeDesc (biomes)</a></li><li><a href="#filtertype">FilterType</a></li><li><a href="#biome-filters-v7">Biome filters (V7+)</a><ul class="toc-list depth-1"><li><a href="#include-exclude">include / exclude</a></li><li><a href="#includeclass-excludeclass">includeClass / excludeClass</a></li><li><a href="#composite-filters">Composite filters</a></li></ul></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#blockstatedesc-block-states">BlockStateDesc (block states)</a><ul class="toc-list depth-1"><li><a href="#object-form-all-versions">Object form (all versions)</a></li><li><a href="#string-shorthand-v7-and-newer">String shorthand (V7 and newer)</a></li></ul></li><li><a href="#blockdesc-blocks">BlockDesc (blocks)</a></li><li><a href="#biomedesc-biomes">BiomeDesc (biomes)</a></li><li><a href="#filtertype">FilterType</a></li><li><a href="#technical-details">Technical details</a><ul class="toc-list depth-1"><li><a href="#notes-and-error-behavior">Notes and error behavior</a></li><li><a href="#biome-filters-v7">Biome filters (V7+)</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

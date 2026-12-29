@@ -7,7 +7,7 @@
   <meta name="description" content="V8 replaces the single caves boolean with an array of configurable cave generators. All other V7 fields are unchanged.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V8 — cave customization · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,47 +106,64 @@
           <article class="markdown-body">
 <h1 id="v8-cave-customization">V8 — cave customization</h1>
 <p>V8 replaces the single <code>caves</code> boolean with an array of configurable cave generators. All other V7 fields are unchanged.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Shipped by</td>
-<td>CubicWorldGen <code>1.12.2-0.0.182.0</code>–<code>1.12.2-0.0.226.0</code></td>
-</tr>
-<tr>
-<td>Introduced</td>
-<td>CubicWorldGen <code>1.12.2-0.0.182.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/954167a9b2002fb0c98c3131d1e4d6f4b6f2e914"><code>954167a9b2002fb0c98c3131d1e4d6f4b6f2e914</code></a>, cave customization)</td>
-</tr>
-<tr>
-<td>Reference snapshot</td>
-<td>CubicWorldGen <code>1.12.2-0.0.226.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/20a752a0c0a4222bbcd44171fad2d02c823b7e12"><code>20a752a0c0a4222bbcd44171fad2d02c823b7e12</code></a>)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/20a752a0c0a4222bbcd44171fad2d02c823b7e12/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
-</tr>
-<tr>
-<td>Storage</td>
-<td><code>world/data/cubicgen/custom_generator_settings.json</code> (Hybrid World: per-dimension folder path, from <code>0.0.207.0</code>)</td>
-</tr>
-<tr>
-<td><code>version</code> field</td>
-<td><code>8</code></td>
-</tr>
-</tbody>
-</table></div>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>V8 replaces the simple <code>caves</code> true/false switch with a list of cave generators. Each entry can have its own shape, size, rarity, and replaceable blocks. Other V7 fields are unchanged.</p>
+<p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.182.0</code>–<code>1.12.2-0.0.226.0</code>.</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="caves.html">caves</a>, <a href="replacers.html">replacers</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
 <h2 id="changes-from-v7">Changes from V7</h2>
 <ul>
 <li><code>caves</code> changed from boolean to <strong>array of <code>CaveConfig</code> objects</strong>. Empty array disables caves; each entry creates its own <code>CubicCaveGenerator</code>.</li>
 <li><code>V8Fix</code> converts <code>caves: true</code> into a one-element array containing the default cave config (<code>caveRarity 14</code>, <code>maxInitNodes 14</code>, <code>largeNodeRarity 4</code>, <code>largeNodeMaxBranches 4</code>, <code>bigCaveRarity 10</code>, <code>caveSizeAdd 1.5</code>, <code>steepStepRarity 6</code>, <code>flattenFactor 0.699999988079071</code>, <code>steeperFlattenFactor 0.9200000166893005</code>, <code>directionChangeFactor 0.10000000149011612</code>, <code>prevHorizDirectionChangeWeight 0.75</code>, <code>prevVertDirectionChangeWeight 0.8999999761581421</code>, <code>maxAddDirectionChangeHoriz 4.0</code>, <code>maxAddDirectionChangeVert 2.0</code>, <code>carveStepRarity 4</code>, <code>caveFloorDepth -0.7</code>, <code>isBlockReplaceable: ["minecraft:grass","minecraft:dirt","minecraft:stone"]</code>, and — after later fixer updates — <code>caveBlock: {Name:"minecraft:air"}</code>, <code>caveMinHeight: Integer.MIN_VALUE/16</code>, <code>caveMaxHeight: Integer.MAX_VALUE/16</code>); <code>caves: false</code> becomes <code>[]</code>. Version becomes <code>8</code>.</li>
 </ul>
-<h2 id="cave-config-evolution-inside-v8">Cave config evolution inside V8</h2>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="configurable-cave-generators">Configurable cave generators</h3>
+<details class="code-details"><summary>Show code example</summary>
+<pre><code class="language-json">{
+  ...
+  &quot;caves&quot;: [
+    ...
+    {
+      &quot;caveBlock&quot;: &quot;air&quot;,
+      &quot;caveMinHeight&quot;: -64,
+      &quot;caveMaxHeight&quot;: 128,
+      &quot;caveRarity&quot;: 14,
+      &quot;maxInitNodes&quot;: 14,
+      &quot;largeNodeRarity&quot;: 4,
+      &quot;largeNodeMaxBranches&quot;: 4,
+      &quot;bigCaveRarity&quot;: 10,
+      &quot;caveSizeAdd&quot;: 1.5,
+      &quot;steepStepRarity&quot;: 6,
+      &quot;flattenFactor&quot;: 0.699999988079071,
+      &quot;steeperFlattenFactor&quot;: 0.9200000166893005,
+      &quot;directionChangeFactor&quot;: 0.10000000149011612,
+      &quot;prevHorizDirectionChangeWeight&quot;: 0.75,
+      &quot;prevVertDirectionChangeWeight&quot;: 0.8999999761581421,
+      &quot;maxAddDirectionChangeHoriz&quot;: 4.0,
+      &quot;maxAddDirectionChangeVert&quot;: 2.0,
+      &quot;carveStepRarity&quot;: 4,
+      &quot;caveFloorDepth&quot;: -0.7,
+      &quot;isBlockReplaceable&quot;: [&quot;stone&quot;, &quot;dirt&quot;, &quot;grass&quot;],
+      ...
+    },
+    ...
+  ],
+  ...
+}
+</code></pre>
+</details>
+<p><code>caves</code> changed from a boolean to an array of <code>CaveConfig</code> objects. Each entry creates an independent <code>CubicCaveGenerator</code>; <code>caveBlock</code> is placed where carving succeeds, <code>caveMinHeight</code>/<code>caveMaxHeight</code> restrict cube Y (cube coordinates, not block Y), <code>caveRarity</code> controls the chance per cube, the node/branch/rarity/size fields shape the generated tunnel network, and <code>isBlockReplaceable</code> lists the blocks that may be replaced (an empty list disables carving for that entry). Block states here use V7 string shorthand. <code>caveBlock</code>, <code>caveMinHeight</code> and <code>caveMaxHeight</code> were added during the V8 range (<code>0.0.195.0</code>/<code>0.0.197.0</code>) without bumping <code>version</code>; <code>V8Fix</code> writes them and omitted fields fall back to air/full-range defaults.</p>
+<h3 id="disabling-caves-and-multiple-cave-generators">Disabling caves and multiple cave generators</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;caves&quot;: [],
+  ...
+}
+</code></pre>
+<p>An empty <code>caves</code> array disables cave generation entirely (<code>V8Fix</code> converts old <code>caves: false</code> to <code>[]</code>; old <code>caves: true</code> becomes a one-element default array). Multiple entries run side by side, each with its own block, cube-Y bounds and shape parameters. Also introduced during V8: Hybrid World (<code>CWG 0.0.207.0</code>) stores per-dimension presets at <code>world/&lt;dimension save folder&gt;/data/cubicgen/custom_generator_settings.json</code>, with the Overworld at the normal path.</p>
+<p>Not yet present: <code>noiseSampleSizeX/Y/Z</code> and double precision (V9).</p>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="cave-config-evolution-inside-v8">Cave config evolution inside V8</h3>
 <p>The <code>version</code> field stayed <code>8</code> while cave options were extended:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -210,7 +227,7 @@
 </tbody>
 </table></div>
 <p>Fields added in <code>0.0.195.0</code>/<code>0.0.197.0</code> are optional when reading V8 JSON: omitted <code>caveBlock</code> defaults to air and omitted height bounds default to the full integer range (field initializers in <code>CaveConfig</code>). V8Fix writes them for converted presets.</p>
-<h2 id="complete-top-level-schema">Complete top-level schema</h2>
+<h3 id="complete-top-level-schema">Complete top-level schema</h3>
 <p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states may use the <a href="blocks-and-biomes.html">string shorthand</a>, ore entries and conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes and their probability functions follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, caves follow <a href="caves.html">caves</a>, replacers follow <a href="replacers.html">replacers</a>, and layers follow <a href="cube-areas.html">cube areas</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -506,8 +523,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<h3 id="example-complete-default-preset">Example: complete default preset</h3>
 <p>This is the complete default preset serialized by V8 at the reference snapshot: <code>version: 8</code>, both default lakes with <code>generateWhen: null</code>, the default one-entry <code>caves</code> array, all 13 standard + 1 periodic ores, all 8 default replacers, and <code>cubeAreas: []</code>.</p>
+<details class="code-details"><summary>Show code example</summary>
 <pre><code class="language-json">{
   &quot;strongholds&quot;: true,
   &quot;alternateStrongholdsPositions&quot;: false,
@@ -1121,51 +1139,42 @@
   &quot;version&quot;: 8
 }
 </code></pre>
-<h2 id="feature-fragments">Feature fragments</h2>
-<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
-<h3 id="configurable-cave-generators">Configurable cave generators</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;caves&quot;: [
-    ...
-    {
-      &quot;caveBlock&quot;: &quot;air&quot;,
-      &quot;caveMinHeight&quot;: -64,
-      &quot;caveMaxHeight&quot;: 128,
-      &quot;caveRarity&quot;: 14,
-      &quot;maxInitNodes&quot;: 14,
-      &quot;largeNodeRarity&quot;: 4,
-      &quot;largeNodeMaxBranches&quot;: 4,
-      &quot;bigCaveRarity&quot;: 10,
-      &quot;caveSizeAdd&quot;: 1.5,
-      &quot;steepStepRarity&quot;: 6,
-      &quot;flattenFactor&quot;: 0.699999988079071,
-      &quot;steeperFlattenFactor&quot;: 0.9200000166893005,
-      &quot;directionChangeFactor&quot;: 0.10000000149011612,
-      &quot;prevHorizDirectionChangeWeight&quot;: 0.75,
-      &quot;prevVertDirectionChangeWeight&quot;: 0.8999999761581421,
-      &quot;maxAddDirectionChangeHoriz&quot;: 4.0,
-      &quot;maxAddDirectionChangeVert&quot;: 2.0,
-      &quot;carveStepRarity&quot;: 4,
-      &quot;caveFloorDepth&quot;: -0.7,
-      &quot;isBlockReplaceable&quot;: [&quot;stone&quot;, &quot;dirt&quot;, &quot;grass&quot;],
-      ...
-    },
-    ...
-  ],
-  ...
-}
-</code></pre>
-<p><code>caves</code> changed from a boolean to an array of <code>CaveConfig</code> objects. Each entry creates an independent <code>CubicCaveGenerator</code>; <code>caveBlock</code> is placed where carving succeeds, <code>caveMinHeight</code>/<code>caveMaxHeight</code> restrict cube Y (cube coordinates, not block Y), <code>caveRarity</code> controls the chance per cube, the node/branch/rarity/size fields shape the generated tunnel network, and <code>isBlockReplaceable</code> lists the blocks that may be replaced (an empty list disables carving for that entry). Block states here use V7 string shorthand. <code>caveBlock</code>, <code>caveMinHeight</code> and <code>caveMaxHeight</code> were added during the V8 range (<code>0.0.195.0</code>/<code>0.0.197.0</code>) without bumping <code>version</code>; <code>V8Fix</code> writes them and omitted fields fall back to air/full-range defaults.</p>
-<h3 id="disabling-caves-and-multiple-cave-generators">Disabling caves and multiple cave generators</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;caves&quot;: [],
-  ...
-}
-</code></pre>
-<p>An empty <code>caves</code> array disables cave generation entirely (<code>V8Fix</code> converts old <code>caves: false</code> to <code>[]</code>; old <code>caves: true</code> becomes a one-element default array). Multiple entries run side by side, each with its own block, cube-Y bounds and shape parameters. Also introduced during V8: Hybrid World (<code>CWG 0.0.207.0</code>) stores per-dimension presets at <code>world/&lt;dimension save folder&gt;/data/cubicgen/custom_generator_settings.json</code>, with the Overworld at the normal path.</p>
-<p>Not yet present: <code>noiseSampleSizeX/Y/Z</code> and double precision (V9).</p>
+</details>
+<h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicWorldGen <code>1.12.2-0.0.182.0</code>–<code>1.12.2-0.0.226.0</code></td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>CubicWorldGen <code>1.12.2-0.0.182.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/954167a9b2002fb0c98c3131d1e4d6f4b6f2e914"><code>954167a9b2002fb0c98c3131d1e4d6f4b6f2e914</code></a>, cave customization)</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td>CubicWorldGen <code>1.12.2-0.0.226.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/20a752a0c0a4222bbcd44171fad2d02c823b7e12"><code>20a752a0c0a4222bbcd44171fad2d02c823b7e12</code></a>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/20a752a0c0a4222bbcd44171fad2d02c823b7e12/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>world/data/cubicgen/custom_generator_settings.json</code> (Hybrid World: per-dimension folder path, from <code>0.0.207.0</code>)</td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td><code>8</code></td>
+</tr>
+</tbody>
+</table></div>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -1174,11 +1183,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#changes-from-v7">Changes from V7</a></li><li><a href="#cave-config-evolution-inside-v8">Cave config evolution inside V8</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#configurable-cave-generators">Configurable cave generators</a></li><li><a href="#disabling-caves-and-multiple-cave-generators">Disabling caves and multiple cave generators</a></li></ul></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v7">Changes from V7</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#configurable-cave-generators">Configurable cave generators</a></li><li><a href="#disabling-caves-and-multiple-cave-generators">Disabling caves and multiple cave generators</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#cave-config-evolution-inside-v8">Cave config evolution inside V8</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

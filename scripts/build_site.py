@@ -358,6 +358,20 @@ def build() -> None:
         body = md.convert(md_text)
         toc_tokens = md.toc_tokens
 
+        # Keep long code examples out of the way until the reader expands them.
+        def wrap_code_block(match: re.Match) -> str:
+            block = match.group(0)
+            if len(block) < 700:
+                return block
+            return (
+                '<details class="code-details">'
+                '<summary>Show code example</summary>\n'
+                f'{block}\n'
+                '</details>'
+            )
+
+        body = re.sub(r"<pre>.*?</pre>", wrap_code_block, body, flags=re.S)
+
         # Wrap tables in a scrollable region and mark them for styling.
         body = re.sub(
             r"<table>(.*?)</table>",

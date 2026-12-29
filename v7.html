@@ -7,7 +7,7 @@
   <meta name="description" content="V7 replaced the legacy replacerConfig map with the flexible, ordered replacers array and removed the obsolete top-level waterLevel and lavaOceans options.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V7 — ordered replacer list · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,40 +106,9 @@
           <article class="markdown-body">
 <h1 id="v7-ordered-replacer-list">V7 — ordered replacer list</h1>
 <p>V7 replaced the legacy <code>replacerConfig</code> map with the flexible, ordered <code>replacers</code> array and removed the obsolete top-level <code>waterLevel</code> and <code>lavaOceans</code> options.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Shipped by</td>
-<td>CubicWorldGen <code>1.12.2-0.0.170.0</code>–<code>1.12.2-0.0.181.0</code></td>
-</tr>
-<tr>
-<td>Introduced</td>
-<td>CubicWorldGen <code>1.12.2-0.0.170.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/6e2d02805e6e293516715d0837c8883f8d4fdbfb"><code>6e2d02805e6e293516715d0837c8883f8d4fdbfb</code></a>, new <code>replacers</code> list)</td>
-</tr>
-<tr>
-<td>Reference snapshot</td>
-<td>CubicWorldGen <code>1.12.2-0.0.181.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/cb87d6aa037ff13c0a2d41630bc02ab06acfb78c"><code>cb87d6aa037ff13c0a2d41630bc02ab06acfb78c</code></a>)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/cb87d6aa037ff13c0a2d41630bc02ab06acfb78c/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
-</tr>
-<tr>
-<td>Storage</td>
-<td><code>world/data/cubicgen/custom_generator_settings.json</code></td>
-</tr>
-<tr>
-<td><code>version</code> field</td>
-<td><code>7</code></td>
-</tr>
-</tbody>
-</table></div>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>V7 replaces the old fixed <code>replacerConfig</code> settings with an ordered <code>replacers</code> list, which makes surface and filler rules easier to customize and reorder. It also removes the top-level <code>waterLevel</code> and <code>lavaOceans</code> options and allows short block names such as <code>"stone"</code> instead of full <code>Name</code>/<code>Properties</code> objects.</p>
+<p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.170.0</code>–<code>1.12.2-0.0.181.0</code>.</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="caves.html">caves</a>, <a href="replacers.html">replacers</a>, <a href="legacy-replacer-config.html">legacy replacer configuration</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
 <h2 id="changes-from-v6">Changes from V6</h2>
 <ul>
@@ -151,7 +120,80 @@
 <li><code>V7Fix</code> converts V6 -&gt; V7: it reads old <code>replacerConfig</code> defaults/overrides, drops <code>waterLevel</code>/<code>lavaOceans</code>/<code>replacerConfig</code>, and emits the eight default replacer entries (stone, main surface, mutated savanna, taiga, mesa, ocean, swamp, bedrock) in order using old option values. See <a href="replacers.html#v7fix-mapping-from-legacy-replacer-config">replacers</a>.</li>
 <li>Fixer fixes in this range: <code>0.0.174.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/e1461b9bde6256079639cc21a4e587c0c6639d53"><code>e1461b9</code></a>) implemented <code>V7Fix</code>; <code>0.0.176.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/227d590ff13111e464aa70ad9180d93d9702090a"><code>227d590</code></a>) ensured <code>waterLevel</code>/<code>lavaOceans</code> are dropped; <code>0.0.178.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/974add4aa4ce7d5cfd3fddc1c5956a777ff2aaa6"><code>974add4</code></a>) added missing <code>maxDensity</code> for the stone replacer; <code>0.0.181.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/cb87d6aa037ff13c0a2d41630bc02ab06acfb78c"><code>cb87d6a</code></a>) fixed crashes when loading old presets.</li>
 </ul>
-<h2 id="complete-top-level-schema">Complete top-level schema</h2>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="ordered-replacers-and-block-state-shorthand">Ordered replacers and block-state shorthand</h3>
+<details class="code-details"><summary>Show code example</summary>
+<pre><code class="language-json">{
+  ...
+  &quot;replacers&quot;: [
+    ...
+    {
+      &quot;type&quot;: &quot;densityRange&quot;,
+      &quot;blockInRange&quot;: &quot;stone&quot;,
+      &quot;blockOutOfRange&quot;: null,
+      &quot;filterBlocks&quot;: [],
+      &quot;blockFilterType&quot;: &quot;EXCLUDE&quot;,
+      &quot;minDensity&quot;: 0.0,
+      &quot;maxDensity&quot;: Infinity,
+      &quot;minY&quot;: -2147483648,
+      &quot;maxY&quot;: 2147483647,
+      &quot;biomeFilter&quot;: null
+    },
+    {
+      &quot;type&quot;: &quot;densityRange&quot;,
+      &quot;blockInRange&quot;: &quot;water&quot;,
+      &quot;blockOutOfRange&quot;: null,
+      &quot;filterBlocks&quot;: [&quot;air&quot;],
+      &quot;blockFilterType&quot;: &quot;INCLUDE&quot;,
+      &quot;minDensity&quot;: -Infinity,
+      &quot;maxDensity&quot;: Infinity,
+      &quot;minY&quot;: -2147483648,
+      &quot;maxY&quot;: 63,
+      &quot;biomeFilter&quot;: null
+    },
+    ...
+  ],
+  ...
+}
+</code></pre>
+</details>
+<p><code>replacers</code> replaces <code>replacerConfig</code>, and <code>waterLevel</code> and <code>lavaOceans</code> are removed; the ocean level and liquid are now properties of a <code>densityRange</code> entry. The array is an ordered chain: each block starts as air, and every replacer whose <code>minY</code>/<code>maxY</code> and <code>biomeFilter</code> match runs in array order, turning the previous block into its result. Each object&rsquo;s <code>type</code> selects the config class (<code>densityRange</code>, <code>mainSurface</code>, <code>depthBasedSurface</code>, <code>mesaSurface</code>, <code>noiseBasedSurfaceDecoration</code>, <code>randomYGradient</code>). Block states can now be plain strings such as <code>"stone"</code>, <code>"water"</code> and <code>"dirt"</code> for default states (the <code>minecraft:</code> prefix is omitted in shorthand); states with non-default properties remain objects with <code>Name</code> and <code>Properties</code>. <code>V7Fix</code> expands the old replacer config into these eight default entries.</p>
+<h3 id="biome-filters-and-non-default-block-states">Biome filters and non-default block states</h3>
+<details class="code-details"><summary>Show code example</summary>
+<pre><code class="language-json">{
+  ...
+  &quot;replacers&quot;: [
+    ...
+    {
+      &quot;type&quot;: &quot;mainSurface&quot;,
+      ...
+      &quot;biomeFilter&quot;: {
+        &quot;type&quot;: &quot;allOf&quot;,
+        &quot;filters&quot;: [
+          {
+            &quot;type&quot;: &quot;excludeClass&quot;,
+            &quot;classNames&quot;: [&quot;net.minecraft.world.biome.BiomeMesa&quot;],
+            &quot;matchType&quot;: &quot;RAW_EXACT&quot;
+          },
+          {
+            &quot;type&quot;: &quot;exclude&quot;,
+            &quot;biomes&quot;: [&quot;minecraft:redwood_taiga&quot;]
+          }
+        ]
+      },
+      &quot;overrideTop&quot;: { &quot;Name&quot;: &quot;minecraft:dirt&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;coarse_dirt&quot; } },
+      ...
+    },
+    ...
+  ],
+  ...
+}
+</code></pre>
+</details>
+<p><code>biomeFilter</code> selects which biomes a replacer applies to; <code>null</code> means all biomes. A filter is a typed object (<code>include</code>, <code>exclude</code>, <code>includeClass</code>, <code>excludeClass</code>) or a composite (<code>allOf</code>, <code>anyOf</code>, <code>noneOf</code>) evaluated once per biome. <code>mainSurface</code> uses the surface depth noise fields, <code>oceanLevel</code>, optional <code>overrideTop</code>/<code>overrideFiller</code>, and other type-specific fields to replace biome top/filler blocks. Default-state blocks use string shorthand, while a state with properties such as coarse dirt uses the object form. Replacer order is significant, so custom entries must be placed where their result should feed later entries.</p>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="complete-top-level-schema">Complete top-level schema</h3>
 <p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states may use the <a href="blocks-and-biomes.html">string shorthand</a> from V7 onward, ore entries and conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes and their probability functions follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, replacers follow <a href="replacers.html">replacers</a>, layers follow <a href="cube-areas.html">cube areas</a>, and legacy replacer configs are converted from <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -447,8 +489,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<h3 id="example-complete-default-preset">Example: complete default preset</h3>
 <p>This is the complete default preset serialized by V7: <code>version: 7</code>, <code>caves: true</code>, both default lakes, all 13 standard + 1 periodic ore entries, all 8 default replacers in order, <code>cubeAreas: []</code>, and the removed <code>waterLevel</code>/<code>lavaOceans</code>/<code>replacerConfig</code> fields absent.</p>
+<details class="code-details"><summary>Show code example</summary>
 <pre><code class="language-json">{
   &quot;caves&quot;: true,
   &quot;strongholds&quot;: true,
@@ -1035,80 +1078,48 @@
   &quot;version&quot;: 7
 }
 </code></pre>
-<h2 id="feature-fragments">Feature fragments</h2>
-<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
-<h3 id="ordered-replacers-and-block-state-shorthand">Ordered replacers and block-state shorthand</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;replacers&quot;: [
-    ...
-    {
-      &quot;type&quot;: &quot;densityRange&quot;,
-      &quot;blockInRange&quot;: &quot;stone&quot;,
-      &quot;blockOutOfRange&quot;: null,
-      &quot;filterBlocks&quot;: [],
-      &quot;blockFilterType&quot;: &quot;EXCLUDE&quot;,
-      &quot;minDensity&quot;: 0.0,
-      &quot;maxDensity&quot;: Infinity,
-      &quot;minY&quot;: -2147483648,
-      &quot;maxY&quot;: 2147483647,
-      &quot;biomeFilter&quot;: null
-    },
-    {
-      &quot;type&quot;: &quot;densityRange&quot;,
-      &quot;blockInRange&quot;: &quot;water&quot;,
-      &quot;blockOutOfRange&quot;: null,
-      &quot;filterBlocks&quot;: [&quot;air&quot;],
-      &quot;blockFilterType&quot;: &quot;INCLUDE&quot;,
-      &quot;minDensity&quot;: -Infinity,
-      &quot;maxDensity&quot;: Infinity,
-      &quot;minY&quot;: -2147483648,
-      &quot;maxY&quot;: 63,
-      &quot;biomeFilter&quot;: null
-    },
-    ...
-  ],
-  ...
-}
-</code></pre>
-<p><code>replacers</code> replaces <code>replacerConfig</code>, and <code>waterLevel</code> and <code>lavaOceans</code> are removed; the ocean level and liquid are now properties of a <code>densityRange</code> entry. The array is an ordered chain: each block starts as air, and every replacer whose <code>minY</code>/<code>maxY</code> and <code>biomeFilter</code> match runs in array order, turning the previous block into its result. Each object&rsquo;s <code>type</code> selects the config class (<code>densityRange</code>, <code>mainSurface</code>, <code>depthBasedSurface</code>, <code>mesaSurface</code>, <code>noiseBasedSurfaceDecoration</code>, <code>randomYGradient</code>). Block states can now be plain strings such as <code>"stone"</code>, <code>"water"</code> and <code>"dirt"</code> for default states (the <code>minecraft:</code> prefix is omitted in shorthand); states with non-default properties remain objects with <code>Name</code> and <code>Properties</code>. <code>V7Fix</code> expands the old replacer config into these eight default entries.</p>
-<h3 id="biome-filters-and-non-default-block-states">Biome filters and non-default block states</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;replacers&quot;: [
-    ...
-    {
-      &quot;type&quot;: &quot;mainSurface&quot;,
-      ...
-      &quot;biomeFilter&quot;: {
-        &quot;type&quot;: &quot;allOf&quot;,
-        &quot;filters&quot;: [
-          {
-            &quot;type&quot;: &quot;excludeClass&quot;,
-            &quot;classNames&quot;: [&quot;net.minecraft.world.biome.BiomeMesa&quot;],
-            &quot;matchType&quot;: &quot;RAW_EXACT&quot;
-          },
-          {
-            &quot;type&quot;: &quot;exclude&quot;,
-            &quot;biomes&quot;: [&quot;minecraft:redwood_taiga&quot;]
-          }
-        ]
-      },
-      &quot;overrideTop&quot;: { &quot;Name&quot;: &quot;minecraft:dirt&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;coarse_dirt&quot; } },
-      ...
-    },
-    ...
-  ],
-  ...
-}
-</code></pre>
-<p><code>biomeFilter</code> selects which biomes a replacer applies to; <code>null</code> means all biomes. A filter is a typed object (<code>include</code>, <code>exclude</code>, <code>includeClass</code>, <code>excludeClass</code>) or a composite (<code>allOf</code>, <code>anyOf</code>, <code>noneOf</code>) evaluated once per biome. <code>mainSurface</code> uses the surface depth noise fields, <code>oceanLevel</code>, optional <code>overrideTop</code>/<code>overrideFiller</code>, and other type-specific fields to replace biome top/filler blocks. Default-state blocks use string shorthand, while a state with properties such as coarse dirt uses the object form. Replacer order is significant, so custom entries must be placed where their result should feed later entries.</p>
-<h2 id="notes">Notes</h2>
+</details>
+<h3 id="notes">Notes</h3>
 <ul>
 <li>In <code>V7Fix</code>, two depth-based replacer entries (mutated savanna and redwood taiga) use fixed threshold values derived from the old hard-coded surface replacers, and the swamp/bedrock entries use fixed defaults; only shared old config values (<code>water_level</code>, <code>biome_fill_*</code>, <code>mesa_depth</code>, <code>height_*</code>, <code>surface_depth_limit</code>, <code>ocean_block</code>, <code>terrain_fill_block</code>) are carried across.</li>
 <li>The V7 <code>replacers</code> default list is described in <a href="replacers.html">replacers</a>; <code>V7Fix</code> output is deterministic and preserves comments.</li>
 </ul>
 <p>Not yet present: <code>caves</code> array with per-cave config (V8), <code>noiseSampleSizeX/Y/Z</code> and double precision (V9).</p>
+<h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicWorldGen <code>1.12.2-0.0.170.0</code>–<code>1.12.2-0.0.181.0</code></td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>CubicWorldGen <code>1.12.2-0.0.170.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/6e2d02805e6e293516715d0837c8883f8d4fdbfb"><code>6e2d02805e6e293516715d0837c8883f8d4fdbfb</code></a>, new <code>replacers</code> list)</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td>CubicWorldGen <code>1.12.2-0.0.181.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/cb87d6aa037ff13c0a2d41630bc02ab06acfb78c"><code>cb87d6aa037ff13c0a2d41630bc02ab06acfb78c</code></a>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/cb87d6aa037ff13c0a2d41630bc02ab06acfb78c/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>world/data/cubicgen/custom_generator_settings.json</code></td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td><code>7</code></td>
+</tr>
+</tbody>
+</table></div>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -1117,11 +1128,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#changes-from-v6">Changes from V6</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#ordered-replacers-and-block-state-shorthand">Ordered replacers and block-state shorthand</a></li><li><a href="#biome-filters-and-non-default-block-states">Biome filters and non-default block states</a></li></ul></li><li><a href="#notes">Notes</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v6">Changes from V6</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#ordered-replacers-and-block-state-shorthand">Ordered replacers and block-state shorthand</a></li><li><a href="#biome-filters-and-non-default-block-states">Biome filters and non-default block states</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#notes">Notes</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

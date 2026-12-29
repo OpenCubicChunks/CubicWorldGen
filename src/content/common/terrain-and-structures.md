@@ -2,6 +2,16 @@
 
 These are the top-level options shared by most pre-V7 formats (and, where noted, V4+). “Type” is the JSON type; versions before V9 store many doubles as Java `float` internally, but the JSON representation is the same number. The same options can also be overridden per [cube area layer](cube-areas).
 
+## In plain terms
+
+This page lists the main settings that control **what the world is like**: sea level, caves, structures, biomes, and the overall shape of the terrain. Most players can leave these at their defaults or adjust them with the in-game customization screen; the tables are a reference for what each option does.
+
+- **World/structure options** decide things like sea level, whether caves and ravines exist, strongholds, and (in older versions) the old lake settings.
+- **Terrain shape options** describe the height and roughness of the landscape. For example, `heightOffset` is roughly the base ground height and `heightFactor` controls how much biome height changes it. `actualHeight` is only a reported height limit; it does not cut terrain off (see Technical details).
+- **V9 sampling options** trade terrain detail for speed: smaller sample sizes make smoother, more detailed terrain but take more work to generate.
+
+The exact formulas and implementation notes are collected under [Technical details](#technical-details) at the bottom of this page.
+
 ## World/structure options
 
 | Option | Type | Default | Present in | Description |
@@ -64,17 +74,33 @@ These are the top-level options shared by most pre-V7 formats (and, where noted,
 | `highNoiseFrequencyZ` | float (double in V9) | `0.005221649169921875` | Pre-V0 through V9 | High terrain noise frequency on Z. |
 | `highNoiseOctaves` | int | `16` | Pre-V0 through V9 | High terrain noise Perlin octaves. |
 
+## V9 sampling options
+
+Added in V9 (`CWG 0.0.227.0`, [`a81a5f89`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/a81a5f891b299dc8c9400b16a1b1efa6c3ee7c6f)):
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `noiseSampleSizeX` | int | `4` | Horizontal X block interval between terrain noise samples inside a cube. Must be `1, 2, 4, 8` or `16`; smaller values produce more detailed terrain at higher CPU cost. `16 / noiseSampleSizeX` samples are evaluated per cube. |
+| `noiseSampleSizeY` | int | `8` | Vertical block interval between terrain noise samples inside a cube. Allowed values as above. |
+| `noiseSampleSizeZ` | int | `4` | Horizontal Z block interval between terrain noise samples inside a cube. Allowed values as above. |
+
+`CustomGeneratorSettings.validate()` rejects any other sample size with `IllegalArgumentException`; see [validation and errors](json-and-presets#validation-and-errors). V9Fix sets these fields to the defaults when converting an older preset.
+
+## Technical details
+
+### How terrain height is calculated
+
 The density is computed in the generator as:
 
 `selector.clamp(0, 1).lerp(low, high) + depthNoise -> multiplied by volatility + height -> subtract signed volatility * y`
 
 where `height = biomeHeight * heightFactor + heightOffset` and `volatility = biomeVolatility * (y below terrain ? specialHeightVariationFactorBelowAverageY : 1) * heightVariationFactor + heightVariationOffset`.
 
-## actualHeight and world height range
+### actualHeight and world height range
 
 `actualHeight` (V1+) is an **advertised generation-height bound**, not a terrain-generation limit. It does not clamp terrain, ore/lake heights, caves or replacers, and it is separate from CubicChunks' configured build-height bounds (`minHeight`/`maxHeight` in `WorldSavedCubicChunksData`). The cube world can still contain cubes below Y=0 or above `actualHeight`.
 
-### How the value is used
+#### How the value is used
 
 - **CWG world type:** [`CustomCubicWorldType.calculateGenerationHeightRange`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomCubicWorldType.java) returns `new IntRange(0, (int) opts.actualHeight)` (with a `TODO` about minimum height). The cast truncates fractions toward zero (`272.25` becomes `272`); JSON may contain fractional values (several CWG test presets do, for example `449.5999755859375`). `CustomGeneratorSettings.validate()` validates only the V9 `noiseSampleSize*` fields, so `actualHeight` has no range check. No other CWG generator code reads it; besides the world type, it is only read by the GUI and legacy fixer.
 - **CubicChunks world initialization:** `CommonEventHandler.onWorldAttachCapabilities` starts with `[0, provider.getOriginalActualHeight()]` and replaces it with `calculateGenerationHeightRange(world)` only when the world type is an `ICubicWorldType` **and** `hasCubicGeneratorForWorld(world)` is true. Current `CustomCubicWorldType.hasCubicGeneratorForWorld` compares the dimension's provider class with the overworld provider's class (CWG commit [`68c76c9`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/68c76c9ced698a29b1a87545b01cedba67672c9e), Feb 2020; earlier versions checked dimension ID `0`, then `WorldProviderSurface.class`). Thus the preset's `actualHeight` drives the generation range for overworld-like dimensions using the CustomCubic cube generator; the vanilla Nether/End and other compatibility dimensions keep their provider height (128 for the Nether, 256 for other vanilla providers unless a mod provider overrides `getActualHeight()`). CC [`1128f2d2`](https://github.com/OpenCubicChunks/CubicChunks/commit/1128f2d2fb80ffe0c3c9b9fe63ffd9fda514d128) (Oct 2018) added the `hasCubicGeneratorForWorld` check to this generation-range calculation, fixing air above the Nether in CustomCubic worlds.
@@ -84,7 +110,7 @@ where `height = biomeHeight * heightFactor + heightOffset` and `volatility = bio
 
 Implementation note: `MixinWorldProvider.getOriginalActualHeight()` sets `getActualHeightForceOriginalFlag` and calls `getActualHeight()`, but the injected callback never checks that flag. It returns the provider's original height during world initialization only because `isCubicWorld()` is still false then; after initialization the method would return `maxGenerationHeight` like `getActualHeight()`. `CommonEventHandler` and `VanillaCubicWorldType.calculateGenerationHeightRange` are its only callers.
 
-### Vanilla `getActualHeight` callers and portal behavior
+#### Vanilla `getActualHeight` callers and portal behavior
 
 In vanilla 1.12.2, `World.getActualHeight()` simply delegates to the provider. The decompiled/Forge 1.12.2 Minecraft sources have only two call sites:
 
@@ -106,15 +132,3 @@ Historical compatibility context:
 - Pre-V1/V0 had no `actualHeight` field: `CustomCubicWorldType.calculateGenerationHeightRange` returned `[getMinHeight(), getRealMaxHeight()]` computed from `heightOffset`, `heightFactor`, `heightVariationFactor` and `heightVariationOffset`, with `getRealMaxHeight() = heightOffset + heightVariationOffset + max(heightFactor * 2 + heightVariationFactor, heightFactor + heightVariationFactor * 2)`. `0.0.850.0` ([`c751f6cd`](https://github.com/OpenCubicChunks/CubicChunks/commit/c751f6cd3e0a48298abb1a9490af12070c813be6)) added the `actualHeight` field/GUI but still used those helpers; `0.0.851.0` ([`ce9870e4`](https://github.com/OpenCubicChunks/CubicChunks/commit/ce9870e49babfd9d071f774d90d9a3677a61e21f)) switched the range to `[0, (int) actualHeight]` and removed the helpers. The V1 data fixer's derived `actualHeight` has a formula quirk: it substitutes `heightVariationOffset` for `heightVariationFactor`; see [derived expected heights](json-and-presets#derived-expected-heights).
 
 GUI note: the Advanced Terrain Shape tab's `actualHeight` text field is saved directly. When `lock_expected_heights` is enabled (the default), changes copy `heightOffset` to `expectedBaseHeight`, `heightFactor` to `expectedHeightVariation`, and set `actualHeight` to `heightOffset + heightVariationOffset + max(heightFactor * 2 + heightVariationFactor, heightFactor + heightVariationFactor * 2)` — the pre-V1 `getRealMaxHeight()` formula (with `heightVariationFactor`, unlike the legacy fixer). The lock is only a GUI convenience; it does not clamp or derive anything else at runtime.
-
-## V9 sampling options
-
-Added in V9 (`CWG 0.0.227.0`, [`a81a5f89`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/a81a5f891b299dc8c9400b16a1b1efa6c3ee7c6f)):
-
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `noiseSampleSizeX` | int | `4` | Horizontal X block interval between terrain noise samples inside a cube. Must be `1, 2, 4, 8` or `16`; smaller values produce more detailed terrain at higher CPU cost. `16 / noiseSampleSizeX` samples are evaluated per cube. |
-| `noiseSampleSizeY` | int | `8` | Vertical block interval between terrain noise samples inside a cube. Allowed values as above. |
-| `noiseSampleSizeZ` | int | `4` | Horizontal Z block interval between terrain noise samples inside a cube. Allowed values as above. |
-
-`CustomGeneratorSettings.validate()` rejects any other sample size with `IllegalArgumentException`; see [validation and errors](json-and-presets#validation-and-errors). V9Fix sets these fields to the defaults when converting an older preset.

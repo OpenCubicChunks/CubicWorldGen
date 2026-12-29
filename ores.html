@@ -7,7 +7,7 @@
   <meta name="description" content="Ores are split into two lists:">
   <meta name="theme-color" content="#2b6cb0">
   <title>Ores · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -111,6 +111,9 @@
 <li><code>periodicGaussianOres</code> — periodic bell-curve distributed ores (<code>PeriodicGaussianOreConfig</code>)</li>
 </ul>
 <p>Both lists are JSON arrays of objects. In all versions each entry is processed for every cube in which the cube&rsquo;s biome passes the entry&rsquo;s biome restriction; <code>spawnTries</code> random attempts are made. Height bounds and normalization use the shared <a href="terrain-and-structures.html#terrain-shape-options">expected heights</a> from the parent settings.</p>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>Ores are the underground blocks such as coal, iron, gold, and lapis. A preset can control which ores appear, which biomes allow them, how often they are attempted, how large a vein is, and the height range where they appear.</p>
+<p>Ores are listed in two groups: <code>standardOres</code> for ores spread evenly through their height range, and <code>periodicGaussianOres</code> for ores that repeat in bell-shaped bands. The tables below describe the fields in each entry; implementation details are under <a href="#technical-details">Technical details</a>.</p>
 <h2 id="common-fields-both-ore-types">Common fields (both ore types)</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -231,8 +234,10 @@
 </tbody>
 </table></div>
 <p>The periodic probability at block Y is <code>spawnProbability * bellCurveProbabilityCyclic(y, mean, stdDev, spacing)</code>; the attempt is skipped if the random roll exceeds that value. <code>minHeight</code>/<code>maxHeight</code> are still applied first.</p>
+<h2 id="technical-details">Technical details</h2>
+<h3 id="defaults-and-omitted-fields-in-ore-entries">Defaults and omitted fields in ore entries</h3>
 <p>Default note: <code>StandardOreConfig</code> declares <code>spawnProbability = 1.0</code>, <code>minHeight = -Infinity</code> and <code>maxHeight = Infinity</code>, while <code>PeriodicGaussianOreConfig</code> has no field initializers for those fields in the Java classes; the builders and fixers write all non-null fields explicitly. However, in the Gson-based V0-V3 formats, both nested ore config classes lack a no-arg constructor, so Gson allocates them with <code>Unsafe</code> and skips those field initializers: any field omitted from an ore object in JSON becomes <code>0</code>/<code>0.0</code>/<code>null</code>. Always write all non-null fields explicitly in hand-written V0-V3 ore entries; null-valued <code>biomes</code> and <code>genInBlockstates</code> are normally omitted by CWG&rsquo;s serializer itself. CWG-generated presets before V2.5 always contained all non-null fields. This is summarized in <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
-<h2 id="how-ore-generation-works">How ore generation works</h2>
+<h3 id="how-ore-generation-works">How ore generation works</h3>
 <p><code>DefaultDecorator.Ores.generate</code> loops over <code>standardOres</code> and <code>periodicGaussianOres</code> for every cube. For each entry it skips unknown block states and entries whose biome filter (<code>biomes</code>) does not include the cube&rsquo;s biome. <code>CubicOreGenEvent.Pre</code> and <code>Post</code> events wrap the loops and <code>CWGEventFactory.generateOre</code> can disable a single ore&rsquo;s generation.</p>
 <p>For each surviving ore:</p>
 <ol>
@@ -240,13 +245,13 @@
 <li>On V5 and newer, if <code>generateWhen != null</code>, it is evaluated at that candidate starting <code>BlockPos</code>; if it returns false, the attempt is skipped.</li>
 <li>The selected vein generator is run at the candidate position.</li>
 </ol>
-<h3 id="vein-generators-by-version">Vein generators by version</h3>
+<h4 id="vein-generators-by-version">Vein generators by version</h4>
 <ul>
 <li><strong>Pre-V0 through V4 — vanilla <code>WorldGenMinable</code>:</strong> <code>DefaultDecorator.Ores</code> creates <code>net.minecraft.world.gen.feature.WorldGenMinable(blockstate, spawnSize)</code>, or with the <code>genInBlockstates</code> set as its replacement predicate when specified. This can only restrict generation to a fixed set of block states; there is no per-position or random placement condition.</li>
 <li><strong>V5 and newer — <code>CustomVeinGenerator</code>:</strong> introduced in V5 (<code>CWG 0.0.105.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/248e8ada1cc1c1f21d02a389e771630aea67a9e5"><code>248e8ad</code></a>), the custom <a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/19841ddb6fd4ffb78958b4e3deb3886413558578/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/populator/CustomVeinGenerator.java">CustomVeinGenerator</a> creates a randomized elongated path of <code>spawnSize</code> steps, each filling an ellipsoid of candidate blocks. For every candidate block inside the ellipsoid it tests <code>placeBlockWhen</code> (or the natural-stone check if <code>placeBlockWhen == null</code>); matching blocks are set to <code>blockstate</code>. Because the condition receives the world and candidate <code>BlockPos</code>, <code>placeBlockWhen</code> can use arbitrary generation conditions rather than just a fixed list of replaceable block states.</li>
 </ul>
 <p><code>CustomVeinGenerator</code>&rsquo;s default replace condition is natural stone variants; it does not replace air, dirt, or other blocks unless <code>placeBlockWhen</code> says so. In V1-V4 the equivalent restriction is controlled by <code>genInBlockstates</code> passed to vanilla <code>WorldGenMinable</code>.</p>
-<h2 id="version-history">Version history</h2>
+<h3 id="version-history">Version history</h3>
 <ul>
 <li><strong>Pre-V0:</strong> all ore settings were individual top-level fields grouped by ore (see <a href="pre-v0.html">Pre-V0</a>). There was no <code>standardOres</code>/<code>periodicGaussianOres</code>.</li>
 <li><strong>V0 first</strong> (<code>CC 0.0.804.0</code>, <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/afb73688e4db4da2fef7d15636798ee448b41ad2"><code>afb73688</code></a>): introduced the <code>standardOres</code> and <code>periodicGaussianOres</code> arrays with the common fields above (see <a href="v0-advanced-ore-config.html">V0 advanced ore config</a>). The old per-ore fields were removed in code; <code>registerDataFixers</code> converts old worlds by moving each old field group into an array entry (adding defaults when a field was missing). In early <code>0.0.804.0</code>-<code>0.0.838.0</code> snapshots the default iron entry had <code>spawnSize = 33</code>, <code>spawnTries = 10</code>; this was fixed in V1 (<code>CC 0.0.845.0</code>, <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/8e94b2178347c6305c49092141a757c0d9cda6e7"><code>8e94b217</code></a>) to vanilla&rsquo;s <code>spawnSize = 9</code>, <code>spawnTries = 20</code>.</li>
@@ -263,11 +268,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#common-fields-both-ore-types">Common fields (both ore types)</a><ul class="toc-list depth-1"><li><a href="#periodic-gaussian-fields-additional">Periodic gaussian fields (additional)</a></li></ul></li><li><a href="#how-ore-generation-works">How ore generation works</a><ul class="toc-list depth-1"><li><a href="#vein-generators-by-version">Vein generators by version</a></li></ul></li><li><a href="#version-history">Version history</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#common-fields-both-ore-types">Common fields (both ore types)</a><ul class="toc-list depth-1"><li><a href="#periodic-gaussian-fields-additional">Periodic gaussian fields (additional)</a></li></ul></li><li><a href="#technical-details">Technical details</a><ul class="toc-list depth-1"><li><a href="#defaults-and-omitted-fields-in-ore-entries">Defaults and omitted fields in ore entries</a></li><li><a href="#how-ore-generation-works">How ore generation works</a></li><li><a href="#version-history">Version history</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

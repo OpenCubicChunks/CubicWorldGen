@@ -2,6 +2,12 @@
 
 Before V8, `caves` was a boolean switch for a single built-in cave generator (documented with the other [world options](terrain-and-structures)). In [V8](v8) (`CWG 0.0.182.0`, [`954167a9`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/954167a9b2002fb0c98c3131d1e4d6f4b6f2e914)) `caves` became an array of `CaveConfig` objects. Each entry creates its own `CubicCaveGenerator`; an empty array disables caves. `V8Fix` converts old `caves: true` to a one-entry default array and `caves: false` to `[]`; see [the fixer chain](json-and-presets).
 
+## In plain terms
+
+In V8 and newer, caves are configured as a list. Each entry describes one cave generator: what block it carves or fills with, how common and how large its caves are, and which blocks it may replace. An empty list turns caves off.
+
+The table is a full reference to the available settings; the basic idea is that each list entry creates another independent cave style in the world.
+
 ## CaveConfig fields
 
 Defaults below are the field defaults in `CustomGeneratorSettings.CaveConfig` (the value used if the key is omitted in JSON); generated presets (`defaults()` and `V8Fix`) write all of them.
@@ -31,7 +37,9 @@ Defaults below are the field defaults in `CustomGeneratorSettings.CaveConfig` (t
 
 Note: `caves` existed as an array with the fields above except `caveBlock`, `caveMinHeight`, `caveMaxHeight` from `0.0.182.0`; those three fields were added in `0.0.195.0` and `0.0.197.0` without changing `version` from 8, and `V8Fix` was updated at the same time to emit their defaults for converted older presets. V9 changed the float cave fields to double (JSON numbers are unchanged).
 
-## How a cave entry is used
+## Technical details
+
+### How a cave entry is used
 
 `CustomTerrainGenerator.init` creates one `CubicCaveGenerator(cave)` per entry in `settings.caves` and posts `InitCubicStructureGeneratorEvent(EventType.CAVE, ...)` for each, so mods can replace them. During cube generation `CubicCaveGenerator`:
 

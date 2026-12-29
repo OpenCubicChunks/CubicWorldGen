@@ -7,7 +7,7 @@
   <meta name="description" content="GenerationCondition is a JSON object describing a boolean predicate evaluated at a BlockPos with access to the world, random instance, and world seed. Introduced in V5 for ores (pl">
   <meta name="theme-color" content="#2b6cb0">
   <title>Generation conditions · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,7 +106,33 @@
           <article class="markdown-body">
 <h1 id="generation-conditions">Generation conditions</h1>
 <p><code>GenerationCondition</code> is a JSON object describing a boolean predicate evaluated at a <code>BlockPos</code> with access to the world, random instance, and world seed. Introduced in <a href="v5.html">V5</a> for <a href="ores.html">ores</a> (<code>placeBlockWhen</code>, <code>generateWhen</code>) and reused for <a href="lakes.html">lakes</a> in <a href="v6.html">V6</a> (<code>generateWhen</code>).</p>
-<p>The deserializer checks keys in this order: <code>anyOf</code>, <code>allOf</code>, <code>noneOf</code>, <code>rand</code>, <code>posRand</code>, <code>posRandSeed</code>, otherwise it treats the object as a block-state match condition (using <code>x</code>, <code>y</code>, <code>z</code>, <code>blocks</code>).</p>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>Conditions are simple rules that decide <strong>where</strong> or <strong>how often</strong> something appears, such as an ore vein or a lake. A condition can check nearby blocks, combine other conditions, or use a random chance. They were added in V5 for ores and reused for lakes in V6.</p>
+<p>The examples below show common uses first; the condition types and implementation notes follow.</p>
+<h2 id="examples">Examples</h2>
+<pre><code class="language-json">{
+  &quot;allOf&quot;: [
+    { &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:air&quot; } },
+    { &quot;x&quot;: 0, &quot;y&quot;: -1, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:grass&quot;, &quot;Properties&quot;: { &quot;snowy&quot;: &quot;false&quot; } } }
+  ]
+}
+</code></pre>
+<p>Place an ore only at positions where the target is air and the block below is grass:</p>
+<pre><code class="language-json">&quot;generateWhen&quot;: {
+  &quot;allOf&quot;: [
+    { &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:air&quot; } },
+    { &quot;x&quot;: 0, &quot;y&quot;: -1, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:grass&quot;, &quot;Properties&quot;: { &quot;snowy&quot;: &quot;false&quot; } } }
+  ]
+}
+</code></pre>
+<p>Place blocks only in natural stone (V7+ shorthand):</p>
+<pre><code class="language-json">&quot;placeBlockWhen&quot;: {
+  &quot;blocks&quot;: [&quot;stone&quot;, &quot;granite&quot;, &quot;diorite&quot;, &quot;andesite&quot;]
+}
+</code></pre>
+<p>Generate approximately 10% of the time at a given position, independently of random call order:</p>
+<pre><code class="language-json">&quot;generateWhen&quot;: { &quot;posRandSeed&quot;: 0.1, &quot;seed&quot;: 12345 }
+</code></pre>
 <h2 id="condition-types">Condition types</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -162,6 +188,10 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="technical-details">Technical details</h2>
+<h3 id="how-conditions-are-read">How conditions are read</h3>
+<p>The deserializer checks keys in this order: <code>anyOf</code>, <code>allOf</code>, <code>noneOf</code>, <code>rand</code>, <code>posRand</code>, <code>posRandSeed</code>, otherwise it treats the object as a block-state match condition (using <code>x</code>, <code>y</code>, <code>z</code>, <code>blocks</code>).</p>
+<h3 id="technical-notes">Technical notes</h3>
 <p>Notes:</p>
 <ul>
 <li><code>rand</code> and <code>posRand</code> are concentration-distribution related for ores: <code>placeBlockWhen</code> with <code>rand</code>/<code>posRand</code> is evaluated for every candidate block inside a vein ellipsoid, so it thins blocks within each vein; <code>generateWhen</code> is evaluated once per vein attempt at the vein start.</li>
@@ -171,30 +201,6 @@
 <li>Missing <code>blocks</code> in a block-state match fails deserialization (the blocks field is required in practice).</li>
 <li>Composite objects may have more than one composite key, but only the first recognized key in the order above is used.</li>
 </ul>
-<h2 id="examples">Examples</h2>
-<pre><code class="language-json">{
-  &quot;allOf&quot;: [
-    { &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:air&quot; } },
-    { &quot;x&quot;: 0, &quot;y&quot;: -1, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:grass&quot;, &quot;Properties&quot;: { &quot;snowy&quot;: &quot;false&quot; } } }
-  ]
-}
-</code></pre>
-<p>Place an ore only at positions where the target is air and the block below is grass:</p>
-<pre><code class="language-json">&quot;generateWhen&quot;: {
-  &quot;allOf&quot;: [
-    { &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:air&quot; } },
-    { &quot;x&quot;: 0, &quot;y&quot;: -1, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:grass&quot;, &quot;Properties&quot;: { &quot;snowy&quot;: &quot;false&quot; } } }
-  ]
-}
-</code></pre>
-<p>Place blocks only in natural stone (V7+ shorthand):</p>
-<pre><code class="language-json">&quot;placeBlockWhen&quot;: {
-  &quot;blocks&quot;: [&quot;stone&quot;, &quot;granite&quot;, &quot;diorite&quot;, &quot;andesite&quot;]
-}
-</code></pre>
-<p>Generate approximately 10% of the time at a given position, independently of random call order:</p>
-<pre><code class="language-json">&quot;generateWhen&quot;: { &quot;posRandSeed&quot;: 0.1, &quot;seed&quot;: 12345 }
-</code></pre>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -203,11 +209,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#condition-types">Condition types</a></li><li><a href="#examples">Examples</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#examples">Examples</a></li><li><a href="#condition-types">Condition types</a></li><li><a href="#technical-details">Technical details</a><ul class="toc-list depth-1"><li><a href="#how-conditions-are-read">How conditions are read</a></li><li><a href="#technical-notes">Technical notes</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <meta name="description" content="The earliest CustomCubic configuration, shipped inside CubicChunks before the advanced ore config was added.">
   <meta name="theme-color" content="#2b6cb0">
   <title>Pre-V0 preset format · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,47 +106,74 @@
           <article class="markdown-body">
 <h1 id="pre-v0-preset-format">Pre-V0 preset format</h1>
 <p>The earliest CustomCubic configuration, shipped inside <strong>CubicChunks</strong> before the advanced ore config was added.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Shipped by</td>
-<td>CubicChunks <code>1.12.2-0.0.803.0-SNAPSHOT</code> and earlier</td>
-</tr>
-<tr>
-<td>Introduced</td>
-<td>Initial CustomCubic implementation in CubicChunks</td>
-</tr>
-<tr>
-<td>Reference snapshot</td>
-<td>CubicChunks <code>1.12.2-0.0.803.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/23eb8377502d08fa0459effe61413399c24c94f3"><code>23eb8377502d08fa0459effe61413399c24c94f3</code></a>)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicChunks/blob/23eb8377502d08fa0459effe61413399c24c94f3/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicChunks</td>
-</tr>
-<tr>
-<td>Storage</td>
-<td><code>level.dat</code> <code>generatorOptions</code></td>
-</tr>
-<tr>
-<td><code>version</code> field</td>
-<td>none</td>
-</tr>
-</tbody>
-</table></div>
-<p>This format was later converted automatically by the CC data fixer and is still accepted by the modern fixer through <code>V3Preprocessor</code> + <code>V3LegacyFix</code> (see <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>).</p>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>This is the oldest preset layout, from early CubicChunks builds before ore settings were grouped into lists. You only need it to understand an old world or an old preset file; new presets should use <a href="v9.html">V9</a>.</p>
+<p>Each ore has its own group of top-level options (for example <code>dirtSpawnSize</code>). There are no ore lists, no cube-area layers, and no reusable replacer settings yet.</p>
+<p><strong>Used by:</strong> CubicChunks <code>1.12.2-0.0.803.0-SNAPSHOT</code> and earlier.</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states and biomes</a>, <a href="terrain-and-structures.html">terrain and structures</a> (including exact noise/height option semantics), and <a href="ores.html">ores</a>.</p>
-<h2 id="omitted-field-behavior">Omitted-field behavior</h2>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p>In the fragments below, <code>...</code> marks unchanged default fields or surrounding entries; the fragments are illustrative excerpts, not complete presets.</p>
+<h3 id="legacy-standard-ore-fields">Legacy standard ore fields</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;ironOreSpawnSize&quot;: 9,
+  &quot;ironOreSpawnTries&quot;: 20,
+  &quot;ironOreSpawnProbability&quot;: 0.25,
+  &quot;ironOreSpawnMinHeight&quot;: -Infinity,
+  &quot;ironOreSpawnMaxHeight&quot;: 0.0,
+  &quot;goldOreSpawnSize&quot;: 9,
+  &quot;goldOreSpawnTries&quot;: 2,
+  &quot;goldOreSpawnProbability&quot;: 0.5,
+  &quot;goldOreSpawnMinHeight&quot;: -Infinity,
+  &quot;goldOreSpawnMaxHeight&quot;: -0.5,
+  ...
+}
+</code></pre>
+<p>Each prefix (<code>dirt</code>, <code>ironOre</code>, <code>goldOre</code>, &hellip;) is one independent ore configuration. <code>SpawnSize</code> is the block count passed to vanilla <code>WorldGenMinable</code>, <code>SpawnTries</code> is the number of attempts per cube, <code>SpawnProbability</code> is a per-attempt probability multiplier, and <code>SpawnMinHeight</code>/<code>SpawnMaxHeight</code> are normalized height bounds converted with <code>heightFactor</code> and <code>heightOffset</code>. The block state and biome filter are hard-coded per prefix rather than stored in JSON. <code>hillsEmeraldOre</code> has no <code>SpawnSize</code> key.</p>
+<h3 id="periodic-lapis-fields">Periodic lapis fields</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;lapisLazuliSpawnSize&quot;: 7,
+  &quot;lapisLazuliSpawnTries&quot;: 1,
+  &quot;lapisLazuliSpawnProbability&quot;: 0.93330777,
+  &quot;lapisLazuliHeightMean&quot;: -0.75,
+  &quot;lapisLazuliHeightStdDeviation&quot;: 0.11231705,
+  &quot;lapisLazuliHeightSpacing&quot;: 3.0,
+  &quot;lapisLazuliSpawnMinHeight&quot;: -Infinity,
+  &quot;lapisLazuliSpawnMaxHeight&quot;: -0.5,
+  ...
+}
+</code></pre>
+<p><code>lapisLazuli</code> is the only Pre-V0 ore with a periodic bell-curve placement: <code>HeightMean</code> centers the curve, <code>HeightStdDeviation</code> controls its width, and <code>HeightSpacing</code> repeats it in bands along Y. <code>SpawnMinHeight</code>/<code>SpawnMaxHeight</code> still clamp the allowed range.</p>
+<h3 id="terrain-shape-and-noise">Terrain shape and noise</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;heightVariationFactor&quot;: 64.0,
+  &quot;specialHeightVariationFactorBelowAverageY&quot;: 0.25,
+  &quot;heightVariationOffset&quot;: 0.0,
+  &quot;heightFactor&quot;: 64.0,
+  &quot;heightOffset&quot;: 64.0,
+  &quot;depthNoiseFactor&quot;: 1.024,
+  ...
+  &quot;selectorNoiseFactor&quot;: 12.75,
+  &quot;selectorNoiseOffset&quot;: 0.5,
+  ...
+  &quot;lowNoiseFactor&quot;: 1.0,
+  &quot;highNoiseFactor&quot;: 1.0,
+  ...
+  &quot;highNoiseOctaves&quot;: 16,
+  ...
+}
+</code></pre>
+<p>These fields control the terrain noise and shape: the height factors/offset scale and offset biome height and terrain variation, while the selector, depth, low and high noise blocks configure the noise multipliers, offsets, frequencies and octave counts listed in the table above. In Pre-V0 <code>heightFactor</code>/<code>heightOffset</code> are also the normalization values for ore heights.</p>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="compatibility">Compatibility</h3>
+<p>This format was later converted automatically by the CC data fixer and is still accepted by the modern fixer through <code>V3Preprocessor</code> + <code>V3LegacyFix</code> (see <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>).</p>
+<h3 id="omitted-field-behavior">Omitted-field behavior</h3>
 <p>Pre-V0 deserializes with Gson&rsquo;s default reflective adapter into <code>CustomGeneratorSettings</code>, whose public no-arg constructor initializes every field (including all legacy per-ore fields). Thus every top-level field listed below is technically optional; omitting it gives the table default, and <code>{}</code> behaves the same as the empty <code>generatorOptions</code> string. However, CWG&rsquo;s own Gson serialization wrote every field, so real-world Pre-V0 presets were complete objects like the full default preset in the example—omission was not used by generated presets. The earliest builds before CubicChunks <code>0.0.680.0</code> also did not have <code>alternateStrongholdsPositions</code>; omitting it in later builds gives its default <code>false</code>.</p>
-<h2 id="top-level-options">Top-level options</h2>
+<h3 id="top-level-options">Top-level options</h3>
 <p>All fields below are top-level keys in the JSON object. The world, old lake and terrain/noise fields have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for the exact meanings.</p>
-<h3 id="world-and-structure-options">World and structure options</h3>
+<h4 id="world-and-structure-options">World and structure options</h4>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -285,7 +312,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="legacy-per-ore-options">Legacy per-ore options</h3>
+<h4 id="legacy-per-ore-options">Legacy per-ore options</h4>
 <p>There were no <code>standardOres</code> or <code>periodicGaussianOres</code> arrays. Instead every ore had top-level fields. Ore generation and the common field semantics are documented in <a href="ores.html">ores</a>. For each prefix in:</p>
 <p><code>dirt</code>, <code>gravel</code>, <code>granite</code>, <code>diorite</code>, <code>andesite</code>, <code>coalOre</code>, <code>ironOre</code>, <code>goldOre</code>, <code>redstoneOre</code>, <code>diamondOre</code>, <code>lapisLazuli</code>, <code>hillsEmeraldOre</code>, <code>hillsSilverfishStone</code>, <code>mesaAddedGoldOre</code></p>
 <p>the following keys exist (exact names are the prefix plus the suffix):</p>
@@ -444,7 +471,7 @@
 </tbody>
 </table></div>
 <p><code>(256/16)</code> is the number of cubes in a vanilla chunk (<code>Cube.SIZE = 16</code>). In this format ore min/max heights are normalized using <code>heightFactor</code> and <code>heightOffset</code> (not the V1+ expected heights).</p>
-<h3 id="terrain-shape-options">Terrain shape options</h3>
+<h4 id="terrain-shape-options">Terrain shape options</h4>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -626,11 +653,11 @@
 </tbody>
 </table></div>
 <p>See <a href="terrain-and-structures.html">terrain and structures</a> for exact semantics of these terrain and noise options, and <a href="blocks-and-biomes.html">block states and biomes</a> for the <code>biome</code> option.</p>
-<h2 id="pre-v0-range-notes">Pre-V0 range notes</h2>
+<h3 id="pre-v0-range-notes">Pre-V0 range notes</h3>
 <ul>
 <li><strong>CubicChunks <code>0.0.680.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/a67ca194ae25c921976bf62fb67a90d06c234509"><code>a67ca194</code></a>, 2017-07-28):</strong> added <code>alternateStrongholdsPositions</code> (commit “Add strongholds, fix cave, ravine and strongholds configuration options, #232 partially done”). It is present through the reference snapshot <code>0.0.803.0</code>, but did not exist in earlier Pre-V0 builds. A Pre-V0 preset without the field is treated as <code>alternateStrongholdsPositions: false</code>, keeping strongholds in the band near the expected terrain height.</li>
 </ul>
-<h2 id="missing-in-pre-v0">Missing in Pre-V0</h2>
+<h3 id="missing-in-pre-v0">Missing in Pre-V0</h3>
 <ul>
 <li>No <code>version</code> field.</li>
 <li>No <code>standardOres</code> / <code>periodicGaussianOres</code> arrays.</li>
@@ -638,8 +665,9 @@
 <li>No <code>replacerConfig</code>; the biome replacer config is built internally from <code>waterLevel</code>, <code>heightFactor</code>, <code>heightOffset</code> and hard-coded defaults (the later explicit format is described in <a href="legacy-replacer-config.html">legacy replacer config</a>).</li>
 <li>No <code>expectedBaseHeight</code> / <code>expectedHeightVariation</code> / <code>actualHeight</code>; the generation range is derived from terrain shape parameters (see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>).</li>
 </ul>
-<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<h3 id="example-complete-default-preset">Example: complete default preset</h3>
 <p>This is the complete default preset produced by <code>CustomGeneratorSettings.defaults().toJson()</code> at the reference snapshot. Every non-null field is written explicitly by Gson.</p>
+<details class="code-details"><summary>Show code example</summary>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
   &quot;caves&quot;: true,
@@ -764,62 +792,43 @@
   &quot;highNoiseOctaves&quot;: 16
 }
 </code></pre>
+</details>
 <p>The complete default preset has 49 non-ore settings and 72 ore-related keys: 13 prefixes with the five standard fields (minus the nonexistent <code>hillsEmeraldOreSpawnSize</code>) plus the three extra <code>lapisLazuli</code> periodic fields. A hand-written preset may omit fields and use the defaults above, but CWG-generated presets always wrote all of them.</p>
-<h2 id="feature-fragments">Feature fragments</h2>
-<p>In the fragments below, <code>...</code> marks unchanged default fields or surrounding entries; the fragments are illustrative excerpts, not complete presets.</p>
-<h3 id="legacy-standard-ore-fields">Legacy standard ore fields</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;ironOreSpawnSize&quot;: 9,
-  &quot;ironOreSpawnTries&quot;: 20,
-  &quot;ironOreSpawnProbability&quot;: 0.25,
-  &quot;ironOreSpawnMinHeight&quot;: -Infinity,
-  &quot;ironOreSpawnMaxHeight&quot;: 0.0,
-  &quot;goldOreSpawnSize&quot;: 9,
-  &quot;goldOreSpawnTries&quot;: 2,
-  &quot;goldOreSpawnProbability&quot;: 0.5,
-  &quot;goldOreSpawnMinHeight&quot;: -Infinity,
-  &quot;goldOreSpawnMaxHeight&quot;: -0.5,
-  ...
-}
-</code></pre>
-<p>Each prefix (<code>dirt</code>, <code>ironOre</code>, <code>goldOre</code>, &hellip;) is one independent ore configuration. <code>SpawnSize</code> is the block count passed to vanilla <code>WorldGenMinable</code>, <code>SpawnTries</code> is the number of attempts per cube, <code>SpawnProbability</code> is a per-attempt probability multiplier, and <code>SpawnMinHeight</code>/<code>SpawnMaxHeight</code> are normalized height bounds converted with <code>heightFactor</code> and <code>heightOffset</code>. The block state and biome filter are hard-coded per prefix rather than stored in JSON. <code>hillsEmeraldOre</code> has no <code>SpawnSize</code> key.</p>
-<h3 id="periodic-lapis-fields">Periodic lapis fields</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;lapisLazuliSpawnSize&quot;: 7,
-  &quot;lapisLazuliSpawnTries&quot;: 1,
-  &quot;lapisLazuliSpawnProbability&quot;: 0.93330777,
-  &quot;lapisLazuliHeightMean&quot;: -0.75,
-  &quot;lapisLazuliHeightStdDeviation&quot;: 0.11231705,
-  &quot;lapisLazuliHeightSpacing&quot;: 3.0,
-  &quot;lapisLazuliSpawnMinHeight&quot;: -Infinity,
-  &quot;lapisLazuliSpawnMaxHeight&quot;: -0.5,
-  ...
-}
-</code></pre>
-<p><code>lapisLazuli</code> is the only Pre-V0 ore with a periodic bell-curve placement: <code>HeightMean</code> centers the curve, <code>HeightStdDeviation</code> controls its width, and <code>HeightSpacing</code> repeats it in bands along Y. <code>SpawnMinHeight</code>/<code>SpawnMaxHeight</code> still clamp the allowed range.</p>
-<h3 id="terrain-shape-and-noise">Terrain shape and noise</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;heightVariationFactor&quot;: 64.0,
-  &quot;specialHeightVariationFactorBelowAverageY&quot;: 0.25,
-  &quot;heightVariationOffset&quot;: 0.0,
-  &quot;heightFactor&quot;: 64.0,
-  &quot;heightOffset&quot;: 64.0,
-  &quot;depthNoiseFactor&quot;: 1.024,
-  ...
-  &quot;selectorNoiseFactor&quot;: 12.75,
-  &quot;selectorNoiseOffset&quot;: 0.5,
-  ...
-  &quot;lowNoiseFactor&quot;: 1.0,
-  &quot;highNoiseFactor&quot;: 1.0,
-  ...
-  &quot;highNoiseOctaves&quot;: 16,
-  ...
-}
-</code></pre>
-<p>These fields control the terrain noise and shape: the height factors/offset scale and offset biome height and terrain variation, while the selector, depth, low and high noise blocks configure the noise multipliers, offsets, frequencies and octave counts listed in the table above. In Pre-V0 <code>heightFactor</code>/<code>heightOffset</code> are also the normalization values for ore heights.</p>
+<h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicChunks <code>1.12.2-0.0.803.0-SNAPSHOT</code> and earlier</td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>Initial CustomCubic implementation in CubicChunks</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td>CubicChunks <code>1.12.2-0.0.803.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/23eb8377502d08fa0459effe61413399c24c94f3"><code>23eb8377502d08fa0459effe61413399c24c94f3</code></a>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicChunks/blob/23eb8377502d08fa0459effe61413399c24c94f3/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicChunks</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>level.dat</code> <code>generatorOptions</code></td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -828,11 +837,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#top-level-options">Top-level options</a><ul class="toc-list depth-1"><li><a href="#world-and-structure-options">World and structure options</a></li><li><a href="#legacy-per-ore-options">Legacy per-ore options</a></li><li><a href="#terrain-shape-options">Terrain shape options</a></li></ul></li><li><a href="#pre-v0-range-notes">Pre-V0 range notes</a></li><li><a href="#missing-in-pre-v0">Missing in Pre-V0</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#legacy-standard-ore-fields">Legacy standard ore fields</a></li><li><a href="#periodic-lapis-fields">Periodic lapis fields</a></li><li><a href="#terrain-shape-and-noise">Terrain shape and noise</a></li></ul></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#legacy-standard-ore-fields">Legacy standard ore fields</a></li><li><a href="#periodic-lapis-fields">Periodic lapis fields</a></li><li><a href="#terrain-shape-and-noise">Terrain shape and noise</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#compatibility">Compatibility</a></li><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#top-level-options">Top-level options</a></li><li><a href="#pre-v0-range-notes">Pre-V0 range notes</a></li><li><a href="#missing-in-pre-v0">Missing in Pre-V0</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

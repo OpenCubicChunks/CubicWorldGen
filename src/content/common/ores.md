@@ -7,6 +7,12 @@ Ores are split into two lists:
 
 Both lists are JSON arrays of objects. In all versions each entry is processed for every cube in which the cube's biome passes the entry's biome restriction; `spawnTries` random attempts are made. Height bounds and normalization use the shared [expected heights](terrain-and-structures#terrain-shape-options) from the parent settings.
 
+## In plain terms
+
+Ores are the underground blocks such as coal, iron, gold, and lapis. A preset can control which ores appear, which biomes allow them, how often they are attempted, how large a vein is, and the height range where they appear.
+
+Ores are listed in two groups: `standardOres` for ores spread evenly through their height range, and `periodicGaussianOres` for ores that repeat in bell-shaped bands. The tables below describe the fields in each entry; implementation details are under [Technical details](#technical-details).
+
 ## Common fields (both ore types)
 
 | Field | Type | Default when omitted | Present in | Description |
@@ -32,9 +38,13 @@ Both lists are JSON arrays of objects. In all versions each entry is processed f
 
 The periodic probability at block Y is `spawnProbability * bellCurveProbabilityCyclic(y, mean, stdDev, spacing)`; the attempt is skipped if the random roll exceeds that value. `minHeight`/`maxHeight` are still applied first.
 
+## Technical details
+
+### Defaults and omitted fields in ore entries
+
 Default note: `StandardOreConfig` declares `spawnProbability = 1.0`, `minHeight = -Infinity` and `maxHeight = Infinity`, while `PeriodicGaussianOreConfig` has no field initializers for those fields in the Java classes; the builders and fixers write all non-null fields explicitly. However, in the Gson-based V0-V3 formats, both nested ore config classes lack a no-arg constructor, so Gson allocates them with `Unsafe` and skips those field initializers: any field omitted from an ore object in JSON becomes `0`/`0.0`/`null`. Always write all non-null fields explicitly in hand-written V0-V3 ore entries; null-valued `biomes` and `genInBlockstates` are normally omitted by CWG's serializer itself. CWG-generated presets before V2.5 always contained all non-null fields. This is summarized in [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3).
 
-## How ore generation works
+### How ore generation works
 
 `DefaultDecorator.Ores.generate` loops over `standardOres` and `periodicGaussianOres` for every cube. For each entry it skips unknown block states and entries whose biome filter (`biomes`) does not include the cube's biome. `CubicOreGenEvent.Pre` and `Post` events wrap the loops and `CWGEventFactory.generateOre` can disable a single ore's generation.
 
@@ -44,14 +54,14 @@ For each surviving ore:
 2. On V5 and newer, if `generateWhen != null`, it is evaluated at that candidate starting `BlockPos`; if it returns false, the attempt is skipped.
 3. The selected vein generator is run at the candidate position.
 
-### Vein generators by version
+#### Vein generators by version
 
 - **Pre-V0 through V4 — vanilla `WorldGenMinable`:** `DefaultDecorator.Ores` creates `net.minecraft.world.gen.feature.WorldGenMinable(blockstate, spawnSize)`, or with the `genInBlockstates` set as its replacement predicate when specified. This can only restrict generation to a fixed set of block states; there is no per-position or random placement condition.
 - **V5 and newer — `CustomVeinGenerator`:** introduced in V5 (`CWG 0.0.105.0`, [`248e8ad`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/248e8ada1cc1c1f21d02a389e771630aea67a9e5)), the custom [CustomVeinGenerator](https://github.com/OpenCubicChunks/CubicWorldGen/blob/19841ddb6fd4ffb78958b4e3deb3886413558578/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/populator/CustomVeinGenerator.java) creates a randomized elongated path of `spawnSize` steps, each filling an ellipsoid of candidate blocks. For every candidate block inside the ellipsoid it tests `placeBlockWhen` (or the natural-stone check if `placeBlockWhen == null`); matching blocks are set to `blockstate`. Because the condition receives the world and candidate `BlockPos`, `placeBlockWhen` can use arbitrary generation conditions rather than just a fixed list of replaceable block states.
 
 `CustomVeinGenerator`'s default replace condition is natural stone variants; it does not replace air, dirt, or other blocks unless `placeBlockWhen` says so. In V1-V4 the equivalent restriction is controlled by `genInBlockstates` passed to vanilla `WorldGenMinable`.
 
-## Version history
+### Version history
 
 - **Pre-V0:** all ore settings were individual top-level fields grouped by ore (see [Pre-V0](pre-v0)). There was no `standardOres`/`periodicGaussianOres`.
 - **V0 first** (`CC 0.0.804.0`, [`afb73688`](https://github.com/OpenCubicChunks/CubicChunks/commit/afb73688e4db4da2fef7d15636798ee448b41ad2)): introduced the `standardOres` and `periodicGaussianOres` arrays with the common fields above (see [V0 advanced ore config](v0-advanced-ore-config)). The old per-ore fields were removed in code; `registerDataFixers` converts old worlds by moving each old field group into an array entry (adding defaults when a field was missing). In early `0.0.804.0`-`0.0.838.0` snapshots the default iron entry had `spawnSize = 33`, `spawnTries = 10`; this was fixed in V1 (`CC 0.0.845.0`, [`8e94b217`](https://github.com/OpenCubicChunks/CubicChunks/commit/8e94b2178347c6305c49092141a757c0d9cda6e7)) to vanilla's `spawnSize = 9`, `spawnTries = 20`.

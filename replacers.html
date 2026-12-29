@@ -7,7 +7,7 @@
   <meta name="description" content="Starting with V7 (CWG 0.0.170.0, 6e2d0280), the fixed replacerConfig map was replaced by an ordered JSON array named replacers. Each element is a replacer config object selected by">
   <meta name="theme-color" content="#2b6cb0">
   <title>Replacers (V7 and newer) · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,9 @@
           <article class="markdown-body">
 <h1 id="replacers-v7-and-newer">Replacers (V7 and newer)</h1>
 <p>Starting with <a href="v7.html">V7</a> (<code>CWG 0.0.170.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/6e2d02805e6e293516715d0837c8883f8d4fdbfb"><code>6e2d0280</code></a>), the fixed <a href="legacy-replacer-config.html"><code>replacerConfig</code></a> map was replaced by an ordered JSON array named <code>replacers</code>. Each element is a replacer config object selected by its <code>type</code> field. This change gave up the old <code>defaults</code>/<code>overrides</code> split that separated CWG-maintained/GUI-linked values from manual edits (see <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">why that split existed</a>). V7Fix converts V6 presets to this list, reading old option values from <code>overrides</code> first and then <code>defaults</code>.</p>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>Replacers are the steps that decide which block ends up at each position while terrain is generated. In V7 and newer they are written as an ordered list: each entry gets the block chosen by the previous entry, may replace it, and passes the result on. That is how the generator places stone, surface blocks, ocean water, and bedrock.</p>
+<p>The order matters, and each replacer only runs inside its chosen biome(s) and height range. The tables below are the full field reference; conversion details for very old presets are at the bottom.</p>
 <h2 id="how-the-replacer-chain-works">How the replacer chain works</h2>
 <p>For every block position in a generated cube, <code>CustomTerrainGenerator.getBlock</code> starts with <code>previousBlock = minecraft:air</code> and runs the replacer list in array order. For each replacer index <code>i</code>:</p>
 <ol>
@@ -536,7 +539,8 @@
 </tbody>
 </table></div>
 <p>Generated default swamp entry: <code>minY: 63</code>, <code>maxY: 64</code>, <code>biomeFilter: allOf [includeClass RAW_WITH_SUBCLASSES net.minecraft.world.biome.BiomeSwamp]</code>, <code>surfaceDensityThreshold: 0</code>, <code>groundBlock: "water"</code>, <code>featureBlock: "waterlily"</code>, <code>noiseSource: "GRASS_COLOR_NOISE"</code>, <code>noiseFreqX: 0.25</code>, <code>noiseFreqY: 0</code>, <code>noiseFreqZ: 0.25</code>, <code>noiseFactor: 1</code>, <code>noiseOffset: 0</code>, <code>customNoiseSeed: 0</code>, <code>customNoiseOctaves: 0</code>, <code>featureMinNoise: 0</code>, <code>featureMaxNoise: 0.12</code>, <code>groundMinNoise: 0</code>, <code>groundMaxNoise: Infinity</code>.</p>
-<h2 id="v7fix-mapping-from-legacy-replacer-config">V7Fix mapping from legacy replacer config</h2>
+<h2 id="technical-details">Technical details</h2>
+<h3 id="v7fix-mapping-from-legacy-replacer-config">V7Fix mapping from legacy replacer config</h3>
 <p><code>V7Fix</code> turns each old <a href="legacy-replacer-config.html"><code>replacerConfig</code></a> into the eight default replacer entries above in this exact order:</p>
 <ol>
 <li><code>densityRange</code> stone with <code>blockInRange</code> = old <code>cubicgen:terrain_fill_block</code>, default <code>minDensity: 0</code>, <code>maxDensity: Infinity</code>, empty <code>filterBlocks</code>, <code>blockFilterType: EXCLUDE</code>, <code>blockOutOfRange: null</code>.</li>
@@ -557,11 +561,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#how-the-replacer-chain-works">How the replacer chain works</a></li><li><a href="#common-replacer-fields">Common replacer fields</a></li><li><a href="#densityrange">densityRange</a></li><li><a href="#randomygradient">randomYGradient</a></li><li><a href="#mainsurface">mainSurface</a></li><li><a href="#depthbasedsurface">depthBasedSurface</a></li><li><a href="#mesasurface">mesaSurface</a></li><li><a href="#noisebasedsurfacedecoration">noiseBasedSurfaceDecoration</a></li><li><a href="#v7fix-mapping-from-legacy-replacer-config">V7Fix mapping from legacy replacer config</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#how-the-replacer-chain-works">How the replacer chain works</a></li><li><a href="#common-replacer-fields">Common replacer fields</a></li><li><a href="#densityrange">densityRange</a></li><li><a href="#randomygradient">randomYGradient</a></li><li><a href="#mainsurface">mainSurface</a></li><li><a href="#depthbasedsurface">depthBasedSurface</a></li><li><a href="#mesasurface">mesaSurface</a></li><li><a href="#noisebasedsurfacedecoration">noiseBasedSurfaceDecoration</a></li><li><a href="#technical-details">Technical details</a><ul class="toc-list depth-1"><li><a href="#v7fix-mapping-from-legacy-replacer-config">V7Fix mapping from legacy replacer config</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <meta name="description" content="V3 introduced explicit versioning, the external preset file, and the first unified legacy fixer. It is the bridge between the old level.dat formats and the Jankson-based V4+ format">
   <meta name="theme-color" content="#2b6cb0">
   <title>V3 — external preset file and unified fixer · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,41 +106,9 @@
           <article class="markdown-body">
 <h1 id="v3-external-preset-file-and-unified-fixer">V3 — external preset file and unified fixer</h1>
 <p>V3 introduced explicit versioning, the external preset file, and the first unified legacy fixer. It is the bridge between the old <code>level.dat</code> formats and the Jankson-based V4+ formats.</p>
-<p>V3 was motivated by the <code>level.dat</code> size problem: V2.5&rsquo;s minimized serialization and parent-relative layer inheritance worked around the 65,535-byte NBT string limit (Java string serialization uses a 16-bit length), but the compressed format was unmaintainable and a usability nightmare. Moving the preset to its own file removed the limit, so minimization was dropped and every option became explicit.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Shipped by</td>
-<td>CubicWorldGen <code>1.12.2-0.0.35.0</code>–<code>1.12.2-0.0.68.0</code></td>
-</tr>
-<tr>
-<td>Introduced</td>
-<td>CubicWorldGen <code>1.12.2-0.0.35.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/f985f3f6e46486b1819a621591b4dc11af19a8f0"><code>f985f3f6e46486b1819a621591b4dc11af19a8f0</code></a>, external preset and unified fixer)</td>
-</tr>
-<tr>
-<td>Reference snapshot</td>
-<td>CubicWorldGen <code>1.12.2-0.0.68.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/7b21b05d1bbcf61f853f16622c85852c8304e652"><code>7b21b05d1bbcf61f853f16622c85852c8304e652</code></a>)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/7b21b05d1bbcf61f853f16622c85852c8304e652/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
-</tr>
-<tr>
-<td>Storage</td>
-<td><code>world/data/cubicgen/custom_generator_settings.json</code> (and in-memory <code>WorldInfo.generatorOptions</code>)</td>
-</tr>
-<tr>
-<td><code>version</code> field</td>
-<td><code>3</code></td>
-</tr>
-</tbody>
-</table></div>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>V3 gives every preset a <code>version</code> field and moves the preset out of Minecraft&rsquo;s <code>level.dat</code> into its own file. It stops minimizing saved output: every option is written explicitly, while old presets and older partial layers are upgraded by the fixer. It is the bridge between the old formats and the modern V4+ layout.</p>
+<p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.35.0</code>–<code>1.12.2-0.0.68.0</code>.</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="lakes.html">lakes</a> (migration of the old lake options), <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <h2 id="changes-from-v25">Changes from V2.5</h2>
 <ul>
@@ -157,7 +125,50 @@
 <li>Current versions of the fixer convert legacy presets to V3 using <code>V3LegacyFix</code>, which sets <code>"version": 3</code> and adds an internal <code>"v3fix": true</code> marker so that already-converted V3 data is not run through legacy conversion again. <code>V4Fix</code> drops <code>v3fix</code>.</li>
 <li>V3+ fixer preprocessor (<code>V3Preprocessor</code>, used by current fixers) accepts Gson lenient JSON with trailing commas and old comment-key/duplicate-key conventions.</li>
 </ul>
-<h2 id="complete-top-level-schema">Complete top-level schema</h2>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="versioned-root-and-layer-presets">Versioned root and layer presets</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;version&quot;: 3,
+  ...
+  &quot;cubeAreas&quot;: [
+    [
+      { &quot;minX&quot;: -8, &quot;minY&quot;: 0, &quot;minZ&quot;: -8, &quot;maxX&quot;: 8, &quot;maxY&quot;: 3, &quot;maxZ&quot;: 8 },
+      {
+        &quot;version&quot;: 3,
+        ...
+        &quot;biome&quot;: 20,
+        ...
+      }
+    ]
+  ],
+  ...
+}
+</code></pre>
+<p><code>version: 3</code> marks both the root preset and every layer. V3 stores the preset in <code>world/data/cubicgen/custom_generator_settings.json</code> instead of the <code>level.dat</code> <code>generatorOptions</code> string, which removes the 64 KiB NBT string limit and lets serialization stop minimizing: <code>serializeWithDefault</code> writes every non-null field explicitly (Gson drops null fields such as unrestricted ore <code>biomes</code>), and each layer is written as its own complete settings object with its own <code>version</code> marker. The default preset has <code>cubeAreas: []</code>.</p>
+<h3 id="partial-layer-inheritance-for-compatibility">Partial layer inheritance for compatibility</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;version&quot;: 3,
+  ...
+  &quot;cubeAreas&quot;: [
+    [
+      { &quot;minX&quot;: 0, &quot;minY&quot;: -4, &quot;minZ&quot;: 0, &quot;maxX&quot;: 3, &quot;maxY&quot;: 0, &quot;maxZ&quot;: 3 },
+      {
+        &quot;version&quot;: 3,
+        &quot;biome&quot;: 1
+      }
+    ]
+  ],
+  ...
+}
+</code></pre>
+<p>Although V3 writes complete layers, its loader still calls <code>deserializeWithDefault(value, ret, ctx)</code> and uses the parent settings object as the default template, so a hand-written partial layer inherits every omitted field from the root (this also lets legacy compressed V2.5 layers load). The unified V3 fixer converts older formats to <code>version: 3</code>; the internal <code>v3fix</code> marker is not a user option, and V4 removes both the marker and layer inheritance.</p>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="why-v3-was-introduced">Why V3 was introduced</h3>
+<p>V3 was motivated by the <code>level.dat</code> size problem: V2.5&rsquo;s minimized serialization and parent-relative layer inheritance worked around the 65,535-byte NBT string limit (Java string serialization uses a 16-bit length), but the compressed format was unmaintainable and a usability nightmare. Moving the preset to its own file removed the limit, so minimization was dropped and every option became explicit.</p>
+<h3 id="complete-top-level-schema">Complete top-level schema</h3>
 <p>The terrain/noise and old lake/structure options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a>, ore entries follow <a href="ores.html">ores</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -490,8 +501,9 @@
 </tbody>
 </table></div>
 <p>Additional internal field written by the current V3 legacy fixer: <code>v3fix</code> (boolean) — set to <code>true</code> on converted legacy presets so subsequent loads skip legacy conversion; <code>V4Fix</code> drops it. It is not a user-facing option.</p>
-<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<h3 id="example-complete-default-preset">Example: complete default preset</h3>
 <p>This is the complete default preset serialized by V3 (Gson pretty output). It includes <code>version: 3</code>, the V2-era full default fields, <code>cubeAreas: []</code>, and the 11-key <code>cubicgen:</code> replacer config (no <code>surface_depth_limit</code>, which arrives in V4).</p>
+<details class="code-details"><summary>Show code example</summary>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
   &quot;caves&quot;: true,
@@ -706,54 +718,50 @@
   &quot;version&quot;: 3
 }
 </code></pre>
-<h2 id="feature-fragments">Feature fragments</h2>
-<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
-<h3 id="versioned-root-and-layer-presets">Versioned root and layer presets</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;version&quot;: 3,
-  ...
-  &quot;cubeAreas&quot;: [
-    [
-      { &quot;minX&quot;: -8, &quot;minY&quot;: 0, &quot;minZ&quot;: -8, &quot;maxX&quot;: 8, &quot;maxY&quot;: 3, &quot;maxZ&quot;: 8 },
-      {
-        &quot;version&quot;: 3,
-        ...
-        &quot;biome&quot;: 20,
-        ...
-      }
-    ]
-  ],
-  ...
-}
-</code></pre>
-<p><code>version: 3</code> marks both the root preset and every layer. V3 stores the preset in <code>world/data/cubicgen/custom_generator_settings.json</code> instead of the <code>level.dat</code> <code>generatorOptions</code> string, which removes the 64 KiB NBT string limit and lets serialization stop minimizing: <code>serializeWithDefault</code> writes every non-null field explicitly (Gson drops null fields such as unrestricted ore <code>biomes</code>), and each layer is written as its own complete settings object with its own <code>version</code> marker. The default preset has <code>cubeAreas: []</code>.</p>
-<h3 id="partial-layer-inheritance-for-compatibility">Partial layer inheritance for compatibility</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;version&quot;: 3,
-  ...
-  &quot;cubeAreas&quot;: [
-    [
-      { &quot;minX&quot;: 0, &quot;minY&quot;: -4, &quot;minZ&quot;: 0, &quot;maxX&quot;: 3, &quot;maxY&quot;: 0, &quot;maxZ&quot;: 3 },
-      {
-        &quot;version&quot;: 3,
-        &quot;biome&quot;: 1
-      }
-    ]
-  ],
-  ...
-}
-</code></pre>
-<p>Although V3 writes complete layers, its loader still calls <code>deserializeWithDefault(value, ret, ctx)</code> and uses the parent settings object as the default template, so a hand-written partial layer inherits every omitted field from the root (this also lets legacy compressed V2.5 layers load). The unified V3 fixer converts older formats to <code>version: 3</code>; the internal <code>v3fix</code> marker is not a user option, and V4 removes both the marker and layer inheritance.</p>
-<h2 id="loading-note">Loading note</h2>
+</details>
+<h3 id="loading-note">Loading note</h3>
 <p>In the original V3 commit (<code>0.0.35.0</code>) <code>loadWorldInfo</code> only loaded the external file if it existed and did not save the file automatically; later commits added saving/conversion (and current code saves the fixed preset back to the external file on every load/fix). Also note that V3 presets use <a href="blocks-and-biomes.html">object block states</a>; string shorthand and Jankson comments are V4+ features (though V3Preprocessor accepts trailing commas and old comment keys; see <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>).</p>
-<h2 id="migration-notes">Migration notes</h2>
+<h3 id="migration-notes">Migration notes</h3>
 <ul>
 <li>Current fixer treats any preset with <code>version &lt;= 3</code> and no <code>v3fix</code> as legacy input for <code>V3LegacyFix</code>, except that V3-or-older layers inside a V4+ preset are rejected.</li>
 <li>When <code>V3LegacyFix</code> has to derive a missing <code>actualHeight</code>, it uses <code>heightOffset + heightVariationOffset + max(heightFactor * 2 + heightVariationOffset, heightFactor + heightVariationOffset * 2)</code> (falling back to <code>256</code> if the three inputs are absent). Because that formula uses <code>heightVariationOffset</code> where the pre-V1 <code>getRealMaxHeight()</code> used <code>heightVariationFactor</code>, see <a href="json-and-presets.html#derived-expected-heights">derived expected heights</a> and <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</li>
 <li>V4Fix converts V3 to V4 (lakes, no minimization, no inheritance, object fields converted to Jankson classes). See <a href="v4.html">V4</a>.</li>
 </ul>
+<h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicWorldGen <code>1.12.2-0.0.35.0</code>–<code>1.12.2-0.0.68.0</code></td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>CubicWorldGen <code>1.12.2-0.0.35.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/f985f3f6e46486b1819a621591b4dc11af19a8f0"><code>f985f3f6e46486b1819a621591b4dc11af19a8f0</code></a>, external preset and unified fixer)</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td>CubicWorldGen <code>1.12.2-0.0.68.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/7b21b05d1bbcf61f853f16622c85852c8304e652"><code>7b21b05d1bbcf61f853f16622c85852c8304e652</code></a>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/7b21b05d1bbcf61f853f16622c85852c8304e652/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>world/data/cubicgen/custom_generator_settings.json</code> (and in-memory <code>WorldInfo.generatorOptions</code>)</td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td><code>3</code></td>
+</tr>
+</tbody>
+</table></div>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -762,11 +770,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#changes-from-v25">Changes from V2.5</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#versioned-root-and-layer-presets">Versioned root and layer presets</a></li><li><a href="#partial-layer-inheritance-for-compatibility">Partial layer inheritance for compatibility</a></li></ul></li><li><a href="#loading-note">Loading note</a></li><li><a href="#migration-notes">Migration notes</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v25">Changes from V2.5</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#versioned-root-and-layer-presets">Versioned root and layer presets</a></li><li><a href="#partial-layer-inheritance-for-compatibility">Partial layer inheritance for compatibility</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#why-v3-was-introduced">Why V3 was introduced</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#loading-note">Loading note</a></li><li><a href="#migration-notes">Migration notes</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

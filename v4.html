@@ -7,7 +7,7 @@
   <meta name="description" content="V4 modernized the preset file: JSON is parsed with Jankson (comments supported), the old water/lava lake flags became a configurable lakes list, serialization minimization was remo">
   <meta name="theme-color" content="#2b6cb0">
   <title>V4 — lakes, Jankson, no minimization, no inheritance · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,40 +106,9 @@
           <article class="markdown-body">
 <h1 id="v4-lakes-jankson-no-minimization-no-inheritance">V4 — lakes, Jankson, no minimization, no inheritance</h1>
 <p>V4 modernized the preset file: JSON is parsed with Jankson (comments supported), the old water/lava lake flags became a configurable <code>lakes</code> list, serialization minimization was removed, layer inheritance was removed, and the fixer framework was redesigned around per-version JSON fixers.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Shipped by</td>
-<td>CubicWorldGen <code>1.12.2-0.0.69.0</code>–<code>1.12.2-0.0.104.0</code></td>
-</tr>
-<tr>
-<td>Introduced</td>
-<td>CubicWorldGen <code>1.12.2-0.0.69.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/99ed381dc5817d49aa897eaec47c36acc876f886"><code>99ed381dc5817d49aa897eaec47c36acc876f886</code></a>, lakes/UserFunction/Jankson work (unfinished at that commit))</td>
-</tr>
-<tr>
-<td>Reference snapshot</td>
-<td>CubicWorldGen <code>1.12.2-0.0.104.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/68cb4b36ca3f65f1c4be3104b62790b211edf7c5"><code>68cb4b36ca3f65f1c4be3104b62790b211edf7c5</code></a>)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/68cb4b36ca3f65f1c4be3104b62790b211edf7c5/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
-</tr>
-<tr>
-<td>Storage</td>
-<td><code>world/data/cubicgen/custom_generator_settings.json</code></td>
-</tr>
-<tr>
-<td><code>version</code> field</td>
-<td><code>4</code></td>
-</tr>
-</tbody>
-</table></div>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>V4 starts the modern preset layout. Comments and trailing commas are allowed, lakes become a configurable list, cube-area layers are independent full presets, and old presets are upgraded through a chain of version fixers. Fresh V4+ presets use new lake probabilities calibrated to vanilla; presets converted from V3 keep their old lake behavior.</p>
+<p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.69.0</code>–<code>1.12.2-0.0.104.0</code>.</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <h2 id="changes-from-v3">Changes from V3</h2>
 <ul>
@@ -152,7 +121,78 @@
 <li><strong>UserFunction precision:</strong> <code>UserFunction.Entry</code> uses floats in V4-V8 (numbers in JSON).</li>
 <li><strong>No ore generator change:</strong> ore veins still use vanilla <code>WorldGenMinable</code> with the <code>genInBlockstates</code> replace predicate; the custom <code>CustomVeinGenerator</code> and <code>placeBlockWhen</code>/<code>generateWhen</code> are introduced in <a href="v5.html">V5</a>.</li>
 </ul>
-<h2 id="complete-top-level-schema">Complete top-level schema</h2>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="configurable-lakes">Configurable lakes</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;lakes&quot;: [
+    ...
+    {
+      &quot;block&quot;: &quot;minecraft:water&quot;,
+      &quot;biomes&quot;: [&quot;minecraft:desert&quot;, &quot;minecraft:desert_hills&quot;],
+      &quot;biomeSelect&quot;: &quot;EXCLUDE&quot;,
+      &quot;surfaceProbability&quot;: [
+        { &quot;y&quot;: -1.0, &quot;v&quot;: 0.25 },
+        { &quot;y&quot;: 0.0, &quot;v&quot;: 0.25 },
+        { &quot;y&quot;: 128.0, &quot;v&quot;: 0.125 },
+        { &quot;y&quot;: 129.0, &quot;v&quot;: 0.125 }
+      ],
+      &quot;mainProbability&quot;: [
+        { &quot;y&quot;: 0.0, &quot;v&quot;: 0.015625 }
+      ]
+    },
+    ...
+  ],
+  ...
+}
+</code></pre>
+<p>The <code>lakes</code> array replaces <code>waterLakes</code>/<code>waterLakeRarity</code>/<code>lavaLakes</code>/<code>lavaLakeRarity</code>/<code>aboveSeaLavaLakeRarity</code>. Each entry has a <code>block</code> ID string (placed by <code>WorldGenLakes</code>), a <code>biomes</code> array with <code>biomeSelect</code> (<code>INCLUDE</code> or <code>EXCLUDE</code>), and piecewise-linear <code>UserFunction</code> probability curves for <code>surfaceProbability</code> (evaluated at the found surface Y) and <code>mainProbability</code> (evaluated at the random population position Y when no surface is found). An empty <code>lakes: []</code> disables lakes. The full default preset above includes both the default water lake and the default lava lake. These V4+ defaults are new vanilla-calibrated absolute-Y curves (intended to match vanilla more closely than V3 and older code could); they are not the V3-converted values that <code>V4Fix</code> produces, which preserve the old preset&rsquo;s rarity/expected-height settings. See <a href="lakes.html#defaults-vs-values-converted-from-v3">defaults vs values converted from V3</a>.</p>
+<h3 id="jankson-comments-and-trailing-commas">Jankson comments and trailing commas</h3>
+<pre><code class="language-json">{
+  ...
+  // V4+ uses Jankson: JSON5-style comments and trailing commas are accepted and preserved by fixers.
+  &quot;version&quot;: 4,
+  &quot;caves&quot;: true,
+  ...
+}
+</code></pre>
+<p>V4 switches parsing to Jankson and serialization to Jankson&rsquo;s output grammar. Comments (<code>//</code> and <code>/* ... */</code>) and trailing commas are accepted; comments are preserved through the fixer chain; special numbers print bare (<code>Infinity</code>, <code>NaN</code>) and keys are quoted. V3 and older input still goes through the legacy Gson preprocessor.</p>
+<h3 id="independent-cube-area-layers">Independent cube-area layers</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;cubeAreas&quot;: [
+    [
+      { &quot;minX&quot;: 0, &quot;minY&quot;: -4, &quot;minZ&quot;: 0, &quot;maxX&quot;: 3, &quot;maxY&quot;: 0, &quot;maxZ&quot;: 3 },
+      {
+        &quot;version&quot;: 4,
+        ...
+        &quot;biome&quot;: 1,
+        ...
+      }
+    ]
+  ],
+  ...
+}
+</code></pre>
+<p>V4 removes serialization minimization and layer inheritance. Each layer is a complete, independent <code>CustomGeneratorSettings</code> object with its own <code>version</code>; omitted fields in a layer fall back to normal defaults, not the parent, and V3-or-older layers inside a V4+ preset are rejected. The serializer writes every field explicitly.</p>
+<h3 id="surface_depth_limit"><code>surface_depth_limit</code></h3>
+<pre><code class="language-json">{
+  ...
+  &quot;replacerConfig&quot;: {
+    &quot;defaults&quot;: {
+      ...
+      &quot;cubicgen:surface_depth_limit&quot;: 9.0,
+      ...
+    },
+    &quot;overrides&quot;: {}
+  },
+  ...
+}
+</code></pre>
+<p>V4 adds the <code>cubicgen:surface_depth_limit</code> replacer option (default <code>9.0</code>), which limits the maximum surface depth used by the surface replacers. <code>V4Fix</code> adds it when converting an older preset, and V4&rsquo;s deserializer still uses the legacy replacer config object with <code>cubicgen:</code> keys. V4&rsquo;s Jankson GUI edits the JSON tree directly: <code>BasicSettingsTab.writeConfig</code> writes <code>cubicgen:water_level</code> into <code>replacerConfig.defaults</code> from the water-level slider, while <code>createBiomeBlockReplacerConfig()</code> continues to copy <code>waterLevel</code>, <code>expectedHeightVariation</code> and <code>expectedBaseHeight</code> into linked <code>defaults</code> entries at generator initialization. Manual overrides were still intended to go into <code>overrides</code>; in practice users edited <code>defaults</code> directly. See <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">Historical design: defaults vs overrides</a>.</p>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="complete-top-level-schema">Complete top-level schema</h3>
 <p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a> in V4-V6, ore entries follow <a href="ores.html">ores</a>, lakes and their probability functions follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -460,8 +500,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<h3 id="example-complete-default-preset">Example: complete default preset</h3>
 <p>This is the complete default preset serialized by V4 with Jankson, including the two default lakes (lava and water), all 13 standard + 1 periodic ore entries with <code>genInBlockstates: null</code>, the full terrain/noise settings, empty <code>cubeAreas</code>, and the 12-key <code>cubicgen:</code> replacer config (including <code>surface_depth_limit: 9.0</code>).</p>
+<details class="code-details"><summary>Show code example</summary>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
   &quot;caves&quot;: true,
@@ -736,77 +777,8 @@
   &quot;version&quot;: 4
 }
 </code></pre>
-<h2 id="feature-fragments">Feature fragments</h2>
-<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
-<h3 id="configurable-lakes">Configurable lakes</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;lakes&quot;: [
-    ...
-    {
-      &quot;block&quot;: &quot;minecraft:water&quot;,
-      &quot;biomes&quot;: [&quot;minecraft:desert&quot;, &quot;minecraft:desert_hills&quot;],
-      &quot;biomeSelect&quot;: &quot;EXCLUDE&quot;,
-      &quot;surfaceProbability&quot;: [
-        { &quot;y&quot;: -1.0, &quot;v&quot;: 0.25 },
-        { &quot;y&quot;: 0.0, &quot;v&quot;: 0.25 },
-        { &quot;y&quot;: 128.0, &quot;v&quot;: 0.125 },
-        { &quot;y&quot;: 129.0, &quot;v&quot;: 0.125 }
-      ],
-      &quot;mainProbability&quot;: [
-        { &quot;y&quot;: 0.0, &quot;v&quot;: 0.015625 }
-      ]
-    },
-    ...
-  ],
-  ...
-}
-</code></pre>
-<p>The <code>lakes</code> array replaces <code>waterLakes</code>/<code>waterLakeRarity</code>/<code>lavaLakes</code>/<code>lavaLakeRarity</code>/<code>aboveSeaLavaLakeRarity</code>. Each entry has a <code>block</code> ID string (placed by <code>WorldGenLakes</code>), a <code>biomes</code> array with <code>biomeSelect</code> (<code>INCLUDE</code> or <code>EXCLUDE</code>), and piecewise-linear <code>UserFunction</code> probability curves for <code>surfaceProbability</code> (evaluated at the found surface Y) and <code>mainProbability</code> (evaluated at the random population position Y when no surface is found). An empty <code>lakes: []</code> disables lakes. The full default preset above includes both the default water lake and the default lava lake. These V4+ defaults are new vanilla-calibrated absolute-Y curves (intended to match vanilla more closely than V3 and older code could); they are not the V3-converted values that <code>V4Fix</code> produces, which preserve the old preset&rsquo;s rarity/expected-height settings. See <a href="lakes.html#defaults-vs-values-converted-from-v3">defaults vs values converted from V3</a>.</p>
-<h3 id="jankson-comments-and-trailing-commas">Jankson comments and trailing commas</h3>
-<pre><code class="language-json">{
-  ...
-  // V4+ uses Jankson: JSON5-style comments and trailing commas are accepted and preserved by fixers.
-  &quot;version&quot;: 4,
-  &quot;caves&quot;: true,
-  ...
-}
-</code></pre>
-<p>V4 switches parsing to Jankson and serialization to Jankson&rsquo;s output grammar. Comments (<code>//</code> and <code>/* ... */</code>) and trailing commas are accepted; comments are preserved through the fixer chain; special numbers print bare (<code>Infinity</code>, <code>NaN</code>) and keys are quoted. V3 and older input still goes through the legacy Gson preprocessor.</p>
-<h3 id="independent-cube-area-layers">Independent cube-area layers</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;cubeAreas&quot;: [
-    [
-      { &quot;minX&quot;: 0, &quot;minY&quot;: -4, &quot;minZ&quot;: 0, &quot;maxX&quot;: 3, &quot;maxY&quot;: 0, &quot;maxZ&quot;: 3 },
-      {
-        &quot;version&quot;: 4,
-        ...
-        &quot;biome&quot;: 1,
-        ...
-      }
-    ]
-  ],
-  ...
-}
-</code></pre>
-<p>V4 removes serialization minimization and layer inheritance. Each layer is a complete, independent <code>CustomGeneratorSettings</code> object with its own <code>version</code>; omitted fields in a layer fall back to normal defaults, not the parent, and V3-or-older layers inside a V4+ preset are rejected. The serializer writes every field explicitly.</p>
-<h3 id="surface_depth_limit"><code>surface_depth_limit</code></h3>
-<pre><code class="language-json">{
-  ...
-  &quot;replacerConfig&quot;: {
-    &quot;defaults&quot;: {
-      ...
-      &quot;cubicgen:surface_depth_limit&quot;: 9.0,
-      ...
-    },
-    &quot;overrides&quot;: {}
-  },
-  ...
-}
-</code></pre>
-<p>V4 adds the <code>cubicgen:surface_depth_limit</code> replacer option (default <code>9.0</code>), which limits the maximum surface depth used by the surface replacers. <code>V4Fix</code> adds it when converting an older preset, and V4&rsquo;s deserializer still uses the legacy replacer config object with <code>cubicgen:</code> keys. V4&rsquo;s Jankson GUI edits the JSON tree directly: <code>BasicSettingsTab.writeConfig</code> writes <code>cubicgen:water_level</code> into <code>replacerConfig.defaults</code> from the water-level slider, while <code>createBiomeBlockReplacerConfig()</code> continues to copy <code>waterLevel</code>, <code>expectedHeightVariation</code> and <code>expectedBaseHeight</code> into linked <code>defaults</code> entries at generator initialization. Manual overrides were still intended to go into <code>overrides</code>; in practice users edited <code>defaults</code> directly. See <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">Historical design: defaults vs overrides</a>.</p>
-<h2 id="v4-intermediate-versions">V4 intermediate versions</h2>
+</details>
+<h3 id="v4-intermediate-versions">V4 intermediate versions</h3>
 <ul>
 <li><code>0.0.69.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/99ed381dc5817d49aa897eaec47c36acc876f886"><code>99ed381d</code></a>): initial unfinished lake configuration, UserFunction GUI and Jankson serialization; <code>V4Fix</code>, <code>V3LegacyFix</code>, <code>V3Preprocessor</code> introduced.</li>
 <li><code>0.0.87.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/0d679983635f990ef4a0caba13e1a90f44588b7c"><code>0d67998</code></a>): merge of lake configuration work into MC 1.12.</li>
@@ -817,7 +789,7 @@
 <li><code>0.0.103.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/56b74457419315664472209ace3b9d73c7115bda"><code>56b7445</code></a>): V3Preprocessor trailing-comma crash fix.</li>
 <li><code>0.0.104.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/68cb4b36ca3f65f1c4be3104b62790b211edf7c5"><code>68cb4b36</code></a>): reference snapshot; last V4 before V5.</li>
 </ul>
-<h2 id="migration-notes">Migration notes</h2>
+<h3 id="migration-notes">Migration notes</h3>
 <p><code>V4Fix</code> converts V3 -&gt; V4:</p>
 <ul>
 <li>drops internal <code>v3fix</code>;</li>
@@ -828,6 +800,41 @@
 <li>recursively fixes <code>cubeAreas</code> layers.</li>
 </ul>
 <p>Still absent: <code>placeBlockWhen</code>/<code>generateWhen</code> (V5/V6), <code>replacers</code> (V7), <code>caves</code> array (V8), <code>noiseSampleSize*</code> (V9).</p>
+<h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicWorldGen <code>1.12.2-0.0.69.0</code>–<code>1.12.2-0.0.104.0</code></td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>CubicWorldGen <code>1.12.2-0.0.69.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/99ed381dc5817d49aa897eaec47c36acc876f886"><code>99ed381dc5817d49aa897eaec47c36acc876f886</code></a>, lakes/UserFunction/Jankson work (unfinished at that commit))</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td>CubicWorldGen <code>1.12.2-0.0.104.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/68cb4b36ca3f65f1c4be3104b62790b211edf7c5"><code>68cb4b36ca3f65f1c4be3104b62790b211edf7c5</code></a>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/68cb4b36ca3f65f1c4be3104b62790b211edf7c5/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>world/data/cubicgen/custom_generator_settings.json</code></td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td><code>4</code></td>
+</tr>
+</tbody>
+</table></div>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -836,11 +843,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#changes-from-v3">Changes from V3</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#configurable-lakes">Configurable lakes</a></li><li><a href="#jankson-comments-and-trailing-commas">Jankson comments and trailing commas</a></li><li><a href="#independent-cube-area-layers">Independent cube-area layers</a></li><li><a href="#surface_depth_limit">surface_depth_limit</a></li></ul></li><li><a href="#v4-intermediate-versions">V4 intermediate versions</a></li><li><a href="#migration-notes">Migration notes</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v3">Changes from V3</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#configurable-lakes">Configurable lakes</a></li><li><a href="#jankson-comments-and-trailing-commas">Jankson comments and trailing commas</a></li><li><a href="#independent-cube-area-layers">Independent cube-area layers</a></li><li><a href="#surface_depth_limit">surface_depth_limit</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#v4-intermediate-versions">V4 intermediate versions</a></li><li><a href="#migration-notes">Migration notes</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

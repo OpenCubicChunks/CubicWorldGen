@@ -1,6 +1,46 @@
 # JSON syntax, storage and the fixer chain
 
-## Dialect and syntax
+## In plain terms
+
+A preset is simply a JSON text file containing the world-generation settings. Most people edit it through the in-game customization screen; this page is for understanding the file itself and what happens when an older file is opened.
+
+- New worlds use the current [V9](v9) format.
+- Older presets are upgraded automatically by the game, so you normally do not need to convert them by hand.
+- The file is read from the world save folder; the exact path depends on the preset version (see [Storage location](#storage-location)).
+- Code-level parser and fixer details are at the bottom under [Technical details](#technical-details).
+
+## Storage location
+
+- **Pre-V0 through V2.5:** the JSON string is stored in `level.dat` in the world information field `generatorOptions`.
+- **V3 and newer:** the preset is stored in the world folder at:
+
+    `world/data/cubicgen/custom_generator_settings.json`
+
+    For V3+ worlds, older presets are copied into this file automatically when first loaded.
+
+- **V8 and newer (Hybrid World):** the Hybrid World (`CWG 0.0.207.0`, [`f87c07f`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/f87c07f0a4ffc476f908d781cf69232ae5501548), see [V8](v8)) stores per-dimension presets under the dimension save folder: `world/<dimension save folder>/data/cubicgen/custom_generator_settings.json`. Overworld uses the normal path. Hybrid defaults are generated per dimension (overworld/nether/end) when the file does not exist.
+
+## Technical details
+
+### Storage implementation
+
+For a V3+ world, `MixinSaveHandler` reads the preset file when loading a CustomCubic world, writes it back after fixing, and copies `generatorOptions` from `level.dat` into it the first time an older world is loaded. `MixinWorldInfo` stops writing `generatorOptions` into `level.dat` for CustomCubic worlds. The in-memory `WorldInfo.generatorOptions` is still used by the generator and GUI.
+
+### Why the preset moved out of level.dat
+
+Originally CustomCubic stored its preset in `level.dat` `generatorOptions`, just like vanilla's customized world config. Java's `DataInput`/`DataOutputStream` string format (used by NBT) stores the string length in a 16-bit field, so an NBT `String` can contain at most 65,535 bytes of modified UTF-8. Layered presets using `cubeAreas` — most notably the large multi-layer preset made by MineCrak — exceeded that limit.
+
+Before V2.5, CWG serialized every non-null field in full, so large layered presets grew very quickly. The first workaround was the V2.5 "compressed" format: default values were omitted, and layers were serialized relative to their parent settings. That reduced the preset size, but it depended on implicit defaults and inheritance across layers. In practice it was unmaintainable long-term and a usability nightmare.
+
+The first proper V3 solved the root problem instead:
+
+- The preset was externalized to `world/data/cubicgen/custom_generator_settings.json`, removing the `level.dat` size limit.
+- Serialization minimization was removed. Every option is written explicitly.
+- Each layer is serialized as its own full preset and has its own `version` marker (`version: 3` in V3; the current version in later formats).
+
+V3's loader and legacy fixer still accept partial legacy layers and fill missing fields from the parent for backwards compatibility (see below). V4 intentionally removed layer inheritance completely; V4+ layers are independent full presets, and older layers inside V4+ presets are rejected.
+
+### Dialect and syntax
 
 Presets are JSON text, but the accepted syntax depends on the format generation (see the [preset format overview](Preset-Format) for the list of versions):
 
@@ -11,7 +51,7 @@ Presets are JSON text, but the accepted syntax depends on the format generation 
 - **V4 and newer** are parsed with [Jankson](https://github.com/falkreon/Jankson), which supports JSON5-style comments and trailing commas. The output grammar keeps comments, prints whitespace, prints bare special numerics (`Infinity`, `NaN`) and currently prints quoted keys. JSONC-style `//` and `/* ... */` comments can be used and are preserved by the fixers.
 - Strings are UTF-8. All built-in identifiers (`Name`, `Properties`, `biomes`, enum values, etc.) are case-sensitive except where explicitly noted.
 
-### Value conventions
+#### Value conventions
 
 - **Block states** are either objects (`Name` + optional `Properties`) or, in V7+, a shorthand block ID string. See [Block states and biome filters](blocks-and-biomes).
 - **Blocks** (`BlockDesc`, used by lakes) are plain block ID strings such as `"minecraft:water"`; they refer to the block's default state.
@@ -19,7 +59,7 @@ Presets are JSON text, but the accepted syntax depends on the format generation 
 - **Enums** are uppercase strings: `INCLUDE`, `EXCLUDE`, `PERLIN_FLOW_NOISE`, `SIMPLEX_SPONGE_NOISE`, etc.
 - **Heights** in ore configs are usually normalized values relative to `expectedBaseHeight` and `expectedHeightVariation`, not absolute block Y. Lake `UserFunction`s are evaluated at actual block Y: `surfaceProbability` receives the found surface Y and `mainProbability` receives the population-position Y, and both V4+ default and V4Fix-converted lake functions store absolute Y points (the V4Fix conversion computes those points from the old expected-height model). Absolute block coordinates (cube areas, bounds, conditions, replacer bounds) are integers in blocks or cubes as documented per field.
 
-## Defaults and omitted fields before V3
+### Defaults and omitted fields before V3
 
 **Historical note:** pre-V2.5 CWG did not minimize presets. Its `toJson()` used Gson's reflective serializer and wrote every non-null field: all root settings, the full default ore lists, full `replacerConfig`, and every `cubeAreas` layer as a complete settings object. Real-world presets of those versions therefore looked like the complete examples on the version pages, not like sparse overrides. Omission behavior below only mattered for hand-edited JSON (and later converter input). Gson naturally omits null-valued fields, so unrestricted ore `biomes` and null `genInBlockstates` keys are absent in normal serialized output.
 
@@ -44,32 +84,7 @@ Details behind those differences:
 - **`replacerConfig` in V0 third through V2:** if the whole field is omitted, its field initializer `BiomeBlockReplacerConfig.defaults()` supplies the full built-in option defaults. If `replacerConfig` is present, its custom Gson deserializer creates a new **empty** `BiomeBlockReplacerConfig` and reads only the keys present in `defaults` and `overrides`. Both `"defaults"` and `"overrides"` objects must exist, and omitting option keys leaves them missing from the config; provider lookups then return `null` and can fail (NPE). Hand-written presets should include all built-in option defaults from the [legacy replacer config](legacy-replacer-config) table. The original purpose of the two maps—CWG-generated/GUI-linked values in `defaults`, manual edits in `overrides`—is described in [the legacy replacer history](legacy-replacer-config#historical-design-defaults-vs-overrides).
 - **V2.5** replaces the root reflective deserializer with a custom `Serializer` whose defaults object is `CustomGeneratorSettings.defaults()`, so every omitted root field (including the ore lists) is copied from that default settings object. The `cubeAreas` field is rebuilt from the JSON array; if absent or not an array it becomes an empty map. For each layer, `deserializeWithDefault(value, parent, ctx)` copies omitted fields from the already-deserialized parent settings object, so layers inherit parent values. `replacerConfig` when present starts from `BiomeBlockReplacerConfig.defaults()` and applies the supplied maps, so partial `defaults` entries work in V2.5 (unlike V0.3-V2), but `"defaults"` and `"overrides"` keys are still required. Omitted fields inside individual ore entries still suffer the Gson `Unsafe` behavior described above.
 
-## Storage location
-
-- **Pre-V0 through V2.5:** the JSON string is stored in `level.dat` in the world information field `generatorOptions`.
-- **V3 and newer:** the preset is stored in the world folder at:
-
-    `world/data/cubicgen/custom_generator_settings.json`
-
-    `MixinSaveHandler` reads this file when loading a CustomCubic world, saves it back when it had to be fixed, and copies `generatorOptions` from `level.dat` into this file the first time an older world is loaded. `MixinWorldInfo` stops writing `generatorOptions` into `level.dat` for CustomCubic worlds. The in-memory `WorldInfo.generatorOptions` is still used by the generator and GUI.
-
-- **V8 and newer (Hybrid World):** the Hybrid World (`CWG 0.0.207.0`, [`f87c07f`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/f87c07f0a4ffc476f908d781cf69232ae5501548), see [V8](v8)) stores per-dimension presets under the dimension save folder: `world/<dimension save folder>/data/cubicgen/custom_generator_settings.json`. Overworld uses the normal path. Hybrid defaults are generated per dimension (overworld/nether/end) when the file does not exist.
-
-### Why the preset moved out of level.dat
-
-Originally CustomCubic stored its preset in `level.dat` `generatorOptions`, just like vanilla's customized world config. Java's `DataInput`/`DataOutputStream` string format (used by NBT) stores the string length in a 16-bit field, so an NBT `String` can contain at most 65,535 bytes of modified UTF-8. Layered presets using `cubeAreas` — most notably the large multi-layer preset made by MineCrak — exceeded that limit.
-
-Before V2.5, CWG serialized every non-null field in full, so large layered presets grew very quickly. The first workaround was the V2.5 "compressed" format: default values were omitted, and layers were serialized relative to their parent settings. That reduced the preset size, but it depended on implicit defaults and inheritance across layers. In practice it was unmaintainable long-term and a usability nightmare.
-
-The first proper V3 solved the root problem instead:
-
-- The preset was externalized to `world/data/cubicgen/custom_generator_settings.json`, removing the `level.dat` size limit.
-- Serialization minimization was removed. Every option is written explicitly.
-- Each layer is serialized as its own full preset and has its own `version` marker (`version: 3` in V3; the current version in later formats).
-
-V3's loader and legacy fixer still accept partial legacy layers and fill missing fields from the parent for backwards compatibility (see below). V4 intentionally removed layer inheritance completely; V4+ layers are independent full presets, and older layers inside V4+ presets are rejected.
-
-## Version field, layers and the fixer pipeline
+### Version field, layers and the fixer pipeline
 
 The `version` key was introduced in **V3**:
 
@@ -91,7 +106,7 @@ The current `CustomGeneratorSettingsFixer` (`LATEST = 9`, in [`CustomGeneratorSe
 
 The `v3fix` marker is internal and not a user option. It records that an object has already been through `V3LegacyFix`, most importantly during recursive conversion of `cubeAreas` layers inside an old root preset. `V4Fix` drops the marker from its output.
 
-## How legacy pre-V4 formats are parsed
+### How legacy pre-V4 formats are parsed
 
 The legacy parser is `V3Preprocessor` (in [`V3Preprocessor.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V3Preprocessor.java)). It exists because Gson and Jankson have different quirks, and old presets relied on Gson-only features and duplicate/comment keys.
 
@@ -107,18 +122,18 @@ The legacy parser is `V3Preprocessor` (in [`V3Preprocessor.java`](https://github
 
 In short: old presets are read with Gson's lenient reader, converted into Jankson-compatible trees, with old comment/duplicate syntax preserved as comments; new presets are read with Jankson; version `<= 3` must go through the Gson path.
 
-## How legacy presets are upgraded to V3
+### How legacy presets are upgraded to V3
 
 `V3LegacyFix` (in [`V3LegacyFix.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V3LegacyFix.java)) is a `JsonTransformer` named `LegacyV0-3 -> V3`. It converts Pre-V0, V0, V1, V2 and V2.5 objects (and accepts already-V3 objects that do not have `v3fix`) into a complete V3 object.
 
-### Defaults and layer inheritance
+#### Defaults and layer inheritance
 
 - For every known top-level field, `copyDirect`/`getOrDefault` looks in this order: the current object, then the parent object if one is non-null, then a hard-coded default. In the root conversion, the parent is an empty `JsonObject` sentinel, so missing fields get defaults.
 - For a legacy `cubeAreas` layer, the parent is the already-transformed parent settings object. Missing fields in old compressed layers therefore inherit from the parent recursively. If a legacy layer is encountered with no parent (for example a V3-or-older layer inside a V4+ preset), conversion fails with `UnsupportedPresetException("Cannot update legacy compressed preset layer without V3 or older parent preset...")`.
 - If `cubeAreas` exists but is not a JSON array (old presets sometimes serialized an empty map as `{}`), it is replaced with an empty array. The original value is recorded in the `cubeAreas` comment as `Old unknown value: ...` (added in `CWG 0.0.113.0`, commit [`0cd8600`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/0cd8600e3a743761c85eb19b034e832c4cca51bf)).
 - Every transformed object gets `"version": 3` and `"v3fix": true`.
 
-### Derived expected heights
+#### Derived expected heights
 
 V1 added `expectedBaseHeight`, `expectedHeightVariation` and `actualHeight`. During legacy conversion:
 
@@ -128,7 +143,7 @@ V1 added `expectedBaseHeight`, `expectedHeightVariation` and `actualHeight`. Dur
 
 The legacy `actualHeight` formula has a quirk: `V3LegacyFix.computeDefaultActualHeight` (and the original V1 data fixer in CC `0.0.851.0`, [`ce9870e4`](https://github.com/OpenCubicChunks/CubicChunks/commit/ce9870e49babfd9d071f774d90d9a3677a61e21f)) uses `heightVariationOffset` where the pre-V1 `CustomGeneratorSettings.getRealMaxHeight()` and the GUI's `lock_expected_heights` helper use `heightVariationFactor`. As a result, missing `actualHeight` is derived from `heightVariationOffset` rather than the terrain's height variation amplitude; with the default terrain values (`heightOffset = heightFactor = 64`, `heightVariationOffset = 0`) this fixer formula yields `192`, while the pre-V1/GUI formula yields `256`. The fixer only derives the value when converting legacy input (including legacy layers, with inherited parent values); an explicit `actualHeight` in the preset is preserved. See [actualHeight and world height range](terrain-and-structures#actualheight-and-world-height-range) for how the value is consumed.
 
-### Legacy per-ore fields
+#### Legacy per-ore fields
 
 Before V0's first revision, each ore had top-level fields named `<prefix>SpawnSize`, `<prefix>SpawnTries`, `<prefix>SpawnProbability`, `<prefix>SpawnMinHeight` and `<prefix>SpawnMaxHeight`. The fixer recognizes these prefixes:
 
@@ -147,7 +162,7 @@ Conversion details and quirks:
 - One hard-coded fallback quirk: `V3LegacyFix`'s default probability for `coalOre` is `256 / 128 / (256 / 6)`, unlike the Pre-V0 source default `256 / 128 / (256 / 16)`. It is only used when the old coal fields are absent; present values are copied unchanged.
 - Comments from old keys are carried onto the corresponding new fields.
 
-### Legacy replacer config conversion
+#### Legacy replacer config conversion
 
 `replacerConfig` is rewritten to the `cubicgen:` namespace:
 
@@ -157,7 +172,7 @@ Conversion details and quirks:
 - `water_level` defaults from the top-level `waterLevel` (or `63`); `height_scale` defaults from the derived `expectedHeightVariation` (ultimately `heightFactor`); `height_offset` defaults from the derived `expectedBaseHeight` (ultimately `heightOffset`).
 - `surface_depth_limit` is not added by `V3LegacyFix`; `V4Fix` adds its default `9.0` later.
 
-### `{}` and missing-version quirk
+#### `{}` and missing-version quirk
 
 `{}` is a valid preset and is treated as **V3-legacy** (a legacy pre-V4 object):
 
@@ -169,7 +184,7 @@ Conversion details and quirks:
 
 So `{}` is not rejected and is not treated as an empty V9 preset; it is upgraded as an old legacy preset. Similarly, any present preset without `version` is treated as legacy input by the fixer, while `V3Preprocessor` uses version 3 to choose the legacy Gson parser.
 
-### V3 -> V4 and later fixers
+#### V3 -> V4 and later fixers
 
 `V4Fix` (in [`V4Fix.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V4Fix.java)) and the later fixers are `JsonTransformer`s too:
 
@@ -187,7 +202,7 @@ So `{}` is not rejected and is not treated as an empty V9 preset; it is upgraded
 - The transform order is deterministic (linked maps), and each fixer checks which fields came from old aliases so that a renamed field is not written twice.
 - `passthroughFor` fields are required to exist in the source; conversion code fills them first so the required entries are present when transforming.
 
-### Important version history of the fixer
+#### Important version history of the fixer
 
 - **V3** (`CWG 0.0.35.0`, [`f985f3f`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/f985f3f6e46486b1819a621591b4dc11af19a8f0)): single `CustomGeneratorSettingsFixer` with `VERSION = 3` converting all older formats directly to V3, plus external file loading. `V3Preprocessor`, `V3LegacyFix` and the per-version fixer chain were split out during the V4 fixer redesign.
 - **V4** (`CWG 0.0.69.0` work, reference `0.0.104.0`): `V3Preprocessor`, `V3LegacyFix`, `V4Fix`; legacy presets are converted to V3 first and then through the V4 fixer. V4+ layers cannot contain V3 or older layers.
@@ -201,7 +216,7 @@ So `{}` is not rejected and is not treated as an empty V9 preset; it is upgraded
 - **`0.0.183.0`**: `V8Fix` added; updated in `0.0.195.0` and `0.0.197.0` to include `caveBlock`, `caveMinHeight`, `caveMaxHeight` in converted cave entries.
 - **`0.0.227.0`**: `V9Fix` added, sets `noiseSampleSizeX=4`, `noiseSampleSizeY=8`, `noiseSampleSizeZ=4`.
 
-## Validation and errors
+### Validation and errors
 
 - From `0.0.141.0` invalid presets throw an error instead of partially loading.
 - V9 checks `noiseSampleSizeX`, `noiseSampleSizeY` and `noiseSampleSizeZ`; each must be one of `1, 2, 4, 8, 16`.

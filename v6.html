@@ -7,7 +7,7 @@
   <meta name="description" content="V6 adds generateWhen to lake configs. Everything else is the V5 schema.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V6 — generation conditions for lakes · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,40 +106,9 @@
           <article class="markdown-body">
 <h1 id="v6-generation-conditions-for-lakes">V6 — generation conditions for lakes</h1>
 <p>V6 adds <code>generateWhen</code> to lake configs. Everything else is the V5 schema.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Shipped by</td>
-<td>CubicWorldGen <code>1.12.2-0.0.151.0</code>–<code>1.12.2-0.0.169.0</code></td>
-</tr>
-<tr>
-<td>Introduced</td>
-<td>CubicWorldGen <code>1.12.2-0.0.151.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/1bf5781dfb5d765fcdd7ed61d9d9774f3ef46b17"><code>1bf5781dfb5d765fcdd7ed61d9d9774f3ef46b17</code></a>, lake <code>generateWhen</code>)</td>
-</tr>
-<tr>
-<td>Reference snapshot</td>
-<td>CubicWorldGen <code>1.12.2-0.0.169.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/d97d7dcbf280ce929e4551c524703270a8b33aaf"><code>d97d7dcbf280ce929e4551c524703270a8b33aaf</code></a>)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/d97d7dcbf280ce929e4551c524703270a8b33aaf/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
-</tr>
-<tr>
-<td>Storage</td>
-<td><code>world/data/cubicgen/custom_generator_settings.json</code></td>
-</tr>
-<tr>
-<td><code>version</code> field</td>
-<td><code>6</code></td>
-</tr>
-</tbody>
-</table></div>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>V6 adds <code>generateWhen</code> to lake entries, so lakes can use the same kind of placement rules introduced for ores in V5. Everything else stays the same as V5.</p>
+<p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.151.0</code>–<code>1.12.2-0.0.169.0</code>.</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <h2 id="changes-from-v5">Changes from V5</h2>
 <ul>
@@ -147,7 +116,43 @@
 <li><code>V6Fix</code> converts V5 -&gt; V6: all V5 fields pass through unchanged, <code>generateWhen: null</code> is added to every lake entry, and <code>version</code> becomes <code>6</code>.</li>
 <li>No other top-level or nested fields changed in V6. In particular <code>caves</code> is still a boolean and <code>replacerConfig</code> is still the legacy object.</li>
 </ul>
-<h2 id="complete-top-level-schema">Complete top-level schema</h2>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="lake-generatewhen">Lake <code>generateWhen</code></h3>
+<details class="code-details"><summary>Show code example</summary>
+<pre><code class="language-json">{
+  ...
+  &quot;lakes&quot;: [
+    ...
+    {
+      &quot;block&quot;: &quot;minecraft:water&quot;,
+      &quot;biomes&quot;: [&quot;minecraft:desert&quot;, &quot;minecraft:desert_hills&quot;],
+      &quot;biomeSelect&quot;: &quot;EXCLUDE&quot;,
+      &quot;surfaceProbability&quot;: [
+        { &quot;y&quot;: -1.0, &quot;v&quot;: 0.25 },
+        { &quot;y&quot;: 0.0, &quot;v&quot;: 0.25 },
+        { &quot;y&quot;: 128.0, &quot;v&quot;: 0.125 },
+        { &quot;y&quot;: 129.0, &quot;v&quot;: 0.125 }
+      ],
+      &quot;mainProbability&quot;: [
+        { &quot;y&quot;: 0.0, &quot;v&quot;: 0.015625 }
+      ],
+      &quot;generateWhen&quot;: {
+        &quot;allOf&quot;: [
+          { &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:air&quot; } },
+          { &quot;x&quot;: 0, &quot;y&quot;: -1, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:grass&quot;, &quot;Properties&quot;: { &quot;snowy&quot;: &quot;false&quot; } } }
+        ]
+      }
+    },
+    ...
+  ],
+  ...
+}
+</code></pre>
+</details>
+<p>Every lake entry gains <code>generateWhen</code> (a V5-style <code>GenerationCondition</code> or <code>null</code>). It is checked after the lake probability roll succeeds; the condition position is the surface block position when a surface exists, otherwise the random population position inside the cube. <code>null</code> allows the lake whenever the probability roll succeeds. <code>V6Fix</code> adds <code>"generateWhen": null</code> to lakes converted from V5, and the full default preset above shows both default lakes with <code>null</code>.</p>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="complete-top-level-schema">Complete top-level schema</h3>
 <p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a> in V6, ore entries and conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -455,8 +460,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<h3 id="example-complete-default-preset">Example: complete default preset</h3>
 <p>This is the complete default preset serialized by V6: the V5 schema with <code>version: 6</code>, both default lakes now carrying <code>"generateWhen": null</code>, all 13 standard + 1 periodic ore entries, the 12-key replacer config, and <code>cubeAreas: []</code>.</p>
+<details class="code-details"><summary>Show code example</summary>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
   &quot;caves&quot;: true,
@@ -861,46 +867,49 @@
   &quot;version&quot;: 6
 }
 </code></pre>
-<h2 id="feature-fragments">Feature fragments</h2>
-<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
-<h3 id="lake-generatewhen">Lake <code>generateWhen</code></h3>
-<pre><code class="language-json">{
-  ...
-  &quot;lakes&quot;: [
-    ...
-    {
-      &quot;block&quot;: &quot;minecraft:water&quot;,
-      &quot;biomes&quot;: [&quot;minecraft:desert&quot;, &quot;minecraft:desert_hills&quot;],
-      &quot;biomeSelect&quot;: &quot;EXCLUDE&quot;,
-      &quot;surfaceProbability&quot;: [
-        { &quot;y&quot;: -1.0, &quot;v&quot;: 0.25 },
-        { &quot;y&quot;: 0.0, &quot;v&quot;: 0.25 },
-        { &quot;y&quot;: 128.0, &quot;v&quot;: 0.125 },
-        { &quot;y&quot;: 129.0, &quot;v&quot;: 0.125 }
-      ],
-      &quot;mainProbability&quot;: [
-        { &quot;y&quot;: 0.0, &quot;v&quot;: 0.015625 }
-      ],
-      &quot;generateWhen&quot;: {
-        &quot;allOf&quot;: [
-          { &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:air&quot; } },
-          { &quot;x&quot;: 0, &quot;y&quot;: -1, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:grass&quot;, &quot;Properties&quot;: { &quot;snowy&quot;: &quot;false&quot; } } }
-        ]
-      }
-    },
-    ...
-  ],
-  ...
-}
-</code></pre>
-<p>Every lake entry gains <code>generateWhen</code> (a V5-style <code>GenerationCondition</code> or <code>null</code>). It is checked after the lake probability roll succeeds; the condition position is the surface block position when a surface exists, otherwise the random population position inside the cube. <code>null</code> allows the lake whenever the probability roll succeeds. <code>V6Fix</code> adds <code>"generateWhen": null</code> to lakes converted from V5, and the full default preset above shows both default lakes with <code>null</code>.</p>
-<h2 id="v6-range-notes">V6 range notes</h2>
+</details>
+<h3 id="v6-range-notes">V6 range notes</h3>
 <ul>
 <li><code>0.0.156.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/89a387d18f075f87f4260cbbc7a7c4f7084edafa"><code>89a387d</code></a>): jankson release from Maven Central (no format change).</li>
 <li><code>0.0.160.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/dda0f826a1f2b14528105b413bf8539bab2f765c"><code>dda0f82</code></a>): optimized block-state match condition (no format change).</li>
 <li><code>0.0.169.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/d97d7dcbf280ce929e4551c524703270a8b33aaf"><code>d97d7dcb</code></a>): reference snapshot; last V6 before V7.</li>
 </ul>
 <p>Not yet present: <code>replacers</code> array and removal of <code>waterLevel</code>/<code>lavaOceans</code>/<code>replacerConfig</code> (V7), <code>caves</code> array (V8), <code>noiseSampleSize*</code> and doubles (V9).</p>
+<h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicWorldGen <code>1.12.2-0.0.151.0</code>–<code>1.12.2-0.0.169.0</code></td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>CubicWorldGen <code>1.12.2-0.0.151.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/1bf5781dfb5d765fcdd7ed61d9d9774f3ef46b17"><code>1bf5781dfb5d765fcdd7ed61d9d9774f3ef46b17</code></a>, lake <code>generateWhen</code>)</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td>CubicWorldGen <code>1.12.2-0.0.169.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/d97d7dcbf280ce929e4551c524703270a8b33aaf"><code>d97d7dcbf280ce929e4551c524703270a8b33aaf</code></a>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/d97d7dcbf280ce929e4551c524703270a8b33aaf/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>world/data/cubicgen/custom_generator_settings.json</code></td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td><code>6</code></td>
+</tr>
+</tbody>
+</table></div>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -909,11 +918,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#changes-from-v5">Changes from V5</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#lake-generatewhen">Lake generateWhen</a></li></ul></li><li><a href="#v6-range-notes">V6 range notes</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v5">Changes from V5</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#lake-generatewhen">Lake generateWhen</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#v6-range-notes">V6 range notes</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

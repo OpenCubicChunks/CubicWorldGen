@@ -7,7 +7,7 @@
   <meta name="description" content="Introduced in CubicChunks 0.0.839.0 (39a018e2, “Support specifying different worldgen config for different cube-coord areas”), present at reference snapshot 0.0.841.0 (118cb85a).">
   <meta name="theme-color" content="#2b6cb0">
   <title>V0 (second revision) — cube areas / layers · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,44 +106,10 @@
           <article class="markdown-body">
 <h1 id="v0-second-revision-cube-areas-layers">V0 (second revision) — cube areas / layers</h1>
 <p>Introduced in CubicChunks <code>0.0.839.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/39a018e2b937fbc3265f0450a9c25f39ffa902b4"><code>39a018e2</code></a>, “Support specifying different worldgen config for different cube-coord areas”), present at reference snapshot <code>0.0.841.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/118cb85a2d623a57df32e7b55d00704174eef7a1"><code>118cb85a</code></a>).</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Shipped by</td>
-<td>CubicChunks <code>1.12.2-0.0.839.0</code>–<code>1.12.2-0.0.841.0</code></td>
-</tr>
-<tr>
-<td>Introduced</td>
-<td>CubicChunks <code>1.12.2-0.0.839.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/39a018e2b937fbc3265f0450a9c25f39ffa902b4"><code>39a018e2b937fbc3265f0450a9c25f39ffa902b4</code></a>, <code>cubeAreas</code> layers)</td>
-</tr>
-<tr>
-<td>Reference snapshot</td>
-<td>CubicChunks <code>1.12.2-0.0.841.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/118cb85a2d623a57df32e7b55d00704174eef7a1"><code>118cb85a2d623a57df32e7b55d00704174eef7a1</code></a>)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicChunks/blob/118cb85a2d623a57df32e7b55d00704174eef7a1/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicChunks</td>
-</tr>
-<tr>
-<td>Storage</td>
-<td><code>level.dat</code> <code>generatorOptions</code></td>
-</tr>
-<tr>
-<td><code>version</code> field</td>
-<td>none</td>
-</tr>
-</tbody>
-</table></div>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>This revision adds <strong>cube areas</strong>: box-shaped regions (measured in cubes, 16×16×16 blocks each) where a different copy of the world settings applies. It lets one world use different terrain, ore, or lake rules in different places. Each layer is a complete settings object, not a small patch to the main settings.</p>
+<p><strong>Used by:</strong> CubicChunks <code>1.12.2-0.0.839.0</code>–<code>1.12.2-0.0.841.0</code>.</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
-<h2 id="omitted-field-behavior">Omitted-field behavior</h2>
-<p>CWG&rsquo;s Gson serializer wrote every non-null field of the root and of every <code>cubeAreas</code> layer, including the complete ore lists and each layer&rsquo;s own empty <code>cubeAreas</code> map. Pre-V2.5 serialization was not minimized, so real-world layered presets contained full duplicate settings objects in every layer, like the example below; layers were not written as partial overrides. An empty <code>cubeAreas</code> map serializes as <code>{}</code> (not <code>[]</code>) because of Gson&rsquo;s map handling.</p>
-<p>When <strong>reading hand-written JSON</strong>, root omitted fields use the <code>CustomGeneratorSettings</code> field initializers (table defaults), except <code>standardOres</code>/<code>periodicGaussianOres</code>, which default to <strong>empty lists</strong>. <code>cubeAreas</code> defaults to an empty map when omitted. Each layer is decoded as an independent <code>CustomGeneratorSettings</code> by Gson: omitted layer fields use the same constructor defaults (including empty ore lists), <strong>not</strong> values inherited from the root parent; layers are not merged with their parent in this version. Ore entries have the <code>Unsafe</code> omission quirk described in <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>: missing non-null fields inside an ore object become <code>0</code>/<code>0.0</code>/<code>null</code>, so list every non-null field explicitly (<code>biomes</code> is omitted when null).</p>
 <h2 id="changes-from-the-first-v0">Changes from the first V0</h2>
 <p>Added one top-level option:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
@@ -165,7 +131,31 @@
 </tbody>
 </table></div>
 <p><code>CustomGeneratorSettings.gson()</code> now enables <code>enableComplexMapKeySerialization</code> so the <code>Map&lt;IntAABB, CustomGeneratorSettings&gt;</code> serializes as an array of <code>[key, value]</code> pairs. Inside each layer the full V0-first schema is available (all fields below). In this revision there is no minimization and no explicit partial-layer inheritance: Gson fills omitted fields with class defaults.</p>
-<h2 id="complete-top-level-schema">Complete top-level schema</h2>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged fields or elements; these fragments are excerpts, not complete presets. The first fragment isolates the cube-area pair already used in the example above.</p>
+<h3 id="cube-area-bounds-and-settings">Cube-area bounds and settings</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;cubeAreas&quot;: [
+    [
+      { &quot;minX&quot;: -8, &quot;minY&quot;: 0, &quot;minZ&quot;: -8, &quot;maxX&quot;: 8, &quot;maxY&quot;: 3, &quot;maxZ&quot;: 8 },
+      {
+        ...
+        &quot;waterLevel&quot;: 50,
+        &quot;biome&quot;: 1,
+        ...
+      }
+    ]
+  ],
+  ...
+}
+</code></pre>
+<p><code>cubeAreas</code> is a map from <code>IntAABB</code> bounds to a full <code>CustomGeneratorSettings</code> object, written by Gson with complex map keys as an array of <code>[bounds, settings]</code> pairs. Bounds are inclusive cube coordinates (<code>minX &lt;= x &lt;= maxX</code>, <code>minY &lt;= y &lt;= maxY</code>, <code>minZ &lt;= z &lt;= maxZ</code>); a layer&rsquo;s settings replace the root settings for every cube whose coordinates fall inside its box. The layer in the fragment is abbreviated with <code>...</code>: in this revision it must be a complete settings object (as in the full example above) and has no automatic inheritance from the root. The default empty <code>cubeAreas</code> map serializes as <code>{}</code>.</p>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="omitted-field-behavior">Omitted-field behavior</h3>
+<p>CWG&rsquo;s Gson serializer wrote every non-null field of the root and of every <code>cubeAreas</code> layer, including the complete ore lists and each layer&rsquo;s own empty <code>cubeAreas</code> map. Pre-V2.5 serialization was not minimized, so real-world layered presets contained full duplicate settings objects in every layer, like the example below; layers were not written as partial overrides. An empty <code>cubeAreas</code> map serializes as <code>{}</code> (not <code>[]</code>) because of Gson&rsquo;s map handling.</p>
+<p>When <strong>reading hand-written JSON</strong>, root omitted fields use the <code>CustomGeneratorSettings</code> field initializers (table defaults), except <code>standardOres</code>/<code>periodicGaussianOres</code>, which default to <strong>empty lists</strong>. <code>cubeAreas</code> defaults to an empty map when omitted. Each layer is decoded as an independent <code>CustomGeneratorSettings</code> by Gson: omitted layer fields use the same constructor defaults (including empty ore lists), <strong>not</strong> values inherited from the root parent; layers are not merged with their parent in this version. Ore entries have the <code>Unsafe</code> omission quirk described in <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>: missing non-null fields inside an ore object become <code>0</code>/<code>0.0</code>/<code>null</code>, so list every non-null field explicitly (<code>biomes</code> is omitted when null).</p>
+<h3 id="complete-top-level-schema">Complete top-level schema</h3>
 <p>The terrain/noise and old lake/structure fields below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for them, <a href="ores.html">ores</a> for the ore entries, and <a href="cube-areas.html">cube areas</a> for layer behavior.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -467,8 +457,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="example-complete-preset-with-one-full-layer">Example: complete preset with one full layer</h2>
+<h3 id="example-complete-preset-with-one-full-layer">Example: complete preset with one full layer</h3>
 <p>Both the root and the layer are complete serialized settings objects in this period-accurate example; the layer differs only in <code>biome: 20</code> and includes its own full ore lists and empty <code>cubeAreas</code> map. Because there is no minimization or layer inheritance in this revision, a hand-written layer that omits fields gets constructor defaults (including empty ore lists), not the parent&rsquo;s values. Also still absent: <code>replacerConfig</code> (next revision), <code>expected*</code>/<code>actualHeight</code>/<code>genInBlockstates</code> (V1), <code>version</code> (V3).</p>
+<details class="code-details"><summary>Show code example</summary>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
   &quot;caves&quot;: true,
@@ -867,26 +858,42 @@
   ]
 }
 </code></pre>
-<h2 id="feature-fragments">Feature fragments</h2>
-<p><code>...</code> marks unchanged fields or elements; these fragments are excerpts, not complete presets. The first fragment isolates the cube-area pair already used in the example above.</p>
-<h3 id="cube-area-bounds-and-settings">Cube-area bounds and settings</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;cubeAreas&quot;: [
-    [
-      { &quot;minX&quot;: -8, &quot;minY&quot;: 0, &quot;minZ&quot;: -8, &quot;maxX&quot;: 8, &quot;maxY&quot;: 3, &quot;maxZ&quot;: 8 },
-      {
-        ...
-        &quot;waterLevel&quot;: 50,
-        &quot;biome&quot;: 1,
-        ...
-      }
-    ]
-  ],
-  ...
-}
-</code></pre>
-<p><code>cubeAreas</code> is a map from <code>IntAABB</code> bounds to a full <code>CustomGeneratorSettings</code> object, written by Gson with complex map keys as an array of <code>[bounds, settings]</code> pairs. Bounds are inclusive cube coordinates (<code>minX &lt;= x &lt;= maxX</code>, <code>minY &lt;= y &lt;= maxY</code>, <code>minZ &lt;= z &lt;= maxZ</code>); a layer&rsquo;s settings replace the root settings for every cube whose coordinates fall inside its box. The layer in the fragment is abbreviated with <code>...</code>: in this revision it must be a complete settings object (as in the full example above) and has no automatic inheritance from the root. The default empty <code>cubeAreas</code> map serializes as <code>{}</code>.</p>
+</details>
+<h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicChunks <code>1.12.2-0.0.839.0</code>–<code>1.12.2-0.0.841.0</code></td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>CubicChunks <code>1.12.2-0.0.839.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/39a018e2b937fbc3265f0450a9c25f39ffa902b4"><code>39a018e2b937fbc3265f0450a9c25f39ffa902b4</code></a>, <code>cubeAreas</code> layers)</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td>CubicChunks <code>1.12.2-0.0.841.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/118cb85a2d623a57df32e7b55d00704174eef7a1"><code>118cb85a2d623a57df32e7b55d00704174eef7a1</code></a>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicChunks/blob/118cb85a2d623a57df32e7b55d00704174eef7a1/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicChunks</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>level.dat</code> <code>generatorOptions</code></td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -895,11 +902,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#changes-from-the-first-v0">Changes from the first V0</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-preset-with-one-full-layer">Example: complete preset with one full layer</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#cube-area-bounds-and-settings">Cube-area bounds and settings</a></li></ul></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-the-first-v0">Changes from the first V0</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#cube-area-bounds-and-settings">Cube-area bounds and settings</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-preset-with-one-full-layer">Example: complete preset with one full layer</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

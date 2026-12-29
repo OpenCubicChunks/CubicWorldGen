@@ -2,18 +2,57 @@
 
 Introduced in CubicChunks `0.0.842.0` ([`25f83145`](https://github.com/OpenCubicChunks/CubicChunks/tree/25f83145ad109508e4cb4a5131e2ec6a51517507), “Add biome block replacer customization”), present at reference snapshot `0.0.843.0` ([`8751d1f1`](https://github.com/OpenCubicChunks/CubicChunks/tree/8751d1f1a9ab74a251218023c8f6b5762a54c20c)).
 
-| Property | Value |
-| --- | --- |
-| Shipped by | CubicChunks `1.12.2-0.0.842.0`–`1.12.2-0.0.843.0` |
-| Introduced | CubicChunks `1.12.2-0.0.842.0` ([`25f83145ad109508e4cb4a5131e2ec6a51517507`](https://github.com/OpenCubicChunks/CubicChunks/commit/25f83145ad109508e4cb4a5131e2ec6a51517507), legacy `replacerConfig`) |
-| Reference snapshot | CubicChunks `1.12.2-0.0.843.0` ([`8751d1f1a9ab74a251218023c8f6b5762a54c20c`](https://github.com/OpenCubicChunks/CubicChunks/tree/8751d1f1a9ab74a251218023c8f6b5762a54c20c)) |
-| Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/8751d1f1a9ab74a251218023c8f6b5762a54c20c/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
-| Storage | `level.dat` `generatorOptions` |
-| `version` field | none |
+## In plain terms
+
+This revision adds the old `replacerConfig` object for tuning how the generator chooses surface and filler blocks. It is the predecessor of the modern [replacers](replacers) list added in V7. The format still has no version field, and layers remain full settings copies.
+
+**Used by:** CubicChunks `1.12.2-0.0.842.0`–`1.12.2-0.0.843.0`.
 
 Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states, blocks, biomes and biome filters](blocks-and-biomes), [terrain, world shape and structure options](terrain-and-structures), [ores](ores), [legacy replacer configuration](legacy-replacer-config), and [cube areas / layers](cube-areas).
 
-## Omitted-field behavior
+## Changes from the second V0
+
+Added one top-level option:
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `replacerConfig` | object `{ "defaults": {...}, "overrides": {...} }` | built-in defaults of all replacer providers | Configuration for the fixed biome block replacer providers. Keys use the `cubicchunks:` namespace in this version. See [legacy replacer config](legacy-replacer-config). |
+
+`CustomGeneratorSettings` now has a `BiomeBlockReplacerConfig` field with a custom Gson serializer/deserializer. The split between `defaults` and `overrides` was designed to keep generated/GUI-linked values separate from manual edits: `defaults` was meant to stay untouched by hand, while manual changes belonged in `overrides`. `createBiomeBlockReplacerConfig()` sets defaults `cubicchunks:water_level`, `cubicchunks:height_scale` and `cubicchunks:height_offset` from the top-level `waterLevel`, `heightFactor` (in V0; `expectedHeightVariation` from V1 onward) and `heightOffset` (in V0; `expectedBaseHeight` from V1 onward). Those writes target the `defaults` map, so a manual value in `defaults` for a linked key is overwritten at runtime; `overrides` was intended for manual changes, although in practice users edited `defaults` directly. See [Historical design: defaults vs overrides](legacy-replacer-config#historical-design-defaults-vs-overrides).
+
+## Feature fragments
+
+`...` marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.
+
+### Replacer defaults and overrides
+
+```json
+{
+  ...
+  "waterLevel": 63,
+  ...
+  "replacerConfig": {
+    "defaults": {
+      ...
+      "cubicchunks:water_level": 63.0,
+      "cubicchunks:height_scale": 64.0,
+      "cubicchunks:height_offset": 64.0,
+      "cubicchunks:mesa_depth": 24.0,
+      "cubicchunks:ocean_block": { "Name": "minecraft:lava", "Properties": { "level": "0" } },
+      "cubicchunks:terrain_fill_block": { "Name": "minecraft:stone", "Properties": { "variant": "stone" } },
+      ...
+    },
+    "overrides": {}
+  },
+  ...
+}
+```
+
+`replacerConfig` configures the fixed biome block replacer providers. `defaults` and `overrides` are objects keyed by namespaced option IDs (`cubicchunks:` in this revision); values are numbers or block-state objects. The intended split was: CWG writes derived/GUI-linked values into `defaults` and users put manual changes in `overrides` (which wins after the precedence fix); in reality users edited `defaults` directly. In this revision a present `replacerConfig` is built from only the supplied keys, so both maps and all built-in option keys should be present (omitting the whole field on input uses the built-in defaults). `terrain_fill_block` is placed where density is positive; `ocean_block` is placed in air below `water_level`; `mesa_depth` and the noise options tune the fixed surface replacers. `createBiomeBlockReplacerConfig()` copies top-level `waterLevel`, `heightFactor` and `heightOffset` into the linked `defaults` entries `water_level`, `height_scale` and `height_offset`. In this exact revision `defaults` wins over `overrides` because of a precedence bug (fixed in CC `0.0.849.0`), so `overrides` could not actually override linked defaults yet; see [Historical design: defaults vs overrides](legacy-replacer-config#historical-design-defaults-vs-overrides).
+
+## Technical reference
+
+### Omitted-field behavior
 
 CWG's Gson serializer wrote every non-null field, including the full default `replacerConfig` (all 11 built-in options and an empty `overrides` object), all ore lists, and `cubeAreas: {}` when empty. Real-world presets of this era therefore contained the complete structure shown in the example below; CWG did not minimize output until V2.5. Gson omits null fields, so `biomes` is absent on unrestricted ore entries.
 
@@ -26,17 +65,7 @@ When **reading hand-written JSON**, Gson uses `CustomGeneratorSettings`'s no-arg
 
 See [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3).
 
-## Changes from the second V0
-
-Added one top-level option:
-
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `replacerConfig` | object `{ "defaults": {...}, "overrides": {...} }` | built-in defaults of all replacer providers | Configuration for the fixed biome block replacer providers. Keys use the `cubicchunks:` namespace in this version. See [legacy replacer config](legacy-replacer-config). |
-
-`CustomGeneratorSettings` now has a `BiomeBlockReplacerConfig` field with a custom Gson serializer/deserializer. The split between `defaults` and `overrides` was designed to keep generated/GUI-linked values separate from manual edits: `defaults` was meant to stay untouched by hand, while manual changes belonged in `overrides`. `createBiomeBlockReplacerConfig()` sets defaults `cubicchunks:water_level`, `cubicchunks:height_scale` and `cubicchunks:height_offset` from the top-level `waterLevel`, `heightFactor` (in V0; `expectedHeightVariation` from V1 onward) and `heightOffset` (in V0; `expectedBaseHeight` from V1 onward). Those writes target the `defaults` map, so a manual value in `defaults` for a linked key is overwritten at runtime; `overrides` was intended for manual changes, although in practice users edited `defaults` directly. See [Historical design: defaults vs overrides](legacy-replacer-config#historical-design-defaults-vs-overrides).
-
-## Complete top-level schema
+### Complete top-level schema
 
 All options from [V0 cube areas](v0-cube-areas) are present, with these updates. The terrain/noise and old lake/structure option semantics are documented in [terrain and structures](terrain-and-structures); block states use the [object form](blocks-and-biomes).
 
@@ -97,7 +126,7 @@ All options from [V0 cube areas](v0-cube-areas) are present, with these updates.
 | `cubeAreas` | array | empty; see [cube areas](cube-areas) |
 | `replacerConfig` | object | built-in defaults; see [legacy replacer configuration](legacy-replacer-config) |
 
-## Legacy replacer config options in this revision
+### Legacy replacer config options in this revision
 
 Keys use the `cubicchunks:` prefix:
 
@@ -115,7 +144,7 @@ Keys use the `cubicchunks:` prefix:
 
 `surface_depth_limit` is not present in this revision (it was added in V4 with default `9.0`). Note that in this revision the `overrides` map had reversed precedence in `BiomeBlockReplacerConfig.getValue` (`defaults` won over `overrides`); this was fixed in CC `0.0.849.0` ([`03b8ac1c`](https://github.com/OpenCubicChunks/CubicChunks/commit/03b8ac1ca22b6cc4a8f58ec777abcb098825ac71)). Value type conventions and semantics are the same as in the [legacy replacer config](legacy-replacer-config) page.
 
-## Example: complete default preset
+### Example: complete default preset
 
 This is the complete default serialized preset at the reference snapshot: every root field, all 13 standard + 1 lapis periodic ore entries (with the early-iron `spawnSize: 33`, `spawnTries: 10` values), an empty `cubeAreas` map, and the full 11-key `cubicchunks:` replacer defaults with empty overrides. Still absent: `expectedBaseHeight`/`expectedHeightVariation`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).
 
@@ -331,32 +360,13 @@ This is the complete default serialized preset at the reference snapshot: every 
 }
 ```
 
-## Feature fragments
+### Version metadata and source links
 
-`...` marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.
-
-### Replacer defaults and overrides
-
-```json
-{
-  ...
-  "waterLevel": 63,
-  ...
-  "replacerConfig": {
-    "defaults": {
-      ...
-      "cubicchunks:water_level": 63.0,
-      "cubicchunks:height_scale": 64.0,
-      "cubicchunks:height_offset": 64.0,
-      "cubicchunks:mesa_depth": 24.0,
-      "cubicchunks:ocean_block": { "Name": "minecraft:lava", "Properties": { "level": "0" } },
-      "cubicchunks:terrain_fill_block": { "Name": "minecraft:stone", "Properties": { "variant": "stone" } },
-      ...
-    },
-    "overrides": {}
-  },
-  ...
-}
-```
-
-`replacerConfig` configures the fixed biome block replacer providers. `defaults` and `overrides` are objects keyed by namespaced option IDs (`cubicchunks:` in this revision); values are numbers or block-state objects. The intended split was: CWG writes derived/GUI-linked values into `defaults` and users put manual changes in `overrides` (which wins after the precedence fix); in reality users edited `defaults` directly. In this revision a present `replacerConfig` is built from only the supplied keys, so both maps and all built-in option keys should be present (omitting the whole field on input uses the built-in defaults). `terrain_fill_block` is placed where density is positive; `ocean_block` is placed in air below `water_level`; `mesa_depth` and the noise options tune the fixed surface replacers. `createBiomeBlockReplacerConfig()` copies top-level `waterLevel`, `heightFactor` and `heightOffset` into the linked `defaults` entries `water_level`, `height_scale` and `height_offset`. In this exact revision `defaults` wins over `overrides` because of a precedence bug (fixed in CC `0.0.849.0`), so `overrides` could not actually override linked defaults yet; see [Historical design: defaults vs overrides](legacy-replacer-config#historical-design-defaults-vs-overrides).
+| Property | Value |
+| --- | --- |
+| Shipped by | CubicChunks `1.12.2-0.0.842.0`–`1.12.2-0.0.843.0` |
+| Introduced | CubicChunks `1.12.2-0.0.842.0` ([`25f83145ad109508e4cb4a5131e2ec6a51517507`](https://github.com/OpenCubicChunks/CubicChunks/commit/25f83145ad109508e4cb4a5131e2ec6a51517507), legacy `replacerConfig`) |
+| Reference snapshot | CubicChunks `1.12.2-0.0.843.0` ([`8751d1f1a9ab74a251218023c8f6b5762a54c20c`](https://github.com/OpenCubicChunks/CubicChunks/tree/8751d1f1a9ab74a251218023c8f6b5762a54c20c)) |
+| Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/8751d1f1a9ab74a251218023c8f6b5762a54c20c/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
+| Storage | `level.dat` `generatorOptions` |
+| `version` field | none |

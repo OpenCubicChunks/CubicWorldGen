@@ -2,28 +2,100 @@
 
 The earliest CustomCubic configuration, shipped inside **CubicChunks** before the advanced ore config was added.
 
-| Property | Value |
-| --- | --- |
-| Shipped by | CubicChunks `1.12.2-0.0.803.0-SNAPSHOT` and earlier |
-| Introduced | Initial CustomCubic implementation in CubicChunks |
-| Reference snapshot | CubicChunks `1.12.2-0.0.803.0` ([`23eb8377502d08fa0459effe61413399c24c94f3`](https://github.com/OpenCubicChunks/CubicChunks/tree/23eb8377502d08fa0459effe61413399c24c94f3)) |
-| Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/23eb8377502d08fa0459effe61413399c24c94f3/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
-| Storage | `level.dat` `generatorOptions` |
-| `version` field | none |
+## In plain terms
 
-This format was later converted automatically by the CC data fixer and is still accepted by the modern fixer through `V3Preprocessor` + `V3LegacyFix` (see [JSON syntax, storage and the fixer chain](json-and-presets)).
+This is the oldest preset layout, from early CubicChunks builds before ore settings were grouped into lists. You only need it to understand an old world or an old preset file; new presets should use [V9](v9).
+
+Each ore has its own group of top-level options (for example `dirtSpawnSize`). There are no ore lists, no cube-area layers, and no reusable replacer settings yet.
+
+**Used by:** CubicChunks `1.12.2-0.0.803.0-SNAPSHOT` and earlier.
 
 Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states and biomes](blocks-and-biomes), [terrain and structures](terrain-and-structures) (including exact noise/height option semantics), and [ores](ores).
 
-## Omitted-field behavior
+## Feature fragments
+
+In the fragments below, `...` marks unchanged default fields or surrounding entries; the fragments are illustrative excerpts, not complete presets.
+
+### Legacy standard ore fields
+
+```json
+{
+  ...
+  "ironOreSpawnSize": 9,
+  "ironOreSpawnTries": 20,
+  "ironOreSpawnProbability": 0.25,
+  "ironOreSpawnMinHeight": -Infinity,
+  "ironOreSpawnMaxHeight": 0.0,
+  "goldOreSpawnSize": 9,
+  "goldOreSpawnTries": 2,
+  "goldOreSpawnProbability": 0.5,
+  "goldOreSpawnMinHeight": -Infinity,
+  "goldOreSpawnMaxHeight": -0.5,
+  ...
+}
+```
+
+Each prefix (`dirt`, `ironOre`, `goldOre`, ...) is one independent ore configuration. `SpawnSize` is the block count passed to vanilla `WorldGenMinable`, `SpawnTries` is the number of attempts per cube, `SpawnProbability` is a per-attempt probability multiplier, and `SpawnMinHeight`/`SpawnMaxHeight` are normalized height bounds converted with `heightFactor` and `heightOffset`. The block state and biome filter are hard-coded per prefix rather than stored in JSON. `hillsEmeraldOre` has no `SpawnSize` key.
+
+### Periodic lapis fields
+
+```json
+{
+  ...
+  "lapisLazuliSpawnSize": 7,
+  "lapisLazuliSpawnTries": 1,
+  "lapisLazuliSpawnProbability": 0.93330777,
+  "lapisLazuliHeightMean": -0.75,
+  "lapisLazuliHeightStdDeviation": 0.11231705,
+  "lapisLazuliHeightSpacing": 3.0,
+  "lapisLazuliSpawnMinHeight": -Infinity,
+  "lapisLazuliSpawnMaxHeight": -0.5,
+  ...
+}
+```
+
+`lapisLazuli` is the only Pre-V0 ore with a periodic bell-curve placement: `HeightMean` centers the curve, `HeightStdDeviation` controls its width, and `HeightSpacing` repeats it in bands along Y. `SpawnMinHeight`/`SpawnMaxHeight` still clamp the allowed range.
+
+### Terrain shape and noise
+
+```json
+{
+  ...
+  "heightVariationFactor": 64.0,
+  "specialHeightVariationFactorBelowAverageY": 0.25,
+  "heightVariationOffset": 0.0,
+  "heightFactor": 64.0,
+  "heightOffset": 64.0,
+  "depthNoiseFactor": 1.024,
+  ...
+  "selectorNoiseFactor": 12.75,
+  "selectorNoiseOffset": 0.5,
+  ...
+  "lowNoiseFactor": 1.0,
+  "highNoiseFactor": 1.0,
+  ...
+  "highNoiseOctaves": 16,
+  ...
+}
+```
+
+These fields control the terrain noise and shape: the height factors/offset scale and offset biome height and terrain variation, while the selector, depth, low and high noise blocks configure the noise multipliers, offsets, frequencies and octave counts listed in the table above. In Pre-V0 `heightFactor`/`heightOffset` are also the normalization values for ore heights.
+
+## Technical reference
+
+### Compatibility
+
+This format was later converted automatically by the CC data fixer and is still accepted by the modern fixer through `V3Preprocessor` + `V3LegacyFix` (see [JSON syntax, storage and the fixer chain](json-and-presets)).
+
+### Omitted-field behavior
 
 Pre-V0 deserializes with Gson's default reflective adapter into `CustomGeneratorSettings`, whose public no-arg constructor initializes every field (including all legacy per-ore fields). Thus every top-level field listed below is technically optional; omitting it gives the table default, and `{}` behaves the same as the empty `generatorOptions` string. However, CWG's own Gson serialization wrote every field, so real-world Pre-V0 presets were complete objects like the full default preset in the example—omission was not used by generated presets. The earliest builds before CubicChunks `0.0.680.0` also did not have `alternateStrongholdsPositions`; omitting it in later builds gives its default `false`.
 
-## Top-level options
+### Top-level options
 
 All fields below are top-level keys in the JSON object. The world, old lake and terrain/noise fields have the same semantics as in later versions; see [terrain and structures](terrain-and-structures) for the exact meanings.
 
-### World and structure options
+#### World and structure options
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -49,7 +121,7 @@ All fields below are top-level keys in the JSON object. The world, old lake and 
 | `biomeSize` | int | `4` | Vanilla biome generator biome size. |
 | `riverSize` | int | `4` | Vanilla biome generator river size. |
 
-### Legacy per-ore options
+#### Legacy per-ore options
 
 There were no `standardOres` or `periodicGaussianOres` arrays. Instead every ore had top-level fields. Ore generation and the common field semantics are documented in [ores](ores). For each prefix in:
 
@@ -89,7 +161,7 @@ The fixed block and biome assignments and default values were hard-coded:
 
 `(256/16)` is the number of cubes in a vanilla chunk (`Cube.SIZE = 16`). In this format ore min/max heights are normalized using `heightFactor` and `heightOffset` (not the V1+ expected heights).
 
-### Terrain shape options
+#### Terrain shape options
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -124,11 +196,11 @@ The fixed block and biome assignments and default values were hard-coded:
 
 See [terrain and structures](terrain-and-structures) for exact semantics of these terrain and noise options, and [block states and biomes](blocks-and-biomes) for the `biome` option.
 
-## Pre-V0 range notes
+### Pre-V0 range notes
 
 - **CubicChunks `0.0.680.0` ([`a67ca194`](https://github.com/OpenCubicChunks/CubicChunks/commit/a67ca194ae25c921976bf62fb67a90d06c234509), 2017-07-28):** added `alternateStrongholdsPositions` (commit “Add strongholds, fix cave, ravine and strongholds configuration options, #232 partially done”). It is present through the reference snapshot `0.0.803.0`, but did not exist in earlier Pre-V0 builds. A Pre-V0 preset without the field is treated as `alternateStrongholdsPositions: false`, keeping strongholds in the band near the expected terrain height.
 
-## Missing in Pre-V0
+### Missing in Pre-V0
 
 - No `version` field.
 - No `standardOres` / `periodicGaussianOres` arrays.
@@ -136,7 +208,7 @@ See [terrain and structures](terrain-and-structures) for exact semantics of thes
 - No `replacerConfig`; the biome replacer config is built internally from `waterLevel`, `heightFactor`, `heightOffset` and hard-coded defaults (the later explicit format is described in [legacy replacer config](legacy-replacer-config)).
 - No `expectedBaseHeight` / `expectedHeightVariation` / `actualHeight`; the generation range is derived from terrain shape parameters (see [actualHeight and world height range](terrain-and-structures#actualheight-and-world-height-range)).
 
-## Example: complete default preset
+### Example: complete default preset
 
 This is the complete default preset produced by `CustomGeneratorSettings.defaults().toJson()` at the reference snapshot. Every non-null field is written explicitly by Gson.
 
@@ -268,71 +340,13 @@ This is the complete default preset produced by `CustomGeneratorSettings.default
 
 The complete default preset has 49 non-ore settings and 72 ore-related keys: 13 prefixes with the five standard fields (minus the nonexistent `hillsEmeraldOreSpawnSize`) plus the three extra `lapisLazuli` periodic fields. A hand-written preset may omit fields and use the defaults above, but CWG-generated presets always wrote all of them.
 
-## Feature fragments
+### Version metadata and source links
 
-In the fragments below, `...` marks unchanged default fields or surrounding entries; the fragments are illustrative excerpts, not complete presets.
-
-### Legacy standard ore fields
-
-```json
-{
-  ...
-  "ironOreSpawnSize": 9,
-  "ironOreSpawnTries": 20,
-  "ironOreSpawnProbability": 0.25,
-  "ironOreSpawnMinHeight": -Infinity,
-  "ironOreSpawnMaxHeight": 0.0,
-  "goldOreSpawnSize": 9,
-  "goldOreSpawnTries": 2,
-  "goldOreSpawnProbability": 0.5,
-  "goldOreSpawnMinHeight": -Infinity,
-  "goldOreSpawnMaxHeight": -0.5,
-  ...
-}
-```
-
-Each prefix (`dirt`, `ironOre`, `goldOre`, ...) is one independent ore configuration. `SpawnSize` is the block count passed to vanilla `WorldGenMinable`, `SpawnTries` is the number of attempts per cube, `SpawnProbability` is a per-attempt probability multiplier, and `SpawnMinHeight`/`SpawnMaxHeight` are normalized height bounds converted with `heightFactor` and `heightOffset`. The block state and biome filter are hard-coded per prefix rather than stored in JSON. `hillsEmeraldOre` has no `SpawnSize` key.
-
-### Periodic lapis fields
-
-```json
-{
-  ...
-  "lapisLazuliSpawnSize": 7,
-  "lapisLazuliSpawnTries": 1,
-  "lapisLazuliSpawnProbability": 0.93330777,
-  "lapisLazuliHeightMean": -0.75,
-  "lapisLazuliHeightStdDeviation": 0.11231705,
-  "lapisLazuliHeightSpacing": 3.0,
-  "lapisLazuliSpawnMinHeight": -Infinity,
-  "lapisLazuliSpawnMaxHeight": -0.5,
-  ...
-}
-```
-
-`lapisLazuli` is the only Pre-V0 ore with a periodic bell-curve placement: `HeightMean` centers the curve, `HeightStdDeviation` controls its width, and `HeightSpacing` repeats it in bands along Y. `SpawnMinHeight`/`SpawnMaxHeight` still clamp the allowed range.
-
-### Terrain shape and noise
-
-```json
-{
-  ...
-  "heightVariationFactor": 64.0,
-  "specialHeightVariationFactorBelowAverageY": 0.25,
-  "heightVariationOffset": 0.0,
-  "heightFactor": 64.0,
-  "heightOffset": 64.0,
-  "depthNoiseFactor": 1.024,
-  ...
-  "selectorNoiseFactor": 12.75,
-  "selectorNoiseOffset": 0.5,
-  ...
-  "lowNoiseFactor": 1.0,
-  "highNoiseFactor": 1.0,
-  ...
-  "highNoiseOctaves": 16,
-  ...
-}
-```
-
-These fields control the terrain noise and shape: the height factors/offset scale and offset biome height and terrain variation, while the selector, depth, low and high noise blocks configure the noise multipliers, offsets, frequencies and octave counts listed in the table above. In Pre-V0 `heightFactor`/`heightOffset` are also the normalization values for ore heights.
+| Property | Value |
+| --- | --- |
+| Shipped by | CubicChunks `1.12.2-0.0.803.0-SNAPSHOT` and earlier |
+| Introduced | Initial CustomCubic implementation in CubicChunks |
+| Reference snapshot | CubicChunks `1.12.2-0.0.803.0` ([`23eb8377502d08fa0459effe61413399c24c94f3`](https://github.com/OpenCubicChunks/CubicChunks/tree/23eb8377502d08fa0459effe61413399c24c94f3)) |
+| Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/23eb8377502d08fa0459effe61413399c24c94f3/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
+| Storage | `level.dat` `generatorOptions` |
+| `version` field | none |

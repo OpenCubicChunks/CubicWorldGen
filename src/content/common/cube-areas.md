@@ -2,6 +2,12 @@
 
 `cubeAreas` lets a preset override generator settings inside axis-aligned boxes measured in **cube coordinates** (a cube is 16×16×16 blocks). It was added in the [second V0 revision](v0-cube-areas) (`CC 0.0.839.0`, [`39a018e2`](https://github.com/OpenCubicChunks/CubicChunks/commit/39a018e2b937fbc3265f0450a9c25f39ffa902b4)).
 
+## In plain terms
+
+Cube areas let a preset use different generator settings in different parts of the world. Each area is a box measured in cubes (a cube is 16×16×16 blocks), and each box has its own complete copy of the settings: terrain, ores, lakes, and so on can all differ there.
+
+The idea is simple: pick a box, give it the same kind of settings as the main preset, and the game uses that copy inside the box. Do not overlap boxes unless you do not mind which one wins; compatibility and implementation details are under Technical details.
+
 ## JSON format
 
 `cubeAreas` is an array of two-element arrays:
@@ -33,7 +39,9 @@ Each entry is `[bounds, settings]`:
 - **Bounds** (`IntAABB`): `minX`, `minY`, `minZ`, `maxX`, `maxY`, `maxZ` are integers in cube coordinates. The bounds are inclusive: `x >= minX && x <= maxX && y >= minY && y <= maxY && z >= minZ && z <= maxZ` (`IntAABB.contains`).
 - **Settings** (`CustomGeneratorSettings`): a nested preset object. The layer has the same top-level schema as the parent preset (see [Preset format](Preset-Format) and the [common option documentation](terrain-and-structures)). Depending on version, missing fields either inherit from the parent (V2.5/V3) or fall back to the standard defaults (earlier Gson parsing and V4+). The example above uses the [ore format](ores) and [block states](blocks-and-biomes).
 
-## Version behavior
+## Technical details
+
+### Version behavior
 
 - **Second/third V0, V1, V2:** `cubeAreas` is serialized by Gson with `enableComplexMapKeySerialization`, which produces the same array-of-pairs shape for a non-empty map; an empty map serializes as `{}`. CWG wrote values as full settings objects (including each layer's own empty/nested `cubeAreas` map and, from V0 third, its full `replacerConfig`). Hand-written layers with missing fields deserialize to Java field defaults (including empty ore lists), not the parent.
 - **V2.5 (`CWG 0.0.30.0`, [`157604cf`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/157604cf50fe4a8aadf382d438d689a15b9f2eaa)):** custom `Serializer` added (see [V2.5](v2.5)):
@@ -44,7 +52,7 @@ Each entry is `[bounds, settings]`:
 - **V4 and newer (`CWG 0.0.69.0` onward):** `cubeAreas` is a `CubeAreas` wrapper around `List<Map.Entry<IntAABB, CustomGeneratorSettings>>`. Layers are deserialized with normal `CustomGeneratorSettings` defaults; **inheritance across layers was intentionally removed**. Each layer must be a complete preset, or omitted fields take standard defaults rather than parent values. `V4Fix` converts each V3 layer through the fixer chain; V4+ presets cannot contain V3 or older layers (`UnsupportedPresetException`). See [V4](v4).
 - **`CWG 0.0.113.0` ([`0cd8600`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/0cd8600e3a743761c85eb19b034e832c4cca51bf)):** old presets with `cubeAreas` serialized as `{}` instead of `[]` are tolerated by the fixer (replaces with an empty array and notes the old value in a comment).
 
-## Runtime semantics
+### Runtime semantics
 
 `CustomTerrainGenerator.init` creates a child `CustomTerrainGenerator` for each layer, using the layer's settings and a biome provider built from the layer's `biome`/`biomeSize`/`riverSize`. During `generateCube`, `populate` and structure generation, it iterates the layer map and uses the first layer whose `IntAABB.contains(cubeX, cubeY, cubeZ)` returns true; otherwise it uses the main settings. Overlapping layers therefore have unspecified/iteration-order-dependent behavior in older versions (HashMap) and array order in V4+ (`List`); avoid overlapping cube areas.
 

@@ -7,7 +7,7 @@
   <meta name="description" content="V2 begins with the move of CustomCubic into CubicWorldGen and the switch of the mod/namespace to cubicgen. The JSON schema is otherwise the V1 schema.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V2 — CubicWorldGen module and `cubicgen` namespace · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,46 +106,10 @@
           <article class="markdown-body">
 <h1 id="v2-cubicworldgen-module-and-cubicgen-namespace">V2 — CubicWorldGen module and <code>cubicgen</code> namespace</h1>
 <p>V2 begins with the move of CustomCubic into CubicWorldGen and the switch of the mod/namespace to <code>cubicgen</code>. The JSON schema is otherwise the V1 schema.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Shipped by</td>
-<td>CubicWorldGen <code>1.12.2-0.0.12.0</code>–<code>1.12.2-0.0.29.0</code>; early CubicWorldGen <code>0.0.0.0</code>–<code>0.0.11.0</code> used the V1 layout and <code>cubicchunks:</code> keys</td>
-</tr>
-<tr>
-<td>Introduced</td>
-<td>CubicWorldGen <code>1.12.2-0.0.12.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/8394ac71c385b297043f4c1cd0041564883ff5d0"><code>8394ac71c385b297043f4c1cd0041564883ff5d0</code></a>, <code>cubicgen</code> namespace)</td>
-</tr>
-<tr>
-<td>Reference snapshot</td>
-<td>CubicWorldGen <code>1.12.2-0.0.29.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/f663d73940c4031fdfe940a329949d2094c1e5a1"><code>f663d73940c4031fdfe940a329949d2094c1e5a1</code></a>)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/f663d73940c4031fdfe940a329949d2094c1e5a1/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
-</tr>
-<tr>
-<td>Storage</td>
-<td><code>level.dat</code> <code>generatorOptions</code></td>
-</tr>
-<tr>
-<td><code>version</code> field</td>
-<td>none</td>
-</tr>
-</tbody>
-</table></div>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>V2 is mostly a rename. The generator moved out of CubicChunks into the CubicWorldGen mod, and setting names changed from the <code>cubicchunks:</code> prefix to <code>cubicgen:</code>. Apart from that namespace change, the JSON layout is the same as V1.</p>
+<p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.12.0</code>–<code>1.12.2-0.0.29.0</code>; early CubicWorldGen <code>0.0.0.0</code>–<code>0.0.11.0</code> used the V1 layout and <code>cubicchunks:</code> keys.</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="lakes.html">lakes</a> (migration of the old lake options), <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
-<h2 id="omitted-field-behavior">Omitted-field behavior</h2>
-<p>V2 is still pre-minimization: its Gson serializer wrote every non-null field, so real-world V2 presets contained the full <code>defaults()</code> ore lists, expected heights, empty <code>cubeAreas: {}</code>, and complete <code>cubicgen:</code> replacer config, like the example below. Gson omits null fields, so unrestricted <code>biomes</code> and null <code>genInBlockstates</code> are absent from the serialized output.</p>
-<p>When <strong>reading hand-written JSON</strong>, the behavior is the same as V1: Gson root fields use the <code>CustomGeneratorSettings</code> field initializers (expected heights <code>64</code>/<code>64</code>/<code>256</code>), omitted <code>standardOres</code>/<code>periodicGaussianOres</code> become <strong>empty lists</strong>, omitted <code>cubeAreas</code> becomes an empty map, and layers are independent constructor-initialized settings. Ore entries still use Gson <code>Unsafe</code> allocation: omitted fields inside an ore object become <code>0</code>/<code>0.0</code>/<code>null</code> rather than their field initializers, so list every non-null field explicitly.</p>
-<p>For <code>replacerConfig</code>, omitting the whole field uses the field initializer <code>BiomeBlockReplacerConfig.defaults()</code>. If present, the custom deserializer builds an empty config from the JSON maps and requires both <code>"defaults"</code> and <code>"overrides"</code>; include all built-in option keys (now using the <code>cubicgen:</code> namespace) as in the example. Missing option keys are not filled from built-in defaults in V2. Overrides take precedence over defaults in V2.</p>
-<p>See <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
 <h2 id="changes-from-v1">Changes from V1</h2>
 <ul>
 <li>The mod ID and namespace became <code>cubicgen</code> (previously the generator lived in CC with <code>cubicchunks</code>).</li>
@@ -153,7 +117,31 @@
 <li>The CWG data fixer version was bumped to <code>2</code>; fix versions 0 and 1 create expected heights/cubeAreas/replacerConfig for old worlds, and fix version 2 handles the namespace replacement.</li>
 <li>No new JSON option was added in V2. The V1 fields and defaults are unchanged.</li>
 </ul>
-<h2 id="complete-top-level-schema">Complete top-level schema</h2>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="cubicgen-replacer-namespace"><code>cubicgen:</code> replacer namespace</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;replacerConfig&quot;: {
+    &quot;defaults&quot;: {
+      &quot;cubicgen:water_level&quot;: 63.0,
+      &quot;cubicgen:ocean_block&quot;: { &quot;Name&quot;: &quot;minecraft:water&quot;, &quot;Properties&quot;: { &quot;level&quot;: &quot;0&quot; } },
+      &quot;cubicgen:terrain_fill_block&quot;: { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;stone&quot; } },
+      ...
+    },
+    &quot;overrides&quot;: {}
+  },
+  ...
+}
+</code></pre>
+<p>V2 moves the generator into CubicWorldGen and changes the mod ID from <code>cubicchunks</code> to <code>cubicgen</code>; no schema fields changed otherwise. Every replacer option key that used <code>cubicchunks:*</code> in V1 uses <code>cubicgen:*</code> in V2 (the full example above contains all 11 keys). Legacy fixers accept both prefixes, but the V2 data fixer&rsquo;s intended key rewrite was a no-op, so older worlds converted through that snapshot can still carry <code>cubicchunks:</code> keys.</p>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="omitted-field-behavior">Omitted-field behavior</h3>
+<p>V2 is still pre-minimization: its Gson serializer wrote every non-null field, so real-world V2 presets contained the full <code>defaults()</code> ore lists, expected heights, empty <code>cubeAreas: {}</code>, and complete <code>cubicgen:</code> replacer config, like the example below. Gson omits null fields, so unrestricted <code>biomes</code> and null <code>genInBlockstates</code> are absent from the serialized output.</p>
+<p>When <strong>reading hand-written JSON</strong>, the behavior is the same as V1: Gson root fields use the <code>CustomGeneratorSettings</code> field initializers (expected heights <code>64</code>/<code>64</code>/<code>256</code>), omitted <code>standardOres</code>/<code>periodicGaussianOres</code> become <strong>empty lists</strong>, omitted <code>cubeAreas</code> becomes an empty map, and layers are independent constructor-initialized settings. Ore entries still use Gson <code>Unsafe</code> allocation: omitted fields inside an ore object become <code>0</code>/<code>0.0</code>/<code>null</code> rather than their field initializers, so list every non-null field explicitly.</p>
+<p>For <code>replacerConfig</code>, omitting the whole field uses the field initializer <code>BiomeBlockReplacerConfig.defaults()</code>. If present, the custom deserializer builds an empty config from the JSON maps and requires both <code>"defaults"</code> and <code>"overrides"</code>; include all built-in option keys (now using the <code>cubicgen:</code> namespace) as in the example. Missing option keys are not filled from built-in defaults in V2. Overrides take precedence over defaults in V2.</p>
+<p>See <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
+<h3 id="complete-top-level-schema">Complete top-level schema</h3>
 <p>The terrain/noise and old lake/structure options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a>, ore entries follow <a href="ores.html">ores</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -479,8 +467,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<h3 id="example-complete-default-preset">Example: complete default preset</h3>
 <p>This is the complete default serialized preset at the reference snapshot, with all 13 standard + 1 periodic ore entries, expected heights, empty <code>cubeAreas: {}</code>, and the full 11-key <code>cubicgen:</code> replacer config. As in V1, null <code>biomes</code> and <code>genInBlockstates</code> keys are omitted by Gson; non-null <code>genInBlockstates</code> would be an array of block-state objects. The full lists and complete replacer defaults are what CWG itself wrote for real-world V2 presets before V2.5 introduced minimization.</p>
+<details class="code-details"><summary>Show code example</summary>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
   &quot;caves&quot;: true,
@@ -694,27 +683,45 @@
   }
 }
 </code></pre>
-<h2 id="feature-fragments">Feature fragments</h2>
-<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
-<h3 id="cubicgen-replacer-namespace"><code>cubicgen:</code> replacer namespace</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;replacerConfig&quot;: {
-    &quot;defaults&quot;: {
-      &quot;cubicgen:water_level&quot;: 63.0,
-      &quot;cubicgen:ocean_block&quot;: { &quot;Name&quot;: &quot;minecraft:water&quot;, &quot;Properties&quot;: { &quot;level&quot;: &quot;0&quot; } },
-      &quot;cubicgen:terrain_fill_block&quot;: { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;stone&quot; } },
-      ...
-    },
-    &quot;overrides&quot;: {}
-  },
-  ...
-}
-</code></pre>
-<p>V2 moves the generator into CubicWorldGen and changes the mod ID from <code>cubicchunks</code> to <code>cubicgen</code>; no schema fields changed otherwise. Every replacer option key that used <code>cubicchunks:*</code> in V1 uses <code>cubicgen:*</code> in V2 (the full example above contains all 11 keys). Legacy fixers accept both prefixes, but the V2 data fixer&rsquo;s intended key rewrite was a no-op, so older worlds converted through that snapshot can still carry <code>cubicchunks:</code> keys.</p>
-<h2 id="relationship-to-v25pre-v0">Relationship to V2.5/Pre-V0</h2>
+</details>
+<h3 id="relationship-to-v25pre-v0">Relationship to V2.5/Pre-V0</h3>
 <p>The V3+ fixer treats any preset without <code>version</code> (and older than V3) as legacy V0-V2.5 data and converts it through <code>V3LegacyFix</code>. V2.5 keeps this exact JSON schema but changes serialization to omit default values.</p>
 <p>Still absent: <code>version</code> (V3), <code>lakes</code> (V4), <code>placeBlockWhen</code>/<code>generateWhen</code> (V5/V6), <code>replacers</code> (V7), <code>caves</code> array (V8), <code>noiseSampleSize*</code> (V9).</p>
+<h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicWorldGen <code>1.12.2-0.0.12.0</code>–<code>1.12.2-0.0.29.0</code>; early CubicWorldGen <code>0.0.0.0</code>–<code>0.0.11.0</code> used the V1 layout and <code>cubicchunks:</code> keys</td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>CubicWorldGen <code>1.12.2-0.0.12.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/8394ac71c385b297043f4c1cd0041564883ff5d0"><code>8394ac71c385b297043f4c1cd0041564883ff5d0</code></a>, <code>cubicgen</code> namespace)</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td>CubicWorldGen <code>1.12.2-0.0.29.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/f663d73940c4031fdfe940a329949d2094c1e5a1"><code>f663d73940c4031fdfe940a329949d2094c1e5a1</code></a>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/f663d73940c4031fdfe940a329949d2094c1e5a1/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>level.dat</code> <code>generatorOptions</code></td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -723,11 +730,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#changes-from-v1">Changes from V1</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#cubicgen-replacer-namespace">cubicgen: replacer namespace</a></li></ul></li><li><a href="#relationship-to-v25pre-v0">Relationship to V2.5/Pre-V0</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v1">Changes from V1</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#cubicgen-replacer-namespace">cubicgen: replacer namespace</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#relationship-to-v25pre-v0">Relationship to V2.5/Pre-V0</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

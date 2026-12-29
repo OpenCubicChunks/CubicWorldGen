@@ -7,7 +7,7 @@
   <meta name="description" content="V5 replaced vanilla WorldGenMinable with a custom ore vein generator and replaced ore genInBlockstates with the general placeBlockWhen condition, and added generateWhen to both ore">
   <meta name="theme-color" content="#2b6cb0">
   <title>V5 — generation conditions for ores · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,40 +106,9 @@
           <article class="markdown-body">
 <h1 id="v5-generation-conditions-for-ores">V5 — generation conditions for ores</h1>
 <p>V5 replaced vanilla <code>WorldGenMinable</code> with a custom ore vein generator and replaced ore <code>genInBlockstates</code> with the general <code>placeBlockWhen</code> condition, and added <code>generateWhen</code> to both ore types. The rest of the V4 schema is unchanged.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Shipped by</td>
-<td>CubicWorldGen <code>1.12.2-0.0.105.0</code>–<code>1.12.2-0.0.150.0</code></td>
-</tr>
-<tr>
-<td>Introduced</td>
-<td>CubicWorldGen <code>1.12.2-0.0.105.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/248e8ada1cc1c1f21d02a389e771630aea67a9e5"><code>248e8ada1cc1c1f21d02a389e771630aea67a9e5</code></a>, <code>placeBlockWhen</code>/<code>generateWhen</code> for ores)</td>
-</tr>
-<tr>
-<td>Reference snapshot</td>
-<td>CubicWorldGen <code>1.12.2-0.0.150.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/19841ddb6fd4ffb78958b4e3deb3886413558578"><code>19841ddb6fd4ffb78958b4e3deb3886413558578</code></a>)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/19841ddb6fd4ffb78958b4e3deb3886413558578/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
-</tr>
-<tr>
-<td>Storage</td>
-<td><code>world/data/cubicgen/custom_generator_settings.json</code></td>
-</tr>
-<tr>
-<td><code>version</code> field</td>
-<td><code>5</code> (note: <code>0.0.105.0</code> shipped with <code>V5Fix</code> writing <code>version: 4</code>; fixed in <code>0.0.106.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/ef2a48e9c53a6f00365dd97d1ab5737604c3b6f4"><code>ef2a48e9c53a6f00365dd97d1ab5737604c3b6f4</code></a>)</td>
-</tr>
-</tbody>
-</table></div>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>V5 changes how ores are generated. A new vein generator replaces vanilla&rsquo;s simple vein placement, and the old list of replaceable blocks (<code>genInBlockstates</code>) becomes two flexible rules: <code>placeBlockWhen</code> (checked for each block inside a vein) and <code>generateWhen</code> (checked once before a vein is placed). Other V4 settings are unchanged.</p>
+<p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.105.0</code>–<code>1.12.2-0.0.150.0</code>.</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <h2 id="changes-from-v4">Changes from V4</h2>
 <ul>
@@ -152,7 +121,62 @@
 <li>Added <code>GenerationCondition</code> and its condition types. The initial V5 commit shipped block-state match and composite (<code>allOf</code>, <code>anyOf</code>, <code>noneOf</code>) conditions; <code>rand</code> and <code>posRand</code> were added in <code>CWG 0.0.121.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/74e18330033d387ea7144bd47c9b300939a7cac0"><code>74e1833</code></a>), and <code>posRandSeed</code> in <code>CWG 0.0.123.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/bc6f734485366a4d5bd4c65d43d3c2f401c32335"><code>bc6f734</code></a>), without changing <code>version</code>.</li>
 <li><code>V5Fix</code> converts V4 -&gt; V5: replaces each <code>genInBlockstates</code> with <code>placeBlockWhen</code> (an <code>{x:0,y:0,z:0,blocks:&lt;old value&gt;}</code> block-state match condition, or <code>null</code> if old was null), sets <code>generateWhen: null</code>, drops <code>v3fix</code>, sets <code>version: 5</code> (from <code>0.0.106.0</code>).</li>
 </ul>
-<h2 id="complete-top-level-schema">Complete top-level schema</h2>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="placeblockwhen-replaces-geninblockstates"><code>placeBlockWhen</code> replaces <code>genInBlockstates</code></h3>
+<details class="code-details"><summary>Show code example</summary>
+<pre><code class="language-json">{
+  ...
+  &quot;standardOres&quot;: [
+    ...
+    {
+      ...
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:iron_ore&quot; },
+      &quot;placeBlockWhen&quot;: {
+        &quot;allOf&quot;: [
+          {
+            &quot;x&quot;: 0,
+            &quot;y&quot;: 0,
+            &quot;z&quot;: 0,
+            &quot;blocks&quot;: [
+              { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;stone&quot; } },
+              { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;granite&quot; } }
+            ]
+          }
+        ]
+      },
+      &quot;generateWhen&quot;: null,
+      ...
+    }
+  ],
+  ...
+}
+</code></pre>
+</details>
+<p><code>placeBlockWhen</code> is a <code>GenerationCondition</code> evaluated for every candidate block inside a vein ellipsoid generated by the new <code>CustomVeinGenerator</code> (<code>spawnSize</code> is now its <code>stepCount</code>, not a vanilla block count). It replaces <code>genInBlockstates</code>: <code>null</code> keeps the default natural-stone-only rule, while a condition can match block states (<code>x</code>/<code>y</code>/<code>z</code> offsets and <code>blocks</code>), combine conditions, or use randomness. The block-state match accepts one block state object or an array of them; missing <code>x</code>/<code>y</code>/<code>z</code> default to 0.</p>
+<h3 id="generatewhen-condition-per-vein-attempt"><code>generateWhen</code> condition per vein attempt</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;standardOres&quot;: [
+    ...
+    {
+      ...
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: {
+        &quot;allOf&quot;: [
+          { &quot;posRandSeed&quot;: 0.5, &quot;seed&quot;: 1 },
+          { &quot;rand&quot;: 0.75 }
+        ]
+      },
+      ...
+    }
+  ],
+  ...
+}
+</code></pre>
+<p><code>generateWhen</code> is checked once per vein attempt at the candidate starting position after the probability and height checks; <code>null</code> always allows the attempt. Conditions can be combined with <code>allOf</code>, <code>anyOf</code> and <code>noneOf</code>; <code>rand</code> uses the world&rsquo;s random source, <code>posRand</code> is a deterministic hash of world seed and position, and <code>posRandSeed</code> mixes in an extra <code>seed</code>. The V5 range added <code>rand</code>/<code>posRand</code> in <code>CWG 0.0.121.0</code> and <code>posRandSeed</code> in <code>0.0.123.0</code> without changing <code>version</code>.</p>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="complete-top-level-schema">Complete top-level schema</h3>
 <p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a> in V5, ore entries and their conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -460,14 +484,14 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="generation-condition-kinds-available-in-v5">Generation condition kinds available in V5</h2>
+<h3 id="generation-condition-kinds-available-in-v5">Generation condition kinds available in V5</h3>
 <ul>
 <li>V5.0 (<code>0.0.105.0</code>): block-state match (<code>x</code>,<code>y</code>,<code>z</code>,<code>blocks</code>), <code>allOf</code>, <code>anyOf</code>, <code>noneOf</code>.</li>
 <li><code>0.0.121.0</code>: <code>rand</code> (random chance per call), <code>posRand</code> (deterministic world-seed/position hash chance).</li>
 <li><code>0.0.123.0</code>: <code>posRandSeed</code> (deterministic chance with extra <code>seed</code>).</li>
 <li>Full field descriptions are in <a href="generation-conditions.html">generation conditions</a>.</li>
 </ul>
-<h2 id="other-v5-fixes-affecting-loading">Other V5 fixes affecting loading</h2>
+<h3 id="other-v5-fixes-affecting-loading">Other V5 fixes affecting loading</h3>
 <ul>
 <li><code>0.0.109.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/61a47d36c902a23de791669017027810368e195b"><code>61a47d3</code></a>): fix trailing commas breaking conversion.</li>
 <li><code>0.0.111.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/99cc00bef0df10ff4df05cb1d9a37fa4472d22cd"><code>99cc00b</code></a>): fixed the <code>lavaOceans</code> option by making <code>BasicSettingsTab.writeConfig</code> write <code>cubicgen:ocean_block</code> (<code>minecraft:lava</code> or <code>minecraft:water</code>, <code>level: 0.0</code>) into <code>replacerConfig.defaults</code> alongside <code>cubicgen:water_level</code>; the commit message notes this will be removed when replacer configs are added to the GUI. Together with <code>createBiomeBlockReplacerConfig()</code> deriving <code>water_level</code>/<code>height_scale</code>/<code>height_offset</code> from top-level fields, this is the GUI-level linkage that motivated the legacy <code>defaults</code>/<code>overrides</code> split (see <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">historical design</a>).</li>
@@ -478,8 +502,9 @@
 <li><code>0.0.141.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/cd45c9ff25f12a813ea65a66406436c56299d761"><code>cd45c9f</code></a>): crash on invalid preset instead of loading partial data.</li>
 <li><code>0.0.150.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/19841ddb6fd4ffb78958b4e3deb3886413558578"><code>19841ddb</code></a>): reference snapshot.</li>
 </ul>
-<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<h3 id="example-complete-default-preset">Example: complete default preset</h3>
 <p>This is the complete default preset serialized by V5: the V4 schema with <code>version: 5</code>, the two default lakes without <code>generateWhen</code> (not added until V6), all 13 standard + 1 periodic ore entries with <code>placeBlockWhen: null</code> and <code>generateWhen: null</code>, the 12-key replacer config, and <code>cubeAreas: []</code>.</p>
+<details class="code-details"><summary>Show code example</summary>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
   &quot;caves&quot;: true,
@@ -768,58 +793,42 @@
   &quot;version&quot;: 5
 }
 </code></pre>
-<h2 id="feature-fragments">Feature fragments</h2>
-<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
-<h3 id="placeblockwhen-replaces-geninblockstates"><code>placeBlockWhen</code> replaces <code>genInBlockstates</code></h3>
-<pre><code class="language-json">{
-  ...
-  &quot;standardOres&quot;: [
-    ...
-    {
-      ...
-      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:iron_ore&quot; },
-      &quot;placeBlockWhen&quot;: {
-        &quot;allOf&quot;: [
-          {
-            &quot;x&quot;: 0,
-            &quot;y&quot;: 0,
-            &quot;z&quot;: 0,
-            &quot;blocks&quot;: [
-              { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;stone&quot; } },
-              { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;granite&quot; } }
-            ]
-          }
-        ]
-      },
-      &quot;generateWhen&quot;: null,
-      ...
-    }
-  ],
-  ...
-}
-</code></pre>
-<p><code>placeBlockWhen</code> is a <code>GenerationCondition</code> evaluated for every candidate block inside a vein ellipsoid generated by the new <code>CustomVeinGenerator</code> (<code>spawnSize</code> is now its <code>stepCount</code>, not a vanilla block count). It replaces <code>genInBlockstates</code>: <code>null</code> keeps the default natural-stone-only rule, while a condition can match block states (<code>x</code>/<code>y</code>/<code>z</code> offsets and <code>blocks</code>), combine conditions, or use randomness. The block-state match accepts one block state object or an array of them; missing <code>x</code>/<code>y</code>/<code>z</code> default to 0.</p>
-<h3 id="generatewhen-condition-per-vein-attempt"><code>generateWhen</code> condition per vein attempt</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;standardOres&quot;: [
-    ...
-    {
-      ...
-      &quot;placeBlockWhen&quot;: null,
-      &quot;generateWhen&quot;: {
-        &quot;allOf&quot;: [
-          { &quot;posRandSeed&quot;: 0.5, &quot;seed&quot;: 1 },
-          { &quot;rand&quot;: 0.75 }
-        ]
-      },
-      ...
-    }
-  ],
-  ...
-}
-</code></pre>
-<p><code>generateWhen</code> is checked once per vein attempt at the candidate starting position after the probability and height checks; <code>null</code> always allows the attempt. Conditions can be combined with <code>allOf</code>, <code>anyOf</code> and <code>noneOf</code>; <code>rand</code> uses the world&rsquo;s random source, <code>posRand</code> is a deterministic hash of world seed and position, and <code>posRandSeed</code> mixes in an extra <code>seed</code>. The V5 range added <code>rand</code>/<code>posRand</code> in <code>CWG 0.0.121.0</code> and <code>posRandSeed</code> in <code>0.0.123.0</code> without changing <code>version</code>.</p>
+</details>
+<h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicWorldGen <code>1.12.2-0.0.105.0</code>–<code>1.12.2-0.0.150.0</code></td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>CubicWorldGen <code>1.12.2-0.0.105.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/248e8ada1cc1c1f21d02a389e771630aea67a9e5"><code>248e8ada1cc1c1f21d02a389e771630aea67a9e5</code></a>, <code>placeBlockWhen</code>/<code>generateWhen</code> for ores)</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td>CubicWorldGen <code>1.12.2-0.0.150.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/19841ddb6fd4ffb78958b4e3deb3886413558578"><code>19841ddb6fd4ffb78958b4e3deb3886413558578</code></a>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/19841ddb6fd4ffb78958b4e3deb3886413558578/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>world/data/cubicgen/custom_generator_settings.json</code></td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td><code>5</code> (note: <code>0.0.105.0</code> shipped with <code>V5Fix</code> writing <code>version: 4</code>; fixed in <code>0.0.106.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/ef2a48e9c53a6f00365dd97d1ab5737604c3b6f4"><code>ef2a48e9c53a6f00365dd97d1ab5737604c3b6f4</code></a>)</td>
+</tr>
+</tbody>
+</table></div>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -828,11 +837,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#changes-from-v4">Changes from V4</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#generation-condition-kinds-available-in-v5">Generation condition kinds available in V5</a></li><li><a href="#other-v5-fixes-affecting-loading">Other V5 fixes affecting loading</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#placeblockwhen-replaces-geninblockstates">placeBlockWhen replaces genInBlockstates</a></li><li><a href="#generatewhen-condition-per-vein-attempt">generateWhen condition per vein attempt</a></li></ul></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v4">Changes from V4</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#placeblockwhen-replaces-geninblockstates">placeBlockWhen replaces genInBlockstates</a></li><li><a href="#generatewhen-condition-per-vein-attempt">generateWhen condition per vein attempt</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#generation-condition-kinds-available-in-v5">Generation condition kinds available in V5</a></li><li><a href="#other-v5-fixes-affecting-loading">Other V5 fixes affecting loading</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <meta name="description" content="V9 is the current preset format. It adds configurable terrain noise sampling intervals and switches the remaining float config fields to double.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V9 — noise sample scales and double precision · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,40 +106,9 @@
           <article class="markdown-body">
 <h1 id="v9-noise-sample-scales-and-double-precision">V9 — noise sample scales and double precision</h1>
 <p>V9 is the current preset format. It adds configurable terrain noise sampling intervals and switches the remaining <code>float</code> config fields to <code>double</code>.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Shipped by</td>
-<td>CubicWorldGen <code>1.12.2-0.0.227.0</code>–<code>1.12.2-0.0.232.0</code> (current)</td>
-</tr>
-<tr>
-<td>Introduced</td>
-<td>CubicWorldGen <code>1.12.2-0.0.227.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/a81a5f891b299dc8c9400b16a1b1efa6c3ee7c6f"><code>a81a5f891b299dc8c9400b16a1b1efa6c3ee7c6f</code></a>, noise sample scales and doubles)</td>
-</tr>
-<tr>
-<td>Reference snapshot</td>
-<td>CubicWorldGen <code>1.12.2-0.0.232.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/28802333f5c7baa10b93cc7c8c3d5fc698e1c858"><code>28802333f5c7baa10b93cc7c8c3d5fc698e1c858</code></a>)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
-</tr>
-<tr>
-<td>Storage</td>
-<td><code>world/data/cubicgen/custom_generator_settings.json</code> (Hybrid World: per-dimension folder path, from <code>0.0.207.0</code>)</td>
-</tr>
-<tr>
-<td><code>version</code> field</td>
-<td><code>9</code></td>
-</tr>
-</tbody>
-</table></div>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>V9 is the current format and the recommended choice for new presets. It adds three terrain noise sampling settings (<code>noiseSampleSizeX/Y/Z</code>) and keeps decimal settings with double precision instead of single precision. Older presets are converted automatically when loaded.</p>
+<p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.227.0</code>–<code>1.12.2-0.0.232.0</code> (current).</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="caves.html">caves</a>, <a href="replacers.html">replacers</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
 <h2 id="changes-from-v8">Changes from V8</h2>
 <ul>
@@ -158,7 +127,50 @@
 <li><code>V9Fix</code> converts V8 -&gt; V9: passes through all V8 fields, sets <code>noiseSampleSizeX: 4</code>, <code>noiseSampleSizeY: 8</code>, <code>noiseSampleSizeZ: 4</code>, and applies the fixer to <code>cubeAreas</code> layers recursively.</li>
 <li><strong>Implementation note on the fixer version bug:</strong> In <code>CWG 0.0.227.0</code>-<code>0.0.232.0</code>, <code>V9Fix</code> has <code>.valueTransform("version", (e, ctx) -&gt; new JsonPrimitive(8))</code>, so a preset converted from V8 is written with <code>"version": 8</code> even though the resulting data is V9 layout (<code>CustomGeneratorSettingsFixer.LATEST = 9</code>). Because <code>isUpToDate</code> checks <code>version == 9</code>, the V9 fixer runs again on subsequent loads but is idempotent. Hand-written or GUI-created V9 presets use <code>"version": 9</code> (the field default is <code>LATEST = 9</code>). If you author a preset by hand, set <code>version: 9</code>.</li>
 </ul>
-<h2 id="complete-top-level-schema">Complete top-level schema</h2>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="terrain-noise-sample-scales">Terrain noise sample scales</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;noiseSampleSizeX&quot;: 8,
+  &quot;noiseSampleSizeY&quot;: 4,
+  &quot;noiseSampleSizeZ&quot;: 8,
+  ...
+}
+</code></pre>
+<p><code>noiseSampleSizeX</code>, <code>noiseSampleSizeY</code> and <code>noiseSampleSizeZ</code> set the block interval between terrain noise samples on each axis. Valid values are <code>1</code>, <code>2</code>, <code>4</code>, <code>8</code>, <code>16</code> (checked by <code>CustomGeneratorSettings.validate()</code>, which throws for anything else); the generator evaluates <code>16 / sampleSize</code> samples per cube on that axis, so smaller values give finer terrain at higher cost. Values are ints and the defaults are <code>4</code>, <code>8</code>, <code>4</code>.</p>
+<h3 id="double-precision-config-fields">Double precision config fields</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;expectedHeightVariation&quot;: 64.0,
+  ...
+  &quot;standardOres&quot;: [
+    ...
+    {
+      ...
+      &quot;spawnProbability&quot;: 0.9333077669143677,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: -0.5
+    }
+  ],
+  ...
+  &quot;replacers&quot;: [
+    ...
+    {
+      &quot;type&quot;: &quot;mainSurface&quot;,
+      ...
+      &quot;surfaceDepthNoiseFactor&quot;: 2.75,
+      ...
+      &quot;oceanLevel&quot;: 63.0,
+      ...
+    }
+  ],
+  ...
+}
+</code></pre>
+<p>V9 switches the remaining <code>float</code> config fields to <code>double</code>: top-level terrain/noise values, ore probability and height fields, cave shape factors, <code>UserFunction</code> <code>y</code>/<code>v</code> points, and lake/user-function math (replacer numeric fields were already doubles in V7). The JSON representation is still a plain number, but double precision is preserved: values originally computed as <code>float</code> constants are written as their exact double expansion (for example <code>0.933307775f</code> serializes as <code>0.9333077669143677</code>), and hand-written doubles are no longer rounded to float. Integer fields such as octave counts, cave rarities and sample sizes remain ints. <code>V9Fix</code> adds the sample sizes and converts from V8; note the shipped V9 fixer&rsquo;s version-writing bug writes <code>8</code> for converted presets, so hand-written V9 presets should use <code>"version": 9</code> as in the full example above.</p>
+<h2 id="technical-reference">Technical reference</h2>
+<h3 id="complete-top-level-schema">Complete top-level schema</h3>
 <p>The terrain/noise options below (including the noise sampling fields) have exact semantics documented in <a href="terrain-and-structures.html">terrain and structures</a>. Block states may use the <a href="blocks-and-biomes.html">string shorthand</a>, ore entries and conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes and their probability functions follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, caves follow <a href="caves.html">caves</a>, replacers follow <a href="replacers.html">replacers</a>, and layers follow <a href="cube-areas.html">cube areas</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -472,8 +484,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<h3 id="example-complete-default-preset">Example: complete default preset</h3>
 <p>This is the complete default preset serialized by V9 at the reference snapshot: <code>version: 9</code>, both default lakes, the default cave entry, all 13 standard + 1 periodic ores, all 8 default replacers, <code>noiseSampleSizeX/Y/Z</code> set to their defaults <code>4/8/4</code>, and <code>cubeAreas: []</code>.</p>
+<details class="code-details"><summary>Show code example</summary>
 <pre><code class="language-json">{
   &quot;strongholds&quot;: true,
   &quot;alternateStrongholdsPositions&quot;: false,
@@ -1090,57 +1103,51 @@
   &quot;version&quot;: 9
 }
 </code></pre>
-<h2 id="feature-fragments">Feature fragments</h2>
-<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
-<h3 id="terrain-noise-sample-scales">Terrain noise sample scales</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;noiseSampleSizeX&quot;: 8,
-  &quot;noiseSampleSizeY&quot;: 4,
-  &quot;noiseSampleSizeZ&quot;: 8,
-  ...
-}
-</code></pre>
-<p><code>noiseSampleSizeX</code>, <code>noiseSampleSizeY</code> and <code>noiseSampleSizeZ</code> set the block interval between terrain noise samples on each axis. Valid values are <code>1</code>, <code>2</code>, <code>4</code>, <code>8</code>, <code>16</code> (checked by <code>CustomGeneratorSettings.validate()</code>, which throws for anything else); the generator evaluates <code>16 / sampleSize</code> samples per cube on that axis, so smaller values give finer terrain at higher cost. Values are ints and the defaults are <code>4</code>, <code>8</code>, <code>4</code>.</p>
-<h3 id="double-precision-config-fields">Double precision config fields</h3>
-<pre><code class="language-json">{
-  ...
-  &quot;expectedHeightVariation&quot;: 64.0,
-  ...
-  &quot;standardOres&quot;: [
-    ...
-    {
-      ...
-      &quot;spawnProbability&quot;: 0.9333077669143677,
-      &quot;minHeight&quot;: -Infinity,
-      &quot;maxHeight&quot;: -0.5
-    }
-  ],
-  ...
-  &quot;replacers&quot;: [
-    ...
-    {
-      &quot;type&quot;: &quot;mainSurface&quot;,
-      ...
-      &quot;surfaceDepthNoiseFactor&quot;: 2.75,
-      ...
-      &quot;oceanLevel&quot;: 63.0,
-      ...
-    }
-  ],
-  ...
-}
-</code></pre>
-<p>V9 switches the remaining <code>float</code> config fields to <code>double</code>: top-level terrain/noise values, ore probability and height fields, cave shape factors, <code>UserFunction</code> <code>y</code>/<code>v</code> points, and lake/user-function math (replacer numeric fields were already doubles in V7). The JSON representation is still a plain number, but double precision is preserved: values originally computed as <code>float</code> constants are written as their exact double expansion (for example <code>0.933307775f</code> serializes as <code>0.9333077669143677</code>), and hand-written doubles are no longer rounded to float. Integer fields such as octave counts, cave rarities and sample sizes remain ints. <code>V9Fix</code> adds the sample sizes and converts from V8; note the shipped V9 fixer&rsquo;s version-writing bug writes <code>8</code> for converted presets, so hand-written V9 presets should use <code>"version": 9</code> as in the full example above.</p>
-<h2 id="v9-range-notes">V9 range notes</h2>
+</details>
+<h3 id="v9-range-notes">V9 range notes</h3>
 <ul>
 <li><code>0.0.228.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/e87f7c9d1364c0c3e52676689a6924a3dc42d341"><code>e87f7c9</code></a>): sub-4x4 biome height/height-variation interpolation (runtime behavior, no format change).</li>
 <li><code>0.0.230.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/242d2f7cd281c66d6204f599c7a6df9b8a52d495"><code>242d2f7</code></a>): GUI rounding converter infinity/zero fix (no format change).</li>
 <li><code>0.0.231.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/4db08994c27b1031150ca654f0d12389d6985a94"><code>4db0899</code></a>): GUI slider input fix (no format change).</li>
 <li><code>0.0.232.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/28802333f5c7baa10b93cc7c8c3d5fc698e1c858"><code>2880233</code></a>): cache size adjustment in <code>CustomTerrainGenerator</code> (no format change); current reference snapshot.</li>
 </ul>
-<h2 id="migration-from-v8">Migration from V8</h2>
+<h3 id="migration-from-v8">Migration from V8</h3>
 <p><code>V9Fix</code> passes all V8 fields through, adds <code>noiseSampleSizeX: 4</code>, <code>noiseSampleSizeY: 8</code>, <code>noiseSampleSizeZ: 4</code>, and recursively fixes <code>cubeAreas</code> layers. Numeric JSON values remain valid; the only conversion is Java precision internally. Remember the version-writing bug noted above when inspecting presets converted by the shipped <code>0.0.227.0</code>-<code>0.0.232.0</code> fixer. See <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a> for the fixer pipeline and version field details, and <a href="terrain-and-structures.html#v9-sampling-options">V9 sampling options</a> for the exact sampling semantics.</p>
+<h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicWorldGen <code>1.12.2-0.0.227.0</code>–<code>1.12.2-0.0.232.0</code> (current)</td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>CubicWorldGen <code>1.12.2-0.0.227.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/a81a5f891b299dc8c9400b16a1b1efa6c3ee7c6f"><code>a81a5f891b299dc8c9400b16a1b1efa6c3ee7c6f</code></a>, noise sample scales and doubles)</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td>CubicWorldGen <code>1.12.2-0.0.232.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/28802333f5c7baa10b93cc7c8c3d5fc698e1c858"><code>28802333f5c7baa10b93cc7c8c3d5fc698e1c858</code></a>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>world/data/cubicgen/custom_generator_settings.json</code> (Hybrid World: per-dimension folder path, from <code>0.0.207.0</code>)</td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td><code>9</code></td>
+</tr>
+</tbody>
+</table></div>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -1149,11 +1156,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#changes-from-v8">Changes from V8</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#terrain-noise-sample-scales">Terrain noise sample scales</a></li><li><a href="#double-precision-config-fields">Double precision config fields</a></li></ul></li><li><a href="#v9-range-notes">V9 range notes</a></li><li><a href="#migration-from-v8">Migration from V8</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v8">Changes from V8</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#terrain-noise-sample-scales">Terrain noise sample scales</a></li><li><a href="#double-precision-config-fields">Double precision config fields</a></li></ul></li><li><a href="#technical-reference">Technical reference</a><ul class="toc-list depth-1"><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#v9-range-notes">V9 range notes</a></li><li><a href="#migration-from-v8">Migration from V8</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

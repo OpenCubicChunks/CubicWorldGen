@@ -7,7 +7,7 @@
   <meta name="description" content="Before V8, caves was a boolean switch for a single built-in cave generator (documented with the other world options). In V8 (CWG 0.0.182.0, 954167a9) caves became an array of CaveC">
   <meta name="theme-color" content="#2b6cb0">
   <title>Caves (V8 and newer) · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=8c6af43359" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c178898779" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8c6af43359">
+  <link rel="stylesheet" href="assets/css/style.css?v=c178898779">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -106,6 +106,9 @@
           <article class="markdown-body">
 <h1 id="caves-v8-and-newer">Caves (V8 and newer)</h1>
 <p>Before V8, <code>caves</code> was a boolean switch for a single built-in cave generator (documented with the other <a href="terrain-and-structures.html">world options</a>). In <a href="v8.html">V8</a> (<code>CWG 0.0.182.0</code>, <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/954167a9b2002fb0c98c3131d1e4d6f4b6f2e914"><code>954167a9</code></a>) <code>caves</code> became an array of <code>CaveConfig</code> objects. Each entry creates its own <code>CubicCaveGenerator</code>; an empty array disables caves. <code>V8Fix</code> converts old <code>caves: true</code> to a one-entry default array and <code>caves: false</code> to <code>[]</code>; see <a href="json-and-presets.html">the fixer chain</a>.</p>
+<h2 id="in-plain-terms">In plain terms</h2>
+<p>In V8 and newer, caves are configured as a list. Each entry describes one cave generator: what block it carves or fills with, how common and how large its caves are, and which blocks it may replace. An empty list turns caves off.</p>
+<p>The table is a full reference to the available settings; the basic idea is that each list entry creates another independent cave style in the world.</p>
 <h2 id="caveconfig-fields">CaveConfig fields</h2>
 <p>Defaults below are the field defaults in <code>CustomGeneratorSettings.CaveConfig</code> (the value used if the key is omitted in JSON); generated presets (<code>defaults()</code> and <code>V8Fix</code>) write all of them.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
@@ -262,7 +265,8 @@
 </tbody>
 </table></div>
 <p>Note: <code>caves</code> existed as an array with the fields above except <code>caveBlock</code>, <code>caveMinHeight</code>, <code>caveMaxHeight</code> from <code>0.0.182.0</code>; those three fields were added in <code>0.0.195.0</code> and <code>0.0.197.0</code> without changing <code>version</code> from 8, and <code>V8Fix</code> was updated at the same time to emit their defaults for converted older presets. V9 changed the float cave fields to double (JSON numbers are unchanged).</p>
-<h2 id="how-a-cave-entry-is-used">How a cave entry is used</h2>
+<h2 id="technical-details">Technical details</h2>
+<h3 id="how-a-cave-entry-is-used">How a cave entry is used</h3>
 <p><code>CustomTerrainGenerator.init</code> creates one <code>CubicCaveGenerator(cave)</code> per entry in <code>settings.caves</code> and posts <code>InitCubicStructureGeneratorEvent(EventType.CAVE, ...)</code> for each, so mods can replace them. During cube generation <code>CubicCaveGenerator</code>:</p>
 <ol>
 <li>Returns immediately if <code>cubeY &lt; caveMinHeight || cubeY &gt; caveMaxHeight || random.nextInt(caveRarity) != 0</code>.</li>
@@ -279,11 +283,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#caveconfig-fields">CaveConfig fields</a></li><li><a href="#how-a-cave-entry-is-used">How a cave entry is used</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#caveconfig-fields">CaveConfig fields</a></li><li><a href="#technical-details">Technical details</a><ul class="toc-list depth-1"><li><a href="#how-a-cave-entry-is-used">How a cave entry is used</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=8c6af43359" defer></script>
+  <script src="assets/js/site.js?v=c178898779" defer></script>
 </body>
 </html>

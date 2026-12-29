@@ -115,6 +115,87 @@
     heading.prepend(anchor);
   });
 
+  // Collapsible sections
+  const article = document.querySelector(".markdown-body");
+  if (article) {
+    const h2s = Array.from(article.children).filter((el) => el.tagName === "H2");
+    const collapsibleSections = [];
+
+    h2s.forEach((heading) => {
+      const content = document.createElement("div");
+      content.className = "section-content";
+      const nodes = [];
+      let node = heading.nextSibling;
+      while (node && !(node.nodeType === 1 && node.tagName === "H2")) {
+        nodes.push(node);
+        node = node.nextSibling;
+      }
+      nodes.forEach((n) => content.appendChild(n));
+      heading.parentNode.insertBefore(content, heading.nextSibling);
+
+      const headingText = heading.textContent.replace(/^#\s*/, "").trim();
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "section-toggle";
+      button.setAttribute("aria-expanded", "true");
+      button.setAttribute("aria-label", "Collapse section");
+      button.title = "Collapse section";
+      button.innerHTML = '<span aria-hidden="true">▾</span>';
+      heading.appendChild(button);
+
+      const setOpen = (open) => {
+        content.hidden = !open;
+        button.setAttribute("aria-expanded", String(open));
+        button.setAttribute("aria-label", open ? "Collapse section" : "Expand section");
+        button.title = open ? "Collapse section" : "Expand section";
+      };
+
+      const toggle = () => setOpen(content.hidden);
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        toggle();
+      });
+      heading.addEventListener("click", (event) => {
+        if (event.target.closest("a") || event.target.closest("button")) return;
+        toggle();
+      });
+
+      const autoCollapse = /^Technical\b/i.test(headingText);
+      setOpen(!autoCollapse);
+      collapsibleSections.push({ heading, content, setOpen });
+    });
+
+    if (collapsibleSections.length > 0) {
+      const controls = document.createElement("div");
+      controls.className = "section-controls";
+      const collapseAll = document.createElement("button");
+      collapseAll.type = "button";
+      collapseAll.textContent = "Collapse all sections";
+      const expandAll = document.createElement("button");
+      expandAll.type = "button";
+      expandAll.textContent = "Expand all sections";
+      collapseAll.addEventListener("click", () => collapsibleSections.forEach((s) => s.setOpen(false)));
+      expandAll.addEventListener("click", () => collapsibleSections.forEach((s) => s.setOpen(true)));
+      controls.append(collapseAll, expandAll);
+      const firstHeading = collapsibleSections[0].heading;
+      firstHeading.parentNode.insertBefore(controls, firstHeading);
+    }
+
+    const openSectionForHash = () => {
+      if (!location.hash) return;
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!target) return;
+      collapsibleSections.forEach((section) => {
+        if (section.content.contains(target) || section.content === target) {
+          section.setOpen(true);
+        }
+      });
+    };
+    window.addEventListener("hashchange", openSectionForHash);
+    openSectionForHash();
+  }
+
   // Table of contents scrollspy
   const tocLinks = Array.from(document.querySelectorAll(".toc a[href^='#']"));
   if (tocLinks.length > 0 && "IntersectionObserver" in window) {
