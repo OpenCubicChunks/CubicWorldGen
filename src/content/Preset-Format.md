@@ -45,7 +45,7 @@ A CustomCubic preset is a JSON object; see [JSON syntax, storage and the fixer c
 
 - **[Pre-V0](pre-v0)** had one group of options per vanilla ore.
 - **[V0](v0-advanced-ore-config)** replaced those with `standardOres` and `periodicGaussianOres` ([ores](ores)), added `cubeAreas` ([cube areas](cube-areas)), then added `replacerConfig` ([legacy replacer configuration](legacy-replacer-config)).
-- **[V1](v1)** added `expectedBaseHeight`, `expectedHeightVariation`, `actualHeight` ([terrain and structures](terrain-and-structures)) and `genInBlockstates` for ores.
+- **[V1](v1)** added `expectedBaseHeight`, `expectedHeightVariation`, `actualHeight` ([terrain and structures](terrain-and-structures#actualheight-and-world-height-range)) and `genInBlockstates` for ores.
 - **[V2](v2)** moved the mod to the `cubicgen` namespace; replacer option keys changed from `cubicchunks:*` to `cubicgen:*`.
 - **[V2.5](v2.5)** added minimized serialization (omitting values equal to defaults).
 - **[V3](v3)** added the `version: 3` field, the external `custom_generator_settings.json` file, layer inheritance and the first unified fixer.

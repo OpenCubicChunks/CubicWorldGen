@@ -31,6 +31,7 @@ See [defaults and omitted fields before V3](json-and-presets#defaults-and-omitte
 - Added `standardOres` and `periodicGaussianOres` arrays. Each item carries its own block state and optional biome list.
 - Added a Gson data fixer (`registerDataFixers`, fix version `-1`) that converts old top-level ore fields into the new arrays for existing worlds.
 - Everything else (world options, terrain shape, old lake/structure options) is unchanged.
+- There is still no `actualHeight` option: `calculateGenerationHeightRange` uses `[getMinHeight(), getRealMaxHeight()]` computed from the terrain shape parameters (see [actualHeight and world height range](terrain-and-structures#actualheight-and-world-height-range)).
 
 ## Top-level options
 

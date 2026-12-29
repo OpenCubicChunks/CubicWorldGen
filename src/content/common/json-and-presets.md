@@ -126,6 +126,8 @@ V1 added `expectedBaseHeight`, `expectedHeightVariation` and `actualHeight`. Dur
 - `expectedHeightVariation` falls back to `heightFactor` (or `64` if neither exists).
 - `actualHeight` is computed as `heightOffset + heightVariationOffset + max(heightFactor * 2 + heightVariationOffset, heightFactor + heightVariationOffset * 2)` when `heightOffset`, `heightVariationOffset` and `heightFactor` exist (in the current object or inherited parent); otherwise it defaults to `256`. Newer `actualHeight`/expected values already present are preserved.
 
+The legacy `actualHeight` formula has a quirk: `V3LegacyFix.computeDefaultActualHeight` (and the original V1 data fixer in CC `0.0.851.0`, [`ce9870e4`](https://github.com/OpenCubicChunks/CubicChunks/commit/ce9870e49babfd9d071f774d90d9a3677a61e21f)) uses `heightVariationOffset` where the pre-V1 `CustomGeneratorSettings.getRealMaxHeight()` and the GUI's `lock_expected_heights` helper use `heightVariationFactor`. As a result, missing `actualHeight` is derived from `heightVariationOffset` rather than the terrain's height variation amplitude; with the default terrain values (`heightOffset = heightFactor = 64`, `heightVariationOffset = 0`) this fixer formula yields `192`, while the pre-V1/GUI formula yields `256`. The fixer only derives the value when converting legacy input (including legacy layers, with inherited parent values); an explicit `actualHeight` in the preset is preserved. See [actualHeight and world height range](terrain-and-structures#actualheight-and-world-height-range) for how the value is consumed.
+
 ### Legacy per-ore fields
 
 Before V0's first revision, each ore had top-level fields named `<prefix>SpawnSize`, `<prefix>SpawnTries`, `<prefix>SpawnProbability`, `<prefix>SpawnMinHeight` and `<prefix>SpawnMaxHeight`. The fixer recognizes these prefixes:
@@ -203,4 +205,5 @@ So `{}` is not rejected and is not treated as an empty V9 preset; it is upgraded
 
 - From `0.0.141.0` invalid presets throw an error instead of partially loading.
 - V9 checks `noiseSampleSizeX`, `noiseSampleSizeY` and `noiseSampleSizeZ`; each must be one of `1, 2, 4, 8, 16`.
+- `actualHeight` is not range-checked; `calculateGenerationHeightRange` later truncates it to `int` when building `[0, (int) actualHeight]` (see [actualHeight and world height range](terrain-and-structures#actualheight-and-world-height-range)).
 - Unknown block/biome IDs are not fatal: `BlockStateDesc`, `BlockDesc` and `BiomeDesc` preserve the descriptor so the preset can still be saved, but resolve to `null` at runtime and the affected feature is skipped or falls back as described in [block states, blocks, biomes and biome filters](blocks-and-biomes).

@@ -7,7 +7,7 @@
   <meta name="description" content="The earliest CustomCubic configuration, shipped inside CubicChunks before the advanced ore config was added.">
   <meta name="theme-color" content="#2b6cb0">
   <title>Pre-V0 preset format · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=36f27ac4b3" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=e0ed8fe260" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=36f27ac4b3">
+  <link rel="stylesheet" href="assets/css/style.css?v=e0ed8fe260">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -636,7 +636,7 @@
 <li>No <code>standardOres</code> / <code>periodicGaussianOres</code> arrays.</li>
 <li>No <code>cubeAreas</code>.</li>
 <li>No <code>replacerConfig</code>; the biome replacer config is built internally from <code>waterLevel</code>, <code>heightFactor</code>, <code>heightOffset</code> and hard-coded defaults (the later explicit format is described in <a href="legacy-replacer-config.html">legacy replacer config</a>).</li>
-<li>No <code>expectedBaseHeight</code> / <code>expectedHeightVariation</code> / <code>actualHeight</code>.</li>
+<li>No <code>expectedBaseHeight</code> / <code>expectedHeightVariation</code> / <code>actualHeight</code>; the generation range is derived from terrain shape parameters (see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>).</li>
 </ul>
 <h2 id="example-complete-default-preset">Example: complete default preset</h2>
 <p>This is the complete default preset produced by <code>CustomGeneratorSettings.defaults().toJson()</code> at the reference snapshot. Every non-null field is written explicitly by Gson.</p>
@@ -833,6 +833,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=36f27ac4b3" defer></script>
+  <script src="assets/js/site.js?v=e0ed8fe260" defer></script>
 </body>
 </html>

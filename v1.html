@@ -7,7 +7,7 @@
   <meta name="description" content="V1 is the last CustomCubic preset format shipped in CubicChunks before the generator moved to the CubicWorldGen module. It has no version field yet.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V1 — genInBlockstates and expected heights · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=36f27ac4b3" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=e0ed8fe260" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=36f27ac4b3">
+  <link rel="stylesheet" href="assets/css/style.css?v=e0ed8fe260">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -153,8 +153,8 @@
 <li><strong><code>CC 0.0.846.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/3beb4b88b7d8c43c0218501371f1fe3d0880cf1b"><code>3beb4b88</code></a>):</strong> fixed per-area generator settings not applying to populators (<a href="cube-areas.html">cube area</a> behavior).</li>
 <li><strong><code>CC 0.0.848.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/d1265f37f8c88ba5c594c3a8c09d143b7fbf7460"><code>d1265f37</code></a>):</strong> fixed per-biome ores generating in all biomes.</li>
 <li><strong><code>CC 0.0.849.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/03b8ac1ca22b6cc4a8f58ec777abcb098825ac71"><code>03b8ac1c</code></a>):</strong> fixed <code>BiomeBlockReplacerConfig</code> overrides precedence (overrides now win over defaults; see <a href="legacy-replacer-config.html">legacy replacer configuration</a>).</li>
-<li><strong><code>CC 0.0.850.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/c751f6cd3e0a48298abb1a9490af12070c813be6"><code>c751f6cd</code></a>):</strong> added GUI sliders and fields for <code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>, <code>actualHeight</code>.</li>
-<li><strong><code>CC 0.0.851.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/ce9870e49babfd9d071f774d90d9a3677a61e21f"><code>ce9870e4</code></a>):</strong> fixed expected height options and data fixers: the data fixer now reconstructs <code>expectedBaseHeight</code> from <code>heightOffset</code>, <code>expectedHeightVariation</code> from <code>heightFactor</code>, and <code>actualHeight</code> from <code>heightOffset + heightVariationOffset + max(heightFactor*2 + heightVariationOffset, heightFactor + heightVariationOffset*2)</code>; it also adds default <code>cubeAreas</code> and <code>replacerConfig</code> if missing.</li>
+<li><strong><code>CC 0.0.850.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/c751f6cd3e0a48298abb1a9490af12070c813be6"><code>c751f6cd</code></a>):</strong> added GUI sliders and fields for <code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>, <code>actualHeight</code>. The <code>actualHeight</code> field was saved and GUI-edited at this build, but <code>calculateGenerationHeightRange</code> still returned the terrain-derived <code>getMinHeight()..getRealMaxHeight()</code>.</li>
+<li><strong><code>CC 0.0.851.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/ce9870e49babfd9d071f774d90d9a3677a61e21f"><code>ce9870e4</code></a>):</strong> fixed expected height options and data fixers: <code>calculateGenerationHeightRange</code> switched to <code>[0, (int) actualHeight]</code>, the old height helper methods were removed, and the data fixer now reconstructs <code>expectedBaseHeight</code> from <code>heightOffset</code>, <code>expectedHeightVariation</code> from <code>heightFactor</code>, and <code>actualHeight</code> from <code>heightOffset + heightVariationOffset + max(heightFactor*2 + heightVariationOffset, heightFactor + heightVariationOffset*2)</code> (a different formula from the old <code>getRealMaxHeight()</code>/GUI helper; see <a href="json-and-presets.html#derived-expected-heights">derived expected heights</a>); it also adds default <code>cubeAreas</code> and <code>replacerConfig</code> if missing.</li>
 <li><strong><code>CC 0.0.852.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/ce517cf58c88b2a0165365e807dd95c4702525cf"><code>ce517cf5</code></a>):</strong> reference snapshot; no further format change.</li>
 </ul>
 <h2 id="changes-from-the-third-v0">Changes from the third V0</h2>
@@ -185,7 +185,7 @@
 <td><code>actualHeight</code></td>
 <td>float</td>
 <td><code>256</code></td>
-<td>Advertised maximum world height (<code>calculateGenerationHeightRange</code> returns <code>0..actualHeight</code>).</td>
+<td>Advertised generation height upper bound (<code>calculateGenerationHeightRange</code> returns <code>[0, (int) actualHeight]</code>). See <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -355,7 +355,7 @@
 <td><code>actualHeight</code></td>
 <td>float</td>
 <td><code>256</code></td>
-<td>Advertised max height.</td>
+<td>Advertised generation height upper bound; see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
 </tr>
 <tr>
 <td><code>heightVariationFactor</code></td>
@@ -765,7 +765,7 @@
   ...
 }
 </code></pre>
-<p><code>expectedBaseHeight</code> and <code>expectedHeightVariation</code> replace <code>heightFactor</code>/<code>heightOffset</code> for ore and lake height math: a normalized height <code>h</code> becomes <code>round(h * expectedHeightVariation + expectedBaseHeight)</code> blocks. <code>actualHeight</code> advertises the generated Y range (<code>calculateGenerationHeightRange</code> returns <code>0..actualHeight</code>). The full default preset above uses <code>64.0</code>, <code>64.0</code> and <code>256.0</code>.</p>
+<p><code>expectedBaseHeight</code> and <code>expectedHeightVariation</code> replace <code>heightFactor</code>/<code>heightOffset</code> for ore and lake height math: a normalized height <code>h</code> becomes <code>round(h * expectedHeightVariation + expectedBaseHeight)</code> blocks. <code>actualHeight</code> only advertises the generation height upper bound (<code>calculateGenerationHeightRange</code> returns <code>[0, (int) actualHeight]</code>); it does not clamp terrain or extend the CubicChunks build height, and it affects <code>World.getActualHeight()</code> seen by compatibility code and modded portal/teleporter logic. See <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>. The full default preset above uses <code>64.0</code>, <code>64.0</code> and <code>256.0</code>.</p>
 <h3 id="ore-geninblockstates">Ore <code>genInBlockstates</code></h3>
 <pre><code class="language-json">{
   ...
@@ -806,6 +806,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=36f27ac4b3" defer></script>
+  <script src="assets/js/site.js?v=e0ed8fe260" defer></script>
 </body>
 </html>

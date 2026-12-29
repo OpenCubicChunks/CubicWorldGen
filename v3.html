@@ -7,7 +7,7 @@
   <meta name="description" content="V3 introduced explicit versioning, the external preset file, and the first unified legacy fixer. It is the bridge between the old level.dat formats and the Jankson-based V4+ format">
   <meta name="theme-color" content="#2b6cb0">
   <title>V3 — external preset file and unified fixer · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=36f27ac4b3" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=e0ed8fe260" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=36f27ac4b3">
+  <link rel="stylesheet" href="assets/css/style.css?v=e0ed8fe260">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -303,7 +303,7 @@
 <td><code>actualHeight</code></td>
 <td>float</td>
 <td><code>256</code></td>
-<td>Advertised max height.</td>
+<td>Advertised generation height upper bound; see <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</td>
 </tr>
 <tr>
 <td><code>heightVariationFactor</code></td>
@@ -749,6 +749,7 @@
 <h2 id="migration-notes">Migration notes</h2>
 <ul>
 <li>Current fixer treats any preset with <code>version &lt;= 3</code> and no <code>v3fix</code> as legacy input for <code>V3LegacyFix</code>, except that V3-or-older layers inside a V4+ preset are rejected.</li>
+<li>When <code>V3LegacyFix</code> has to derive a missing <code>actualHeight</code>, it uses <code>heightOffset + heightVariationOffset + max(heightFactor * 2 + heightVariationOffset, heightFactor + heightVariationOffset * 2)</code> (falling back to <code>256</code> if the three inputs are absent). Because that formula uses <code>heightVariationOffset</code> where the pre-V1 <code>getRealMaxHeight()</code> used <code>heightVariationFactor</code>, see <a href="json-and-presets.html#derived-expected-heights">derived expected heights</a> and <a href="terrain-and-structures.html#actualheight-and-world-height-range">actualHeight and world height range</a>.</li>
 <li>V4Fix converts V3 to V4 (lakes, no minimization, no inheritance, object fields converted to Jankson classes). See <a href="v4.html">V4</a>.</li>
 </ul>
           </article>
@@ -764,6 +765,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=36f27ac4b3" defer></script>
+  <script src="assets/js/site.js?v=e0ed8fe260" defer></script>
 </body>
 </html>

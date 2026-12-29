@@ -134,7 +134,7 @@ See [terrain and structures](terrain-and-structures) for exact semantics of thes
 - No `standardOres` / `periodicGaussianOres` arrays.
 - No `cubeAreas`.
 - No `replacerConfig`; the biome replacer config is built internally from `waterLevel`, `heightFactor`, `heightOffset` and hard-coded defaults (the later explicit format is described in [legacy replacer config](legacy-replacer-config)).
-- No `expectedBaseHeight` / `expectedHeightVariation` / `actualHeight`.
+- No `expectedBaseHeight` / `expectedHeightVariation` / `actualHeight`; the generation range is derived from terrain shape parameters (see [actualHeight and world height range](terrain-and-structures#actualheight-and-world-height-range)).
 
 ## Example: complete default preset
 
