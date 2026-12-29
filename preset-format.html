@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="This documentation describes every JSON format version of the CustomCubic world type preset used by Cubic World Generation (CWG) for Minecraft 1.12.2. The format grew out of the Cu">
   <meta name="theme-color" content="#2b6cb0">
-  <meta name="cwg-build" content="99c50b8a5d">
+  <meta name="cwg-build" content="c170a068b9">
   <title>CubicWorldGen CustomCubic preset format · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=99c50b8a5d" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c170a068b9" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -18,7 +18,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=99c50b8a5d">
+  <link rel="stylesheet" href="assets/css/style.css?v=c170a068b9">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -26,12 +26,12 @@
     <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    <a class="brand" href="index.html?v=99c50b8a5d">
+    <a class="brand" href="index.html?v=c170a068b9">
       <span class="brand-mark" aria-hidden="true">◈</span>
       <span class="brand-text"><strong>CubicWorldGen</strong><small>Documentation</small></span>
     </a>
     <div class="header-actions">
-      <a class="header-link" href="search.html?v=99c50b8a5d" aria-label="Search documentation" title="Search documentation">
+      <a class="header-link" href="search.html?v=c170a068b9" aria-label="Search documentation" title="Search documentation">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.41-1.41-4.44-4.44A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
         <span class="header-link-text">Search</span>
       </a>
@@ -52,45 +52,45 @@
         <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Overview</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="index.html?v=99c50b8a5d" data-title="Home">Home</a></li>
-<li><a class="nav-link active" href="preset-format.html?v=99c50b8a5d" data-title="Preset format overview" aria-current="page">Preset format overview</a></li>
+<li><a class="nav-link" href="index.html?v=c170a068b9" data-title="Home">Home</a></li>
+<li><a class="nav-link active" href="preset-format.html?v=c170a068b9" data-title="Preset format overview" aria-current="page">Preset format overview</a></li>
 </ul></div>
 <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Format versions</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="pre-v0.html?v=99c50b8a5d" data-title="Pre-V0">Pre-V0</a></li>
+<li><a class="nav-link" href="pre-v0.html?v=c170a068b9" data-title="Pre-V0">Pre-V0</a></li>
 <li class="nav-subgroup">
 <div class="nav-subtitle">V0</div>
 <ul class="nav-sublist">
-<li><a class="nav-link" href="v0-advanced-ore-config.html?v=99c50b8a5d" data-title="Advanced ore config">Advanced ore config</a></li>
-<li><a class="nav-link" href="v0-cube-areas.html?v=99c50b8a5d" data-title="Cube areas">Cube areas</a></li>
-<li><a class="nav-link" href="v0-replacer-config.html?v=99c50b8a5d" data-title="Replacer config">Replacer config</a></li>
+<li><a class="nav-link" href="v0-advanced-ore-config.html?v=c170a068b9" data-title="Advanced ore config">Advanced ore config</a></li>
+<li><a class="nav-link" href="v0-cube-areas.html?v=c170a068b9" data-title="Cube areas">Cube areas</a></li>
+<li><a class="nav-link" href="v0-replacer-config.html?v=c170a068b9" data-title="Replacer config">Replacer config</a></li>
 </ul></li>
-<li><a class="nav-link" href="v1.html?v=99c50b8a5d" data-title="V1">V1</a></li>
-<li><a class="nav-link" href="v2.html?v=99c50b8a5d" data-title="V2">V2</a></li>
-<li><a class="nav-link" href="v2.5.html?v=99c50b8a5d" data-title="V2.5">V2.5</a></li>
-<li><a class="nav-link" href="v3.html?v=99c50b8a5d" data-title="V3">V3</a></li>
-<li><a class="nav-link" href="v4.html?v=99c50b8a5d" data-title="V4">V4</a></li>
-<li><a class="nav-link" href="v5.html?v=99c50b8a5d" data-title="V5">V5</a></li>
-<li><a class="nav-link" href="v6.html?v=99c50b8a5d" data-title="V6">V6</a></li>
-<li><a class="nav-link" href="v7.html?v=99c50b8a5d" data-title="V7">V7</a></li>
-<li><a class="nav-link" href="v8.html?v=99c50b8a5d" data-title="V8">V8</a></li>
-<li><a class="nav-link" href="v9.html?v=99c50b8a5d" data-title="V9 (current)">V9 (current)</a></li>
+<li><a class="nav-link" href="v1.html?v=c170a068b9" data-title="V1">V1</a></li>
+<li><a class="nav-link" href="v2.html?v=c170a068b9" data-title="V2">V2</a></li>
+<li><a class="nav-link" href="v2.5.html?v=c170a068b9" data-title="V2.5">V2.5</a></li>
+<li><a class="nav-link" href="v3.html?v=c170a068b9" data-title="V3">V3</a></li>
+<li><a class="nav-link" href="v4.html?v=c170a068b9" data-title="V4">V4</a></li>
+<li><a class="nav-link" href="v5.html?v=c170a068b9" data-title="V5">V5</a></li>
+<li><a class="nav-link" href="v6.html?v=c170a068b9" data-title="V6">V6</a></li>
+<li><a class="nav-link" href="v7.html?v=c170a068b9" data-title="V7">V7</a></li>
+<li><a class="nav-link" href="v8.html?v=c170a068b9" data-title="V8">V8</a></li>
+<li><a class="nav-link" href="v9.html?v=c170a068b9" data-title="V9 (current)">V9 (current)</a></li>
 </ul></div>
 <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Shared documentation</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="json-and-presets.html?v=99c50b8a5d" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
-<li><a class="nav-link" href="blocks-and-biomes.html?v=99c50b8a5d" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html?v=99c50b8a5d" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
-<li><a class="nav-link" href="ores.html?v=99c50b8a5d" data-title="Ores">Ores</a></li>
-<li><a class="nav-link" href="user-functions.html?v=99c50b8a5d" data-title="User functions">User functions</a></li>
-<li><a class="nav-link" href="lakes.html?v=99c50b8a5d" data-title="Lakes">Lakes</a></li>
-<li><a class="nav-link" href="generation-conditions.html?v=99c50b8a5d" data-title="Generation conditions">Generation conditions</a></li>
-<li><a class="nav-link" href="caves.html?v=99c50b8a5d" data-title="Caves">Caves</a></li>
-<li><a class="nav-link" href="replacers.html?v=99c50b8a5d" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
-<li><a class="nav-link" href="legacy-replacer-config.html?v=99c50b8a5d" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
-<li><a class="nav-link" href="cube-areas.html?v=99c50b8a5d" data-title="Cube areas / layers">Cube areas / layers</a></li>
+<li><a class="nav-link" href="json-and-presets.html?v=c170a068b9" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
+<li><a class="nav-link" href="blocks-and-biomes.html?v=c170a068b9" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html?v=c170a068b9" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="ores.html?v=c170a068b9" data-title="Ores">Ores</a></li>
+<li><a class="nav-link" href="user-functions.html?v=c170a068b9" data-title="User functions">User functions</a></li>
+<li><a class="nav-link" href="lakes.html?v=c170a068b9" data-title="Lakes">Lakes</a></li>
+<li><a class="nav-link" href="generation-conditions.html?v=c170a068b9" data-title="Generation conditions">Generation conditions</a></li>
+<li><a class="nav-link" href="caves.html?v=c170a068b9" data-title="Caves">Caves</a></li>
+<li><a class="nav-link" href="replacers.html?v=c170a068b9" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
+<li><a class="nav-link" href="legacy-replacer-config.html?v=c170a068b9" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
+<li><a class="nav-link" href="cube-areas.html?v=c170a068b9" data-title="Cube areas / layers">Cube areas / layers</a></li>
 </ul></div>
       </nav>
       <div class="sidebar-footer">
@@ -103,7 +103,7 @@
     <main class="main" id="main-content">
       <div class="main-inner">
         <div class="content-column">
-          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html?v=99c50b8a5d">Home</a> <span class="crumb-sep">/</span> <span>Overview</span> <span class="crumb-sep">/</span> <span>CubicWorldGen CustomCubic preset format</span></nav>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html?v=c170a068b9">Home</a> <span class="crumb-sep">/</span> <span>Overview</span> <span class="crumb-sep">/</span> <span>CubicWorldGen CustomCubic preset format</span></nav>
           <article class="markdown-body">
 <h1 id="cubicworldgen-customcubic-preset-format">CubicWorldGen CustomCubic preset format</h1>
 <p>This documentation describes every JSON format version of the <strong>CustomCubic</strong> world type preset used by Cubic World Generation (CWG) for Minecraft 1.12.2. The format grew out of the CustomCubic generator that originally lived inside CubicChunks (CC) and was later moved into its own mod.</p>
@@ -119,85 +119,85 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="pre-v0.html?v=99c50b8a5d">Pre-V0</a></td>
+<td><a href="pre-v0.html?v=c170a068b9">Pre-V0</a></td>
 <td>CubicChunks up to <code>1.12.2-0.0.803.0</code></td>
 <td>initial CustomCubic implementation</td>
 <td><code>1.12.2-0.0.803.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/23eb8377502d08fa0459effe61413399c24c94f3"><code>23eb8377</code></a>)</td>
 </tr>
 <tr>
-<td><a href="v0-advanced-ore-config.html?v=99c50b8a5d">V0 - advanced ore config</a></td>
+<td><a href="v0-advanced-ore-config.html?v=c170a068b9">V0 - advanced ore config</a></td>
 <td>CubicChunks <code>0.0.804.0</code>-<code>0.0.838.0</code></td>
 <td><code>0.0.804.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/afb73688e4db4da2fef7d15636798ee448b41ad2"><code>afb73688</code></a>, initial work), present in snapshot <code>0.0.838.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/0ae747d9a52a825e363b453dd600524ea01a7bb2"><code>0ae747d9</code></a>)</td>
 <td><code>1.12.2-0.0.838.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/0ae747d9a52a825e363b453dd600524ea01a7bb2"><code>0ae747d9</code></a>)</td>
 </tr>
 <tr>
-<td><a href="v0-cube-areas.html?v=99c50b8a5d">V0 - cube areas</a></td>
+<td><a href="v0-cube-areas.html?v=c170a068b9">V0 - cube areas</a></td>
 <td>CubicChunks <code>0.0.839.0</code>-<code>0.0.841.0</code></td>
 <td><code>0.0.839.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/39a018e2b937fbc3265f0450a9c25f39ffa902b4"><code>39a018e2</code></a>)</td>
 <td><code>1.12.2-0.0.841.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/118cb85a2d623a57df32e7b55d00704174eef7a1"><code>118cb85a</code></a>)</td>
 </tr>
 <tr>
-<td><a href="v0-replacer-config.html?v=99c50b8a5d">V0 - replacer config</a></td>
+<td><a href="v0-replacer-config.html?v=c170a068b9">V0 - replacer config</a></td>
 <td>CubicChunks <code>0.0.842.0</code>-<code>0.0.843.0</code></td>
 <td><code>0.0.842.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/25f83145ad109508e4cb4a5131e2ec6a51517507"><code>25f83145</code></a>)</td>
 <td><code>1.12.2-0.0.843.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/8751d1f1a9ab74a251218023c8f6b5762a54c20c"><code>8751d1f1</code></a>)</td>
 </tr>
 <tr>
-<td><a href="v1.html?v=99c50b8a5d">V1</a></td>
+<td><a href="v1.html?v=c170a068b9">V1</a></td>
 <td>CubicChunks <code>0.0.844.0</code>-<code>0.0.852.0</code>; still used by early CWG <code>0.0.0.0</code>-<code>0.0.11.0</code></td>
 <td><code>0.0.844.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/1e62eb8a9b16906cd8697d89fbd3dae19853a664"><code>1e62eb8a</code></a>); expected heights added in <code>0.0.850.0</code>-<code>0.0.851.0</code></td>
 <td><code>1.12.2-0.0.852.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/tree/ce517cf58c88b2a0165365e807dd95c4702525cf"><code>ce517cf5</code></a>)</td>
 </tr>
 <tr>
-<td><a href="v2.html?v=99c50b8a5d">V2</a></td>
+<td><a href="v2.html?v=c170a068b9">V2</a></td>
 <td>CubicWorldGen <code>0.0.12.0</code>-<code>0.0.29.0</code></td>
 <td><code>0.0.12.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/8394ac71c385b297043f4c1cd0041564883ff5d0"><code>8394ac7</code></a>, <code>cubicgen</code> namespace)</td>
 <td><code>1.12.2-0.0.29.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/f663d73940c4031fdfe940a329949d2094c1e5a1"><code>f663d739</code></a>)</td>
 </tr>
 <tr>
-<td><a href="v2.5.html?v=99c50b8a5d">V2.5</a></td>
+<td><a href="v2.5.html?v=c170a068b9">V2.5</a></td>
 <td>CubicWorldGen <code>0.0.30.0</code>-<code>0.0.34.0</code></td>
 <td><code>0.0.30.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/157604cf50fe4a8aadf382d438d689a15b9f2eaa"><code>157604cf</code></a>, preset minimization)</td>
 <td><code>1.12.2-0.0.34.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/2173d7da55d5e1a46a3dbc24d2f56bb79f8751f1"><code>2173d7da</code></a>)</td>
 </tr>
 <tr>
-<td><a href="v3.html?v=99c50b8a5d">V3</a></td>
+<td><a href="v3.html?v=c170a068b9">V3</a></td>
 <td>CubicWorldGen <code>0.0.35.0</code>-<code>0.0.68.0</code></td>
 <td><code>0.0.35.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/f985f3f6e46486b1819a621591b4dc11af19a8f0"><code>f985f3f6</code></a>, external preset and unified fixer)</td>
 <td><code>1.12.2-0.0.68.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/7b21b05d1bbcf61f853f16622c85852c8304e652"><code>7b21b05d</code></a>)</td>
 </tr>
 <tr>
-<td><a href="v4.html?v=99c50b8a5d">V4</a></td>
+<td><a href="v4.html?v=c170a068b9">V4</a></td>
 <td>CubicWorldGen <code>0.0.69.0</code>-<code>0.0.104.0</code></td>
 <td><code>0.0.69.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/99ed381dc5817d49aa897eaec47c36acc876f886"><code>99ed381d</code></a>, unfinished lakes/Jankson), complete in snapshot <code>0.0.104.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/68cb4b36ca3f65f1c4be3104b62790b211edf7c5"><code>68cb4b36</code></a>)</td>
 <td><code>1.12.2-0.0.104.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/68cb4b36ca3f65f1c4be3104b62790b211edf7c5"><code>68cb4b36</code></a>)</td>
 </tr>
 <tr>
-<td><a href="v5.html?v=99c50b8a5d">V5</a></td>
+<td><a href="v5.html?v=c170a068b9">V5</a></td>
 <td>CubicWorldGen <code>0.0.105.0</code>-<code>0.0.150.0</code></td>
 <td><code>0.0.105.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/248e8ada1cc1c1f21d02a389e771630aea67a9e5"><code>248e8ada</code></a>, <code>placeBlockWhen</code>/<code>generateWhen</code>)</td>
 <td><code>1.12.2-0.0.150.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/19841ddb6fd4ffb78958b4e3deb3886413558578"><code>19841ddb</code></a>)</td>
 </tr>
 <tr>
-<td><a href="v6.html?v=99c50b8a5d">V6</a></td>
+<td><a href="v6.html?v=c170a068b9">V6</a></td>
 <td>CubicWorldGen <code>0.0.151.0</code>-<code>0.0.169.0</code></td>
 <td><code>0.0.151.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/1bf5781dfb5d765fcdd7ed61d9d9774f3ef46b17"><code>1bf5781d</code></a>, lake <code>generateWhen</code>)</td>
 <td><code>1.12.2-0.0.169.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/d97d7dcbf280ce929e4551c524703270a8b33aaf"><code>d97d7dcb</code></a>)</td>
 </tr>
 <tr>
-<td><a href="v7.html?v=99c50b8a5d">V7</a></td>
+<td><a href="v7.html?v=c170a068b9">V7</a></td>
 <td>CubicWorldGen <code>0.0.170.0</code>-<code>0.0.181.0</code></td>
 <td><code>0.0.170.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/6e2d02805e6e293516715d0837c8883f8d4fdbfb"><code>6e2d0280</code></a>, new <code>replacers</code> list)</td>
 <td><code>1.12.2-0.0.181.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/cb87d6aa037ff13c0a2d41630bc02ab06acfb78c"><code>cb87d6aa</code></a>)</td>
 </tr>
 <tr>
-<td><a href="v8.html?v=99c50b8a5d">V8</a></td>
+<td><a href="v8.html?v=c170a068b9">V8</a></td>
 <td>CubicWorldGen <code>0.0.182.0</code>-<code>0.0.226.0</code></td>
 <td><code>0.0.182.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/954167a9b2002fb0c98c3131d1e4d6f4b6f2e914"><code>954167a9</code></a>, cave customization)</td>
 <td><code>1.12.2-0.0.226.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/20a752a0c0a4222bbcd44171fad2d02c823b7e12"><code>20a752a0</code></a>)</td>
 </tr>
 <tr>
-<td><a href="v9.html?v=99c50b8a5d">V9</a></td>
+<td><a href="v9.html?v=c170a068b9">V9</a></td>
 <td>CubicWorldGen <code>0.0.227.0</code>-<code>0.0.232.0</code> (current)</td>
 <td><code>0.0.227.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/a81a5f891b299dc8c9400b16a1b1efa6c3ee7c6f"><code>a81a5f89</code></a>, noise sample scales and doubles)</td>
 <td><code>1.12.2-0.0.232.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/28802333f5c7baa10b93cc7c8c3d5fc698e1c858"><code>28802333</code></a>)</td>
@@ -208,33 +208,33 @@
 <h2 id="common-documentation">Common documentation</h2>
 <p>The parts of the format that are shared by several versions are documented separately and linked from the relevant version pages:</p>
 <ul>
-<li><a href="json-and-presets.html?v=99c50b8a5d">JSON syntax, storage and the fixer chain</a></li>
-<li><a href="blocks-and-biomes.html?v=99c50b8a5d">Block states, blocks, biomes and biome filters</a></li>
-<li><a href="terrain-and-structures.html?v=99c50b8a5d">Terrain, world shape and structure options</a></li>
-<li><a href="ores.html?v=99c50b8a5d">Ores</a></li>
-<li><a href="user-functions.html?v=99c50b8a5d">User functions</a></li>
-<li><a href="lakes.html?v=99c50b8a5d">Lakes</a></li>
-<li><a href="generation-conditions.html?v=99c50b8a5d">Generation conditions</a></li>
-<li><a href="caves.html?v=99c50b8a5d">Caves</a></li>
-<li><a href="replacers.html?v=99c50b8a5d">Replacers (V7+)</a></li>
-<li><a href="legacy-replacer-config.html?v=99c50b8a5d">Legacy replacer configuration (V0.3-V6)</a></li>
-<li><a href="cube-areas.html?v=99c50b8a5d">Cube areas / layers</a></li>
+<li><a href="json-and-presets.html?v=c170a068b9">JSON syntax, storage and the fixer chain</a></li>
+<li><a href="blocks-and-biomes.html?v=c170a068b9">Block states, blocks, biomes and biome filters</a></li>
+<li><a href="terrain-and-structures.html?v=c170a068b9">Terrain, world shape and structure options</a></li>
+<li><a href="ores.html?v=c170a068b9">Ores</a></li>
+<li><a href="user-functions.html?v=c170a068b9">User functions</a></li>
+<li><a href="lakes.html?v=c170a068b9">Lakes</a></li>
+<li><a href="generation-conditions.html?v=c170a068b9">Generation conditions</a></li>
+<li><a href="caves.html?v=c170a068b9">Caves</a></li>
+<li><a href="replacers.html?v=c170a068b9">Replacers (V7+)</a></li>
+<li><a href="legacy-replacer-config.html?v=c170a068b9">Legacy replacer configuration (V0.3-V6)</a></li>
+<li><a href="cube-areas.html?v=c170a068b9">Cube areas / layers</a></li>
 </ul>
 <h2 id="quick-format-overview">Quick format overview</h2>
-<p>A CustomCubic preset is a JSON object; see <a href="json-and-presets.html?v=99c50b8a5d">JSON syntax, storage and the fixer chain</a> and <a href="blocks-and-biomes.html?v=99c50b8a5d">block states and biomes</a> for the shared representations. With the exception of the early development snapshots, every option is optional when reading a preset: omitted fields fall back to the defaults listed in the version pages. The top-level options changed as follows:</p>
+<p>A CustomCubic preset is a JSON object; see <a href="json-and-presets.html?v=c170a068b9">JSON syntax, storage and the fixer chain</a> and <a href="blocks-and-biomes.html?v=c170a068b9">block states and biomes</a> for the shared representations. With the exception of the early development snapshots, every option is optional when reading a preset: omitted fields fall back to the defaults listed in the version pages. The top-level options changed as follows:</p>
 <ul>
-<li><strong><a href="pre-v0.html?v=99c50b8a5d">Pre-V0</a></strong> had one group of options per vanilla ore.</li>
-<li><strong><a href="v0-advanced-ore-config.html?v=99c50b8a5d">V0</a></strong> replaced those with <code>standardOres</code> and <code>periodicGaussianOres</code> (<a href="ores.html?v=99c50b8a5d">ores</a>), added <code>cubeAreas</code> (<a href="cube-areas.html?v=99c50b8a5d">cube areas</a>), then added <code>replacerConfig</code> (<a href="legacy-replacer-config.html?v=99c50b8a5d">legacy replacer configuration</a>).</li>
-<li><strong><a href="v1.html?v=99c50b8a5d">V1</a></strong> added <code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>, <code>actualHeight</code> (<a href="terrain-and-structures.html?v=99c50b8a5d">terrain and structures</a>) and <code>genInBlockstates</code> for ores.</li>
-<li><strong><a href="v2.html?v=99c50b8a5d">V2</a></strong> moved the mod to the <code>cubicgen</code> namespace; replacer option keys changed from <code>cubicchunks:*</code> to <code>cubicgen:*</code>.</li>
-<li><strong><a href="v2.5.html?v=99c50b8a5d">V2.5</a></strong> added minimized serialization (omitting values equal to defaults).</li>
-<li><strong><a href="v3.html?v=99c50b8a5d">V3</a></strong> added the <code>version: 3</code> field, the external <code>custom_generator_settings.json</code> file, layer inheritance and the first unified fixer.</li>
-<li><strong><a href="v4.html?v=99c50b8a5d">V4</a></strong> replaced the old water/lava lake options with a configurable <code>lakes</code> array (<a href="lakes.html?v=99c50b8a5d">lakes</a>, <a href="user-functions.html?v=99c50b8a5d">user functions</a>), removed serialization minimization and layer inheritance, and switched parsing to Jankson (comments supported).</li>
-<li><strong><a href="v5.html?v=99c50b8a5d">V5</a></strong> replaced ore <code>genInBlockstates</code> with the general <code>placeBlockWhen</code> condition (<a href="generation-conditions.html?v=99c50b8a5d">generation conditions</a>) and added <code>generateWhen</code>.</li>
-<li><strong><a href="v6.html?v=99c50b8a5d">V6</a></strong> added <code>generateWhen</code> to lake entries.</li>
-<li><strong><a href="v7.html?v=99c50b8a5d">V7</a></strong> replaced <code>replacerConfig</code> with the ordered <code>replacers</code> array (<a href="replacers.html?v=99c50b8a5d">replacers</a>) and removed the top-level <code>waterLevel</code> and <code>lavaOceans</code> fields.</li>
-<li><strong><a href="v8.html?v=99c50b8a5d">V8</a></strong> replaced the <code>caves</code> boolean with a <code>caves</code> array of configurable cave generators (<a href="caves.html?v=99c50b8a5d">caves</a>).</li>
-<li><strong><a href="v9.html?v=99c50b8a5d">V9</a></strong> added <code>noiseSampleSizeX/Y/Z</code> (<a href="terrain-and-structures.html?v=99c50b8a5d#v9-sampling-options">terrain and structures</a>) and switched floating point settings from <code>float</code> to <code>double</code>.</li>
+<li><strong><a href="pre-v0.html?v=c170a068b9">Pre-V0</a></strong> had one group of options per vanilla ore.</li>
+<li><strong><a href="v0-advanced-ore-config.html?v=c170a068b9">V0</a></strong> replaced those with <code>standardOres</code> and <code>periodicGaussianOres</code> (<a href="ores.html?v=c170a068b9">ores</a>), added <code>cubeAreas</code> (<a href="cube-areas.html?v=c170a068b9">cube areas</a>), then added <code>replacerConfig</code> (<a href="legacy-replacer-config.html?v=c170a068b9">legacy replacer configuration</a>).</li>
+<li><strong><a href="v1.html?v=c170a068b9">V1</a></strong> added <code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>, <code>actualHeight</code> (<a href="terrain-and-structures.html?v=c170a068b9">terrain and structures</a>) and <code>genInBlockstates</code> for ores.</li>
+<li><strong><a href="v2.html?v=c170a068b9">V2</a></strong> moved the mod to the <code>cubicgen</code> namespace; replacer option keys changed from <code>cubicchunks:*</code> to <code>cubicgen:*</code>.</li>
+<li><strong><a href="v2.5.html?v=c170a068b9">V2.5</a></strong> added minimized serialization (omitting values equal to defaults).</li>
+<li><strong><a href="v3.html?v=c170a068b9">V3</a></strong> added the <code>version: 3</code> field, the external <code>custom_generator_settings.json</code> file, layer inheritance and the first unified fixer.</li>
+<li><strong><a href="v4.html?v=c170a068b9">V4</a></strong> replaced the old water/lava lake options with a configurable <code>lakes</code> array (<a href="lakes.html?v=c170a068b9">lakes</a>, <a href="user-functions.html?v=c170a068b9">user functions</a>), removed serialization minimization and layer inheritance, and switched parsing to Jankson (comments supported).</li>
+<li><strong><a href="v5.html?v=c170a068b9">V5</a></strong> replaced ore <code>genInBlockstates</code> with the general <code>placeBlockWhen</code> condition (<a href="generation-conditions.html?v=c170a068b9">generation conditions</a>) and added <code>generateWhen</code>.</li>
+<li><strong><a href="v6.html?v=c170a068b9">V6</a></strong> added <code>generateWhen</code> to lake entries.</li>
+<li><strong><a href="v7.html?v=c170a068b9">V7</a></strong> replaced <code>replacerConfig</code> with the ordered <code>replacers</code> array (<a href="replacers.html?v=c170a068b9">replacers</a>) and removed the top-level <code>waterLevel</code> and <code>lavaOceans</code> fields.</li>
+<li><strong><a href="v8.html?v=c170a068b9">V8</a></strong> replaced the <code>caves</code> boolean with a <code>caves</code> array of configurable cave generators (<a href="caves.html?v=c170a068b9">caves</a>).</li>
+<li><strong><a href="v9.html?v=c170a068b9">V9</a></strong> added <code>noiseSampleSizeX/Y/Z</code> (<a href="terrain-and-structures.html?v=c170a068b9#v9-sampling-options">terrain and structures</a>) and switched floating point settings from <code>float</code> to <code>double</code>.</li>
 </ul>
 <p>See the individual version pages for the complete option tables, defaults, examples and exact build numbers.</p>
           </article>
@@ -250,6 +250,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=99c50b8a5d" defer></script>
+  <script src="assets/js/site.js?v=c170a068b9" defer></script>
 </body>
 </html>

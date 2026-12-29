@@ -13,6 +13,17 @@ Introduced in CubicChunks `0.0.842.0` ([`25f83145`](https://github.com/OpenCubic
 
 Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states, blocks, biomes and biome filters](blocks-and-biomes), [terrain, world shape and structure options](terrain-and-structures), [ores](ores), [legacy replacer configuration](legacy-replacer-config), and [cube areas / layers](cube-areas).
 
+## Omitted-field behavior
+
+Gson uses `CustomGeneratorSettings`'s no-arg constructor for root fields, so omitted world/terrain fields use the table defaults, except `standardOres`/`periodicGaussianOres`, which default to **empty lists**, and `cubeAreas`, which defaults to an empty map. Layers decoded from `cubeAreas` use the same constructor defaults, not parent inheritance. Ore entries have the Gson `Unsafe` omission quirk (`0`/`0.0`/`null` for missing fields); list all ore fields explicitly.
+
+`replacerConfig` is special:
+
+- If the whole `replacerConfig` field is omitted, the field initializer `BiomeBlockReplacerConfig.defaults()` supplies the full built-in option defaults.
+- If `replacerConfig` is present, its custom Gson deserializer creates a new **empty** `BiomeBlockReplacerConfig` and reads only the entries present in `defaults` and `overrides`. Both `"defaults"` and `"overrides"` objects must be present, and omitting individual option keys leaves them missing (provider lookups can then fail); include all built-in default options as in the example below.
+
+See [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3).
+
 ## Changes from the second V0
 
 Added one top-level option:
@@ -51,8 +62,8 @@ All options from [V0 cube areas](v0-cube-areas) are present, with these updates.
 | `biome` | int | `-1` |
 | `biomeSize` | int | `4` |
 | `riverSize` | int | `4` |
-| `standardOres` | array | default 13 ores (fields: `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`; see [ores](ores)) |
-| `periodicGaussianOres` | array | default lapis (same plus `heightMean`, `heightStdDeviation`, `heightSpacing`; see [ores](ores)) |
+| `standardOres` | array | empty array in JSON (`defaults()` has 13 ores; fields: `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`; see [ores](ores)) |
+| `periodicGaussianOres` | array | empty array in JSON (`defaults()` has 1 lapis entry; same plus `heightMean`, `heightStdDeviation`, `heightSpacing`; see [ores](ores)) |
 | `heightVariationFactor` | float | `64` |
 | `specialHeightVariationFactorBelowAverageY` | float | `0.25` |
 | `heightVariationOffset` | float | `0` |
@@ -108,10 +119,21 @@ Keys use the `cubicchunks:` prefix:
 {
   "waterLevel": 63,
   "lavaOceans": false,
+  "standardOres": [],
+  "periodicGaussianOres": [],
   "replacerConfig": {
     "defaults": {
+      "cubicchunks:biome_fill_noise_octaves": 4.0,
       "cubicchunks:ocean_block": { "Name": "minecraft:water", "Properties": { "level": "0" } },
-      "cubicchunks:terrain_fill_block": { "Name": "minecraft:stone", "Properties": { "variant": "stone" } }
+      "cubicchunks:height_scale": 64.0,
+      "cubicchunks:biome_fill_noise_freq": 0.0078125,
+      "cubicchunks:water_level": 63.0,
+      "cubicchunks:biome_fill_depth_factor": 2.3333333333333335,
+      "cubicchunks:terrain_fill_block": { "Name": "minecraft:stone", "Properties": { "variant": "stone" } },
+      "cubicchunks:mesa_depth": 16.0,
+      "cubicchunks:horizontal_gradient_depth_decrease_weight": 1.0,
+      "cubicchunks:biome_fill_depth_offset": 3.0,
+      "cubicchunks:height_offset": 64.0
     },
     "overrides": {}
   },

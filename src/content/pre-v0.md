@@ -15,6 +15,10 @@ This format was later converted automatically by the CC data fixer and is still 
 
 Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states and biomes](blocks-and-biomes), [terrain and structures](terrain-and-structures) (including exact noise/height option semantics), and [ores](ores).
 
+## Omitted-field behavior
+
+Pre-V0 deserializes with Gson's default reflective adapter into `CustomGeneratorSettings`, whose public no-arg constructor initializes every field (including all legacy per-ore fields). Thus every top-level field listed below is optional; omitting it gives the table default, and `{}` behaves the same as the empty `generatorOptions` string. The earliest builds before CubicChunks `0.0.680.0` also did not have `alternateStrongholdsPositions`; omitting it in later builds gives its default `false`.
+
 ## Top-level options
 
 All fields below are top-level keys in the JSON object. The world, old lake and terrain/noise fields have the same semantics as in later versions; see [terrain and structures](terrain-and-structures) for the exact meanings.

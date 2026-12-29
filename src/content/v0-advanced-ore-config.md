@@ -13,6 +13,15 @@ Introduced in CubicChunks `0.0.804.0` ([`afb73688`](https://github.com/OpenCubic
 
 Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states, blocks, biomes and biome filters](blocks-and-biomes), [terrain, world shape and structure options](terrain-and-structures), [ores](ores), and [lakes](lakes) (migration of the old lake options).
 
+## Omitted-field behavior
+
+Gson uses `CustomGeneratorSettings`'s no-arg constructor, so omitted world/terrain fields use the table defaults. Two exceptions matter for hand-written presets:
+
+- `standardOres` and `periodicGaussianOres` are initialized as **empty `ArrayList`s**. Omitting either field (or an empty JSON object) gives an empty list, not the default ore lists; include the arrays explicitly.
+- `StandardOreConfig` and `PeriodicGaussianOreConfig` have no no-arg constructor, so Gson allocates them through `Unsafe` and skips field initializers. Missing fields inside an ore object become JVM defaults (`0`, `0.0`, `null`): e.g. omitted `spawnProbability` becomes `0.0` and omitted min/max heights become `0.0`. Always write every ore field as in the example below.
+
+See [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3).
+
 ## Changes from Pre-V0
 
 - Removed all 14 top-level ore field groups (`dirtSpawnSize`, ...).
@@ -85,7 +94,7 @@ The shared field semantics and generation algorithm are documented in [ores](ore
 
 There is no `genInBlockstates` yet; the vein generator always replaces natural stone variants. `placeBlockWhen`/`generateWhen` do not exist yet.
 
-The default `standardOres` list contains 13 entries (dirt, gravel, granite, diorite, andesite, coal, iron, gold, redstone, diamond, emerald, silverfish stone, mesa gold); `periodicGaussianOres` contains one lapis entry. In this snapshot the default iron entry was `spawnSize = 33`, `spawnTries = 10`, `spawnProbability = 256/64/(256/16)`; this bug was fixed in V1 (`CC 0.0.845.0`, [`8e94b217`](https://github.com/OpenCubicChunks/CubicChunks/commit/8e94b2178347c6305c49092141a757c0d9cda6e7)) to match vanilla (`9`, `20`, same probability).
+The generated `CustomGeneratorSettings.defaults()` list contains 13 `standardOres` entries (dirt, gravel, granite, diorite, andesite, coal, iron, gold, redstone, diamond, emerald, silverfish stone, mesa gold) and one lapis `periodicGaussianOres` entry; these are not filled into missing JSON fields by Gson (see [omitted-field behavior](#omitted-field-behavior)). In this snapshot the default iron entry was `spawnSize = 33`, `spawnTries = 10`, `spawnProbability = 256/64/(256/16)`; this bug was fixed in V1 (`CC 0.0.845.0`, [`8e94b217`](https://github.com/OpenCubicChunks/CubicChunks/commit/8e94b2178347c6305c49092141a757c0d9cda6e7)) to match vanilla (`9`, `20`, same probability).
 
 ## Example
 

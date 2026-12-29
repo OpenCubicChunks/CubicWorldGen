@@ -13,6 +13,10 @@ Introduced in CubicChunks `0.0.839.0` ([`39a018e2`](https://github.com/OpenCubic
 
 Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states, blocks, biomes and biome filters](blocks-and-biomes), [terrain, world shape and structure options](terrain-and-structures), [ores](ores), and [cube areas / layers](cube-areas).
 
+## Omitted-field behavior
+
+Root omitted fields use the `CustomGeneratorSettings` field initializers (table defaults), except `standardOres`/`periodicGaussianOres`, which default to **empty lists**. `cubeAreas` defaults to an empty map when omitted. Each layer is decoded as an independent `CustomGeneratorSettings` by Gson: omitted layer fields use the same constructor defaults (including empty ore lists), **not** values inherited from the root parent; layers are not merged with their parent in this version. Ore entries have the `Unsafe` omission quirk described in [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3): missing fields inside an ore object become `0`/`0.0`/`null`, so list every field explicitly.
+
 ## Changes from the first V0
 
 Added one top-level option:
@@ -46,8 +50,8 @@ The terrain/noise and old lake/structure fields below have the same semantics as
 | `biome` | int | `-1` | Single biome ID or `-1`. |
 | `biomeSize` | int | `4` | Biome size. |
 | `riverSize` | int | `4` | River size. |
-| `standardOres` | array | default vanilla-like 13 entries | Uniform ores; fields `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`. See [ores](ores). |
-| `periodicGaussianOres` | array | default lapis entry | Periodic ores; same plus `heightMean`, `heightStdDeviation`, `heightSpacing`. See [ores](ores). |
+| `standardOres` | array | empty array in JSON (`defaults()` has 13 entries) | Uniform ores; fields `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`. See [ores](ores). |
+| `periodicGaussianOres` | array | empty array in JSON (`defaults()` has 1 lapis entry) | Periodic ores; same plus `heightMean`, `heightStdDeviation`, `heightSpacing`. See [ores](ores). |
 | `heightVariationFactor` | float | `64` | Terrain variation amplitude. |
 | `specialHeightVariationFactorBelowAverageY` | float | `0.25` | Below-surface variation factor. |
 | `heightVariationOffset` | float | `0` | Variation offset. |
@@ -83,12 +87,15 @@ The terrain/noise and old lake/structure fields below have the same semantics as
 ```json
 {
   "waterLevel": 63,
+  "standardOres": [],
+  "periodicGaussianOres": [],
   "cubeAreas": [
     [
       { "minX": -8, "minY": 0, "minZ": -8, "maxX": 8, "maxY": 3, "maxZ": 8 },
       {
         "biome": 20,
-        "standardOres": []
+        "standardOres": [],
+        "periodicGaussianOres": []
       }
     ]
   ],
@@ -97,4 +104,4 @@ The terrain/noise and old lake/structure fields below have the same semantics as
 }
 ```
 
-The layer in this revision is a full nested settings object; omitted fields get Java defaults, not the parent's values. Also still absent: `replacerConfig` (next revision), `expected*`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).
+The layer in this revision is a full nested settings object; omitted layer fields get constructor defaults (including empty ore lists), not the parent's values. Also still absent: `replacerConfig` (next revision), `expected*`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).

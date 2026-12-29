@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="V4 replaced the old waterLakes/lavaLakes booleans and rarities (still documented in terrain and structures) with a fully configurable lakes array. Each entry is a LakeConfig object">
   <meta name="theme-color" content="#2b6cb0">
-  <meta name="cwg-build" content="99c50b8a5d">
+  <meta name="cwg-build" content="c170a068b9">
   <title>Lakes (V4 and newer) · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=99c50b8a5d" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=c170a068b9" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -18,7 +18,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=99c50b8a5d">
+  <link rel="stylesheet" href="assets/css/style.css?v=c170a068b9">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -26,12 +26,12 @@
     <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    <a class="brand" href="index.html?v=99c50b8a5d">
+    <a class="brand" href="index.html?v=c170a068b9">
       <span class="brand-mark" aria-hidden="true">◈</span>
       <span class="brand-text"><strong>CubicWorldGen</strong><small>Documentation</small></span>
     </a>
     <div class="header-actions">
-      <a class="header-link" href="search.html?v=99c50b8a5d" aria-label="Search documentation" title="Search documentation">
+      <a class="header-link" href="search.html?v=c170a068b9" aria-label="Search documentation" title="Search documentation">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.41-1.41-4.44-4.44A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
         <span class="header-link-text">Search</span>
       </a>
@@ -52,45 +52,45 @@
         <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Overview</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="index.html?v=99c50b8a5d" data-title="Home">Home</a></li>
-<li><a class="nav-link" href="preset-format.html?v=99c50b8a5d" data-title="Preset format overview">Preset format overview</a></li>
+<li><a class="nav-link" href="index.html?v=c170a068b9" data-title="Home">Home</a></li>
+<li><a class="nav-link" href="preset-format.html?v=c170a068b9" data-title="Preset format overview">Preset format overview</a></li>
 </ul></div>
 <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Format versions</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="pre-v0.html?v=99c50b8a5d" data-title="Pre-V0">Pre-V0</a></li>
+<li><a class="nav-link" href="pre-v0.html?v=c170a068b9" data-title="Pre-V0">Pre-V0</a></li>
 <li class="nav-subgroup">
 <div class="nav-subtitle">V0</div>
 <ul class="nav-sublist">
-<li><a class="nav-link" href="v0-advanced-ore-config.html?v=99c50b8a5d" data-title="Advanced ore config">Advanced ore config</a></li>
-<li><a class="nav-link" href="v0-cube-areas.html?v=99c50b8a5d" data-title="Cube areas">Cube areas</a></li>
-<li><a class="nav-link" href="v0-replacer-config.html?v=99c50b8a5d" data-title="Replacer config">Replacer config</a></li>
+<li><a class="nav-link" href="v0-advanced-ore-config.html?v=c170a068b9" data-title="Advanced ore config">Advanced ore config</a></li>
+<li><a class="nav-link" href="v0-cube-areas.html?v=c170a068b9" data-title="Cube areas">Cube areas</a></li>
+<li><a class="nav-link" href="v0-replacer-config.html?v=c170a068b9" data-title="Replacer config">Replacer config</a></li>
 </ul></li>
-<li><a class="nav-link" href="v1.html?v=99c50b8a5d" data-title="V1">V1</a></li>
-<li><a class="nav-link" href="v2.html?v=99c50b8a5d" data-title="V2">V2</a></li>
-<li><a class="nav-link" href="v2.5.html?v=99c50b8a5d" data-title="V2.5">V2.5</a></li>
-<li><a class="nav-link" href="v3.html?v=99c50b8a5d" data-title="V3">V3</a></li>
-<li><a class="nav-link" href="v4.html?v=99c50b8a5d" data-title="V4">V4</a></li>
-<li><a class="nav-link" href="v5.html?v=99c50b8a5d" data-title="V5">V5</a></li>
-<li><a class="nav-link" href="v6.html?v=99c50b8a5d" data-title="V6">V6</a></li>
-<li><a class="nav-link" href="v7.html?v=99c50b8a5d" data-title="V7">V7</a></li>
-<li><a class="nav-link" href="v8.html?v=99c50b8a5d" data-title="V8">V8</a></li>
-<li><a class="nav-link" href="v9.html?v=99c50b8a5d" data-title="V9 (current)">V9 (current)</a></li>
+<li><a class="nav-link" href="v1.html?v=c170a068b9" data-title="V1">V1</a></li>
+<li><a class="nav-link" href="v2.html?v=c170a068b9" data-title="V2">V2</a></li>
+<li><a class="nav-link" href="v2.5.html?v=c170a068b9" data-title="V2.5">V2.5</a></li>
+<li><a class="nav-link" href="v3.html?v=c170a068b9" data-title="V3">V3</a></li>
+<li><a class="nav-link" href="v4.html?v=c170a068b9" data-title="V4">V4</a></li>
+<li><a class="nav-link" href="v5.html?v=c170a068b9" data-title="V5">V5</a></li>
+<li><a class="nav-link" href="v6.html?v=c170a068b9" data-title="V6">V6</a></li>
+<li><a class="nav-link" href="v7.html?v=c170a068b9" data-title="V7">V7</a></li>
+<li><a class="nav-link" href="v8.html?v=c170a068b9" data-title="V8">V8</a></li>
+<li><a class="nav-link" href="v9.html?v=c170a068b9" data-title="V9 (current)">V9 (current)</a></li>
 </ul></div>
 <div class="nav-group" data-nav-group>
 <div class="nav-group-title">Shared documentation</div>
 <ul class="nav-list">
-<li><a class="nav-link" href="json-and-presets.html?v=99c50b8a5d" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
-<li><a class="nav-link" href="blocks-and-biomes.html?v=99c50b8a5d" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
-<li><a class="nav-link" href="terrain-and-structures.html?v=99c50b8a5d" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
-<li><a class="nav-link" href="ores.html?v=99c50b8a5d" data-title="Ores">Ores</a></li>
-<li><a class="nav-link" href="user-functions.html?v=99c50b8a5d" data-title="User functions">User functions</a></li>
-<li><a class="nav-link active" href="lakes.html?v=99c50b8a5d" data-title="Lakes" aria-current="page">Lakes</a></li>
-<li><a class="nav-link" href="generation-conditions.html?v=99c50b8a5d" data-title="Generation conditions">Generation conditions</a></li>
-<li><a class="nav-link" href="caves.html?v=99c50b8a5d" data-title="Caves">Caves</a></li>
-<li><a class="nav-link" href="replacers.html?v=99c50b8a5d" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
-<li><a class="nav-link" href="legacy-replacer-config.html?v=99c50b8a5d" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
-<li><a class="nav-link" href="cube-areas.html?v=99c50b8a5d" data-title="Cube areas / layers">Cube areas / layers</a></li>
+<li><a class="nav-link" href="json-and-presets.html?v=c170a068b9" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
+<li><a class="nav-link" href="blocks-and-biomes.html?v=c170a068b9" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html?v=c170a068b9" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="ores.html?v=c170a068b9" data-title="Ores">Ores</a></li>
+<li><a class="nav-link" href="user-functions.html?v=c170a068b9" data-title="User functions">User functions</a></li>
+<li><a class="nav-link active" href="lakes.html?v=c170a068b9" data-title="Lakes" aria-current="page">Lakes</a></li>
+<li><a class="nav-link" href="generation-conditions.html?v=c170a068b9" data-title="Generation conditions">Generation conditions</a></li>
+<li><a class="nav-link" href="caves.html?v=c170a068b9" data-title="Caves">Caves</a></li>
+<li><a class="nav-link" href="replacers.html?v=c170a068b9" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
+<li><a class="nav-link" href="legacy-replacer-config.html?v=c170a068b9" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
+<li><a class="nav-link" href="cube-areas.html?v=c170a068b9" data-title="Cube areas / layers">Cube areas / layers</a></li>
 </ul></div>
       </nav>
       <div class="sidebar-footer">
@@ -103,10 +103,10 @@
     <main class="main" id="main-content">
       <div class="main-inner">
         <div class="content-column">
-          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html?v=99c50b8a5d">Home</a> <span class="crumb-sep">/</span> <span>Shared documentation</span> <span class="crumb-sep">/</span> <span>Lakes (V4 and newer)</span></nav>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html?v=c170a068b9">Home</a> <span class="crumb-sep">/</span> <span>Shared documentation</span> <span class="crumb-sep">/</span> <span>Lakes (V4 and newer)</span></nav>
           <article class="markdown-body">
 <h1 id="lakes-v4-and-newer">Lakes (V4 and newer)</h1>
-<p><a href="v4.html?v=99c50b8a5d">V4</a> replaced the old <code>waterLakes</code>/<code>lavaLakes</code> booleans and rarities (still documented in <a href="terrain-and-structures.html?v=99c50b8a5d">terrain and structures</a>) with a fully configurable <code>lakes</code> array. Each entry is a <code>LakeConfig</code> object. The entries are evaluated in <code>PrePopulator.generate</code> for every cube.</p>
+<p><a href="v4.html?v=c170a068b9">V4</a> replaced the old <code>waterLakes</code>/<code>lavaLakes</code> booleans and rarities (still documented in <a href="terrain-and-structures.html?v=c170a068b9">terrain and structures</a>) with a fully configurable <code>lakes</code> array. Each entry is a <code>LakeConfig</code> object. The entries are evaluated in <code>PrePopulator.generate</code> for every cube.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -120,45 +120,45 @@
 <tbody>
 <tr>
 <td><code>block</code></td>
-<td><a href="blocks-and-biomes.html?v=99c50b8a5d#blockdesc-blocks">BlockDesc</a> (block ID string)</td>
+<td><a href="blocks-and-biomes.html?v=c170a068b9#blockdesc-blocks">BlockDesc</a> (block ID string)</td>
 <td>required (<code>null</code> if omitted; entry skipped)</td>
 <td>V4 onward</td>
 <td>Block/liquid placed by the lake generator (<code>WorldGenLakes</code>). Unknown blocks skip the entry. Typical values are <code>"minecraft:water"</code> and <code>"minecraft:lava"</code>.</td>
 </tr>
 <tr>
 <td><code>biomes</code></td>
-<td>array of <a href="blocks-and-biomes.html?v=99c50b8a5d#biomedesc-biomes">biome IDs</a></td>
+<td>array of <a href="blocks-and-biomes.html?v=c170a068b9#biomedesc-biomes">biome IDs</a></td>
 <td>empty array</td>
 <td>V4 onward</td>
 <td>Biome set used with <code>biomeSelect</code>.</td>
 </tr>
 <tr>
 <td><code>biomeSelect</code></td>
-<td><code>INCLUDE</code> or <code>EXCLUDE</code> (<a href="blocks-and-biomes.html?v=99c50b8a5d#filtertype">FilterType</a>)</td>
+<td><code>INCLUDE</code> or <code>EXCLUDE</code> (<a href="blocks-and-biomes.html?v=c170a068b9#filtertype">FilterType</a>)</td>
 <td><code>"EXCLUDE"</code></td>
 <td>V4 onward</td>
 <td>In V4-V6 the Java enum was named <code>BiomeSelectionMode</code>, but the JSON strings are the same <code>INCLUDE</code>/<code>EXCLUDE</code> values. <code>EXCLUDE</code> generates in every biome except those listed; <code>INCLUDE</code> generates only in the listed biomes. Empty <code>EXCLUDE</code> = all biomes; empty <code>INCLUDE</code> = none.</td>
 </tr>
 <tr>
 <td><code>surfaceProbability</code></td>
-<td><a href="user-functions.html?v=99c50b8a5d">UserFunction</a></td>
+<td><a href="user-functions.html?v=c170a068b9">UserFunction</a></td>
 <td>no field initializer (required in practice; always written by defaults/fixers)</td>
 <td>V4 onward</td>
 <td>Probability function evaluated at the surface Y when a surface block is found in the cube. An empty array <code>[]</code> would evaluate to probability 0.</td>
 </tr>
 <tr>
 <td><code>mainProbability</code></td>
-<td><a href="user-functions.html?v=99c50b8a5d">UserFunction</a></td>
+<td><a href="user-functions.html?v=c170a068b9">UserFunction</a></td>
 <td>no field initializer (required in practice; always written by defaults/fixers)</td>
 <td>V4 onward</td>
 <td>Probability function evaluated at the random population position&rsquo;s Y when no surface block is found for this attempt. An empty array <code>[]</code> would evaluate to probability 0.</td>
 </tr>
 <tr>
 <td><code>generateWhen</code></td>
-<td><a href="generation-conditions.html?v=99c50b8a5d">GenerationCondition</a> or <code>null</code></td>
+<td><a href="generation-conditions.html?v=c170a068b9">GenerationCondition</a> or <code>null</code></td>
 <td><code>null</code> (always allowed)</td>
 <td>V6 onward</td>
-<td>Extra condition checked after the probability roll succeeds. In V6 the position given to the condition is the surface <code>BlockPos</code> if a surface was found, otherwise the random population <code>BlockPos</code>. See <a href="generation-conditions.html?v=99c50b8a5d">generation conditions</a>.</td>
+<td>Extra condition checked after the probability roll succeeds. In V6 the position given to the condition is the surface <code>BlockPos</code> if a surface was found, otherwise the random population <code>BlockPos</code>. See <a href="generation-conditions.html?v=c170a068b9">generation conditions</a>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -180,13 +180,13 @@
 <li><strong>Lava lake:</strong> block <code>minecraft:lava</code>, empty biome list with <code>biomeSelect: EXCLUDE</code>, both <code>surfaceProbability</code> and <code>mainProbability</code> use a sampled curve based on <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code> and vanilla ratios (<code>4/263</code> below y=7, <code>247/16306</code> around y=8 &hellip;). The exact points are generated in <code>defaults()</code>.</li>
 </ul>
 <h2 id="migration-from-old-lake-options">Migration from old lake options</h2>
-<p><code>V3LegacyFix</code>/<code>V4Fix</code> convert <a href="v3.html?v=99c50b8a5d">V3</a> and older presets:</p>
+<p><code>V3LegacyFix</code>/<code>V4Fix</code> convert <a href="v3.html?v=c170a068b9">V3</a> and older presets:</p>
 <ul>
 <li>If <code>waterLakes</code> is <code>true</code>, a water lake config is added with block <code>minecraft:water</code>, <code>biomeSelect: EXCLUDE</code>, biomes <code>desert</code>/<code>desert_hills</code>, and both <code>surfaceProbability</code> and <code>mainProbability</code> as a single point <code>{y: 0, v: 1 / waterLakeRarity}</code> (default rarity 4).</li>
 <li>If <code>lavaLakes</code> is <code>true</code>, a lava lake config is added with block <code>minecraft:lava</code>, <code>biomeSelect: EXCLUDE</code>, biomes <code>desert</code>/<code>desert_hills</code>, and a multi-point probability curve sampled from the old <code>lavaLakeRarity</code>, <code>aboveSeaLavaLakeRarity</code>, <code>expectedBaseHeight</code>, <code>expectedHeightVariation</code> values. The formula is <code>(atan(vanillaY * -0.0242676003062542 + 0.723583275161355) + PI/2) * 0.00599930877922822 / lavaLakeRarity</code>, divided by <code>aboveSeaLavaLakeRarity</code> when <code>y &gt; expectedBaseHeight</code>, sampled at exponential Y offsets around the expected base height.</li>
 <li>If the corresponding boolean is <code>false</code>, no entry is added.</li>
 </ul>
-<p><code>V6Fix</code> (introduced with <a href="v6.html?v=99c50b8a5d">V6</a>) adds <code>generateWhen: null</code> to existing lake objects; all other fields are preserved unchanged. See <a href="json-and-presets.html?v=99c50b8a5d">JSON syntax and the fixer chain</a> for the fixer pipeline.</p>
+<p><code>V6Fix</code> (introduced with <a href="v6.html?v=c170a068b9">V6</a>) adds <code>generateWhen: null</code> to existing lake objects; all other fields are preserved unchanged. See <a href="json-and-presets.html?v=c170a068b9">JSON syntax and the fixer chain</a> for the fixer pipeline.</p>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -200,6 +200,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=99c50b8a5d" defer></script>
+  <script src="assets/js/site.js?v=c170a068b9" defer></script>
 </body>
 </html>
