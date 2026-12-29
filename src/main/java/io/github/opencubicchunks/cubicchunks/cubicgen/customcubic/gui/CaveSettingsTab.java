@@ -44,7 +44,7 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGu
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSlider;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIList;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIRangeSlider;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiRangeSlider;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIVerticalTableLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.WrappedVanillaComponent;
@@ -188,7 +188,7 @@ public class CaveSettingsTab {
 
         private final CwgGuiBlockStateButton caveBlock;
         private final CwgGuiLabel caveBlockLabel;
-        private final UIRangeSlider<Float> caveCubeHeight;
+        private final CwgGuiRangeSlider<Float> caveCubeHeight;
         private final CwgGuiSlider caveRarity;
         private final CwgGuiSlider maxInitNodes;
         private final CwgGuiSlider largeNodeRarity;
@@ -232,7 +232,7 @@ public class CaveSettingsTab {
             updateCaveLabel();
 
             this.caveRarity = intSlider(1, 128, conf.getInt("caveRarity"), "cave_rarity");
-            this.caveCubeHeight = makeRangeSlider(gui, vanillaText("cave_cube_height"),
+            this.caveCubeHeight = makeRangeSlider(vanillaText("cave_cube_height"),
                     (float) (-2f * (heightVariation.getAsDouble() / 4) + (baseHeight.getAsDouble() / 8)) / 100,
                     (float) (2f * (heightVariation.getAsDouble() / 8) + (baseHeight.getAsDouble() / 16)) / 100,
                     (float) conf.getDouble("caveMinHeight"), (float) conf.getDouble("caveMaxHeight"));
@@ -271,7 +271,7 @@ public class CaveSettingsTab {
             int y = -1;
             mainArea.add(wrap(getGui(), this.caveBlock), new GridLocation(0, ++y, 1));
             mainArea.add(wrap(getGui(), this.caveBlockLabel), new GridLocation(1, y, 4));
-            mainArea.add(this.caveCubeHeight, new GridLocation(0, ++y, 6));
+            mainArea.add(wrap(getGui(), this.caveCubeHeight), new GridLocation(0, ++y, 6));
             mainArea.add(wrap(getGui(), this.caveRarity), new GridLocation(0, ++y, 3));
             mainArea.add(wrap(getGui(), this.maxInitNodes), new GridLocation(3, y, 3));
             mainArea.add(wrap(getGui(), this.largeNodeRarity), new GridLocation(0, ++y, 3));

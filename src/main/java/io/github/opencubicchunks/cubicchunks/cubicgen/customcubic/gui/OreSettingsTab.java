@@ -36,7 +36,7 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGu
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSlider;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UILayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIList;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIRangeSlider;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiRangeSlider;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout.Type;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIVerticalTableLayout;
@@ -264,7 +264,7 @@ class OreSettingsTab {
         private CwgGuiSlider probability;
         private CwgGuiCheckBox selectBiomes;
 
-        private UIRangeSlider<Float> heightRange;
+        private CwgGuiRangeSlider<Float> heightRange;
 
         private UIList<String, WrappedVanillaComponent<CwgGuiCheckBox>> biomesArea;
 
@@ -307,7 +307,7 @@ class OreSettingsTab {
             }
             this.probability = slider(0, 1, conf.getDouble("spawnProbability"), "spawn_probability");
             this.selectBiomes = checkBox("select_biomes", !conf.get("biomes").equals(JsonNull.INSTANCE));
-            this.heightRange = makeOreHeightSlider(gui, vanillaText("spawn_range"), -2.0f, 2.0f,
+            this.heightRange = makeOreHeightSlider(vanillaText("spawn_range"), -2.0f, 2.0f,
                     conf.getFloat("minHeight"), conf.getFloat("maxHeight"), baseHeight, heightVariation);
 
             UISplitLayout<?> deleteTypeArea =
@@ -385,7 +385,7 @@ class OreSettingsTab {
                 mainArea.add(wrap(getGui(), this.spacing), new GridLocation(3, y, 3));
                 mainArea.add(wrap(getGui(), this.stdDev), new GridLocation(0, ++y, 6));
             }
-            mainArea.add(this.heightRange, new GridLocation(0, ++y, 6));
+            mainArea.add(wrap(getGui(), this.heightRange), new GridLocation(0, ++y, 6));
         }
 
         private void allowSelectBiomes(UIList<String, WrappedVanillaComponent<CwgGuiCheckBox>> biomes, boolean checked) {
