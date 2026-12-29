@@ -41,7 +41,7 @@ The parts of the format that are shared by several versions are documented separ
 
 ## Quick format overview
 
-A CustomCubic preset is a JSON object; see [JSON syntax, storage and the fixer chain](json-and-presets) and [block states and biomes](blocks-and-biomes) for the shared representations. With the exception of the early development snapshots, every option is optional when reading a preset: omitted fields fall back to the defaults listed in the version pages. The top-level options changed as follows:
+A CustomCubic preset is a JSON object; see [JSON syntax, storage and the fixer chain](json-and-presets) and [block states and biomes](blocks-and-biomes) for the shared representations. Reading omission behavior varies by version: root fields generally fall back to Java defaults, but in V0-V2 omitted ore lists become **empty** and omitted fields inside an ore entry become zeros/nulls (Gson's `Unsafe` allocation), and V2.5 introduced minimization and parent inheritance for layers. Importantly, pre-V2.5 CWG's own serializer wrote **every non-null field**, so real-world presets of those versions looked like the complete default presets shown on the version pages rather than sparse overrides. See [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3). The top-level options changed as follows:
 
 - **[Pre-V0](pre-v0)** had one group of options per vanilla ore.
 - **[V0](v0-advanced-ore-config)** replaced those with `standardOres` and `periodicGaussianOres` ([ores](ores)), added `cubeAreas` ([cube areas](cube-areas)), then added `replacerConfig` ([legacy replacer configuration](legacy-replacer-config)).

@@ -5,7 +5,7 @@
 | Field | Type | Default | Present in | Description |
 | --- | --- | --- | --- | --- |
 | `block` | [BlockDesc](blocks-and-biomes#blockdesc-blocks) (block ID string) | required (`null` if omitted; entry skipped) | V4 onward | Block/liquid placed by the lake generator (`WorldGenLakes`). Unknown blocks skip the entry. Typical values are `"minecraft:water"` and `"minecraft:lava"`. |
-| `biomes` | array of [biome IDs](blocks-and-biomes#biomedesc-biomes) | empty array | V4 onward | Biome set used with `biomeSelect`. |
+| `biomes` | array of [biome registry names](blocks-and-biomes#biomedesc-biomes) | empty array | V4 onward | Biome set used with `biomeSelect`. |
 | `biomeSelect` | `INCLUDE` or `EXCLUDE` ([FilterType](blocks-and-biomes#filtertype)) | `"EXCLUDE"` | V4 onward | In V4-V6 the Java enum was named `BiomeSelectionMode`, but the JSON strings are the same `INCLUDE`/`EXCLUDE` values. `EXCLUDE` generates in every biome except those listed; `INCLUDE` generates only in the listed biomes. Empty `EXCLUDE` = all biomes; empty `INCLUDE` = none. |
 | `surfaceProbability` | [UserFunction](user-functions) | no field initializer (required in practice; always written by defaults/fixers) | V4 onward | Probability function evaluated at the surface Y when a surface block is found in the cube. An empty array `[]` would evaluate to probability 0. |
 | `mainProbability` | [UserFunction](user-functions) | no field initializer (required in practice; always written by defaults/fixers) | V4 onward | Probability function evaluated at the random population position's Y when no surface block is found for this attempt. An empty array `[]` would evaluate to probability 0. |

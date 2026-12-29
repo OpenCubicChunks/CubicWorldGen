@@ -26,6 +26,8 @@
 ]
 ```
 
+The snippet above is intentionally abridged to show the shape; CWG itself wrote each layer as a complete settings object before V2.5 (and again from V3 onward), including its own ore lists and other settings—see the full examples on the [V0 cube areas](v0-cube-areas) and later version pages. Within the ore entry shown, `biomes` and `genInBlockstates` are omitted because Gson omits null fields; all non-null ore fields are present.
+
 Each entry is `[bounds, settings]`:
 
 - **Bounds** (`IntAABB`): `minX`, `minY`, `minZ`, `maxX`, `maxY`, `maxZ` are integers in cube coordinates. The bounds are inclusive: `x >= minX && x <= maxX && y >= minY && y <= maxY && z >= minZ && z <= maxZ` (`IntAABB.contains`).
@@ -33,7 +35,7 @@ Each entry is `[bounds, settings]`:
 
 ## Version behavior
 
-- **Second/third V0, V1, V2:** `cubeAreas` is serialized by Gson with `enableComplexMapKeySerialization`, which produces the same array-of-pairs shape. Values are normally full settings objects; missing fields deserialize to Java field defaults, not the parent.
+- **Second/third V0, V1, V2:** `cubeAreas` is serialized by Gson with `enableComplexMapKeySerialization`, which produces the same array-of-pairs shape for a non-empty map; an empty map serializes as `{}`. CWG wrote values as full settings objects (including each layer's own empty/nested `cubeAreas` map and, from V0 third, its full `replacerConfig`). Hand-written layers with missing fields deserialize to Java field defaults (including empty ore lists), not the parent.
 - **V2.5 (`CWG 0.0.30.0`, [`157604cf`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/157604cf50fe4a8aadf382d438d689a15b9f2eaa)):** custom `Serializer` added (see [V2.5](v2.5)):
   - `deserializeWithDefault(value, ret, ctx)` uses the parent settings object as the defaults for each layer, so a layer can be partial and inherit every omitted top-level field from its parent.
   - serialization with `minimize=true` omits fields equal to defaults; each layer is compared against its parent settings (`serializeWithDefault(entry.getValue(), src, ctx)`).

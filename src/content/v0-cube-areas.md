@@ -15,7 +15,9 @@ Shared documentation: [JSON syntax, storage and the fixer chain](json-and-preset
 
 ## Omitted-field behavior
 
-Root omitted fields use the `CustomGeneratorSettings` field initializers (table defaults), except `standardOres`/`periodicGaussianOres`, which default to **empty lists**. `cubeAreas` defaults to an empty map when omitted. Each layer is decoded as an independent `CustomGeneratorSettings` by Gson: omitted layer fields use the same constructor defaults (including empty ore lists), **not** values inherited from the root parent; layers are not merged with their parent in this version. Ore entries have the `Unsafe` omission quirk described in [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3): missing fields inside an ore object become `0`/`0.0`/`null`, so list every field explicitly.
+CWG's Gson serializer wrote every non-null field of the root and of every `cubeAreas` layer, including the complete ore lists and each layer's own empty `cubeAreas` map. Pre-V2.5 serialization was not minimized, so real-world layered presets contained full duplicate settings objects in every layer, like the example below; layers were not written as partial overrides. An empty `cubeAreas` map serializes as `{}` (not `[]`) because of Gson's map handling.
+
+When **reading hand-written JSON**, root omitted fields use the `CustomGeneratorSettings` field initializers (table defaults), except `standardOres`/`periodicGaussianOres`, which default to **empty lists**. `cubeAreas` defaults to an empty map when omitted. Each layer is decoded as an independent `CustomGeneratorSettings` by Gson: omitted layer fields use the same constructor defaults (including empty ore lists), **not** values inherited from the root parent; layers are not merged with their parent in this version. Ore entries have the `Unsafe` omission quirk described in [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3): missing non-null fields inside an ore object become `0`/`0.0`/`null`, so list every non-null field explicitly (`biomes` is omitted when null).
 
 ## Changes from the first V0
 
@@ -23,7 +25,7 @@ Added one top-level option:
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `cubeAreas` | array of `[IntAABB, CustomGeneratorSettings]` pairs | empty array (`{}` or `[]` when empty; Gson map serialization) | Per-cube-area overrides. Bounds are cube coordinates: `minX`, `minY`, `minZ`, `maxX`, `maxY`, `maxZ`. See [cube areas](cube-areas). |
+| `cubeAreas` | array of `[IntAABB, CustomGeneratorSettings]` pairs | `{}` when serialized empty (empty map); read as an empty map when omitted | Per-cube-area overrides. Bounds are cube coordinates: `minX`, `minY`, `minZ`, `maxX`, `maxY`, `maxZ`. See [cube areas](cube-areas). |
 
 `CustomGeneratorSettings.gson()` now enables `enableComplexMapKeySerialization` so the `Map<IntAABB, CustomGeneratorSettings>` serializes as an array of `[key, value]` pairs. Inside each layer the full V0-first schema is available (all fields below). In this revision there is no minimization and no explicit partial-layer inheritance: Gson fills omitted fields with class defaults.
 
@@ -50,8 +52,8 @@ The terrain/noise and old lake/structure fields below have the same semantics as
 | `biome` | int | `-1` | Single biome ID or `-1`. |
 | `biomeSize` | int | `4` | Biome size. |
 | `riverSize` | int | `4` | River size. |
-| `standardOres` | array | empty array in JSON (`defaults()` has 13 entries) | Uniform ores; fields `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`. See [ores](ores). |
-| `periodicGaussianOres` | array | empty array in JSON (`defaults()` has 1 lapis entry) | Periodic ores; same plus `heightMean`, `heightStdDeviation`, `heightSpacing`. See [ores](ores). |
+| `standardOres` | array | empty list if omitted by hand (`defaults()` has 13 entries; CWG writes all 13) | Uniform ores; fields `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`. See [ores](ores). |
+| `periodicGaussianOres` | array | empty list if omitted by hand (`defaults()` has 1 lapis entry; CWG writes it) | Periodic ores; same plus `heightMean`, `heightStdDeviation`, `heightSpacing`. See [ores](ores). |
 | `heightVariationFactor` | float | `64` | Terrain variation amplitude. |
 | `specialHeightVariationFactorBelowAverageY` | float | `0.25` | Below-surface variation factor. |
 | `heightVariationOffset` | float | `0` | Variation offset. |
@@ -82,26 +84,406 @@ The terrain/noise and old lake/structure fields below have the same semantics as
 | `highNoiseOctaves` | int | `16` | High noise octaves. |
 | `cubeAreas` | array | empty | Layer overrides in cube coordinates. |
 
-## Example
+## Example: complete preset with one full layer
 
 ```json
 {
   "waterLevel": 63,
-  "standardOres": [],
-  "periodicGaussianOres": [],
+  "caves": true,
+  "strongholds": true,
+  "alternateStrongholdsPositions": false,
+  "villages": true,
+  "mineshafts": true,
+  "temples": true,
+  "oceanMonuments": true,
+  "woodlandMansions": true,
+  "ravines": true,
+  "dungeons": true,
+  "dungeonCount": 7,
+  "waterLakes": true,
+  "waterLakeRarity": 4,
+  "lavaLakes": true,
+  "lavaLakeRarity": 8,
+  "aboveSeaLavaLakeRarity": 13,
+  "lavaOceans": false,
+  "biome": -1,
+  "biomeSize": 4,
+  "riverSize": 4,
+  "standardOres": [
+    {
+      "blockstate": { "Name": "minecraft:dirt", "Properties": { "variant": "dirt", "snowy": "false" } },
+      "spawnSize": 33,
+      "spawnTries": 10,
+      "spawnProbability": 0.0625,
+      "minHeight": -Infinity,
+      "maxHeight": Infinity
+    },
+    {
+      "blockstate": { "Name": "minecraft:gravel" },
+      "spawnSize": 33,
+      "spawnTries": 8,
+      "spawnProbability": 0.0625,
+      "minHeight": -Infinity,
+      "maxHeight": Infinity
+    },
+    {
+      "blockstate": { "Name": "minecraft:stone", "Properties": { "variant": "granite" } },
+      "spawnSize": 33,
+      "spawnTries": 10,
+      "spawnProbability": 0.2,
+      "minHeight": -Infinity,
+      "maxHeight": 0.25
+    },
+    {
+      "blockstate": { "Name": "minecraft:stone", "Properties": { "variant": "diorite" } },
+      "spawnSize": 33,
+      "spawnTries": 10,
+      "spawnProbability": 0.2,
+      "minHeight": -Infinity,
+      "maxHeight": 0.25
+    },
+    {
+      "blockstate": { "Name": "minecraft:stone", "Properties": { "variant": "andesite" } },
+      "spawnSize": 33,
+      "spawnTries": 10,
+      "spawnProbability": 0.2,
+      "minHeight": -Infinity,
+      "maxHeight": 0.25
+    },
+    {
+      "blockstate": { "Name": "minecraft:coal_ore" },
+      "spawnSize": 17,
+      "spawnTries": 20,
+      "spawnProbability": 0.125,
+      "minHeight": -Infinity,
+      "maxHeight": 1.0
+    },
+    {
+      "blockstate": { "Name": "minecraft:iron_ore" },
+      "spawnSize": 33,
+      "spawnTries": 10,
+      "spawnProbability": 0.25,
+      "minHeight": -Infinity,
+      "maxHeight": 0.0
+    },
+    {
+      "blockstate": { "Name": "minecraft:gold_ore" },
+      "spawnSize": 9,
+      "spawnTries": 2,
+      "spawnProbability": 0.5,
+      "minHeight": -Infinity,
+      "maxHeight": -0.5
+    },
+    {
+      "blockstate": { "Name": "minecraft:redstone_ore" },
+      "spawnSize": 8,
+      "spawnTries": 8,
+      "spawnProbability": 1.0,
+      "minHeight": -Infinity,
+      "maxHeight": -0.75
+    },
+    {
+      "blockstate": { "Name": "minecraft:diamond_ore" },
+      "spawnSize": 8,
+      "spawnTries": 1,
+      "spawnProbability": 1.0,
+      "minHeight": -Infinity,
+      "maxHeight": -0.75
+    },
+    {
+      "blockstate": { "Name": "minecraft:emerald_ore" },
+      "biomes": [
+        "minecraft:extreme_hills",
+        "minecraft:smaller_extreme_hills",
+        "minecraft:mutated_extreme_hills_with_trees",
+        "minecraft:extreme_hills_with_trees",
+        "minecraft:mutated_extreme_hills"
+      ],
+      "spawnSize": 1,
+      "spawnTries": 11,
+      "spawnProbability": 0.2857143,
+      "minHeight": -Infinity,
+      "maxHeight": 0.0
+    },
+    {
+      "blockstate": { "Name": "minecraft:monster_egg", "Properties": { "variant": "stone" } },
+      "biomes": [
+        "minecraft:extreme_hills",
+        "minecraft:smaller_extreme_hills",
+        "minecraft:mutated_extreme_hills_with_trees",
+        "minecraft:extreme_hills_with_trees",
+        "minecraft:mutated_extreme_hills"
+      ],
+      "spawnSize": 7,
+      "spawnTries": 7,
+      "spawnProbability": 0.25,
+      "minHeight": -Infinity,
+      "maxHeight": -0.5
+    },
+    {
+      "blockstate": { "Name": "minecraft:gold_ore" },
+      "biomes": [
+        "minecraft:mesa_rock",
+        "minecraft:mesa_clear_rock",
+        "minecraft:mutated_mesa",
+        "minecraft:mutated_mesa_rock",
+        "minecraft:mutated_mesa_clear_rock",
+        "minecraft:mesa"
+      ],
+      "spawnSize": 20,
+      "spawnTries": 2,
+      "spawnProbability": 0.5,
+      "minHeight": -0.5,
+      "maxHeight": 0.25
+    }
+  ],
+  "periodicGaussianOres": [
+    {
+      "blockstate": { "Name": "minecraft:lapis_ore" },
+      "spawnSize": 7,
+      "spawnTries": 1,
+      "spawnProbability": 0.93330777,
+      "heightMean": -0.75,
+      "heightStdDeviation": 0.11231705,
+      "heightSpacing": 3.0,
+      "minHeight": -Infinity,
+      "maxHeight": -0.5
+    }
+  ],
+  "heightVariationFactor": 64.0,
+  "specialHeightVariationFactorBelowAverageY": 0.25,
+  "heightVariationOffset": 0.0,
+  "heightFactor": 64.0,
+  "heightOffset": 64.0,
+  "depthNoiseFactor": 1.024,
+  "depthNoiseOffset": 0.0,
+  "depthNoiseFrequencyX": 0.0015258789,
+  "depthNoiseFrequencyZ": 0.0015258789,
+  "depthNoiseOctaves": 16,
+  "selectorNoiseFactor": 12.75,
+  "selectorNoiseOffset": 0.5,
+  "selectorNoiseFrequencyX": 0.016709277,
+  "selectorNoiseFrequencyY": 0.008354639,
+  "selectorNoiseFrequencyZ": 0.016709277,
+  "selectorNoiseOctaves": 8,
+  "lowNoiseFactor": 1.0,
+  "lowNoiseOffset": 0.0,
+  "lowNoiseFrequencyX": 0.005221649,
+  "lowNoiseFrequencyY": 0.0026108245,
+  "lowNoiseFrequencyZ": 0.005221649,
+  "lowNoiseOctaves": 16,
+  "highNoiseFactor": 1.0,
+  "highNoiseOffset": 0.0,
+  "highNoiseFrequencyX": 0.005221649,
+  "highNoiseFrequencyY": 0.0026108245,
+  "highNoiseFrequencyZ": 0.005221649,
+  "highNoiseOctaves": 16,
   "cubeAreas": [
     [
-      { "minX": -8, "minY": 0, "minZ": -8, "maxX": 8, "maxY": 3, "maxZ": 8 },
       {
+        "minX": -8,
+        "minY": 0,
+        "minZ": -8,
+        "maxX": 8,
+        "maxY": 3,
+        "maxZ": 8
+      },
+      {
+        "waterLevel": 63,
+        "caves": true,
+        "strongholds": true,
+        "alternateStrongholdsPositions": false,
+        "villages": true,
+        "mineshafts": true,
+        "temples": true,
+        "oceanMonuments": true,
+        "woodlandMansions": true,
+        "ravines": true,
+        "dungeons": true,
+        "dungeonCount": 7,
+        "waterLakes": true,
+        "waterLakeRarity": 4,
+        "lavaLakes": true,
+        "lavaLakeRarity": 8,
+        "aboveSeaLavaLakeRarity": 13,
+        "lavaOceans": false,
         "biome": 20,
-        "standardOres": [],
-        "periodicGaussianOres": []
+        "biomeSize": 4,
+        "riverSize": 4,
+        "standardOres": [
+          {
+            "blockstate": { "Name": "minecraft:dirt", "Properties": { "variant": "dirt", "snowy": "false" } },
+            "spawnSize": 33,
+            "spawnTries": 10,
+            "spawnProbability": 0.0625,
+            "minHeight": -Infinity,
+            "maxHeight": Infinity
+          },
+          {
+            "blockstate": { "Name": "minecraft:gravel" },
+            "spawnSize": 33,
+            "spawnTries": 8,
+            "spawnProbability": 0.0625,
+            "minHeight": -Infinity,
+            "maxHeight": Infinity
+          },
+          {
+            "blockstate": { "Name": "minecraft:stone", "Properties": { "variant": "granite" } },
+            "spawnSize": 33,
+            "spawnTries": 10,
+            "spawnProbability": 0.2,
+            "minHeight": -Infinity,
+            "maxHeight": 0.25
+          },
+          {
+            "blockstate": { "Name": "minecraft:stone", "Properties": { "variant": "diorite" } },
+            "spawnSize": 33,
+            "spawnTries": 10,
+            "spawnProbability": 0.2,
+            "minHeight": -Infinity,
+            "maxHeight": 0.25
+          },
+          {
+            "blockstate": { "Name": "minecraft:stone", "Properties": { "variant": "andesite" } },
+            "spawnSize": 33,
+            "spawnTries": 10,
+            "spawnProbability": 0.2,
+            "minHeight": -Infinity,
+            "maxHeight": 0.25
+          },
+          {
+            "blockstate": { "Name": "minecraft:coal_ore" },
+            "spawnSize": 17,
+            "spawnTries": 20,
+            "spawnProbability": 0.125,
+            "minHeight": -Infinity,
+            "maxHeight": 1.0
+          },
+          {
+            "blockstate": { "Name": "minecraft:iron_ore" },
+            "spawnSize": 33,
+            "spawnTries": 10,
+            "spawnProbability": 0.25,
+            "minHeight": -Infinity,
+            "maxHeight": 0.0
+          },
+          {
+            "blockstate": { "Name": "minecraft:gold_ore" },
+            "spawnSize": 9,
+            "spawnTries": 2,
+            "spawnProbability": 0.5,
+            "minHeight": -Infinity,
+            "maxHeight": -0.5
+          },
+          {
+            "blockstate": { "Name": "minecraft:redstone_ore" },
+            "spawnSize": 8,
+            "spawnTries": 8,
+            "spawnProbability": 1.0,
+            "minHeight": -Infinity,
+            "maxHeight": -0.75
+          },
+          {
+            "blockstate": { "Name": "minecraft:diamond_ore" },
+            "spawnSize": 8,
+            "spawnTries": 1,
+            "spawnProbability": 1.0,
+            "minHeight": -Infinity,
+            "maxHeight": -0.75
+          },
+          {
+            "blockstate": { "Name": "minecraft:emerald_ore" },
+            "biomes": [
+              "minecraft:extreme_hills",
+              "minecraft:smaller_extreme_hills",
+              "minecraft:mutated_extreme_hills_with_trees",
+              "minecraft:extreme_hills_with_trees",
+              "minecraft:mutated_extreme_hills"
+            ],
+            "spawnSize": 1,
+            "spawnTries": 11,
+            "spawnProbability": 0.2857143,
+            "minHeight": -Infinity,
+            "maxHeight": 0.0
+          },
+          {
+            "blockstate": { "Name": "minecraft:monster_egg", "Properties": { "variant": "stone" } },
+            "biomes": [
+              "minecraft:extreme_hills",
+              "minecraft:smaller_extreme_hills",
+              "minecraft:mutated_extreme_hills_with_trees",
+              "minecraft:extreme_hills_with_trees",
+              "minecraft:mutated_extreme_hills"
+            ],
+            "spawnSize": 7,
+            "spawnTries": 7,
+            "spawnProbability": 0.25,
+            "minHeight": -Infinity,
+            "maxHeight": -0.5
+          },
+          {
+            "blockstate": { "Name": "minecraft:gold_ore" },
+            "biomes": [
+              "minecraft:mesa_rock",
+              "minecraft:mesa_clear_rock",
+              "minecraft:mutated_mesa",
+              "minecraft:mutated_mesa_rock",
+              "minecraft:mutated_mesa_clear_rock",
+              "minecraft:mesa"
+            ],
+            "spawnSize": 20,
+            "spawnTries": 2,
+            "spawnProbability": 0.5,
+            "minHeight": -0.5,
+            "maxHeight": 0.25
+          }
+        ],
+        "periodicGaussianOres": [
+          {
+            "blockstate": { "Name": "minecraft:lapis_ore" },
+            "spawnSize": 7,
+            "spawnTries": 1,
+            "spawnProbability": 0.93330777,
+            "heightMean": -0.75,
+            "heightStdDeviation": 0.11231705,
+            "heightSpacing": 3.0,
+            "minHeight": -Infinity,
+            "maxHeight": -0.5
+          }
+        ],
+        "heightVariationFactor": 64.0,
+        "specialHeightVariationFactorBelowAverageY": 0.25,
+        "heightVariationOffset": 0.0,
+        "heightFactor": 64.0,
+        "heightOffset": 64.0,
+        "depthNoiseFactor": 1.024,
+        "depthNoiseOffset": 0.0,
+        "depthNoiseFrequencyX": 0.0015258789,
+        "depthNoiseFrequencyZ": 0.0015258789,
+        "depthNoiseOctaves": 16,
+        "selectorNoiseFactor": 12.75,
+        "selectorNoiseOffset": 0.5,
+        "selectorNoiseFrequencyX": 0.016709277,
+        "selectorNoiseFrequencyY": 0.008354639,
+        "selectorNoiseFrequencyZ": 0.016709277,
+        "selectorNoiseOctaves": 8,
+        "lowNoiseFactor": 1.0,
+        "lowNoiseOffset": 0.0,
+        "lowNoiseFrequencyX": 0.005221649,
+        "lowNoiseFrequencyY": 0.0026108245,
+        "lowNoiseFrequencyZ": 0.005221649,
+        "lowNoiseOctaves": 16,
+        "highNoiseFactor": 1.0,
+        "highNoiseOffset": 0.0,
+        "highNoiseFrequencyX": 0.005221649,
+        "highNoiseFrequencyY": 0.0026108245,
+        "highNoiseFrequencyZ": 0.005221649,
+        "highNoiseOctaves": 16,
+        "cubeAreas": {}
       }
     ]
-  ],
-  "heightOffset": 64,
-  "heightFactor": 64
+  ]
 }
 ```
 
-The layer in this revision is a full nested settings object; omitted layer fields get constructor defaults (including empty ore lists), not the parent's values. Also still absent: `replacerConfig` (next revision), `expected*`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).
+Both the root and the layer are complete serialized settings objects in this period-accurate example; the layer differs only in `biome: 20` and includes its own full ore lists and empty `cubeAreas` map. Because there is no minimization or layer inheritance in this revision, a hand-written layer that omits fields gets constructor defaults (including empty ore lists), not the parent's values. Also still absent: `replacerConfig` (next revision), `expected*`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).

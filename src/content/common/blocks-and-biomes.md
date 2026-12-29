@@ -88,10 +88,10 @@ For an empty list: `INCLUDE` matches nothing; `EXCLUDE` matches everything.
 { "type": "exclude", "biomes": ["minecraft:redwood_taiga"] }
 ```
 
-- `biomes` (array of biome IDs): set of biomes.
+- `biomes` (array of biome registry names): set of biomes.
 - `include`: passes if the biome is in `biomes`.
 - `exclude`: passes if the biome is not in `biomes`.
-- Unknown biome IDs simply never match.
+- Unknown biome names simply never match.
 
 ### `includeClass` / `excludeClass`
 

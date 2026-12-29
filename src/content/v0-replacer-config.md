@@ -15,7 +15,9 @@ Shared documentation: [JSON syntax, storage and the fixer chain](json-and-preset
 
 ## Omitted-field behavior
 
-Gson uses `CustomGeneratorSettings`'s no-arg constructor for root fields, so omitted world/terrain fields use the table defaults, except `standardOres`/`periodicGaussianOres`, which default to **empty lists**, and `cubeAreas`, which defaults to an empty map. Layers decoded from `cubeAreas` use the same constructor defaults, not parent inheritance. Ore entries have the Gson `Unsafe` omission quirk (`0`/`0.0`/`null` for missing fields); list all ore fields explicitly.
+CWG's Gson serializer wrote every non-null field, including the full default `replacerConfig` (all 11 built-in options and an empty `overrides` object), all ore lists, and `cubeAreas: {}` when empty. Real-world presets of this era therefore contained the complete structure shown in the example below; CWG did not minimize output until V2.5. Gson omits null fields, so `biomes` is absent on unrestricted ore entries.
+
+When **reading hand-written JSON**, Gson uses `CustomGeneratorSettings`'s no-arg constructor for root fields, so omitted world/terrain fields use the table defaults, except `standardOres`/`periodicGaussianOres`, which default to **empty lists**, and `cubeAreas`, which defaults to an empty map. Layers decoded from `cubeAreas` use the same constructor defaults, not parent inheritance. Ore entries have the Gson `Unsafe` omission quirk (`0`/`0.0`/`null` for missing fields); list all non-null ore fields explicitly.
 
 `replacerConfig` is special:
 
@@ -62,8 +64,8 @@ All options from [V0 cube areas](v0-cube-areas) are present, with these updates.
 | `biome` | int | `-1` |
 | `biomeSize` | int | `4` |
 | `riverSize` | int | `4` |
-| `standardOres` | array | empty array in JSON (`defaults()` has 13 ores; fields: `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`; see [ores](ores)) |
-| `periodicGaussianOres` | array | empty array in JSON (`defaults()` has 1 lapis entry; same plus `heightMean`, `heightStdDeviation`, `heightSpacing`; see [ores](ores)) |
+| `standardOres` | array | empty list if omitted by hand (`defaults()` has 13 ores; CWG writes all 13; fields: `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`; see [ores](ores)) |
+| `periodicGaussianOres` | array | empty list if omitted by hand (`defaults()` has 1 lapis entry; CWG writes it; same plus `heightMean`, `heightStdDeviation`, `heightSpacing`; see [ores](ores)) |
 | `heightVariationFactor` | float | `64` |
 | `specialHeightVariationFactorBelowAverageY` | float | `0.25` |
 | `heightVariationOffset` | float | `0` |
@@ -113,14 +115,201 @@ Keys use the `cubicchunks:` prefix:
 
 `surface_depth_limit` is not present in this revision (it was added in V4 with default `9.0`). Note that in this revision the `overrides` map had reversed precedence in `BiomeBlockReplacerConfig.getValue` (`defaults` won over `overrides`); this was fixed in CC `0.0.849.0` ([`03b8ac1c`](https://github.com/OpenCubicChunks/CubicChunks/commit/03b8ac1ca22b6cc4a8f58ec777abcb098825ac71)). Value type conventions and semantics are the same as in the [legacy replacer config](legacy-replacer-config) page.
 
-## Example
+## Example: complete default preset
 
 ```json
 {
   "waterLevel": 63,
+  "caves": true,
+  "strongholds": true,
+  "alternateStrongholdsPositions": false,
+  "villages": true,
+  "mineshafts": true,
+  "temples": true,
+  "oceanMonuments": true,
+  "woodlandMansions": true,
+  "ravines": true,
+  "dungeons": true,
+  "dungeonCount": 7,
+  "waterLakes": true,
+  "waterLakeRarity": 4,
+  "lavaLakes": true,
+  "lavaLakeRarity": 8,
+  "aboveSeaLavaLakeRarity": 13,
   "lavaOceans": false,
-  "standardOres": [],
-  "periodicGaussianOres": [],
+  "biome": -1,
+  "biomeSize": 4,
+  "riverSize": 4,
+  "standardOres": [
+    {
+      "blockstate": { "Name": "minecraft:dirt", "Properties": { "variant": "dirt", "snowy": "false" } },
+      "spawnSize": 33,
+      "spawnTries": 10,
+      "spawnProbability": 0.0625,
+      "minHeight": -Infinity,
+      "maxHeight": Infinity
+    },
+    {
+      "blockstate": { "Name": "minecraft:gravel" },
+      "spawnSize": 33,
+      "spawnTries": 8,
+      "spawnProbability": 0.0625,
+      "minHeight": -Infinity,
+      "maxHeight": Infinity
+    },
+    {
+      "blockstate": { "Name": "minecraft:stone", "Properties": { "variant": "granite" } },
+      "spawnSize": 33,
+      "spawnTries": 10,
+      "spawnProbability": 0.2,
+      "minHeight": -Infinity,
+      "maxHeight": 0.25
+    },
+    {
+      "blockstate": { "Name": "minecraft:stone", "Properties": { "variant": "diorite" } },
+      "spawnSize": 33,
+      "spawnTries": 10,
+      "spawnProbability": 0.2,
+      "minHeight": -Infinity,
+      "maxHeight": 0.25
+    },
+    {
+      "blockstate": { "Name": "minecraft:stone", "Properties": { "variant": "andesite" } },
+      "spawnSize": 33,
+      "spawnTries": 10,
+      "spawnProbability": 0.2,
+      "minHeight": -Infinity,
+      "maxHeight": 0.25
+    },
+    {
+      "blockstate": { "Name": "minecraft:coal_ore" },
+      "spawnSize": 17,
+      "spawnTries": 20,
+      "spawnProbability": 0.125,
+      "minHeight": -Infinity,
+      "maxHeight": 1.0
+    },
+    {
+      "blockstate": { "Name": "minecraft:iron_ore" },
+      "spawnSize": 33,
+      "spawnTries": 10,
+      "spawnProbability": 0.25,
+      "minHeight": -Infinity,
+      "maxHeight": 0.0
+    },
+    {
+      "blockstate": { "Name": "minecraft:gold_ore" },
+      "spawnSize": 9,
+      "spawnTries": 2,
+      "spawnProbability": 0.5,
+      "minHeight": -Infinity,
+      "maxHeight": -0.5
+    },
+    {
+      "blockstate": { "Name": "minecraft:redstone_ore" },
+      "spawnSize": 8,
+      "spawnTries": 8,
+      "spawnProbability": 1.0,
+      "minHeight": -Infinity,
+      "maxHeight": -0.75
+    },
+    {
+      "blockstate": { "Name": "minecraft:diamond_ore" },
+      "spawnSize": 8,
+      "spawnTries": 1,
+      "spawnProbability": 1.0,
+      "minHeight": -Infinity,
+      "maxHeight": -0.75
+    },
+    {
+      "blockstate": { "Name": "minecraft:emerald_ore" },
+      "biomes": [
+        "minecraft:extreme_hills",
+        "minecraft:smaller_extreme_hills",
+        "minecraft:mutated_extreme_hills_with_trees",
+        "minecraft:extreme_hills_with_trees",
+        "minecraft:mutated_extreme_hills"
+      ],
+      "spawnSize": 1,
+      "spawnTries": 11,
+      "spawnProbability": 0.2857143,
+      "minHeight": -Infinity,
+      "maxHeight": 0.0
+    },
+    {
+      "blockstate": { "Name": "minecraft:monster_egg", "Properties": { "variant": "stone" } },
+      "biomes": [
+        "minecraft:extreme_hills",
+        "minecraft:smaller_extreme_hills",
+        "minecraft:mutated_extreme_hills_with_trees",
+        "minecraft:extreme_hills_with_trees",
+        "minecraft:mutated_extreme_hills"
+      ],
+      "spawnSize": 7,
+      "spawnTries": 7,
+      "spawnProbability": 0.25,
+      "minHeight": -Infinity,
+      "maxHeight": -0.5
+    },
+    {
+      "blockstate": { "Name": "minecraft:gold_ore" },
+      "biomes": [
+        "minecraft:mesa_rock",
+        "minecraft:mesa_clear_rock",
+        "minecraft:mutated_mesa",
+        "minecraft:mutated_mesa_rock",
+        "minecraft:mutated_mesa_clear_rock",
+        "minecraft:mesa"
+      ],
+      "spawnSize": 20,
+      "spawnTries": 2,
+      "spawnProbability": 0.5,
+      "minHeight": -0.5,
+      "maxHeight": 0.25
+    }
+  ],
+  "periodicGaussianOres": [
+    {
+      "blockstate": { "Name": "minecraft:lapis_ore" },
+      "spawnSize": 7,
+      "spawnTries": 1,
+      "spawnProbability": 0.93330777,
+      "heightMean": -0.75,
+      "heightStdDeviation": 0.11231705,
+      "heightSpacing": 3.0,
+      "minHeight": -Infinity,
+      "maxHeight": -0.5
+    }
+  ],
+  "heightVariationFactor": 64.0,
+  "specialHeightVariationFactorBelowAverageY": 0.25,
+  "heightVariationOffset": 0.0,
+  "heightFactor": 64.0,
+  "heightOffset": 64.0,
+  "depthNoiseFactor": 1.024,
+  "depthNoiseOffset": 0.0,
+  "depthNoiseFrequencyX": 0.0015258789,
+  "depthNoiseFrequencyZ": 0.0015258789,
+  "depthNoiseOctaves": 16,
+  "selectorNoiseFactor": 12.75,
+  "selectorNoiseOffset": 0.5,
+  "selectorNoiseFrequencyX": 0.016709277,
+  "selectorNoiseFrequencyY": 0.008354639,
+  "selectorNoiseFrequencyZ": 0.016709277,
+  "selectorNoiseOctaves": 8,
+  "lowNoiseFactor": 1.0,
+  "lowNoiseOffset": 0.0,
+  "lowNoiseFrequencyX": 0.005221649,
+  "lowNoiseFrequencyY": 0.0026108245,
+  "lowNoiseFrequencyZ": 0.005221649,
+  "lowNoiseOctaves": 16,
+  "highNoiseFactor": 1.0,
+  "highNoiseOffset": 0.0,
+  "highNoiseFrequencyX": 0.005221649,
+  "highNoiseFrequencyY": 0.0026108245,
+  "highNoiseFrequencyZ": 0.005221649,
+  "highNoiseOctaves": 16,
+  "cubeAreas": {},
   "replacerConfig": {
     "defaults": {
       "cubicchunks:biome_fill_noise_octaves": 4.0,
@@ -131,14 +320,13 @@ Keys use the `cubicchunks:` prefix:
       "cubicchunks:biome_fill_depth_factor": 2.3333333333333335,
       "cubicchunks:terrain_fill_block": { "Name": "minecraft:stone", "Properties": { "variant": "stone" } },
       "cubicchunks:mesa_depth": 16.0,
-      "cubicchunks:horizontal_gradient_depth_decrease_weight": 1.0,
       "cubicchunks:biome_fill_depth_offset": 3.0,
+      "cubicchunks:horizontal_gradient_depth_decrease_weight": 1.0,
       "cubicchunks:height_offset": 64.0
     },
     "overrides": {}
-  },
-  "cubeAreas": []
+  }
 }
 ```
 
-Still absent: `expectedBaseHeight`/`expectedHeightVariation`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).
+This is the complete default serialized preset at the reference snapshot: every root field, all 13 standard + 1 lapis periodic ore entries (with the early-iron `spawnSize: 33`, `spawnTries: 10` values), an empty `cubeAreas` map, and the full 11-key `cubicchunks:` replacer defaults with empty overrides. Still absent: `expectedBaseHeight`/`expectedHeightVariation`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).
