@@ -6,17 +6,15 @@ The deserializer checks keys in this order: `anyOf`, `allOf`, `noneOf`, `rand`, 
 
 ## Condition types
 
-All forms are available from V5 unless noted: `rand` and `posRand` were added in `CWG 0.0.121.0` (`74e1833`), and `posRandSeed` in `CWG 0.0.123.0` (`bc6f734`).
-
-| Form | Fields and semantics |
-| --- | --- |
-| Composite `allOf` | `allOf`: array of conditions — true only if every nested condition is true |
-| Composite `anyOf` | `anyOf`: array of conditions — true if at least one nested condition is true |
-| Composite `noneOf` | `noneOf`: array of conditions — true only if no nested condition is true |
-| Random `rand` | `rand`: number (chance) — `random.nextFloat() < chance`, i.e. random per call using the world's `Random`. Chance is a probability in `[0,1]` (`0.5` = 50%). |
-| Position random `posRand` | `posRand`: number (chance) — deterministic hash of `(worldSeed, 0, x, y, z)` using xxHash64; takes 24 bits after `>>> 24`; true if `hash < chance * (1 << 24)`. Same position always gives the same result. |
-| Seeded position random `posRandSeed` | `posRandSeed`: number (chance), `seed`: long — same as `posRand` but mixes the extra `seed` into the hash, allowing different patterns per config. |
-| [Block-state match](blocks-and-biomes) | `x`, `y`, `z` (ints, default `0`), `blocks` (one [BlockStateDesc](blocks-and-biomes) or array of BlockStateDesc) — checks the block state at `pos.add(x, y, z)` is equal to one of the listed block states (exact state including properties). |
+| Form | Fields | Semantics | Added |
+| --- | --- | --- | --- |
+| Composite `allOf` | `allOf`: array of conditions | true only if every nested condition is true | V5 |
+| Composite `anyOf` | `anyOf`: array of conditions | true if at least one nested condition is true | V5 |
+| Composite `noneOf` | `noneOf`: array of conditions | true only if no nested condition is true | V5 |
+| Random `rand` | `rand`: number (chance) | `random.nextFloat() < chance`, i.e. random per call using the world's `Random`. Chance is a probability in `[0,1]` (`0.5` = 50%). | `CWG 0.0.121.0` (`74e1833`) |
+| Position random `posRand` | `posRand`: number (chance) | deterministic hash of `(worldSeed, 0, x, y, z)` using xxHash64; takes 24 bits after `>>> 24`; true if `hash < chance * (1 << 24)`. Same position always gives the same result. | `CWG 0.0.121.0` (`74e1833`) |
+| Seeded position random `posRandSeed` | `posRandSeed`: number (chance), `seed`: long | same as `posRand` but mixes the extra `seed` into the hash, allowing different patterns per config. | `CWG 0.0.123.0` (`bc6f734`) |
+| [Block-state match](blocks-and-biomes) | `x`, `y`, `z` (ints, default `0`), `blocks` (one [BlockStateDesc](blocks-and-biomes) or array of BlockStateDesc) | checks the block state at `pos.add(x, y, z)` is equal to one of the listed block states (exact state including properties). | V5 |
 
 Notes:
 

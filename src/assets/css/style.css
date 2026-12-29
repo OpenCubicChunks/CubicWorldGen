@@ -573,11 +573,22 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 
 .table-scroll th,
 .table-scroll td {
+  min-width: 96px;
   padding: 9px 12px;
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
+}
+
+.table-scroll th:first-child,
+.table-scroll td:first-child {
+  min-width: 140px;
+}
+
+.table-scroll th:last-child,
+.table-scroll td:last-child {
+  min-width: 300px;
 }
 
 .table-scroll th:last-child,

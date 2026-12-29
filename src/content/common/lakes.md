@@ -2,16 +2,14 @@
 
 [V4](v4) replaced the old `waterLakes`/`lavaLakes` booleans and rarities (still documented in [terrain and structures](terrain-and-structures)) with a fully configurable `lakes` array. Each entry is a `LakeConfig` object. The entries are evaluated in `PrePopulator.generate` for every cube.
 
-All fields below are present from V4 onward unless noted.
-
-| Field | Type / default and description |
-| --- | --- |
-| `block` | [BlockDesc](blocks-and-biomes#blockdesc-blocks) (block ID string) / required (`null` if omitted; entry skipped) — Block/liquid placed by the lake generator (`WorldGenLakes`). Unknown blocks skip the entry. Typical values are `"minecraft:water"` and `"minecraft:lava"`. |
-| `biomes` | array of [biome IDs](blocks-and-biomes#biomedesc-biomes) / empty array — Biome set used with `biomeSelect`. |
-| `biomeSelect` | `INCLUDE` or `EXCLUDE` ([FilterType](blocks-and-biomes#filtertype)) / `"EXCLUDE"` — In V4-V6 the Java enum was named `BiomeSelectionMode`, but the JSON strings are the same `INCLUDE`/`EXCLUDE` values. `EXCLUDE` generates in every biome except those listed; `INCLUDE` generates only in the listed biomes. Empty `EXCLUDE` = all biomes; empty `INCLUDE` = none. |
-| `surfaceProbability` | [UserFunction](user-functions) / no field initializer (required in practice; always written by defaults/fixers) — Probability function evaluated at the surface Y when a surface block is found in the cube. An empty array `[]` would evaluate to probability 0. |
-| `mainProbability` | [UserFunction](user-functions) / no field initializer (required in practice; always written by defaults/fixers) — Probability function evaluated at the random population position's Y when no surface block is found for this attempt. An empty array `[]` would evaluate to probability 0. |
-| `generateWhen` | [GenerationCondition](generation-conditions) or `null` / `null` (always allowed) — V6 onward. Extra condition checked after the probability roll succeeds. In V6 the position given to the condition is the surface `BlockPos` if a surface was found, otherwise the random population `BlockPos`. See [generation conditions](generation-conditions). |
+| Field | Type | Default | Present in | Description |
+| --- | --- | --- | --- | --- |
+| `block` | [BlockDesc](blocks-and-biomes#blockdesc-blocks) (block ID string) | required (`null` if omitted; entry skipped) | V4 onward | Block/liquid placed by the lake generator (`WorldGenLakes`). Unknown blocks skip the entry. Typical values are `"minecraft:water"` and `"minecraft:lava"`. |
+| `biomes` | array of [biome IDs](blocks-and-biomes#biomedesc-biomes) | empty array | V4 onward | Biome set used with `biomeSelect`. |
+| `biomeSelect` | `INCLUDE` or `EXCLUDE` ([FilterType](blocks-and-biomes#filtertype)) | `"EXCLUDE"` | V4 onward | In V4-V6 the Java enum was named `BiomeSelectionMode`, but the JSON strings are the same `INCLUDE`/`EXCLUDE` values. `EXCLUDE` generates in every biome except those listed; `INCLUDE` generates only in the listed biomes. Empty `EXCLUDE` = all biomes; empty `INCLUDE` = none. |
+| `surfaceProbability` | [UserFunction](user-functions) | no field initializer (required in practice; always written by defaults/fixers) | V4 onward | Probability function evaluated at the surface Y when a surface block is found in the cube. An empty array `[]` would evaluate to probability 0. |
+| `mainProbability` | [UserFunction](user-functions) | no field initializer (required in practice; always written by defaults/fixers) | V4 onward | Probability function evaluated at the random population position's Y when no surface block is found for this attempt. An empty array `[]` would evaluate to probability 0. |
+| `generateWhen` | [GenerationCondition](generation-conditions) or `null` | `null` (always allowed) | V6 onward | Extra condition checked after the probability roll succeeds. In V6 the position given to the condition is the surface `BlockPos` if a surface was found, otherwise the random population `BlockPos`. See [generation conditions](generation-conditions). |
 
 ## Algorithm
 

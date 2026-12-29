@@ -153,205 +153,305 @@
 <thead>
 <tr>
 <th>Option</th>
-<th>Type / default and description</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>version</code></td>
-<td>int / <code>4</code> — Format version.</td>
+<td>int</td>
+<td><code>4</code></td>
+<td>Format version.</td>
 </tr>
 <tr>
 <td><code>waterLevel</code></td>
-<td>int / <code>63</code> — Sea level; copied into <code>cubicgen:water_level</code> default in replacer config.</td>
+<td>int</td>
+<td><code>63</code></td>
+<td>Sea level; copied into <code>cubicgen:water_level</code> default in replacer config.</td>
 </tr>
 <tr>
 <td><code>caves</code></td>
-<td>boolean / <code>true</code> — Enables default cave generation.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables default cave generation.</td>
 </tr>
 <tr>
 <td><code>strongholds</code></td>
-<td>boolean / <code>true</code> — Enables strongholds.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables strongholds.</td>
 </tr>
 <tr>
 <td><code>alternateStrongholdsPositions</code></td>
-<td>boolean / <code>false</code> — Alternate stronghold Y positions.</td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Alternate stronghold Y positions.</td>
 </tr>
 <tr>
 <td><code>villages</code>, <code>mineshafts</code>, <code>temples</code>, <code>oceanMonuments</code>, <code>woodlandMansions</code></td>
-<td>boolean / <code>true</code> each — Compatibility toggles; not implemented by generator.</td>
+<td>boolean</td>
+<td><code>true</code> each</td>
+<td>Compatibility toggles; not implemented by generator.</td>
 </tr>
 <tr>
 <td><code>ravines</code></td>
-<td>boolean / <code>true</code> — Enables ravines.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables ravines.</td>
 </tr>
 <tr>
 <td><code>dungeons</code></td>
-<td>boolean / <code>true</code> — Enables dungeons.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables dungeons.</td>
 </tr>
 <tr>
 <td><code>dungeonCount</code></td>
-<td>int / <code>7</code> — Dungeon attempts per cube.</td>
+<td>int</td>
+<td><code>7</code></td>
+<td>Dungeon attempts per cube.</td>
 </tr>
 <tr>
 <td><code>lakes</code></td>
-<td>array of lake objects / default water + lava lakes — Lake configurations; see <a href="lakes.html">lakes</a> for fields.</td>
+<td>array of lake objects</td>
+<td>default water + lava lakes</td>
+<td>Lake configuration; see <a href="lakes.html">lakes</a>. Fields per entry: <code>block</code>, <code>biomes</code>, <code>biomeSelect</code>, <code>surfaceProbability</code>, <code>mainProbability</code>.</td>
 </tr>
 <tr>
 <td><code>lavaOceans</code></td>
-<td>boolean / <code>false</code> — Legacy ocean liquid toggle; still present in V4-V6.</td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Legacy ocean liquid toggle; still present in V4-V6.</td>
 </tr>
 <tr>
 <td><code>biome</code></td>
-<td>int / <code>-1</code> — Single biome ID or <code>-1</code>.</td>
+<td>int</td>
+<td><code>-1</code></td>
+<td>Single biome ID or <code>-1</code>.</td>
 </tr>
 <tr>
 <td><code>biomeSize</code></td>
-<td>int / <code>4</code> — Biome size.</td>
+<td>int</td>
+<td><code>4</code></td>
+<td>Biome size.</td>
 </tr>
 <tr>
 <td><code>riverSize</code></td>
-<td>int / <code>4</code> — River size.</td>
+<td>int</td>
+<td><code>4</code></td>
+<td>River size.</td>
 </tr>
 <tr>
 <td><code>standardOres</code></td>
-<td>array / default 13 entries — Uniform-distribution ores; see <a href="ores.html">ores</a> for fields.</td>
+<td>array</td>
+<td>default 13 entries</td>
+<td>Ore entries: <code>blockstate</code>, <code>biomes</code>, <code>genInBlockstates</code>, <code>spawnSize</code>, <code>spawnTries</code>, <code>spawnProbability</code>, <code>minHeight</code>, <code>maxHeight</code>. See <a href="ores.html">ores</a>.</td>
 </tr>
 <tr>
 <td><code>periodicGaussianOres</code></td>
-<td>array / default lapis entry — Periodic gaussian ores; see <a href="ores.html">ores</a> for fields.</td>
+<td>array</td>
+<td>default lapis entry</td>
+<td>Same fields plus <code>heightMean</code>, <code>heightStdDeviation</code>, <code>heightSpacing</code>. See <a href="ores.html">ores</a>.</td>
 </tr>
 <tr>
 <td><code>expectedBaseHeight</code></td>
-<td>float / <code>64</code> — Expected base height.</td>
+<td>float</td>
+<td><code>64</code></td>
+<td>Expected base height.</td>
 </tr>
 <tr>
 <td><code>expectedHeightVariation</code></td>
-<td>float / <code>64</code> — Expected height variation.</td>
+<td>float</td>
+<td><code>64</code></td>
+<td>Expected height variation.</td>
 </tr>
 <tr>
 <td><code>actualHeight</code></td>
-<td>float / <code>256</code> — Advertised max height.</td>
+<td>float</td>
+<td><code>256</code></td>
+<td>Advertised max height.</td>
 </tr>
 <tr>
 <td><code>heightVariationFactor</code></td>
-<td>float / <code>64</code> — Terrain variation amplitude.</td>
+<td>float</td>
+<td><code>64</code></td>
+<td>Terrain variation amplitude.</td>
 </tr>
 <tr>
 <td><code>specialHeightVariationFactorBelowAverageY</code></td>
-<td>float / <code>0.25</code> — Below-surface variation factor.</td>
+<td>float</td>
+<td><code>0.25</code></td>
+<td>Below-surface variation factor.</td>
 </tr>
 <tr>
 <td><code>heightVariationOffset</code></td>
-<td>float / <code>0</code> — Variation offset.</td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Variation offset.</td>
 </tr>
 <tr>
 <td><code>heightFactor</code></td>
-<td>float / <code>64</code> — Biome height scale.</td>
+<td>float</td>
+<td><code>64</code></td>
+<td>Biome height scale.</td>
 </tr>
 <tr>
 <td><code>heightOffset</code></td>
-<td>float / <code>64</code> — Base terrain height.</td>
+<td>float</td>
+<td><code>64</code></td>
+<td>Base terrain height.</td>
 </tr>
 <tr>
 <td><code>depthNoiseFactor</code></td>
-<td>float / <code>1.024</code> — Depth noise factor.</td>
+<td>float</td>
+<td><code>1.024</code></td>
+<td>Depth noise factor.</td>
 </tr>
 <tr>
 <td><code>depthNoiseOffset</code></td>
-<td>float / <code>0</code> — Depth noise offset.</td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Depth noise offset.</td>
 </tr>
 <tr>
 <td><code>depthNoiseFrequencyX</code></td>
-<td>float / <code>0.00152587890625</code> — Depth noise X frequency.</td>
+<td>float</td>
+<td><code>0.00152587890625</code></td>
+<td>Depth noise X frequency.</td>
 </tr>
 <tr>
 <td><code>depthNoiseFrequencyZ</code></td>
-<td>float / <code>0.00152587890625</code> — Depth noise Z frequency.</td>
+<td>float</td>
+<td><code>0.00152587890625</code></td>
+<td>Depth noise Z frequency.</td>
 </tr>
 <tr>
 <td><code>depthNoiseOctaves</code></td>
-<td>int / <code>16</code> — Depth noise octaves.</td>
+<td>int</td>
+<td><code>16</code></td>
+<td>Depth noise octaves.</td>
 </tr>
 <tr>
 <td><code>selectorNoiseFactor</code></td>
-<td>float / <code>12.75</code> — Selector noise factor.</td>
+<td>float</td>
+<td><code>12.75</code></td>
+<td>Selector noise factor.</td>
 </tr>
 <tr>
 <td><code>selectorNoiseOffset</code></td>
-<td>float / <code>0.5</code> — Selector noise offset.</td>
+<td>float</td>
+<td><code>0.5</code></td>
+<td>Selector noise offset.</td>
 </tr>
 <tr>
 <td><code>selectorNoiseFrequencyX</code></td>
-<td>float / <code>0.01670927734375</code> — Selector noise X frequency.</td>
+<td>float</td>
+<td><code>0.01670927734375</code></td>
+<td>Selector noise X frequency.</td>
 </tr>
 <tr>
 <td><code>selectorNoiseFrequencyY</code></td>
-<td>float / <code>0.008354638671875</code> — Selector noise Y frequency.</td>
+<td>float</td>
+<td><code>0.008354638671875</code></td>
+<td>Selector noise Y frequency.</td>
 </tr>
 <tr>
 <td><code>selectorNoiseFrequencyZ</code></td>
-<td>float / <code>0.01670927734375</code> — Selector noise Z frequency.</td>
+<td>float</td>
+<td><code>0.01670927734375</code></td>
+<td>Selector noise Z frequency.</td>
 </tr>
 <tr>
 <td><code>selectorNoiseOctaves</code></td>
-<td>int / <code>8</code> — Selector noise octaves.</td>
+<td>int</td>
+<td><code>8</code></td>
+<td>Selector noise octaves.</td>
 </tr>
 <tr>
 <td><code>lowNoiseFactor</code></td>
-<td>float / <code>1</code> — Low noise factor.</td>
+<td>float</td>
+<td><code>1</code></td>
+<td>Low noise factor.</td>
 </tr>
 <tr>
 <td><code>lowNoiseOffset</code></td>
-<td>float / <code>0</code> — Low noise offset.</td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Low noise offset.</td>
 </tr>
 <tr>
 <td><code>lowNoiseFrequencyX</code></td>
-<td>float / <code>0.005221649169921875</code> — Low noise X frequency.</td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
+<td>Low noise X frequency.</td>
 </tr>
 <tr>
 <td><code>lowNoiseFrequencyY</code></td>
-<td>float / <code>0.0026108245849609375</code> — Low noise Y frequency.</td>
+<td>float</td>
+<td><code>0.0026108245849609375</code></td>
+<td>Low noise Y frequency.</td>
 </tr>
 <tr>
 <td><code>lowNoiseFrequencyZ</code></td>
-<td>float / <code>0.005221649169921875</code> — Low noise Z frequency.</td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
+<td>Low noise Z frequency.</td>
 </tr>
 <tr>
 <td><code>lowNoiseOctaves</code></td>
-<td>int / <code>16</code> — Low noise octaves.</td>
+<td>int</td>
+<td><code>16</code></td>
+<td>Low noise octaves.</td>
 </tr>
 <tr>
 <td><code>highNoiseFactor</code></td>
-<td>float / <code>1</code> — High noise factor.</td>
+<td>float</td>
+<td><code>1</code></td>
+<td>High noise factor.</td>
 </tr>
 <tr>
 <td><code>highNoiseOffset</code></td>
-<td>float / <code>0</code> — High noise offset.</td>
+<td>float</td>
+<td><code>0</code></td>
+<td>High noise offset.</td>
 </tr>
 <tr>
 <td><code>highNoiseFrequencyX</code></td>
-<td>float / <code>0.005221649169921875</code> — High noise X frequency.</td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
+<td>High noise X frequency.</td>
 </tr>
 <tr>
 <td><code>highNoiseFrequencyY</code></td>
-<td>float / <code>0.0026108245849609375</code> — High noise Y frequency.</td>
+<td>float</td>
+<td><code>0.0026108245849609375</code></td>
+<td>High noise Y frequency.</td>
 </tr>
 <tr>
 <td><code>highNoiseFrequencyZ</code></td>
-<td>float / <code>0.005221649169921875</code> — High noise Z frequency.</td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
+<td>High noise Z frequency.</td>
 </tr>
 <tr>
 <td><code>highNoiseOctaves</code></td>
-<td>int / <code>16</code> — High noise octaves.</td>
+<td>int</td>
+<td><code>16</code></td>
+<td>High noise octaves.</td>
 </tr>
 <tr>
 <td><code>cubeAreas</code></td>
-<td>array of <code>[IntAABB, settings]</code> / empty — Independent layers; no inheritance. See <a href="cube-areas.html">cube areas</a>.</td>
+<td>array of <code>[IntAABB, settings]</code></td>
+<td>empty</td>
+<td>Independent layers; no inheritance. See <a href="cube-areas.html">cube areas</a>.</td>
 </tr>
 <tr>
 <td><code>replacerConfig</code></td>
-<td>object <code>{defaults, overrides}</code> / built-in defaults — Legacy replacer configuration; keys <code>cubicgen:*</code>; <code>surface_depth_limit</code> default <code>9.0</code> added. See <a href="legacy-replacer-config.html">legacy replacer config</a>.</td>
+<td>object <code>{defaults, overrides}</code></td>
+<td>built-in defaults</td>
+<td>Legacy replacer configuration; keys <code>cubicgen:*</code>; <code>surface_depth_limit</code> default <code>9.0</code> added. See <a href="legacy-replacer-config.html">legacy replacer config</a>.</td>
 </tr>
 </tbody>
 </table></div>

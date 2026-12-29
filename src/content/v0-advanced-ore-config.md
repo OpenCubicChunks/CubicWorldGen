@@ -22,55 +22,55 @@ Shared documentation: [JSON syntax, storage and the fixer chain](json-and-preset
 
 The world, old lake and terrain/noise options below have the exact same semantics as later versions; see [terrain and structures](terrain-and-structures) for the full meanings and the noise calculation.
 
-| Option | Type / default and description |
-| --- | --- |
-| `waterLevel` | int / `63` — Sea level; copied into replacer config. |
-| `caves` | boolean / `true` — Enables default cave generation. |
-| `strongholds` | boolean / `true` — Enables strongholds. |
-| `alternateStrongholdsPositions` | boolean / `false` — Alternate stronghold Y placement. |
-| `villages`, `mineshafts`, `temples`, `oceanMonuments`, `woodlandMansions` | boolean / `true` each — Compatibility toggles; not implemented by the generator. |
-| `ravines` | boolean / `true` — Enables ravines. |
-| `dungeons` | boolean / `true` — Enables dungeons. |
-| `dungeonCount` | int / `7` — Dungeon attempts per cube. |
-| `waterLakes` | boolean / `true` — Enables water lakes. |
-| `waterLakeRarity` | int / `4` — Water lake 1-in-N chance. |
-| `lavaLakes` | boolean / `true` — Enables lava lakes. |
-| `lavaLakeRarity` | int / `8` — Lava lake 1-in-N chance. |
-| `aboveSeaLavaLakeRarity` | int / `13` — Above-sea lava lake rarity multiplier. |
-| `lavaOceans` | boolean / `false` — Lava ocean toggle. |
-| `biome` | int / `-1` — Single biome ID or `-1` for normal distribution. |
-| `biomeSize` | int / `4` — Vanilla biome size. |
-| `riverSize` | int / `4` — Vanilla river size. |
-| `standardOres` | array of `StandardOreConfig` / empty array — Uniform-distribution ore list; see [ores](ores) for fields. |
-| `periodicGaussianOres` | array of `PeriodicGaussianOreConfig` / empty array — Periodic bell-curve ore list; see [ores](ores) for fields. |
-| `heightVariationFactor` | float / `64` — Vertical variation amplitude. |
-| `specialHeightVariationFactorBelowAverageY` | float / `0.25` — Volatility multiplier below terrain height. |
-| `heightVariationOffset` | float / `0` — Volatility offset. |
-| `heightFactor` | float / `64` — Biome height scale; also scales ore heights in V0. |
-| `heightOffset` | float / `64` — Base terrain height; also offsets ore heights in V0. |
-| `depthNoiseFactor` | float / `1.024` — Depth noise multiplier. |
-| `depthNoiseOffset` | float / `0` — Depth noise offset. |
-| `depthNoiseFrequencyX` | float / `0.00152587890625` — Depth noise X frequency. |
-| `depthNoiseFrequencyZ` | float / `0.00152587890625` — Depth noise Z frequency. |
-| `depthNoiseOctaves` | int / `16` — Depth noise octaves. |
-| `selectorNoiseFactor` | float / `12.75` — Selector noise multiplier. |
-| `selectorNoiseOffset` | float / `0.5` — Selector noise offset. |
-| `selectorNoiseFrequencyX` | float / `0.01670927734375` — Selector noise X frequency. |
-| `selectorNoiseFrequencyY` | float / `0.008354638671875` — Selector noise Y frequency. |
-| `selectorNoiseFrequencyZ` | float / `0.01670927734375` — Selector noise Z frequency. |
-| `selectorNoiseOctaves` | int / `8` — Selector noise octaves. |
-| `lowNoiseFactor` | float / `1` — Low noise multiplier. |
-| `lowNoiseOffset` | float / `0` — Low noise offset. |
-| `lowNoiseFrequencyX` | float / `0.005221649169921875` — Low noise X frequency. |
-| `lowNoiseFrequencyY` | float / `0.0026108245849609375` — Low noise Y frequency. |
-| `lowNoiseFrequencyZ` | float / `0.005221649169921875` — Low noise Z frequency. |
-| `lowNoiseOctaves` | int / `16` — Low noise octaves. |
-| `highNoiseFactor` | float / `1` — High noise multiplier. |
-| `highNoiseOffset` | float / `0` — High noise offset. |
-| `highNoiseFrequencyX` | float / `0.005221649169921875` — High noise X frequency. |
-| `highNoiseFrequencyY` | float / `0.0026108245849609375` — High noise Y frequency. |
-| `highNoiseFrequencyZ` | float / `0.005221649169921875` — High noise Z frequency. |
-| `highNoiseOctaves` | int / `16` — High noise octaves. |
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `waterLevel` | int | `63` | Sea level; copied into replacer config. |
+| `caves` | boolean | `true` | Enables default cave generation. |
+| `strongholds` | boolean | `true` | Enables strongholds. |
+| `alternateStrongholdsPositions` | boolean | `false` | Alternate stronghold Y placement. |
+| `villages`, `mineshafts`, `temples`, `oceanMonuments`, `woodlandMansions` | boolean | `true` each | Compatibility toggles; not implemented by the generator. |
+| `ravines` | boolean | `true` | Enables ravines. |
+| `dungeons` | boolean | `true` | Enables dungeons. |
+| `dungeonCount` | int | `7` | Dungeon attempts per cube. |
+| `waterLakes` | boolean | `true` | Enables water lakes. |
+| `waterLakeRarity` | int | `4` | Water lake 1-in-N chance. |
+| `lavaLakes` | boolean | `true` | Enables lava lakes. |
+| `lavaLakeRarity` | int | `8` | Lava lake 1-in-N chance. |
+| `aboveSeaLavaLakeRarity` | int | `13` | Above-sea lava lake rarity multiplier. |
+| `lavaOceans` | boolean | `false` | Lava ocean toggle. |
+| `biome` | int | `-1` | Single biome ID or `-1` for normal distribution. |
+| `biomeSize` | int | `4` | Vanilla biome size. |
+| `riverSize` | int | `4` | Vanilla river size. |
+| `standardOres` | array of `StandardOreConfig` | empty array | Uniform-distribution ore list. See [ores](ores). Per-item fields: `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`. |
+| `periodicGaussianOres` | array of `PeriodicGaussianOreConfig` | empty array | Periodic bell-curve ore list. Same fields as `standardOres` plus `heightMean`, `heightStdDeviation`, `heightSpacing`. |
+| `heightVariationFactor` | float | `64` | Vertical variation amplitude. |
+| `specialHeightVariationFactorBelowAverageY` | float | `0.25` | Volatility multiplier below terrain height. |
+| `heightVariationOffset` | float | `0` | Volatility offset. |
+| `heightFactor` | float | `64` | Biome height scale; also scales ore heights in V0. |
+| `heightOffset` | float | `64` | Base terrain height; also offsets ore heights in V0. |
+| `depthNoiseFactor` | float | `1.024` | Depth noise multiplier. |
+| `depthNoiseOffset` | float | `0` | Depth noise offset. |
+| `depthNoiseFrequencyX` | float | `0.00152587890625` | Depth noise X frequency. |
+| `depthNoiseFrequencyZ` | float | `0.00152587890625` | Depth noise Z frequency. |
+| `depthNoiseOctaves` | int | `16` | Depth noise octaves. |
+| `selectorNoiseFactor` | float | `12.75` | Selector noise multiplier. |
+| `selectorNoiseOffset` | float | `0.5` | Selector noise offset. |
+| `selectorNoiseFrequencyX` | float | `0.01670927734375` | Selector noise X frequency. |
+| `selectorNoiseFrequencyY` | float | `0.008354638671875` | Selector noise Y frequency. |
+| `selectorNoiseFrequencyZ` | float | `0.01670927734375` | Selector noise Z frequency. |
+| `selectorNoiseOctaves` | int | `8` | Selector noise octaves. |
+| `lowNoiseFactor` | float | `1` | Low noise multiplier. |
+| `lowNoiseOffset` | float | `0` | Low noise offset. |
+| `lowNoiseFrequencyX` | float | `0.005221649169921875` | Low noise X frequency. |
+| `lowNoiseFrequencyY` | float | `0.0026108245849609375` | Low noise Y frequency. |
+| `lowNoiseFrequencyZ` | float | `0.005221649169921875` | Low noise Z frequency. |
+| `lowNoiseOctaves` | int | `16` | Low noise octaves. |
+| `highNoiseFactor` | float | `1` | High noise multiplier. |
+| `highNoiseOffset` | float | `0` | High noise offset. |
+| `highNoiseFrequencyX` | float | `0.005221649169921875` | High noise X frequency. |
+| `highNoiseFrequencyY` | float | `0.0026108245849609375` | High noise Y frequency. |
+| `highNoiseFrequencyZ` | float | `0.005221649169921875` | High noise Z frequency. |
+| `highNoiseOctaves` | int | `16` | High noise octaves. |
 
 ## Ore object fields in V0
 

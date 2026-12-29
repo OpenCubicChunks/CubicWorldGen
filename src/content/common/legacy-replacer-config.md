@@ -39,20 +39,20 @@ From the [third V0 revision](v0-replacer-config) (CC `0.0.842.0`, `25f83145`) th
 
 ## Options
 
-| Option (with `cubicgen:` prefix) | Type / default and description |
-| --- | --- |
-| `water_level` | number / `63.0` — Used by OceanWaterReplacer, SurfaceDefaultReplacer, MesaSurfaceReplacer, SwampWaterWithLilypadReplacer. Sea level for water fill, surface depth checks and swamp/mesa logic. Mirrors top-level `waterLevel`. |
-| `height_scale` | number / `64.0` — Used by MesaSurfaceReplacer. Scale used to convert vanilla mesa pillar heights to CWG heights. Mirrors top-level `expectedHeightVariation`. |
-| `height_offset` | number / `64.0` — Used by MesaSurfaceReplacer. Offset used to convert vanilla mesa pillar heights to CWG heights. Mirrors top-level `expectedBaseHeight`. |
-| `biome_fill_depth_factor` | number / `2.3333333333333335` (`((1<<3)-1)/3`) — Used by SurfaceDefaultReplacer, MesaSurfaceReplacer. Factor multiplying the surface depth noise (depth = noise * factor + offset). |
-| `biome_fill_depth_offset` | number / `3.0` — Used by SurfaceDefaultReplacer, MesaSurfaceReplacer. Offset added to the surface depth noise. |
-| `biome_fill_noise_freq` | number / `0.0078125` (`frequencyFromVanilla(0.0625, 4)`) — Used by SurfaceDefaultReplacer, MesaSurfaceReplacer. Frequency of the surface depth Perlin noise. |
-| `biome_fill_noise_octaves` | number / `4.0` — Used by SurfaceDefaultReplacer, MesaSurfaceReplacer. Octave count (stored as number, cast to int) for surface depth noise. |
-| `mesa_depth` | number / `16.0` — Used by MesaSurfaceReplacer. Mesa filler depth threshold (`densityAdjusted < mesa_depth` returns filler). |
-| `horizontal_gradient_depth_decrease_weight` | number / `1.0` — Used by SurfaceDefaultReplacer. Weight controlling depth reduction on horizontal slopes. |
-| `surface_depth_limit` | number / `9.0` — Used by SurfaceDefaultReplacer. Maximum surface depth; added in V4. |
-| `ocean_block` | block state object / `minecraft:water` default state (`Properties.level = 0`) — Used by OceanWaterReplacer. Block/liquid placed in air below `water_level`; set to `minecraft:lava` for lava oceans. V3LegacyFix derives it from top-level `lavaOceans` when missing. |
-| `terrain_fill_block` | block state object / `minecraft:stone` default state (`variant = stone`) — Used by TerrainShapeReplacer. Block placed where density > 0 (the terrain fill). |
+| Option (with `cubicgen:` prefix) | Value type | Built-in default | Used by | Description |
+| --- | --- | --- | --- | --- |
+| `water_level` | number | `63.0` | OceanWaterReplacer, SurfaceDefaultReplacer, MesaSurfaceReplacer, SwampWaterWithLilypadReplacer | Sea level for water fill, surface depth checks and swamp/mesa logic. Mirrors top-level `waterLevel`. |
+| `height_scale` | number | `64.0` | MesaSurfaceReplacer | Scale used to convert vanilla mesa pillar heights to CWG heights. Mirrors top-level `expectedHeightVariation`. |
+| `height_offset` | number | `64.0` | MesaSurfaceReplacer | Offset used to convert vanilla mesa pillar heights to CWG heights. Mirrors top-level `expectedBaseHeight`. |
+| `biome_fill_depth_factor` | number | `2.3333333333333335` (`((1<<3)-1)/3`) | SurfaceDefaultReplacer, MesaSurfaceReplacer | Factor multiplying the surface depth noise (depth = noise * factor + offset). |
+| `biome_fill_depth_offset` | number | `3.0` | SurfaceDefaultReplacer, MesaSurfaceReplacer | Offset added to the surface depth noise. |
+| `biome_fill_noise_freq` | number | `0.0078125` (`frequencyFromVanilla(0.0625, 4)`) | SurfaceDefaultReplacer, MesaSurfaceReplacer | Frequency of the surface depth Perlin noise. |
+| `biome_fill_noise_octaves` | number | `4.0` | SurfaceDefaultReplacer, MesaSurfaceReplacer | Octave count (stored as number, cast to int) for surface depth noise. |
+| `mesa_depth` | number | `16.0` | MesaSurfaceReplacer | Mesa filler depth threshold (`densityAdjusted < mesa_depth` returns filler). |
+| `horizontal_gradient_depth_decrease_weight` | number | `1.0` | SurfaceDefaultReplacer | Weight controlling depth reduction on horizontal slopes. |
+| `surface_depth_limit` | number | `9.0` | SurfaceDefaultReplacer | Maximum surface depth; added in V4. |
+| `ocean_block` | block state object | `minecraft:water` default state (`Properties.level = 0`) | OceanWaterReplacer | Block/liquid placed in air below `water_level`; set to `minecraft:lava` for lava oceans. V3LegacyFix derives it from top-level `lavaOceans` when missing. |
+| `terrain_fill_block` | block state object | `minecraft:stone` default state (`variant = stone`) | TerrainShapeReplacer | Block placed where density > 0 (the terrain fill). |
 
 ## Fixed replacer providers
 

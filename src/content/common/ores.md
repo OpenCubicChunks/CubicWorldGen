@@ -9,26 +9,26 @@ Both lists are JSON arrays of objects. In all versions each entry is processed f
 
 ## Common fields (both ore types)
 
-| Field | Type / default and description |
-| --- | --- |
-| `blockstate` | BlockStateDesc / `null` (entry skipped) — V0 first onward. Block state placed by the vein. See [block states](blocks-and-biomes). If it names an unknown block the entry is skipped completely. |
-| `biomes` | array of biome IDs or `null` / `null` — V0 first onward. `null` means no biome restriction (all biomes). Otherwise the entry only generates in the listed biomes ([`BiomeDesc`](blocks-and-biomes#biomedesc-biomes) registry IDs). |
-| `genInBlockstates` | array of BlockStateDesc or `null` / `null` — V1–V4. Block states that the ore vein is allowed to replace. `null` (unspecified) means the vanilla default: only natural `minecraft:stone` variants (`stone`, `granite`, `diorite`, `andesite` via `BlockStone.VARIANT.isNatural()`). An array sets the exact set of replaceable states. Replaced by `placeBlockWhen` in V5; V5Fix converts an array to a position-`(0,0,0)` block-state match condition and `null` to `null`. |
-| `placeBlockWhen` | GenerationCondition or `null` / `null` — V5 onward. Condition checked for every candidate block position inside each generated vein ellipsoid. `null` means the same vanilla default as above (natural stone only). See [generation conditions](generation-conditions). |
-| `generateWhen` | GenerationCondition or `null` / `null` — V5 onward. Condition checked on the candidate vein starting position before a vein is generated (after the random probability/height checks succeed). `null` means always generate. See [generation conditions](generation-conditions). |
-| `spawnSize` | int / `0` if omitted in raw JSON (generated defaults use preset values) — V0 first onward. Vein size parameter passed to `CustomVeinGenerator` as `stepCount`. It controls the length of the generated vein path and the maximum ellipsoid size; larger values make bigger veins. |
-| `spawnTries` | int / `0` if omitted — V0 first onward. Number of generation attempts per cube. |
-| `spawnProbability` | float (double in V9) / `1.0` — V0 first onward. Probability multiplier per attempt (`random.nextDouble() > probability` skips the attempt). |
-| `minHeight` | float (double in V9) / `-Infinity` — V0 first onward. Minimum normalized height. Converted to block Y as `round(minHeight * expectedHeightVariation + expectedBaseHeight)`. In pre-V1 `heightFactor` and `heightOffset` are used instead of the expected values. |
-| `maxHeight` | float (double in V9) / `Infinity` — V0 first onward. Maximum normalized height, converted with the same formula as `minHeight`. Inclusive bounds. |
+| Field | Type | Default when omitted | Present in | Description |
+| --- | --- | --- | --- | --- |
+| `blockstate` | BlockStateDesc | `null` (entry skipped) | V0 first onward | Block state placed by the vein. See [block states](blocks-and-biomes). If it names an unknown block the entry is skipped completely. |
+| `biomes` | array of biome IDs or `null` | `null` | V0 first onward | `null` means no biome restriction (all biomes). Otherwise the entry only generates in the listed biomes ([`BiomeDesc`](blocks-and-biomes#biomedesc-biomes) registry IDs). |
+| `genInBlockstates` | array of BlockStateDesc or `null` | `null` | V1 through V4 | Block states that the ore vein is allowed to replace. `null` (unspecified) means the vanilla default: only natural `minecraft:stone` variants (`stone`, `granite`, `diorite`, `andesite` via `BlockStone.VARIANT.isNatural()`). An array sets the exact set of replaceable states. Replaced by `placeBlockWhen` in V5; V5Fix converts an array to a position-`(0,0,0)` block-state match condition and `null` to `null`. |
+| `placeBlockWhen` | GenerationCondition or `null` | `null` | V5 onward | Condition checked for every candidate block position inside each generated vein ellipsoid. `null` means the same vanilla default as above (natural stone only). See [generation conditions](generation-conditions). |
+| `generateWhen` | GenerationCondition or `null` | `null` | V5 onward | Condition checked on the candidate vein starting position before a vein is generated (after the random probability/height checks succeed). `null` means always generate. See [generation conditions](generation-conditions). |
+| `spawnSize` | int | `0` if omitted in raw JSON; generated defaults use the values below | V0 first onward | Vein size parameter passed to `CustomVeinGenerator` as `stepCount`. It controls the length of the generated vein path and the maximum ellipsoid size; larger values make bigger veins. |
+| `spawnTries` | int | `0` if omitted | V0 first onward | Number of generation attempts per cube. |
+| `spawnProbability` | float (double in V9) | `1.0` | V0 first onward | Probability multiplier per attempt (`random.nextDouble() > probability` skips the attempt). |
+| `minHeight` | float (double in V9) | `-Infinity` | V0 first onward | Minimum normalized height. Converted to block Y as `round(minHeight * expectedHeightVariation + expectedBaseHeight)`. In pre-V1 `heightFactor` and `heightOffset` are used instead of the expected values. |
+| `maxHeight` | float (double in V9) | `Infinity` | V0 first onward | Maximum normalized height, converted with the same formula as `minHeight`. Inclusive bounds. |
 
 ### Periodic gaussian fields (additional)
 
-| Field | Type / default and description |
-| --- | --- |
-| `heightMean` | float (double in V9) / `0.0` in V4+ fixer defaults; `0` builder default — V0 first onward. Mean height of the periodic bell curve, normalized (`blockY = round(heightMean * expectedHeightVariation + expectedBaseHeight)`). |
-| `heightStdDeviation` | float (double in V9) / `1.0` in V4+ fixer defaults — V0 first onward. Standard deviation of the bell curve as a fraction of `expectedHeightVariation` (`scaledStdDev = heightStdDeviation * expectedHeightVariation`). |
-| `heightSpacing` | float (double in V9) / `10.0` in V4+ fixer defaults — V0 first onward. Distance between repeated height bands, normalized and multiplied by `expectedHeightVariation`. If it is `0`, the generator treats it as `0.5` (temporary fix in `PopulatorUtils`). |
+| Field | Type | Default when omitted | Present in | Description |
+| --- | --- | --- | --- | --- |
+| `heightMean` | float (double in V9) | `0.0` in V4+ fixer defaults; `0` builder default | V0 first onward | Mean height of the periodic bell curve, normalized (`blockY = round(heightMean * expectedHeightVariation + expectedBaseHeight)`). |
+| `heightStdDeviation` | float (double in V9) | `1.0` in V4+ fixer defaults | V0 first onward | Standard deviation of the bell curve as a fraction of `expectedHeightVariation` (`scaledStdDev = heightStdDeviation * expectedHeightVariation`). |
+| `heightSpacing` | float (double in V9) | `10.0` in V4+ fixer defaults | V0 first onward | Distance between repeated height bands, normalized and multiplied by `expectedHeightVariation`. If it is `0`, the generator treats it as `0.5` (temporary fix in `PopulatorUtils`). |
 
 The periodic probability at block Y is `spawnProbability * bellCurveProbabilityCyclic(y, mean, stdDev, spacing)`; the attempt is skipped if the random roll exceeds that value. `minHeight`/`maxHeight` are still applied first.
 

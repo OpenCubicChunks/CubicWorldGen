@@ -145,93 +145,137 @@
 <thead>
 <tr>
 <th>Option</th>
-<th>Type / default and description</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>waterLevel</code></td>
-<td>int / <code>63</code> — Sea level used by old lake/water logic and copied into the replacer config&rsquo;s <code>water_level</code> default.</td>
+<td>int</td>
+<td><code>63</code></td>
+<td>Sea level used by old lake/water logic and copied into the replacer config&rsquo;s <code>water_level</code> default.</td>
 </tr>
 <tr>
 <td><code>caves</code></td>
-<td>boolean / <code>true</code> — Enables the default cave generator.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables the default cave generator.</td>
 </tr>
 <tr>
 <td><code>strongholds</code></td>
-<td>boolean / <code>true</code> — Enables strongholds.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables strongholds.</td>
 </tr>
 <tr>
 <td><code>alternateStrongholdsPositions</code></td>
-<td>boolean / <code>false</code> — Allows strongholds at arbitrary Y instead of the band near the expected terrain height.</td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Allows strongholds at arbitrary Y instead of the band near the expected terrain height.</td>
 </tr>
 <tr>
 <td><code>villages</code></td>
-<td>boolean / <code>true</code> — Stored vanilla option; not implemented by the generator.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Stored vanilla option; not implemented by the generator.</td>
 </tr>
 <tr>
 <td><code>mineshafts</code></td>
-<td>boolean / <code>true</code> — Stored vanilla option; not implemented by the generator.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Stored vanilla option; not implemented by the generator.</td>
 </tr>
 <tr>
 <td><code>temples</code></td>
-<td>boolean / <code>true</code> — Stored vanilla option; not implemented by the generator.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Stored vanilla option; not implemented by the generator.</td>
 </tr>
 <tr>
 <td><code>oceanMonuments</code></td>
-<td>boolean / <code>true</code> — Stored vanilla option; not implemented by the generator.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Stored vanilla option; not implemented by the generator.</td>
 </tr>
 <tr>
 <td><code>woodlandMansions</code></td>
-<td>boolean / <code>true</code> — Stored vanilla option; not implemented by the generator.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Stored vanilla option; not implemented by the generator.</td>
 </tr>
 <tr>
 <td><code>ravines</code></td>
-<td>boolean / <code>true</code> — Enables ravines.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables ravines.</td>
 </tr>
 <tr>
 <td><code>dungeons</code></td>
-<td>boolean / <code>true</code> — Enables dungeons.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables dungeons.</td>
 </tr>
 <tr>
 <td><code>dungeonCount</code></td>
-<td>int / <code>7</code> — Dungeon attempts per cube.</td>
+<td>int</td>
+<td><code>7</code></td>
+<td>Dungeon attempts per cube.</td>
 </tr>
 <tr>
 <td><code>waterLakes</code></td>
-<td>boolean / <code>true</code> — Enables water lakes.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables water lakes.</td>
 </tr>
 <tr>
 <td><code>waterLakeRarity</code></td>
-<td>int / <code>4</code> — 1-in-N chance for a water lake attempt per cube.</td>
+<td>int</td>
+<td><code>4</code></td>
+<td>1-in-N chance for a water lake attempt per cube.</td>
 </tr>
 <tr>
 <td><code>lavaLakes</code></td>
-<td>boolean / <code>true</code> — Enables lava lakes.</td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Enables lava lakes.</td>
 </tr>
 <tr>
 <td><code>lavaLakeRarity</code></td>
-<td>int / <code>8</code> — 1-in-N chance for a lava lake below sea level.</td>
+<td>int</td>
+<td><code>8</code></td>
+<td>1-in-N chance for a lava lake below sea level.</td>
 </tr>
 <tr>
 <td><code>aboveSeaLavaLakeRarity</code></td>
-<td>int / <code>13</code> — Additional 1-in-N chance for lava lakes above sea level.</td>
+<td>int</td>
+<td><code>13</code></td>
+<td>Additional 1-in-N chance for lava lakes above sea level.</td>
 </tr>
 <tr>
 <td><code>lavaOceans</code></td>
-<td>boolean / <code>false</code> — Old flag for lava instead of water oceans.</td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Old flag for lava instead of water oceans.</td>
 </tr>
 <tr>
 <td><code>biome</code></td>
-<td>int / <code>-1</code> — <code>-1</code> = normal biome distribution; otherwise a numeric biome ID for a single biome.</td>
+<td>int</td>
+<td><code>-1</code></td>
+<td><code>-1</code> = normal biome distribution; otherwise a numeric biome ID for a single biome.</td>
 </tr>
 <tr>
 <td><code>biomeSize</code></td>
-<td>int / <code>4</code> — Vanilla biome generator biome size.</td>
+<td>int</td>
+<td><code>4</code></td>
+<td>Vanilla biome generator biome size.</td>
 </tr>
 <tr>
 <td><code>riverSize</code></td>
-<td>int / <code>4</code> — Vanilla biome generator river size.</td>
+<td>int</td>
+<td><code>4</code></td>
+<td>Vanilla biome generator river size.</td>
 </tr>
 </tbody>
 </table></div>
@@ -251,260 +295,327 @@
 <li><code>hillsEmeraldOre</code> has <strong>no</strong> <code>hillsEmeraldOreSpawnSize</code> field. When converting it, the fixer supplies <code>spawnSize = 3</code> (the original builder had no size field).</li>
 <li><code>lapisLazuli</code> additionally has <code>lapisLazuliHeightMean</code>, <code>lapisLazuliHeightStdDeviation</code>, <code>lapisLazuliHeightSpacing</code> (periodic gaussian ore parameters).</li>
 </ul>
-<p>The fixed block and biome assignments and default values were hard-coded. For readability the table is split into generation parameters and height limits / target blocks:</p>
+<p>The fixed block and biome assignments and default values were hard-coded:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
 <th>Prefix</th>
-<th>Generation parameters</th>
+<th style="text-align: right;">Default size</th>
+<th style="text-align: right;">Tries</th>
+<th>Probability</th>
+<th style="text-align: right;">MinHeight</th>
+<th style="text-align: right;">MaxHeight</th>
+<th>Block / biomes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>dirt</code></td>
-<td>default size 33, tries 10, probability <code>1 / (256/16)</code></td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">10</td>
+<td><code>1 / (256/16)</code></td>
+<td style="text-align: right;"><code>-Infinity</code></td>
+<td style="text-align: right;"><code>Infinity</code></td>
+<td><code>minecraft:dirt</code> (default state) / all</td>
 </tr>
 <tr>
 <td><code>gravel</code></td>
-<td>default size 33, tries 8, probability <code>1 / (256/16)</code></td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">8</td>
+<td><code>1 / (256/16)</code></td>
+<td style="text-align: right;"><code>-Infinity</code></td>
+<td style="text-align: right;"><code>Infinity</code></td>
+<td><code>minecraft:gravel</code> / all</td>
 </tr>
 <tr>
 <td><code>granite</code></td>
-<td>default size 33, tries 10, probability <code>256/80/(256/16)</code></td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">10</td>
+<td><code>256/80/(256/16)</code></td>
+<td style="text-align: right;"><code>-Infinity</code></td>
+<td style="text-align: right;"><code>(80-64)/64 = 0.25</code></td>
+<td><code>minecraft:stone</code> variant granite / all</td>
 </tr>
 <tr>
 <td><code>diorite</code></td>
-<td>default size 33, tries 10, probability <code>256/80/(256/16)</code></td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">10</td>
+<td><code>256/80/(256/16)</code></td>
+<td style="text-align: right;"><code>-Infinity</code></td>
+<td style="text-align: right;"><code>0.25</code></td>
+<td><code>minecraft:stone</code> variant diorite / all</td>
 </tr>
 <tr>
 <td><code>andesite</code></td>
-<td>default size 33, tries 10, probability <code>256/80/(256/16)</code></td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">10</td>
+<td><code>256/80/(256/16)</code></td>
+<td style="text-align: right;"><code>-Infinity</code></td>
+<td style="text-align: right;"><code>0.25</code></td>
+<td><code>minecraft:stone</code> variant andesite / all</td>
 </tr>
 <tr>
 <td><code>coalOre</code></td>
-<td>default size 17, tries 20, probability <code>256/128/(256/16)</code></td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">20</td>
+<td><code>256/128/(256/16)</code></td>
+<td style="text-align: right;"><code>-Infinity</code></td>
+<td style="text-align: right;"><code>1</code></td>
+<td><code>minecraft:coal_ore</code> / all</td>
 </tr>
 <tr>
 <td><code>ironOre</code></td>
-<td>default size 9, tries 20, probability <code>256/64/(256/16)</code></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">20</td>
+<td><code>256/64/(256/16)</code></td>
+<td style="text-align: right;"><code>-Infinity</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td><code>minecraft:iron_ore</code> / all</td>
 </tr>
 <tr>
 <td><code>goldOre</code></td>
-<td>default size 9, tries 2, probability <code>256/32/(256/16)</code></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+<td><code>256/32/(256/16)</code></td>
+<td style="text-align: right;"><code>-Infinity</code></td>
+<td style="text-align: right;"><code>-0.5</code></td>
+<td><code>minecraft:gold_ore</code> / all</td>
 </tr>
 <tr>
 <td><code>redstoneOre</code></td>
-<td>default size 8, tries 8, probability <code>256/16/(256/16)</code></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td><code>256/16/(256/16)</code></td>
+<td style="text-align: right;"><code>-Infinity</code></td>
+<td style="text-align: right;"><code>-0.75</code></td>
+<td><code>minecraft:redstone_ore</code> / all</td>
 </tr>
 <tr>
 <td><code>diamondOre</code></td>
-<td>default size 8, tries 1, probability <code>256/16/(256/16)</code></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+<td><code>256/16/(256/16)</code></td>
+<td style="text-align: right;"><code>-Infinity</code></td>
+<td style="text-align: right;"><code>-0.75</code></td>
+<td><code>minecraft:diamond_ore</code> / all</td>
 </tr>
 <tr>
 <td><code>lapisLazuli</code></td>
-<td>default size 7, tries 1, probability <code>0.933307775</code></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+<td><code>0.933307775</code></td>
+<td style="text-align: right;"><code>-Infinity</code></td>
+<td style="text-align: right;"><code>-0.5</code></td>
+<td><code>minecraft:lapis_ore</code> / all; extra <code>mean = -0.75</code>, <code>stdDev = 0.11231704455</code>, <code>spacing = 3.0</code></td>
 </tr>
 <tr>
 <td><code>hillsEmeraldOre</code></td>
-<td>default size (none; fixer uses 3), tries 11, probability <code>0.5 * 256/28/(256/16)</code></td>
+<td style="text-align: right;">(none; fixer uses 3)</td>
+<td style="text-align: right;">11</td>
+<td><code>0.5 * 256/28/(256/16)</code></td>
+<td style="text-align: right;"><code>-Infinity</code></td>
+<td style="text-align: right;"><code>-0.5</code></td>
+<td><code>minecraft:emerald_ore</code> / extreme hills variants</td>
 </tr>
 <tr>
 <td><code>hillsSilverfishStone</code></td>
-<td>default size 7, tries 7, probability <code>256/64/(256/16)</code></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td><code>256/64/(256/16)</code></td>
+<td style="text-align: right;"><code>-Infinity</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td><code>minecraft:monster_egg</code> variant stone / extreme hills variants</td>
 </tr>
 <tr>
 <td><code>mesaAddedGoldOre</code></td>
-<td>default size 20, tries 2, probability <code>256/32/(256/16)</code></td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2</td>
+<td><code>256/32/(256/16)</code></td>
+<td style="text-align: right;"><code>-0.5</code></td>
+<td style="text-align: right;"><code>0.25</code></td>
+<td><code>minecraft:gold_ore</code> / mesa variants</td>
 </tr>
 </tbody>
 </table></div>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Prefix</th>
-<th>Height limits and block / biomes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>dirt</code></td>
-<td>height <code>-Infinity</code> to <code>Infinity</code>; <code>minecraft:dirt</code> (default state) / all</td>
-</tr>
-<tr>
-<td><code>gravel</code></td>
-<td>height <code>-Infinity</code> to <code>Infinity</code>; <code>minecraft:gravel</code> / all</td>
-</tr>
-<tr>
-<td><code>granite</code></td>
-<td>height <code>-Infinity</code> to <code>(80-64)/64 = 0.25</code>; <code>minecraft:stone</code> variant granite / all</td>
-</tr>
-<tr>
-<td><code>diorite</code></td>
-<td>height <code>-Infinity</code> to <code>0.25</code>; <code>minecraft:stone</code> variant diorite / all</td>
-</tr>
-<tr>
-<td><code>andesite</code></td>
-<td>height <code>-Infinity</code> to <code>0.25</code>; <code>minecraft:stone</code> variant andesite / all</td>
-</tr>
-<tr>
-<td><code>coalOre</code></td>
-<td>height <code>-Infinity</code> to <code>1</code>; <code>minecraft:coal_ore</code> / all</td>
-</tr>
-<tr>
-<td><code>ironOre</code></td>
-<td>height <code>-Infinity</code> to <code>0</code>; <code>minecraft:iron_ore</code> / all</td>
-</tr>
-<tr>
-<td><code>goldOre</code></td>
-<td>height <code>-Infinity</code> to <code>-0.5</code>; <code>minecraft:gold_ore</code> / all</td>
-</tr>
-<tr>
-<td><code>redstoneOre</code></td>
-<td>height <code>-Infinity</code> to <code>-0.75</code>; <code>minecraft:redstone_ore</code> / all</td>
-</tr>
-<tr>
-<td><code>diamondOre</code></td>
-<td>height <code>-Infinity</code> to <code>-0.75</code>; <code>minecraft:diamond_ore</code> / all</td>
-</tr>
-<tr>
-<td><code>lapisLazuli</code></td>
-<td>height <code>-Infinity</code> to <code>-0.5</code>; <code>minecraft:lapis_ore</code> / all</td>
-</tr>
-<tr>
-<td><code>hillsEmeraldOre</code></td>
-<td>height <code>-Infinity</code> to <code>-0.5</code>; <code>minecraft:emerald_ore</code> / extreme hills variants</td>
-</tr>
-<tr>
-<td><code>hillsSilverfishStone</code></td>
-<td>height <code>-Infinity</code> to <code>0</code>; <code>minecraft:monster_egg</code> variant stone / extreme hills variants</td>
-</tr>
-<tr>
-<td><code>mesaAddedGoldOre</code></td>
-<td>height <code>-0.5</code> to <code>0.25</code>; <code>minecraft:gold_ore</code> / mesa variants</td>
-</tr>
-</tbody>
-</table></div>
-<p>Lapis Lazuli also has periodic gaussian defaults <code>heightMean = -0.75</code>, <code>heightStdDeviation = 0.11231704455</code>, <code>heightSpacing = 3.0</code>. <code>(256/16)</code> is the number of cubes in a vanilla chunk (<code>Cube.SIZE = 16</code>). In this format ore min/max heights are normalized using <code>heightFactor</code> and <code>heightOffset</code> (not the V1+ expected heights).</p>
+<p><code>(256/16)</code> is the number of cubes in a vanilla chunk (<code>Cube.SIZE = 16</code>). In this format ore min/max heights are normalized using <code>heightFactor</code> and <code>heightOffset</code> (not the V1+ expected heights).</p>
 <h3 id="terrain-shape-options">Terrain shape options</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
 <th>Option</th>
-<th>Type / default and description</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>heightVariationFactor</code></td>
-<td>float / <code>64</code> — Vertical terrain variation amplitude.</td>
+<td>float</td>
+<td><code>64</code></td>
+<td>Vertical terrain variation amplitude.</td>
 </tr>
 <tr>
 <td><code>specialHeightVariationFactorBelowAverageY</code></td>
-<td>float / <code>0.25</code> — Volatility multiplier below the terrain height.</td>
+<td>float</td>
+<td><code>0.25</code></td>
+<td>Volatility multiplier below the terrain height.</td>
 </tr>
 <tr>
 <td><code>heightVariationOffset</code></td>
-<td>float / <code>0</code> — Offset added to volatility.</td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Offset added to volatility.</td>
 </tr>
 <tr>
 <td><code>heightFactor</code></td>
-<td>float / <code>64</code> — Scale of biome height contribution (<code>height = biomeHeight * heightFactor + heightOffset</code>). Also used to scale ore heights pre-V1.</td>
+<td>float</td>
+<td><code>64</code></td>
+<td>Scale of biome height contribution (<code>height = biomeHeight * heightFactor + heightOffset</code>). Also used to scale ore heights pre-V1.</td>
 </tr>
 <tr>
 <td><code>heightOffset</code></td>
-<td>float / <code>64</code> — Base terrain height. Also used as ore height base pre-V1.</td>
+<td>float</td>
+<td><code>64</code></td>
+<td>Base terrain height. Also used as ore height base pre-V1.</td>
 </tr>
 <tr>
 <td><code>depthNoiseFactor</code></td>
-<td>float / <code>1.024</code> — Depth noise multiplier.</td>
+<td>float</td>
+<td><code>1.024</code></td>
+<td>Depth noise multiplier.</td>
 </tr>
 <tr>
 <td><code>depthNoiseOffset</code></td>
-<td>float / <code>0</code> — Depth noise offset.</td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Depth noise offset.</td>
 </tr>
 <tr>
 <td><code>depthNoiseFrequencyX</code></td>
-<td>float / <code>0.00152587890625</code> — Depth noise X frequency.</td>
+<td>float</td>
+<td><code>0.00152587890625</code></td>
+<td>Depth noise X frequency.</td>
 </tr>
 <tr>
 <td><code>depthNoiseFrequencyZ</code></td>
-<td>float / <code>0.00152587890625</code> — Depth noise Z frequency.</td>
+<td>float</td>
+<td><code>0.00152587890625</code></td>
+<td>Depth noise Z frequency.</td>
 </tr>
 <tr>
 <td><code>depthNoiseOctaves</code></td>
-<td>int / <code>16</code> — Depth noise octaves.</td>
+<td>int</td>
+<td><code>16</code></td>
+<td>Depth noise octaves.</td>
 </tr>
 <tr>
 <td><code>selectorNoiseFactor</code></td>
-<td>float / <code>12.75</code> — Selector noise multiplier.</td>
+<td>float</td>
+<td><code>12.75</code></td>
+<td>Selector noise multiplier.</td>
 </tr>
 <tr>
 <td><code>selectorNoiseOffset</code></td>
-<td>float / <code>0.5</code> — Selector noise offset.</td>
+<td>float</td>
+<td><code>0.5</code></td>
+<td>Selector noise offset.</td>
 </tr>
 <tr>
 <td><code>selectorNoiseFrequencyX</code></td>
-<td>float / <code>0.01670927734375</code> — Selector noise X frequency.</td>
+<td>float</td>
+<td><code>0.01670927734375</code></td>
+<td>Selector noise X frequency.</td>
 </tr>
 <tr>
 <td><code>selectorNoiseFrequencyY</code></td>
-<td>float / <code>0.008354638671875</code> — Selector noise Y frequency.</td>
+<td>float</td>
+<td><code>0.008354638671875</code></td>
+<td>Selector noise Y frequency.</td>
 </tr>
 <tr>
 <td><code>selectorNoiseFrequencyZ</code></td>
-<td>float / <code>0.01670927734375</code> — Selector noise Z frequency.</td>
+<td>float</td>
+<td><code>0.01670927734375</code></td>
+<td>Selector noise Z frequency.</td>
 </tr>
 <tr>
 <td><code>selectorNoiseOctaves</code></td>
-<td>int / <code>8</code> — Selector noise octaves.</td>
+<td>int</td>
+<td><code>8</code></td>
+<td>Selector noise octaves.</td>
 </tr>
 <tr>
 <td><code>lowNoiseFactor</code></td>
-<td>float / <code>1</code> — Low terrain noise multiplier.</td>
+<td>float</td>
+<td><code>1</code></td>
+<td>Low terrain noise multiplier.</td>
 </tr>
 <tr>
 <td><code>lowNoiseOffset</code></td>
-<td>float / <code>0</code> — Low terrain noise offset.</td>
+<td>float</td>
+<td><code>0</code></td>
+<td>Low terrain noise offset.</td>
 </tr>
 <tr>
 <td><code>lowNoiseFrequencyX</code></td>
-<td>float / <code>0.005221649169921875</code> — Low noise X frequency.</td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
+<td>Low noise X frequency.</td>
 </tr>
 <tr>
 <td><code>lowNoiseFrequencyY</code></td>
-<td>float / <code>0.0026108245849609375</code> — Low noise Y frequency.</td>
+<td>float</td>
+<td><code>0.0026108245849609375</code></td>
+<td>Low noise Y frequency.</td>
 </tr>
 <tr>
 <td><code>lowNoiseFrequencyZ</code></td>
-<td>float / <code>0.005221649169921875</code> — Low noise Z frequency.</td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
+<td>Low noise Z frequency.</td>
 </tr>
 <tr>
 <td><code>lowNoiseOctaves</code></td>
-<td>int / <code>16</code> — Low noise octaves.</td>
+<td>int</td>
+<td><code>16</code></td>
+<td>Low noise octaves.</td>
 </tr>
 <tr>
 <td><code>highNoiseFactor</code></td>
-<td>float / <code>1</code> — High terrain noise multiplier.</td>
+<td>float</td>
+<td><code>1</code></td>
+<td>High terrain noise multiplier.</td>
 </tr>
 <tr>
 <td><code>highNoiseOffset</code></td>
-<td>float / <code>0</code> — High terrain noise offset.</td>
+<td>float</td>
+<td><code>0</code></td>
+<td>High terrain noise offset.</td>
 </tr>
 <tr>
 <td><code>highNoiseFrequencyX</code></td>
-<td>float / <code>0.005221649169921875</code> — High noise X frequency.</td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
+<td>High noise X frequency.</td>
 </tr>
 <tr>
 <td><code>highNoiseFrequencyY</code></td>
-<td>float / <code>0.0026108245849609375</code> — High noise Y frequency.</td>
+<td>float</td>
+<td><code>0.0026108245849609375</code></td>
+<td>High noise Y frequency.</td>
 </tr>
 <tr>
 <td><code>highNoiseFrequencyZ</code></td>
-<td>float / <code>0.005221649169921875</code> — High noise Z frequency.</td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
+<td>High noise Z frequency.</td>
 </tr>
 <tr>
 <td><code>highNoiseOctaves</code></td>
-<td>int / <code>16</code> — High noise octaves.</td>
+<td>int</td>
+<td><code>16</code></td>
+<td>High noise octaves.</td>
 </tr>
 </tbody>
 </table></div>

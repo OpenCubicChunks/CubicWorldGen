@@ -107,98 +107,161 @@
 <h1 id="caves-v8-and-newer">Caves (V8 and newer)</h1>
 <p>Before V8, <code>caves</code> was a boolean switch for a single built-in cave generator (documented with the other <a href="terrain-and-structures.html">world options</a>). In <a href="v8.html">V8</a> (<code>CWG 0.0.182.0</code>, <code>954167a9</code>) <code>caves</code> became an array of <code>CaveConfig</code> objects. Each entry creates its own <code>CubicCaveGenerator</code>; an empty array disables caves. <code>V8Fix</code> converts old <code>caves: true</code> to a one-entry default array and <code>caves: false</code> to <code>[]</code>; see <a href="json-and-presets.html">the fixer chain</a>.</p>
 <h2 id="caveconfig-fields">CaveConfig fields</h2>
-<p>Defaults below are the field defaults in <code>CustomGeneratorSettings.CaveConfig</code> (the value used if the key is omitted in JSON); generated presets (<code>defaults()</code> and <code>V8Fix</code>) write all of them. Unless noted, all fields were introduced with the initial V8 format (<code>0.0.182.0</code>, <code>954167a9</code>). <code>caveBlock</code> was added in <code>CWG 0.0.195.0</code> (<code>79bef3d</code>) and <code>caveMinHeight</code>/<code>caveMaxHeight</code> in <code>CWG 0.0.197.0</code> (<code>471300f</code>), without changing <code>version</code> from 8.</p>
+<p>Defaults below are the field defaults in <code>CustomGeneratorSettings.CaveConfig</code> (the value used if the key is omitted in JSON); generated presets (<code>defaults()</code> and <code>V8Fix</code>) write all of them.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
 <th>Field</th>
-<th>Type / default and description</th>
+<th>Type</th>
+<th>Default</th>
+<th>Added</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>caveBlock</code></td>
-<td><a href="blocks-and-biomes.html">BlockStateDesc</a> / <code>minecraft:air</code> — Block state placed when carving. Air is the normal use; a non-air block fills the cave with that block.</td>
+<td><a href="blocks-and-biomes.html">BlockStateDesc</a></td>
+<td><code>minecraft:air</code></td>
+<td><code>CWG 0.0.195.0</code> (<code>79bef3d</code>)</td>
+<td>Block state placed when carving. Air is the normal use; a non-air block fills the cave with that block.</td>
 </tr>
 <tr>
 <td><code>caveMinHeight</code></td>
-<td>int / <code>Integer.MIN_VALUE / 16</code> = <code>-134217728</code> — Minimum cube Y for this cave generator. The check is <code>cubeYOrigin &lt; caveMinHeight</code> (the value is compared with the cube&rsquo;s Y coordinate, not block Y; the comment in code calls it chunk/cube Y).</td>
+<td>int</td>
+<td><code>Integer.MIN_VALUE / 16</code> = <code>-134217728</code></td>
+<td><code>CWG 0.0.197.0</code> (<code>471300f</code>)</td>
+<td>Minimum cube Y for this cave generator. The check is <code>cubeYOrigin &lt; caveMinHeight</code> (the value is compared with the cube&rsquo;s Y coordinate, not block Y; the comment in code calls it chunk/cube Y).</td>
 </tr>
 <tr>
 <td><code>caveMaxHeight</code></td>
-<td>int / <code>Integer.MAX_VALUE / 16</code> = <code>134217727</code> — Maximum cube Y; <code>cubeYOrigin &gt; caveMaxHeight</code> disables generation for that cube.</td>
+<td>int</td>
+<td><code>Integer.MAX_VALUE / 16</code> = <code>134217727</code></td>
+<td><code>CWG 0.0.197.0</code> (<code>471300f</code>)</td>
+<td>Maximum cube Y; <code>cubeYOrigin &gt; caveMaxHeight</code> disables generation for that cube.</td>
 </tr>
 <tr>
 <td><code>caveRarity</code></td>
-<td>int / <code>16 * 7 / (2 * 2 * 2)</code> = <code>14</code> — 1 in <code>caveRarity</code> chance per cube to attempt caves at all (<code>random.nextInt(caveRarity) != 0</code> returns). Vanilla value is documented as <code>7 * 16 / 8</code>.</td>
+<td>int</td>
+<td><code>16 * 7 / (2 * 2 * 2)</code> = <code>14</code></td>
+<td><code>0.0.182.0</code></td>
+<td>1 in <code>caveRarity</code> chance per cube to attempt caves at all (<code>random.nextInt(caveRarity) != 0</code> returns). Vanilla value is documented as <code>7 * 16 / 8</code>.</td>
 </tr>
 <tr>
 <td><code>maxInitNodes</code></td>
-<td>int / <code>14</code> — Maximum number of starting nodes; the generator picks a random count via nested <code>nextInt(3)</code> bounded by <code>maxInitNodes + 1</code>.</td>
+<td>int</td>
+<td><code>14</code></td>
+<td><code>0.0.182.0</code></td>
+<td>Maximum number of starting nodes; the generator picks a random count via nested <code>nextInt(3)</code> bounded by <code>maxInitNodes + 1</code>.</td>
 </tr>
 <tr>
 <td><code>largeNodeRarity</code></td>
-<td>int / <code>4</code> — 1 in this chance that an initial node is a large room node (<code>generateLargeNode</code>).</td>
+<td>int</td>
+<td><code>4</code></td>
+<td><code>0.0.182.0</code></td>
+<td>1 in this chance that an initial node is a large room node (<code>generateLargeNode</code>).</td>
 </tr>
 <tr>
 <td><code>largeNodeMaxBranches</code></td>
-<td>int / <code>4</code> — Maximum number of extra branches from a large node (<code>subBranches += random.nextInt(largeNodeMaxBranches)</code>).</td>
+<td>int</td>
+<td><code>4</code></td>
+<td><code>0.0.182.0</code></td>
+<td>Maximum number of extra branches from a large node (<code>subBranches += random.nextInt(largeNodeMaxBranches)</code>).</td>
 </tr>
 <tr>
 <td><code>bigCaveRarity</code></td>
-<td>int / <code>10</code> — 1 in this chance a branch starts bigger (<code>baseHorizSize *= random.nextFloat()*random.nextFloat()*3 + 1</code>).</td>
+<td>int</td>
+<td><code>10</code></td>
+<td><code>0.0.182.0</code></td>
+<td>1 in this chance a branch starts bigger (<code>baseHorizSize *= random.nextFloat()*random.nextFloat()*3 + 1</code>).</td>
 </tr>
 <tr>
 <td><code>caveSizeAdd</code></td>
-<td>double / <code>1.5</code> — Value added to cave radius (<code>caveSizeHoriz = caveSizeAdd + sin(...) * baseCaveSize</code>).</td>
+<td>double</td>
+<td><code>1.5</code></td>
+<td><code>0.0.182.0</code></td>
+<td>Value added to cave radius (<code>caveSizeHoriz = caveSizeAdd + sin(...) * baseCaveSize</code>).</td>
 </tr>
 <tr>
 <td><code>steepStepRarity</code></td>
-<td>int / <code>6</code> — 1 in this chance per step to use <code>steeperFlattenFactor</code> instead of <code>flattenFactor</code>.</td>
+<td>int</td>
+<td><code>6</code></td>
+<td><code>0.0.182.0</code></td>
+<td>1 in this chance per step to use <code>steeperFlattenFactor</code> instead of <code>flattenFactor</code>.</td>
 </tr>
 <tr>
 <td><code>flattenFactor</code></td>
-<td>float (double in V9) / <code>0.7</code> — Multiplier applied to the Y direction component after each step (normal flattening).</td>
+<td>float (double in V9)</td>
+<td><code>0.7</code></td>
+<td><code>0.0.182.0</code></td>
+<td>Multiplier applied to the Y direction component after each step (normal flattening).</td>
 </tr>
 <tr>
 <td><code>steeperFlattenFactor</code></td>
-<td>float (double in V9) / <code>0.92</code> — Multiplier used on steep steps.</td>
+<td>float (double in V9)</td>
+<td><code>0.92</code></td>
+<td><code>0.0.182.0</code></td>
+<td>Multiplier used on steep steps.</td>
 </tr>
 <tr>
 <td><code>directionChangeFactor</code></td>
-<td>float (double in V9) / <code>0.1</code> — Multiplier applied to horizontal/vertical direction change random values each step.</td>
+<td>float (double in V9)</td>
+<td><code>0.1</code></td>
+<td><code>0.0.182.0</code></td>
+<td>Multiplier applied to horizontal/vertical direction change random values each step.</td>
 </tr>
 <tr>
 <td><code>prevHorizDirectionChangeWeight</code></td>
-<td>float (double in V9) / <code>0.75</code> — Decay factor applied to previous horizontal direction change before adding a new random change.</td>
+<td>float (double in V9)</td>
+<td><code>0.75</code></td>
+<td><code>0.0.182.0</code></td>
+<td>Decay factor applied to previous horizontal direction change before adding a new random change.</td>
 </tr>
 <tr>
 <td><code>prevVertDirectionChangeWeight</code></td>
-<td>float (double in V9) / <code>0.9</code> — Decay factor applied to previous vertical direction change.</td>
+<td>float (double in V9)</td>
+<td><code>0.9</code></td>
+<td><code>0.0.182.0</code></td>
+<td>Decay factor applied to previous vertical direction change.</td>
 </tr>
 <tr>
 <td><code>maxAddDirectionChangeHoriz</code></td>
-<td>float (double in V9) / <code>4.0</code> — Maximum additional horizontal direction change per step (random triangular distribution).</td>
+<td>float (double in V9)</td>
+<td><code>4.0</code></td>
+<td><code>0.0.182.0</code></td>
+<td>Maximum additional horizontal direction change per step (random triangular distribution).</td>
 </tr>
 <tr>
 <td><code>maxAddDirectionChangeVert</code></td>
-<td>float (double in V9) / <code>2.0</code> — Maximum additional vertical direction change per step.</td>
+<td>float (double in V9)</td>
+<td><code>2.0</code></td>
+<td><code>0.0.182.0</code></td>
+<td>Maximum additional vertical direction change per step.</td>
 </tr>
 <tr>
 <td><code>carveStepRarity</code></td>
-<td>int / <code>4</code> — 1 in this chance per step to actually carve blocks (<code>generateNode</code> checks <code>random.nextInt(carveStepRarity) == 0 &amp;&amp; !finalStep</code>).</td>
+<td>int</td>
+<td><code>4</code></td>
+<td><code>0.0.182.0</code></td>
+<td>1 in this chance per step to actually carve blocks (<code>generateNode</code> checks <code>random.nextInt(carveStepRarity) == 0 &amp;&amp; !finalStep</code>).</td>
 </tr>
 <tr>
 <td><code>caveFloorDepth</code></td>
-<td>double / <code>-0.7</code> — Normalized depth floor for carving ellipsoids: <code>distY &gt; caveFloorDepth</code> required to carve. <code>-1</code> gives a round cave with no flat floor, <code>1</code> fills the cave completely, <code>0</code> leaves the lower half filled with stone.</td>
+<td>double</td>
+<td><code>-0.7</code></td>
+<td><code>0.0.182.0</code></td>
+<td>Normalized depth floor for carving ellipsoids: <code>distY &gt; caveFloorDepth</code> required to carve. <code>-1</code> gives a round cave with no flat floor, <code>1</code> fills the cave completely, <code>0</code> leaves the lower half filled with stone.</td>
 </tr>
 <tr>
 <td><code>isBlockReplaceable</code></td>
-<td>array of <a href="blocks-and-biomes.html">BlockStateDesc</a> / empty array by field initializer; generated defaults and <code>V8Fix</code> use <code>["minecraft:grass", "minecraft:dirt", "minecraft:stone"]</code> — Blocks that the cave may replace. Unknown block IDs are ignored (see <a href="blocks-and-biomes.html#notes-and-error-behavior">block state error behavior</a>). If the array is empty, no blocks can be carved by this cave generator.</td>
+<td>array of <a href="blocks-and-biomes.html">BlockStateDesc</a></td>
+<td>field initializer is an empty array; generated defaults and <code>V8Fix</code> use <code>["minecraft:grass", "minecraft:dirt", "minecraft:stone"]</code></td>
+<td><code>0.0.182.0</code></td>
+<td>Blocks that the cave may replace. Unknown block IDs are ignored (see <a href="blocks-and-biomes.html#notes-and-error-behavior">block state error behavior</a>). If the array is empty, no blocks can be carved by this cave generator.</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>V8Fix</code> was updated at the same time as the added fields to emit their defaults for converted older presets. V9 changed the float cave fields to double (JSON numbers are unchanged).</p>
+<p>Note: <code>caves</code> existed as an array with the fields above except <code>caveBlock</code>, <code>caveMinHeight</code>, <code>caveMaxHeight</code> from <code>0.0.182.0</code>; those three fields were added in <code>0.0.195.0</code> and <code>0.0.197.0</code> without changing <code>version</code> from 8, and <code>V8Fix</code> was updated at the same time to emit their defaults for converted older presets. V9 changed the float cave fields to double (JSON numbers are unchanged).</p>
 <h2 id="how-a-cave-entry-is-used">How a cave entry is used</h2>
 <p><code>CustomTerrainGenerator.init</code> creates one <code>CubicCaveGenerator(cave)</code> per entry in <code>settings.caves</code> and posts <code>InitCubicStructureGeneratorEvent(EventType.CAVE, ...)</code> for each, so mods can replace them. During cube generation <code>CubicCaveGenerator</code>:</p>
 <ol>

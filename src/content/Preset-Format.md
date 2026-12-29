@@ -4,22 +4,22 @@ This documentation describes every JSON format version of the **CustomCubic** wo
 
 These pages are published as the CubicWorldGen documentation site; use the sidebar to navigate between format versions and shared documentation. The short version is:
 
-| Format | Shipped by and build details |
-| --- | --- |
-| [Pre-V0](pre-v0) | CubicChunks ≤ `1.12.2-0.0.803.0`<br>initial; snapshot `1.12.2-0.0.803.0` (`23eb8377`) |
-| [V0 - advanced ore config](v0-advanced-ore-config) | CubicChunks `0.0.804.0`-`0.0.838.0`<br>`0.0.804.0` (`afb73688`); snapshot `0.0.838.0` (`0ae747d9`) |
-| [V0 - cube areas](v0-cube-areas) | CubicChunks `0.0.839.0`-`0.0.841.0`<br>`0.0.839.0` (`39a018e2`); snapshot `0.0.841.0` (`118cb85a`) |
-| [V0 - replacer config](v0-replacer-config) | CubicChunks `0.0.842.0`-`0.0.843.0`<br>`0.0.842.0` (`25f83145`); snapshot `0.0.843.0` (`8751d1f1`) |
-| [V1](v1) | CubicChunks `0.0.844.0`-`0.0.852.0`; also early CWG `0.0.0.0`-`0.0.11.0`<br>`0.0.844.0` (`1e62eb8a`); heights in `0.0.850.0`-`0.0.851.0`; snapshot `0.0.852.0` (`ce517cf5`) |
-| [V2](v2) | CubicWorldGen `0.0.12.0`-`0.0.29.0`<br>`0.0.12.0` (`8394ac7`, `cubicgen` namespace); snapshot `0.0.29.0` (`f663d739`) |
-| [V2.5](v2.5) | CubicWorldGen `0.0.30.0`-`0.0.34.0`<br>`0.0.30.0` (`157604cf`, preset minimization); snapshot `0.0.34.0` (`2173d7da`) |
-| [V3](v3) | CubicWorldGen `0.0.35.0`-`0.0.68.0`<br>`0.0.35.0` (`f985f3f6`, external preset and unified fixer); snapshot `0.0.68.0` (`7b21b05d`) |
-| [V4](v4) | CubicWorldGen `0.0.69.0`-`0.0.104.0`<br>`0.0.69.0` (`99ed381d`, unfinished lakes/Jankson); complete in snapshot `0.0.104.0` (`68cb4b36`) |
-| [V5](v5) | CubicWorldGen `0.0.105.0`-`0.0.150.0`<br>`0.0.105.0` (`248e8ada`, `placeBlockWhen`/`generateWhen`); snapshot `0.0.150.0` (`19841ddb`) |
-| [V6](v6) | CubicWorldGen `0.0.151.0`-`0.0.169.0`<br>`0.0.151.0` (`1bf5781d`, lake `generateWhen`); snapshot `0.0.169.0` (`d97d7dcb`) |
-| [V7](v7) | CubicWorldGen `0.0.170.0`-`0.0.181.0`<br>`0.0.170.0` (`6e2d0280`, new `replacers` list); snapshot `0.0.181.0` (`cb87d6aa`) |
-| [V8](v8) | CubicWorldGen `0.0.182.0`-`0.0.226.0`<br>`0.0.182.0` (`954167a9`, cave customization); snapshot `0.0.226.0` (`20a752a0`) |
-| [V9](v9) | CubicWorldGen `0.0.227.0`-`0.0.232.0` (current)<br>`0.0.227.0` (`a81a5f89`, noise sample scales and doubles); snapshot `0.0.232.0` (`28802333`) |
+| Format | Shipped by | Introduced by | Reference snapshot used for this documentation |
+| --- | --- | --- | --- |
+| [Pre-V0](pre-v0) | CubicChunks up to `1.12.2-0.0.803.0` | initial CustomCubic implementation | `1.12.2-0.0.803.0` (`23eb8377`) |
+| [V0 - advanced ore config](v0-advanced-ore-config) | CubicChunks `0.0.804.0`-`0.0.838.0` | `0.0.804.0` (`afb73688`, initial work), present in snapshot `0.0.838.0` (`0ae747d9`) | `1.12.2-0.0.838.0` (`0ae747d9`) |
+| [V0 - cube areas](v0-cube-areas) | CubicChunks `0.0.839.0`-`0.0.841.0` | `0.0.839.0` (`39a018e2`) | `1.12.2-0.0.841.0` (`118cb85a`) |
+| [V0 - replacer config](v0-replacer-config) | CubicChunks `0.0.842.0`-`0.0.843.0` | `0.0.842.0` (`25f83145`) | `1.12.2-0.0.843.0` (`8751d1f1`) |
+| [V1](v1) | CubicChunks `0.0.844.0`-`0.0.852.0`; still used by early CWG `0.0.0.0`-`0.0.11.0` | `0.0.844.0` (`1e62eb8a`); expected heights added in `0.0.850.0`-`0.0.851.0` | `1.12.2-0.0.852.0` (`ce517cf5`) |
+| [V2](v2) | CubicWorldGen `0.0.12.0`-`0.0.29.0` | `0.0.12.0` (`8394ac7`, `cubicgen` namespace) | `1.12.2-0.0.29.0` (`f663d739`) |
+| [V2.5](v2.5) | CubicWorldGen `0.0.30.0`-`0.0.34.0` | `0.0.30.0` (`157604cf`, preset minimization) | `1.12.2-0.0.34.0` (`2173d7da`) |
+| [V3](v3) | CubicWorldGen `0.0.35.0`-`0.0.68.0` | `0.0.35.0` (`f985f3f6`, external preset and unified fixer) | `1.12.2-0.0.68.0` (`7b21b05d`) |
+| [V4](v4) | CubicWorldGen `0.0.69.0`-`0.0.104.0` | `0.0.69.0` (`99ed381d`, unfinished lakes/Jankson), complete in snapshot `0.0.104.0` (`68cb4b36`) | `1.12.2-0.0.104.0` (`68cb4b36`) |
+| [V5](v5) | CubicWorldGen `0.0.105.0`-`0.0.150.0` | `0.0.105.0` (`248e8ada`, `placeBlockWhen`/`generateWhen`) | `1.12.2-0.0.150.0` (`19841ddb`) |
+| [V6](v6) | CubicWorldGen `0.0.151.0`-`0.0.169.0` | `0.0.151.0` (`1bf5781d`, lake `generateWhen`) | `1.12.2-0.0.169.0` (`d97d7dcb`) |
+| [V7](v7) | CubicWorldGen `0.0.170.0`-`0.0.181.0` | `0.0.170.0` (`6e2d0280`, new `replacers` list) | `1.12.2-0.0.181.0` (`cb87d6aa`) |
+| [V8](v8) | CubicWorldGen `0.0.182.0`-`0.0.226.0` | `0.0.182.0` (`954167a9`, cave customization) | `1.12.2-0.0.226.0` (`20a752a0`) |
+| [V9](v9) | CubicWorldGen `0.0.227.0`-`0.0.232.0` (current) | `0.0.227.0` (`a81a5f89`, noise sample scales and doubles) | `1.12.2-0.0.232.0` (`28802333`) |
 
 Commit hashes and build numbers come from the generated version logs in `build/generated/version-log/version-log.txt` of the two repositories. A few format changes landed inside a version range without changing the format version number; those are called out on the individual version pages.
 

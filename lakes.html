@@ -106,38 +106,58 @@
           <article class="markdown-body">
 <h1 id="lakes-v4-and-newer">Lakes (V4 and newer)</h1>
 <p><a href="v4.html">V4</a> replaced the old <code>waterLakes</code>/<code>lavaLakes</code> booleans and rarities (still documented in <a href="terrain-and-structures.html">terrain and structures</a>) with a fully configurable <code>lakes</code> array. Each entry is a <code>LakeConfig</code> object. The entries are evaluated in <code>PrePopulator.generate</code> for every cube.</p>
-<p>All fields below are present from V4 onward unless noted.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
 <th>Field</th>
-<th>Type / default and description</th>
+<th>Type</th>
+<th>Default</th>
+<th>Present in</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>block</code></td>
-<td><a href="blocks-and-biomes.html#blockdesc-blocks">BlockDesc</a> (block ID string) / required (<code>null</code> if omitted; entry skipped) — Block/liquid placed by the lake generator (<code>WorldGenLakes</code>). Unknown blocks skip the entry. Typical values are <code>"minecraft:water"</code> and <code>"minecraft:lava"</code>.</td>
+<td><a href="blocks-and-biomes.html#blockdesc-blocks">BlockDesc</a> (block ID string)</td>
+<td>required (<code>null</code> if omitted; entry skipped)</td>
+<td>V4 onward</td>
+<td>Block/liquid placed by the lake generator (<code>WorldGenLakes</code>). Unknown blocks skip the entry. Typical values are <code>"minecraft:water"</code> and <code>"minecraft:lava"</code>.</td>
 </tr>
 <tr>
 <td><code>biomes</code></td>
-<td>array of <a href="blocks-and-biomes.html#biomedesc-biomes">biome IDs</a> / empty array — Biome set used with <code>biomeSelect</code>.</td>
+<td>array of <a href="blocks-and-biomes.html#biomedesc-biomes">biome IDs</a></td>
+<td>empty array</td>
+<td>V4 onward</td>
+<td>Biome set used with <code>biomeSelect</code>.</td>
 </tr>
 <tr>
 <td><code>biomeSelect</code></td>
-<td><code>INCLUDE</code> or <code>EXCLUDE</code> (<a href="blocks-and-biomes.html#filtertype">FilterType</a>) / <code>"EXCLUDE"</code> — In V4-V6 the Java enum was named <code>BiomeSelectionMode</code>, but the JSON strings are the same <code>INCLUDE</code>/<code>EXCLUDE</code> values. <code>EXCLUDE</code> generates in every biome except those listed; <code>INCLUDE</code> generates only in the listed biomes. Empty <code>EXCLUDE</code> = all biomes; empty <code>INCLUDE</code> = none.</td>
+<td><code>INCLUDE</code> or <code>EXCLUDE</code> (<a href="blocks-and-biomes.html#filtertype">FilterType</a>)</td>
+<td><code>"EXCLUDE"</code></td>
+<td>V4 onward</td>
+<td>In V4-V6 the Java enum was named <code>BiomeSelectionMode</code>, but the JSON strings are the same <code>INCLUDE</code>/<code>EXCLUDE</code> values. <code>EXCLUDE</code> generates in every biome except those listed; <code>INCLUDE</code> generates only in the listed biomes. Empty <code>EXCLUDE</code> = all biomes; empty <code>INCLUDE</code> = none.</td>
 </tr>
 <tr>
 <td><code>surfaceProbability</code></td>
-<td><a href="user-functions.html">UserFunction</a> / no field initializer (required in practice; always written by defaults/fixers) — Probability function evaluated at the surface Y when a surface block is found in the cube. An empty array <code>[]</code> would evaluate to probability 0.</td>
+<td><a href="user-functions.html">UserFunction</a></td>
+<td>no field initializer (required in practice; always written by defaults/fixers)</td>
+<td>V4 onward</td>
+<td>Probability function evaluated at the surface Y when a surface block is found in the cube. An empty array <code>[]</code> would evaluate to probability 0.</td>
 </tr>
 <tr>
 <td><code>mainProbability</code></td>
-<td><a href="user-functions.html">UserFunction</a> / no field initializer (required in practice; always written by defaults/fixers) — Probability function evaluated at the random population position&rsquo;s Y when no surface block is found for this attempt. An empty array <code>[]</code> would evaluate to probability 0.</td>
+<td><a href="user-functions.html">UserFunction</a></td>
+<td>no field initializer (required in practice; always written by defaults/fixers)</td>
+<td>V4 onward</td>
+<td>Probability function evaluated at the random population position&rsquo;s Y when no surface block is found for this attempt. An empty array <code>[]</code> would evaluate to probability 0.</td>
 </tr>
 <tr>
 <td><code>generateWhen</code></td>
-<td><a href="generation-conditions.html">GenerationCondition</a> or <code>null</code> / <code>null</code> (always allowed) — V6 onward. Extra condition checked after the probability roll succeeds. In V6 the position given to the condition is the surface <code>BlockPos</code> if a surface was found, otherwise the random population <code>BlockPos</code>. See <a href="generation-conditions.html">generation conditions</a>.</td>
+<td><a href="generation-conditions.html">GenerationCondition</a> or <code>null</code></td>
+<td><code>null</code> (always allowed)</td>
+<td>V6 onward</td>
+<td>Extra condition checked after the probability roll succeeds. In V6 the position given to the condition is the surface <code>BlockPos</code> if a surface was found, otherwise the random population <code>BlockPos</code>. See <a href="generation-conditions.html">generation conditions</a>.</td>
 </tr>
 </tbody>
 </table></div>

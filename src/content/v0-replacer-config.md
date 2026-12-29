@@ -15,9 +15,9 @@ Shared documentation: [JSON syntax, storage and the fixer chain](json-and-preset
 
 Added one top-level option:
 
-| Option | Type / default and description |
-| --- | --- |
-| `replacerConfig` | object `{ "defaults": {...}, "overrides": {...} }` / built-in defaults of all replacer providers — Configuration for the fixed biome block replacer providers. Keys use the `cubicchunks:` namespace in this version. See [legacy replacer config](legacy-replacer-config). |
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `replacerConfig` | object `{ "defaults": {...}, "overrides": {...} }` | built-in defaults of all replacer providers | Configuration for the fixed biome block replacer providers. Keys use the `cubicchunks:` namespace in this version. See [legacy replacer config](legacy-replacer-config). |
 
 `CustomGeneratorSettings` now has a `BiomeBlockReplacerConfig` field with a custom Gson serializer/deserializer. `createBiomeBlockReplacerConfig()` sets defaults `cubicchunks:water_level`, `cubicchunks:height_scale`, `cubicchunks:height_offset` from the top-level `waterLevel`, `heightFactor` (in V0; `expectedHeightVariation` from V1 onward) and `heightOffset` (in V0; `expectedBaseHeight` from V1 onward).
 
@@ -30,57 +30,57 @@ All options from [V0 cube areas](v0-cube-areas) are present, with these updates.
 - There are still no `expectedBaseHeight`/`expectedHeightVariation`/`actualHeight` (added in V1).
 - There is still no `genInBlockstates` (added in V1).
 
-| Option | Type / default |
-| --- | --- |
-| `waterLevel` | int / `63` |
-| `caves` | boolean / `true` |
-| `strongholds` | boolean / `true` |
-| `alternateStrongholdsPositions` | boolean / `false` |
-| `villages`, `mineshafts`, `temples`, `oceanMonuments`, `woodlandMansions` | boolean / `true` each |
-| `ravines` | boolean / `true` |
-| `dungeons` | boolean / `true` |
-| `dungeonCount` | int / `7` |
-| `waterLakes` | boolean / `true` |
-| `waterLakeRarity` | int / `4` |
-| `lavaLakes` | boolean / `true` |
-| `lavaLakeRarity` | int / `8` |
-| `aboveSeaLavaLakeRarity` | int / `13` |
-| `lavaOceans` | boolean / `false` |
-| `biome` | int / `-1` |
-| `biomeSize` | int / `4` |
-| `riverSize` | int / `4` |
-| `standardOres` | array / default 13 ores; see [ores](ores) |
-| `periodicGaussianOres` | array / default lapis; see [ores](ores) |
-| `heightVariationFactor` | float / `64` |
-| `specialHeightVariationFactorBelowAverageY` | float / `0.25` |
-| `heightVariationOffset` | float / `0` |
-| `heightFactor` | float / `64` |
-| `heightOffset` | float / `64` |
-| `depthNoiseFactor` | float / `1.024` |
-| `depthNoiseOffset` | float / `0` |
-| `depthNoiseFrequencyX` | float / `0.00152587890625` |
-| `depthNoiseFrequencyZ` | float / `0.00152587890625` |
-| `depthNoiseOctaves` | int / `16` |
-| `selectorNoiseFactor` | float / `12.75` |
-| `selectorNoiseOffset` | float / `0.5` |
-| `selectorNoiseFrequencyX` | float / `0.01670927734375` |
-| `selectorNoiseFrequencyY` | float / `0.008354638671875` |
-| `selectorNoiseFrequencyZ` | float / `0.01670927734375` |
-| `selectorNoiseOctaves` | int / `8` |
-| `lowNoiseFactor` | float / `1` |
-| `lowNoiseOffset` | float / `0` |
-| `lowNoiseFrequencyX` | float / `0.005221649169921875` |
-| `lowNoiseFrequencyY` | float / `0.0026108245849609375` |
-| `lowNoiseFrequencyZ` | float / `0.005221649169921875` |
-| `lowNoiseOctaves` | int / `16` |
-| `highNoiseFactor` | float / `1` |
-| `highNoiseOffset` | float / `0` |
-| `highNoiseFrequencyX` | float / `0.005221649169921875` |
-| `highNoiseFrequencyY` | float / `0.0026108245849609375` |
-| `highNoiseFrequencyZ` | float / `0.005221649169921875` |
-| `highNoiseOctaves` | int / `16` |
-| `cubeAreas` | array / empty; see [cube areas](cube-areas) |
-| `replacerConfig` | object / built-in defaults; see [legacy replacer configuration](legacy-replacer-config) |
+| Option | Type | Default |
+| --- | --- | --- |
+| `waterLevel` | int | `63` |
+| `caves` | boolean | `true` |
+| `strongholds` | boolean | `true` |
+| `alternateStrongholdsPositions` | boolean | `false` |
+| `villages`, `mineshafts`, `temples`, `oceanMonuments`, `woodlandMansions` | boolean | `true` each |
+| `ravines` | boolean | `true` |
+| `dungeons` | boolean | `true` |
+| `dungeonCount` | int | `7` |
+| `waterLakes` | boolean | `true` |
+| `waterLakeRarity` | int | `4` |
+| `lavaLakes` | boolean | `true` |
+| `lavaLakeRarity` | int | `8` |
+| `aboveSeaLavaLakeRarity` | int | `13` |
+| `lavaOceans` | boolean | `false` |
+| `biome` | int | `-1` |
+| `biomeSize` | int | `4` |
+| `riverSize` | int | `4` |
+| `standardOres` | array | default 13 ores (fields: `blockstate`, `biomes`, `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight`, `maxHeight`; see [ores](ores)) |
+| `periodicGaussianOres` | array | default lapis (same plus `heightMean`, `heightStdDeviation`, `heightSpacing`; see [ores](ores)) |
+| `heightVariationFactor` | float | `64` |
+| `specialHeightVariationFactorBelowAverageY` | float | `0.25` |
+| `heightVariationOffset` | float | `0` |
+| `heightFactor` | float | `64` |
+| `heightOffset` | float | `64` |
+| `depthNoiseFactor` | float | `1.024` |
+| `depthNoiseOffset` | float | `0` |
+| `depthNoiseFrequencyX` | float | `0.00152587890625` |
+| `depthNoiseFrequencyZ` | float | `0.00152587890625` |
+| `depthNoiseOctaves` | int | `16` |
+| `selectorNoiseFactor` | float | `12.75` |
+| `selectorNoiseOffset` | float | `0.5` |
+| `selectorNoiseFrequencyX` | float | `0.01670927734375` |
+| `selectorNoiseFrequencyY` | float | `0.008354638671875` |
+| `selectorNoiseFrequencyZ` | float | `0.01670927734375` |
+| `selectorNoiseOctaves` | int | `8` |
+| `lowNoiseFactor` | float | `1` |
+| `lowNoiseOffset` | float | `0` |
+| `lowNoiseFrequencyX` | float | `0.005221649169921875` |
+| `lowNoiseFrequencyY` | float | `0.0026108245849609375` |
+| `lowNoiseFrequencyZ` | float | `0.005221649169921875` |
+| `lowNoiseOctaves` | int | `16` |
+| `highNoiseFactor` | float | `1` |
+| `highNoiseOffset` | float | `0` |
+| `highNoiseFrequencyX` | float | `0.005221649169921875` |
+| `highNoiseFrequencyY` | float | `0.0026108245849609375` |
+| `highNoiseFrequencyZ` | float | `0.005221649169921875` |
+| `highNoiseOctaves` | int | `16` |
+| `cubeAreas` | array | empty; see [cube areas](cube-areas) |
+| `replacerConfig` | object | built-in defaults; see [legacy replacer configuration](legacy-replacer-config) |
 
 ## Legacy replacer config options in this revision
 

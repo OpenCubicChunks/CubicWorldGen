@@ -130,25 +130,35 @@
 <thead>
 <tr>
 <th>Field</th>
-<th>Type / default and description</th>
+<th>Type</th>
+<th>Default if omitted</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>type</code></td>
-<td>string / required — Discriminator: <code>densityRange</code>, <code>mainSurface</code>, <code>depthBasedSurface</code>, <code>mesaSurface</code>, <code>noiseBasedSurfaceDecoration</code>, <code>randomYGradient</code>. The deserializer rejects unknown values.</td>
+<td>string</td>
+<td>required</td>
+<td>Discriminator: <code>densityRange</code>, <code>mainSurface</code>, <code>depthBasedSurface</code>, <code>mesaSurface</code>, <code>noiseBasedSurfaceDecoration</code>, <code>randomYGradient</code>. The deserializer rejects unknown values.</td>
 </tr>
 <tr>
 <td><code>minY</code></td>
-<td>int / <code>0</code> — Minimum block Y (inclusive) where the replacer may run. Values below/above skip the replacer.</td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Minimum block Y (inclusive) where the replacer may run. Values below/above skip the replacer.</td>
 </tr>
 <tr>
 <td><code>maxY</code></td>
-<td>int / <code>0</code> — Maximum block Y (inclusive).</td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Maximum block Y (inclusive).</td>
 </tr>
 <tr>
 <td><code>biomeFilter</code></td>
-<td>BiomeFilter or <code>null</code> / <code>null</code> (all biomes) — Biome predicate; see <a href="blocks-and-biomes.html">biome filters</a>. Null means apply to all biomes.</td>
+<td>BiomeFilter or <code>null</code></td>
+<td><code>null</code> (all biomes)</td>
+<td>Biome predicate; see <a href="blocks-and-biomes.html">biome filters</a>. Null means apply to all biomes.</td>
 </tr>
 </tbody>
 </table></div>
@@ -159,33 +169,40 @@
 <thead>
 <tr>
 <th>Field</th>
-<th>Type and description</th>
+<th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>blockInRange</code></td>
-<td><a href="blocks-and-biomes.html">BlockStateDesc</a> or <code>null</code> — Block returned when the density is in range. <code>null</code> keeps the previous block.</td>
+<td><a href="blocks-and-biomes.html">BlockStateDesc</a> or <code>null</code></td>
+<td>Block returned when the density is in range. <code>null</code> keeps the previous block.</td>
 </tr>
 <tr>
 <td><code>blockOutOfRange</code></td>
-<td><a href="blocks-and-biomes.html">BlockStateDesc</a> or <code>null</code> — Block returned when density is out of range. <code>null</code> keeps the previous block. Note: some optimized single-threshold/single-block code paths in <code>DensityRangeReplacer</code> return <code>blockInRange</code> instead of <code>blockOutOfRange</code> in the out-of-range branch; for predictable results use finite <code>minDensity</code> and <code>maxDensity</code> when you rely on <code>blockOutOfRange</code>.</td>
+<td><a href="blocks-and-biomes.html">BlockStateDesc</a> or <code>null</code></td>
+<td>Block returned when density is out of range. <code>null</code> keeps the previous block. Note: some optimized single-threshold/single-block code paths in <code>DensityRangeReplacer</code> return <code>blockInRange</code> instead of <code>blockOutOfRange</code> in the out-of-range branch; for predictable results use finite <code>minDensity</code> and <code>maxDensity</code> when you rely on <code>blockOutOfRange</code>.</td>
 </tr>
 <tr>
 <td><code>filterBlocks</code></td>
-<td>array of <a href="blocks-and-biomes.html">BlockStateDesc</a> — Previous-block filter set. Empty array with <code>EXCLUDE</code> matches all previous blocks; empty with <code>INCLUDE</code> matches none and makes the replacer a no-op.</td>
+<td>array of <a href="blocks-and-biomes.html">BlockStateDesc</a></td>
+<td>Previous-block filter set. Empty array with <code>EXCLUDE</code> matches all previous blocks; empty with <code>INCLUDE</code> matches none and makes the replacer a no-op.</td>
 </tr>
 <tr>
 <td><code>blockFilterType</code></td>
-<td><code>INCLUDE</code> or <code>EXCLUDE</code> (<a href="blocks-and-biomes.html#filtertype">FilterType</a>) — Whether <code>filterBlocks</code> is an allow-list or deny-list of previous blocks.</td>
+<td><code>INCLUDE</code> or <code>EXCLUDE</code> (<a href="blocks-and-biomes.html#filtertype">FilterType</a>)</td>
+<td>Whether <code>filterBlocks</code> is an allow-list or deny-list of previous blocks.</td>
 </tr>
 <tr>
 <td><code>minDensity</code></td>
-<td>double — Lower density bound. In-range test is <code>density &gt; minDensity &amp;&amp; density &lt; maxDensity</code>. <code>-Infinity</code> = no lower limit.</td>
+<td>double</td>
+<td>Lower density bound. In-range test is <code>density &gt; minDensity &amp;&amp; density &lt; maxDensity</code>. <code>-Infinity</code> = no lower limit.</td>
 </tr>
 <tr>
 <td><code>maxDensity</code></td>
-<td>double — Upper density bound. <code>Infinity</code> = no upper limit. If <code>minDensity &gt; maxDensity</code> or either is <code>NaN</code>, the range is never in range.</td>
+<td>double</td>
+<td>Upper density bound. <code>Infinity</code> = no upper limit. If <code>minDensity &gt; maxDensity</code> or either is <code>NaN</code>, the range is never in range.</td>
 </tr>
 </tbody>
 </table></div>
@@ -200,21 +217,25 @@
 <thead>
 <tr>
 <th>Field</th>
-<th>Type and description</th>
+<th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>blockToPlace</code></td>
-<td>BlockStateDesc — Block placed when the probability/hash check succeeds. Unknown block makes the replacer a no-op.</td>
+<td>BlockStateDesc</td>
+<td>Block placed when the probability/hash check succeeds. Unknown block makes the replacer a no-op.</td>
 </tr>
 <tr>
 <td><code>probabilityFunction</code></td>
-<td>UserFunction — Probability as a function of block Y. <code>&gt;= 1</code> always places, <code>&lt;= 0</code> never places; otherwise a deterministic 32-bit coordinate hash (<code>murmurHashCoords</code> seeded from world seed and <code>seed</code>) is compared to the probability (<code>rnd &lt;= p</code>). See <a href="user-functions.html">user functions</a>.</td>
+<td>UserFunction</td>
+<td>Probability as a function of block Y. <code>&gt;= 1</code> always places, <code>&lt;= 0</code> never places; otherwise a deterministic 32-bit coordinate hash (<code>murmurHashCoords</code> seeded from world seed and <code>seed</code>) is compared to the probability (<code>rnd &lt;= p</code>). See <a href="user-functions.html">user functions</a>.</td>
 </tr>
 <tr>
 <td><code>seed</code></td>
-<td>int — Extra integer seed mixed with the world seed for the coordinate hash. Default <code>0</code>.</td>
+<td>int</td>
+<td>Extra integer seed mixed with the world seed for the coordinate hash. Default <code>0</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -225,61 +246,75 @@
 <thead>
 <tr>
 <th>Field</th>
-<th>Type and description</th>
+<th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>surfaceDepthNoiseType</code></td>
-<td><code>PERLIN_FLOW_NOISE</code> or <code>SIMPLEX_SPONGE_NOISE</code> — Noise implementation used for the surface depth function.</td>
+<td><code>PERLIN_FLOW_NOISE</code> or <code>SIMPLEX_SPONGE_NOISE</code></td>
+<td>Noise implementation used for the surface depth function.</td>
 </tr>
 <tr>
 <td><code>surfaceDepthNoiseSeed</code></td>
-<td>int — Extra seed combined with world seed (<code>RngHash.combineSeedsForNoise</code>).</td>
+<td>int</td>
+<td>Extra seed combined with world seed (<code>RngHash.combineSeedsForNoise</code>).</td>
 </tr>
 <tr>
 <td><code>surfaceDepthNoiseFrequencyX</code></td>
-<td>double — Noise frequency X.</td>
+<td>double</td>
+<td>Noise frequency X.</td>
 </tr>
 <tr>
 <td><code>surfaceDepthNoiseFrequencyY</code></td>
-<td>double — Noise frequency Y. If Y frequency is <code>0</code>, the noise is cached as 2D.</td>
+<td>double</td>
+<td>Noise frequency Y. If Y frequency is <code>0</code>, the noise is cached as 2D.</td>
 </tr>
 <tr>
 <td><code>surfaceDepthNoiseFrequencyZ</code></td>
-<td>double — Noise frequency Z.</td>
+<td>double</td>
+<td>Noise frequency Z.</td>
 </tr>
 <tr>
 <td><code>surfaceDepthNoiseOctaves</code></td>
-<td>int — Noise octaves.</td>
+<td>int</td>
+<td>Noise octaves.</td>
 </tr>
 <tr>
 <td><code>surfaceDepthNoiseFactor</code></td>
-<td>double — Multiplier applied to noise.</td>
+<td>double</td>
+<td>Multiplier applied to noise.</td>
 </tr>
 <tr>
 <td><code>surfaceDepthNoiseOffset</code></td>
-<td>double — Offset added to noise. The resulting depth value determines top/filler depth.</td>
+<td>double</td>
+<td>Offset added to noise. The resulting depth value determines top/filler depth.</td>
 </tr>
 <tr>
 <td><code>maxSurfaceDepth</code></td>
-<td>double — Maximum possible surface depth (<code>maxPossibleDepth</code>): if <code>density &gt; maxSurfaceDepth * abs(dy)</code> the replacer returns the input unchanged.</td>
+<td>double</td>
+<td>Maximum possible surface depth (<code>maxPossibleDepth</code>): if <code>density &gt; maxSurfaceDepth * abs(dy)</code> the replacer returns the input unchanged.</td>
 </tr>
 <tr>
 <td><code>horizontalGradientDepthDecreaseWeight</code></td>
-<td>double — Weight controlling depth reduction on slopes when <code>dy &lt; 0</code> and <code>densityAdjusted &lt; depth + 1 - weight * xzSize / dy</code>.</td>
+<td>double</td>
+<td>Weight controlling depth reduction on slopes when <code>dy &lt; 0</code> and <code>densityAdjusted &lt; depth + 1 - weight * xzSize / dy</code>.</td>
 </tr>
 <tr>
 <td><code>oceanLevel</code></td>
-<td>double — Sea level used to choose underwater gravel/filler behavior: below <code>oceanLevel - 7 - depth</code> returns gravel; below <code>oceanLevel - 1</code> returns filler; otherwise top block.</td>
+<td>double</td>
+<td>Sea level used to choose underwater gravel/filler behavior: below <code>oceanLevel - 7 - depth</code> returns gravel; below <code>oceanLevel - 1</code> returns filler; otherwise top block.</td>
 </tr>
 <tr>
 <td><code>overrideTop</code></td>
-<td>BlockStateDesc or <code>null</code> — If non-null, always used as the top block instead of the biome&rsquo;s <code>topBlock</code>.</td>
+<td>BlockStateDesc or <code>null</code></td>
+<td>If non-null, always used as the top block instead of the biome&rsquo;s <code>topBlock</code>.</td>
 </tr>
 <tr>
 <td><code>overrideFiller</code></td>
-<td>BlockStateDesc or <code>null</code> — If non-null, always used as the filler block instead of the biome&rsquo;s <code>fillerBlock</code>.</td>
+<td>BlockStateDesc or <code>null</code></td>
+<td>If non-null, always used as the filler block instead of the biome&rsquo;s <code>fillerBlock</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -290,17 +325,20 @@
 <thead>
 <tr>
 <th>Field</th>
-<th>Type and description</th>
+<th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>topThresholds</code></td>
-<td>array of <code>{ "y": double, "b": BlockStateDesc }</code> — Sorted by threshold <code>y</code>. For a given depth, the highest threshold with <code>depth &gt; y</code> selects block <code>b</code>; if no threshold matches or <code>b</code> is null, falls back to the normal biome top block / <code>overrideTop</code>.</td>
+<td>array of <code>{ "y": double, "b": BlockStateDesc }</code></td>
+<td>Sorted by threshold <code>y</code>. For a given depth, the highest threshold with <code>depth &gt; y</code> selects block <code>b</code>; if no threshold matches or <code>b</code> is null, falls back to the normal biome top block / <code>overrideTop</code>.</td>
 </tr>
 <tr>
 <td><code>fillerThresholds</code></td>
-<td>array of <code>{ "y": double, "b": BlockStateDesc }</code> — Same as <code>topThresholds</code> but for the filler block.</td>
+<td>array of <code>{ "y": double, "b": BlockStateDesc }</code></td>
+<td>Same as <code>topThresholds</code> but for the filler block.</td>
 </tr>
 </tbody>
 </table></div>
@@ -316,77 +354,95 @@
 <thead>
 <tr>
 <th>Field</th>
-<th>Type and description</th>
+<th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>mesaDepth</code></td>
-<td>double — Depth threshold for filler vs previous block; if adjusted density &lt; <code>mesaDepth</code> returns filler.</td>
+<td>double</td>
+<td>Depth threshold for filler vs previous block; if adjusted density &lt; <code>mesaDepth</code> returns filler.</td>
 </tr>
 <tr>
 <td><code>heightOffset</code></td>
-<td>double — Offset for converting vanilla mesa pillar height to CWG Y (<code>(y - 64)/64 * heightScale + heightOffset</code>).</td>
+<td>double</td>
+<td>Offset for converting vanilla mesa pillar height to CWG Y (<code>(y - 64)/64 * heightScale + heightOffset</code>).</td>
 </tr>
 <tr>
 <td><code>heightScale</code></td>
-<td>double — Scale for mesa pillar height conversion.</td>
+<td>double</td>
+<td>Scale for mesa pillar height conversion.</td>
 </tr>
 <tr>
 <td><code>waterHeight</code></td>
-<td>double — Water level used by mesa surface logic (<code>y &gt;= waterHeight - 1</code>, orange stained clay band, etc.).</td>
+<td>double</td>
+<td>Water level used by mesa surface logic (<code>y &gt;= waterHeight - 1</code>, orange stained clay band, etc.).</td>
 </tr>
 <tr>
 <td><code>surfaceDepthNoiseType</code></td>
-<td><code>PERLIN_FLOW_NOISE</code> or <code>SIMPLEX_SPONGE_NOISE</code> — Depth noise type for <code>depthNoise</code>.</td>
+<td><code>PERLIN_FLOW_NOISE</code> or <code>SIMPLEX_SPONGE_NOISE</code></td>
+<td>Depth noise type for <code>depthNoise</code>.</td>
 </tr>
 <tr>
 <td><code>surfaceDepthNoiseSeed</code></td>
-<td>int — Depth noise seed.</td>
+<td>int</td>
+<td>Depth noise seed.</td>
 </tr>
 <tr>
 <td><code>surfaceDepthNoiseFrequencyX/Y/Z</code></td>
-<td>double — Depth noise frequencies.</td>
+<td>double</td>
+<td>Depth noise frequencies.</td>
 </tr>
 <tr>
 <td><code>surfaceDepthNoiseOctaves</code></td>
-<td>int — Depth noise octaves.</td>
+<td>int</td>
+<td>Depth noise octaves.</td>
 </tr>
 <tr>
 <td><code>surfaceDepthNoiseFactor</code></td>
-<td>double — Depth noise factor.</td>
+<td>double</td>
+<td>Depth noise factor.</td>
 </tr>
 <tr>
 <td><code>surfaceDepthNoiseOffset</code></td>
-<td>double — Depth noise offset.</td>
+<td>double</td>
+<td>Depth noise offset.</td>
 </tr>
 <tr>
 <td><code>clayBandsOverride</code></td>
-<td>array of BlockStateDesc or <code>null</code> — If non-null, replaces the vanilla <code>BiomeMesa</code> clay band array. <code>null</code> uses the world-seed-generated vanilla clay bands.</td>
+<td>array of BlockStateDesc or <code>null</code></td>
+<td>If non-null, replaces the vanilla <code>BiomeMesa</code> clay band array. <code>null</code> uses the world-seed-generated vanilla clay bands.</td>
 </tr>
 <tr>
 <td><code>clayBandsOffsetNoiseSource</code></td>
-<td><code>MESA_CLAY_BANDS_OFFSET_NOISE</code>, <code>MINECRAFT_PERLIN_RAW</code>, <code>FLOW_NOISE_PERLIN</code>, <code>SPONGE_NOISE_SIMPLEX</code> — Intended source for the noise that offsets clay bands. In the current 1.12 implementation the mesa replacer hard-codes the vanilla mesa <code>clayBandsOffsetNoise</code> / <code>/512</code> scaling; the value is accepted/emitted but currently has no effect.</td>
+<td><code>MESA_CLAY_BANDS_OFFSET_NOISE</code>, <code>MINECRAFT_PERLIN_RAW</code>, <code>FLOW_NOISE_PERLIN</code>, <code>SPONGE_NOISE_SIMPLEX</code></td>
+<td>Intended source for the noise that offsets clay bands. In the current 1.12 implementation the mesa replacer hard-codes the vanilla mesa <code>clayBandsOffsetNoise</code> / <code>/512</code> scaling; the value is accepted/emitted but currently has no effect.</td>
 </tr>
 <tr>
 <td><code>clayBandsNoiseFrequencyX/Y/Z</code></td>
-<td>double — Intended clay band offset noise frequencies (currently hard-coded to vanilla in the implementation).</td>
+<td>double</td>
+<td>Intended clay band offset noise frequencies (currently hard-coded to vanilla in the implementation).</td>
 </tr>
 <tr>
 <td><code>clayBandsNoiseFactor</code></td>
-<td>double — Intended clay band offset noise factor.</td>
+<td>double</td>
+<td>Intended clay band offset noise factor.</td>
 </tr>
 <tr>
 <td><code>clayBandsNoiseOffset</code></td>
-<td>double — Intended clay band offset noise offset.</td>
+<td>double</td>
+<td>Intended clay band offset noise offset.</td>
 </tr>
 <tr>
 <td><code>customClayBandsNoiseSeed</code></td>
-<td>int — Intended custom clay noise seed.</td>
+<td>int</td>
+<td>Intended custom clay noise seed.</td>
 </tr>
 <tr>
 <td><code>customClayBandsNoiseOctaves</code></td>
-<td>int — Intended custom clay noise octaves.</td>
+<td>int</td>
+<td>Intended custom clay noise octaves.</td>
 </tr>
 </tbody>
 </table></div>
@@ -397,69 +453,85 @@
 <thead>
 <tr>
 <th>Field</th>
-<th>Type and description</th>
+<th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>surfaceDensityThreshold</code></td>
-<td>double — Density value treated as the surface crossing. Ground candidate requires <code>density &gt; threshold &amp;&amp; density + dy &lt;= threshold</code>; feature candidate requires <code>density &lt;= threshold &amp;&amp; density - dy &gt; threshold</code>.</td>
+<td>double</td>
+<td>Density value treated as the surface crossing. Ground candidate requires <code>density &gt; threshold &amp;&amp; density + dy &lt;= threshold</code>; feature candidate requires <code>density &lt;= threshold &amp;&amp; density - dy &gt; threshold</code>.</td>
 </tr>
 <tr>
 <td><code>groundBlock</code></td>
-<td>BlockStateDesc or <code>null</code> — Block placed below the surface crossing when noise is in <code>[groundMinNoise, groundMaxNoise]</code> (inclusive both ends). <code>null</code> disables ground placement.</td>
+<td>BlockStateDesc or <code>null</code></td>
+<td>Block placed below the surface crossing when noise is in <code>[groundMinNoise, groundMaxNoise]</code> (inclusive both ends). <code>null</code> disables ground placement.</td>
 </tr>
 <tr>
 <td><code>featureBlock</code></td>
-<td>BlockStateDesc or <code>null</code> — Block placed above the surface crossing when noise is in <code>[featureMinNoise, featureMaxNoise)</code> (max exclusive). <code>null</code> disables feature placement.</td>
+<td>BlockStateDesc or <code>null</code></td>
+<td>Block placed above the surface crossing when noise is in <code>[featureMinNoise, featureMaxNoise)</code> (max exclusive). <code>null</code> disables feature placement.</td>
 </tr>
 <tr>
 <td><code>noiseSource</code></td>
-<td><code>TEMPERATURE_NOISE</code>, <code>GRASS_COLOR_NOISE</code>, <code>FLOW_NOISE_PERLIN</code>, <code>SPONGE_NOISE_SIMPLEX</code> — Noise source. <code>GRASS_COLOR_NOISE</code> and <code>TEMPERATURE_NOISE</code> use the vanilla biome noise generators scaled by <code>noiseFreqX/Z</code> (2D, cached). <code>FLOW_NOISE_PERLIN</code> and <code>SPONGE_NOISE_SIMPLEX</code> use CWG noise with <code>noiseFreqX/Y/Z</code>, <code>customNoiseSeed</code>, <code>customNoiseOctaves</code>.</td>
+<td><code>TEMPERATURE_NOISE</code>, <code>GRASS_COLOR_NOISE</code>, <code>FLOW_NOISE_PERLIN</code>, <code>SPONGE_NOISE_SIMPLEX</code></td>
+<td>Noise source. <code>GRASS_COLOR_NOISE</code> and <code>TEMPERATURE_NOISE</code> use the vanilla biome noise generators scaled by <code>noiseFreqX/Z</code> (2D, cached). <code>FLOW_NOISE_PERLIN</code> and <code>SPONGE_NOISE_SIMPLEX</code> use CWG noise with <code>noiseFreqX/Y/Z</code>, <code>customNoiseSeed</code>, <code>customNoiseOctaves</code>.</td>
 </tr>
 <tr>
 <td><code>noiseFreqX</code></td>
-<td>double — Noise frequency X (for grass/temperature noise multiplied against X).</td>
+<td>double</td>
+<td>Noise frequency X (for grass/temperature noise multiplied against X).</td>
 </tr>
 <tr>
 <td><code>noiseFreqY</code></td>
-<td>double — Noise frequency Y (3D sources only; if 0 the builder is cached as 2D).</td>
+<td>double</td>
+<td>Noise frequency Y (3D sources only; if 0 the builder is cached as 2D).</td>
 </tr>
 <tr>
 <td><code>noiseFreqZ</code></td>
-<td>double — Noise frequency Z.</td>
+<td>double</td>
+<td>Noise frequency Z.</td>
 </tr>
 <tr>
 <td><code>noiseFactor</code></td>
-<td>double — Noise multiplier (<code>value * factor + offset</code>).</td>
+<td>double</td>
+<td>Noise multiplier (<code>value * factor + offset</code>).</td>
 </tr>
 <tr>
 <td><code>noiseOffset</code></td>
-<td>double — Noise offset.</td>
+<td>double</td>
+<td>Noise offset.</td>
 </tr>
 <tr>
 <td><code>customNoiseSeed</code></td>
-<td>int — Extra seed for custom perlin/simplex noise; combined with world seed.</td>
+<td>int</td>
+<td>Extra seed for custom perlin/simplex noise; combined with world seed.</td>
 </tr>
 <tr>
 <td><code>customNoiseOctaves</code></td>
-<td>int — Octaves for custom perlin/simplex noise.</td>
+<td>int</td>
+<td>Octaves for custom perlin/simplex noise.</td>
 </tr>
 <tr>
 <td><code>featureMinNoise</code></td>
-<td>double — Inclusive lower bound for placing <code>featureBlock</code>.</td>
+<td>double</td>
+<td>Inclusive lower bound for placing <code>featureBlock</code>.</td>
 </tr>
 <tr>
 <td><code>featureMaxNoise</code></td>
-<td>double — Exclusive upper bound for placing <code>featureBlock</code> (<code>v &lt; featureMaxNoise</code>).</td>
+<td>double</td>
+<td>Exclusive upper bound for placing <code>featureBlock</code> (<code>v &lt; featureMaxNoise</code>).</td>
 </tr>
 <tr>
 <td><code>groundMinNoise</code></td>
-<td>double — Inclusive lower bound for placing <code>groundBlock</code>.</td>
+<td>double</td>
+<td>Inclusive lower bound for placing <code>groundBlock</code>.</td>
 </tr>
 <tr>
 <td><code>groundMaxNoise</code></td>
-<td>double — Inclusive upper bound for placing <code>groundBlock</code> (<code>v &lt;= groundMaxNoise</code>).</td>
+<td>double</td>
+<td>Inclusive upper bound for placing <code>groundBlock</code> (<code>v &lt;= groundMaxNoise</code>).</td>
 </tr>
 </tbody>
 </table></div>

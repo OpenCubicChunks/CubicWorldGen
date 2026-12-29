@@ -14,10 +14,10 @@ A user function is a JSON array of points:
 ]
 ```
 
-| Field | Type and description |
-| --- | --- |
-| `y` | float (V4-V8) / double (V9) — Input coordinate, normally block Y. Points should be sorted by ascending `y`. |
-| `v` | float (V4-V8) / double (V9) — Output value at `y` (for probability functions, a value in `[0, 1]`). |
+| Field | Type | Description |
+| --- | --- | --- |
+| `y` | float (V4-V8) / double (V9) | Input coordinate, normally block Y. Points should be sorted by ascending `y`. |
+| `v` | float (V4-V8) / double (V9) | Output value at `y` (for probability functions, a value in `[0, 1]`). |
 
 ## Evaluation semantics
 

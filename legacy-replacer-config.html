@@ -144,57 +144,96 @@
 <thead>
 <tr>
 <th>Option (with <code>cubicgen:</code> prefix)</th>
-<th>Type / default and description</th>
+<th>Value type</th>
+<th>Built-in default</th>
+<th>Used by</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>water_level</code></td>
-<td>number / <code>63.0</code> — Used by OceanWaterReplacer, SurfaceDefaultReplacer, MesaSurfaceReplacer, SwampWaterWithLilypadReplacer. Sea level for water fill, surface depth checks and swamp/mesa logic. Mirrors top-level <code>waterLevel</code>.</td>
+<td>number</td>
+<td><code>63.0</code></td>
+<td>OceanWaterReplacer, SurfaceDefaultReplacer, MesaSurfaceReplacer, SwampWaterWithLilypadReplacer</td>
+<td>Sea level for water fill, surface depth checks and swamp/mesa logic. Mirrors top-level <code>waterLevel</code>.</td>
 </tr>
 <tr>
 <td><code>height_scale</code></td>
-<td>number / <code>64.0</code> — Used by MesaSurfaceReplacer. Scale used to convert vanilla mesa pillar heights to CWG heights. Mirrors top-level <code>expectedHeightVariation</code>.</td>
+<td>number</td>
+<td><code>64.0</code></td>
+<td>MesaSurfaceReplacer</td>
+<td>Scale used to convert vanilla mesa pillar heights to CWG heights. Mirrors top-level <code>expectedHeightVariation</code>.</td>
 </tr>
 <tr>
 <td><code>height_offset</code></td>
-<td>number / <code>64.0</code> — Used by MesaSurfaceReplacer. Offset used to convert vanilla mesa pillar heights to CWG heights. Mirrors top-level <code>expectedBaseHeight</code>.</td>
+<td>number</td>
+<td><code>64.0</code></td>
+<td>MesaSurfaceReplacer</td>
+<td>Offset used to convert vanilla mesa pillar heights to CWG heights. Mirrors top-level <code>expectedBaseHeight</code>.</td>
 </tr>
 <tr>
 <td><code>biome_fill_depth_factor</code></td>
-<td>number / <code>2.3333333333333335</code> (<code>((1&lt;&lt;3)-1)/3</code>) — Used by SurfaceDefaultReplacer, MesaSurfaceReplacer. Factor multiplying the surface depth noise (depth = noise * factor + offset).</td>
+<td>number</td>
+<td><code>2.3333333333333335</code> (<code>((1&lt;&lt;3)-1)/3</code>)</td>
+<td>SurfaceDefaultReplacer, MesaSurfaceReplacer</td>
+<td>Factor multiplying the surface depth noise (depth = noise * factor + offset).</td>
 </tr>
 <tr>
 <td><code>biome_fill_depth_offset</code></td>
-<td>number / <code>3.0</code> — Used by SurfaceDefaultReplacer, MesaSurfaceReplacer. Offset added to the surface depth noise.</td>
+<td>number</td>
+<td><code>3.0</code></td>
+<td>SurfaceDefaultReplacer, MesaSurfaceReplacer</td>
+<td>Offset added to the surface depth noise.</td>
 </tr>
 <tr>
 <td><code>biome_fill_noise_freq</code></td>
-<td>number / <code>0.0078125</code> (<code>frequencyFromVanilla(0.0625, 4)</code>) — Used by SurfaceDefaultReplacer, MesaSurfaceReplacer. Frequency of the surface depth Perlin noise.</td>
+<td>number</td>
+<td><code>0.0078125</code> (<code>frequencyFromVanilla(0.0625, 4)</code>)</td>
+<td>SurfaceDefaultReplacer, MesaSurfaceReplacer</td>
+<td>Frequency of the surface depth Perlin noise.</td>
 </tr>
 <tr>
 <td><code>biome_fill_noise_octaves</code></td>
-<td>number / <code>4.0</code> — Used by SurfaceDefaultReplacer, MesaSurfaceReplacer. Octave count (stored as number, cast to int) for surface depth noise.</td>
+<td>number</td>
+<td><code>4.0</code></td>
+<td>SurfaceDefaultReplacer, MesaSurfaceReplacer</td>
+<td>Octave count (stored as number, cast to int) for surface depth noise.</td>
 </tr>
 <tr>
 <td><code>mesa_depth</code></td>
-<td>number / <code>16.0</code> — Used by MesaSurfaceReplacer. Mesa filler depth threshold (<code>densityAdjusted &lt; mesa_depth</code> returns filler).</td>
+<td>number</td>
+<td><code>16.0</code></td>
+<td>MesaSurfaceReplacer</td>
+<td>Mesa filler depth threshold (<code>densityAdjusted &lt; mesa_depth</code> returns filler).</td>
 </tr>
 <tr>
 <td><code>horizontal_gradient_depth_decrease_weight</code></td>
-<td>number / <code>1.0</code> — Used by SurfaceDefaultReplacer. Weight controlling depth reduction on horizontal slopes.</td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>SurfaceDefaultReplacer</td>
+<td>Weight controlling depth reduction on horizontal slopes.</td>
 </tr>
 <tr>
 <td><code>surface_depth_limit</code></td>
-<td>number / <code>9.0</code> — Used by SurfaceDefaultReplacer. Maximum surface depth; added in V4.</td>
+<td>number</td>
+<td><code>9.0</code></td>
+<td>SurfaceDefaultReplacer</td>
+<td>Maximum surface depth; added in V4.</td>
 </tr>
 <tr>
 <td><code>ocean_block</code></td>
-<td>block state object / <code>minecraft:water</code> default state (<code>Properties.level = 0</code>) — Used by OceanWaterReplacer. Block/liquid placed in air below <code>water_level</code>; set to <code>minecraft:lava</code> for lava oceans. V3LegacyFix derives it from top-level <code>lavaOceans</code> when missing.</td>
+<td>block state object</td>
+<td><code>minecraft:water</code> default state (<code>Properties.level = 0</code>)</td>
+<td>OceanWaterReplacer</td>
+<td>Block/liquid placed in air below <code>water_level</code>; set to <code>minecraft:lava</code> for lava oceans. V3LegacyFix derives it from top-level <code>lavaOceans</code> when missing.</td>
 </tr>
 <tr>
 <td><code>terrain_fill_block</code></td>
-<td>block state object / <code>minecraft:stone</code> default state (<code>variant = stone</code>) — Used by TerrainShapeReplacer. Block placed where density &gt; 0 (the terrain fill).</td>
+<td>block state object</td>
+<td><code>minecraft:stone</code> default state (<code>variant = stone</code>)</td>
+<td>TerrainShapeReplacer</td>
+<td>Block placed where density &gt; 0 (the terrain fill).</td>
 </tr>
 </tbody>
 </table></div>

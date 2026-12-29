@@ -108,42 +108,57 @@
 <p><code>GenerationCondition</code> is a JSON object describing a boolean predicate evaluated at a <code>BlockPos</code> with access to the world, random instance, and world seed. Introduced in <a href="v5.html">V5</a> for <a href="ores.html">ores</a> (<code>placeBlockWhen</code>, <code>generateWhen</code>) and reused for <a href="lakes.html">lakes</a> in <a href="v6.html">V6</a> (<code>generateWhen</code>).</p>
 <p>The deserializer checks keys in this order: <code>anyOf</code>, <code>allOf</code>, <code>noneOf</code>, <code>rand</code>, <code>posRand</code>, <code>posRandSeed</code>, otherwise it treats the object as a block-state match condition (using <code>x</code>, <code>y</code>, <code>z</code>, <code>blocks</code>).</p>
 <h2 id="condition-types">Condition types</h2>
-<p>All forms are available from V5 unless noted: <code>rand</code> and <code>posRand</code> were added in <code>CWG 0.0.121.0</code> (<code>74e1833</code>), and <code>posRandSeed</code> in <code>CWG 0.0.123.0</code> (<code>bc6f734</code>).</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
 <th>Form</th>
-<th>Fields and semantics</th>
+<th>Fields</th>
+<th>Semantics</th>
+<th>Added</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Composite <code>allOf</code></td>
-<td><code>allOf</code>: array of conditions — true only if every nested condition is true</td>
+<td><code>allOf</code>: array of conditions</td>
+<td>true only if every nested condition is true</td>
+<td>V5</td>
 </tr>
 <tr>
 <td>Composite <code>anyOf</code></td>
-<td><code>anyOf</code>: array of conditions — true if at least one nested condition is true</td>
+<td><code>anyOf</code>: array of conditions</td>
+<td>true if at least one nested condition is true</td>
+<td>V5</td>
 </tr>
 <tr>
 <td>Composite <code>noneOf</code></td>
-<td><code>noneOf</code>: array of conditions — true only if no nested condition is true</td>
+<td><code>noneOf</code>: array of conditions</td>
+<td>true only if no nested condition is true</td>
+<td>V5</td>
 </tr>
 <tr>
 <td>Random <code>rand</code></td>
-<td><code>rand</code>: number (chance) — <code>random.nextFloat() &lt; chance</code>, i.e. random per call using the world&rsquo;s <code>Random</code>. Chance is a probability in <code>[0,1]</code> (<code>0.5</code> = 50%).</td>
+<td><code>rand</code>: number (chance)</td>
+<td><code>random.nextFloat() &lt; chance</code>, i.e. random per call using the world&rsquo;s <code>Random</code>. Chance is a probability in <code>[0,1]</code> (<code>0.5</code> = 50%).</td>
+<td><code>CWG 0.0.121.0</code> (<code>74e1833</code>)</td>
 </tr>
 <tr>
 <td>Position random <code>posRand</code></td>
-<td><code>posRand</code>: number (chance) — deterministic hash of <code>(worldSeed, 0, x, y, z)</code> using xxHash64; takes 24 bits after <code>&gt;&gt;&gt; 24</code>; true if <code>hash &lt; chance * (1 &lt;&lt; 24)</code>. Same position always gives the same result.</td>
+<td><code>posRand</code>: number (chance)</td>
+<td>deterministic hash of <code>(worldSeed, 0, x, y, z)</code> using xxHash64; takes 24 bits after <code>&gt;&gt;&gt; 24</code>; true if <code>hash &lt; chance * (1 &lt;&lt; 24)</code>. Same position always gives the same result.</td>
+<td><code>CWG 0.0.121.0</code> (<code>74e1833</code>)</td>
 </tr>
 <tr>
 <td>Seeded position random <code>posRandSeed</code></td>
-<td><code>posRandSeed</code>: number (chance), <code>seed</code>: long — same as <code>posRand</code> but mixes the extra <code>seed</code> into the hash, allowing different patterns per config.</td>
+<td><code>posRandSeed</code>: number (chance), <code>seed</code>: long</td>
+<td>same as <code>posRand</code> but mixes the extra <code>seed</code> into the hash, allowing different patterns per config.</td>
+<td><code>CWG 0.0.123.0</code> (<code>bc6f734</code>)</td>
 </tr>
 <tr>
 <td><a href="blocks-and-biomes.html">Block-state match</a></td>
-<td><code>x</code>, <code>y</code>, <code>z</code> (ints, default <code>0</code>), <code>blocks</code> (one <a href="blocks-and-biomes.html">BlockStateDesc</a> or array of BlockStateDesc) — checks the block state at <code>pos.add(x, y, z)</code> is equal to one of the listed block states (exact state including properties).</td>
+<td><code>x</code>, <code>y</code>, <code>z</code> (ints, default <code>0</code>), <code>blocks</code> (one <a href="blocks-and-biomes.html">BlockStateDesc</a> or array of BlockStateDesc)</td>
+<td>checks the block state at <code>pos.add(x, y, z)</code> is equal to one of the listed block states (exact state including properties).</td>
+<td>V5</td>
 </tr>
 </tbody>
 </table></div>

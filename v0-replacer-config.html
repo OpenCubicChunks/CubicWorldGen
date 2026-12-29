@@ -139,13 +139,17 @@
 <thead>
 <tr>
 <th>Option</th>
-<th>Type / default and description</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>replacerConfig</code></td>
-<td>object <code>{ "defaults": {...}, "overrides": {...} }</code> / built-in defaults of all replacer providers — Configuration for the fixed biome block replacer providers. Keys use the <code>cubicchunks:</code> namespace in this version. See <a href="legacy-replacer-config.html">legacy replacer config</a>.</td>
+<td>object <code>{ "defaults": {...}, "overrides": {...} }</code></td>
+<td>built-in defaults of all replacer providers</td>
+<td>Configuration for the fixed biome block replacer providers. Keys use the <code>cubicchunks:</code> namespace in this version. See <a href="legacy-replacer-config.html">legacy replacer config</a>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -162,205 +166,255 @@
 <thead>
 <tr>
 <th>Option</th>
-<th>Type / default</th>
+<th>Type</th>
+<th>Default</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>waterLevel</code></td>
-<td>int / <code>63</code></td>
+<td>int</td>
+<td><code>63</code></td>
 </tr>
 <tr>
 <td><code>caves</code></td>
-<td>boolean / <code>true</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
 </tr>
 <tr>
 <td><code>strongholds</code></td>
-<td>boolean / <code>true</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
 </tr>
 <tr>
 <td><code>alternateStrongholdsPositions</code></td>
-<td>boolean / <code>false</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
 </tr>
 <tr>
 <td><code>villages</code>, <code>mineshafts</code>, <code>temples</code>, <code>oceanMonuments</code>, <code>woodlandMansions</code></td>
-<td>boolean / <code>true</code> each</td>
+<td>boolean</td>
+<td><code>true</code> each</td>
 </tr>
 <tr>
 <td><code>ravines</code></td>
-<td>boolean / <code>true</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
 </tr>
 <tr>
 <td><code>dungeons</code></td>
-<td>boolean / <code>true</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
 </tr>
 <tr>
 <td><code>dungeonCount</code></td>
-<td>int / <code>7</code></td>
+<td>int</td>
+<td><code>7</code></td>
 </tr>
 <tr>
 <td><code>waterLakes</code></td>
-<td>boolean / <code>true</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
 </tr>
 <tr>
 <td><code>waterLakeRarity</code></td>
-<td>int / <code>4</code></td>
+<td>int</td>
+<td><code>4</code></td>
 </tr>
 <tr>
 <td><code>lavaLakes</code></td>
-<td>boolean / <code>true</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
 </tr>
 <tr>
 <td><code>lavaLakeRarity</code></td>
-<td>int / <code>8</code></td>
+<td>int</td>
+<td><code>8</code></td>
 </tr>
 <tr>
 <td><code>aboveSeaLavaLakeRarity</code></td>
-<td>int / <code>13</code></td>
+<td>int</td>
+<td><code>13</code></td>
 </tr>
 <tr>
 <td><code>lavaOceans</code></td>
-<td>boolean / <code>false</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
 </tr>
 <tr>
 <td><code>biome</code></td>
-<td>int / <code>-1</code></td>
+<td>int</td>
+<td><code>-1</code></td>
 </tr>
 <tr>
 <td><code>biomeSize</code></td>
-<td>int / <code>4</code></td>
+<td>int</td>
+<td><code>4</code></td>
 </tr>
 <tr>
 <td><code>riverSize</code></td>
-<td>int / <code>4</code></td>
+<td>int</td>
+<td><code>4</code></td>
 </tr>
 <tr>
 <td><code>standardOres</code></td>
-<td>array / default 13 ores; see <a href="ores.html">ores</a></td>
+<td>array</td>
+<td>default 13 ores (fields: <code>blockstate</code>, <code>biomes</code>, <code>spawnSize</code>, <code>spawnTries</code>, <code>spawnProbability</code>, <code>minHeight</code>, <code>maxHeight</code>; see <a href="ores.html">ores</a>)</td>
 </tr>
 <tr>
 <td><code>periodicGaussianOres</code></td>
-<td>array / default lapis; see <a href="ores.html">ores</a></td>
+<td>array</td>
+<td>default lapis (same plus <code>heightMean</code>, <code>heightStdDeviation</code>, <code>heightSpacing</code>; see <a href="ores.html">ores</a>)</td>
 </tr>
 <tr>
 <td><code>heightVariationFactor</code></td>
-<td>float / <code>64</code></td>
+<td>float</td>
+<td><code>64</code></td>
 </tr>
 <tr>
 <td><code>specialHeightVariationFactorBelowAverageY</code></td>
-<td>float / <code>0.25</code></td>
+<td>float</td>
+<td><code>0.25</code></td>
 </tr>
 <tr>
 <td><code>heightVariationOffset</code></td>
-<td>float / <code>0</code></td>
+<td>float</td>
+<td><code>0</code></td>
 </tr>
 <tr>
 <td><code>heightFactor</code></td>
-<td>float / <code>64</code></td>
+<td>float</td>
+<td><code>64</code></td>
 </tr>
 <tr>
 <td><code>heightOffset</code></td>
-<td>float / <code>64</code></td>
+<td>float</td>
+<td><code>64</code></td>
 </tr>
 <tr>
 <td><code>depthNoiseFactor</code></td>
-<td>float / <code>1.024</code></td>
+<td>float</td>
+<td><code>1.024</code></td>
 </tr>
 <tr>
 <td><code>depthNoiseOffset</code></td>
-<td>float / <code>0</code></td>
+<td>float</td>
+<td><code>0</code></td>
 </tr>
 <tr>
 <td><code>depthNoiseFrequencyX</code></td>
-<td>float / <code>0.00152587890625</code></td>
+<td>float</td>
+<td><code>0.00152587890625</code></td>
 </tr>
 <tr>
 <td><code>depthNoiseFrequencyZ</code></td>
-<td>float / <code>0.00152587890625</code></td>
+<td>float</td>
+<td><code>0.00152587890625</code></td>
 </tr>
 <tr>
 <td><code>depthNoiseOctaves</code></td>
-<td>int / <code>16</code></td>
+<td>int</td>
+<td><code>16</code></td>
 </tr>
 <tr>
 <td><code>selectorNoiseFactor</code></td>
-<td>float / <code>12.75</code></td>
+<td>float</td>
+<td><code>12.75</code></td>
 </tr>
 <tr>
 <td><code>selectorNoiseOffset</code></td>
-<td>float / <code>0.5</code></td>
+<td>float</td>
+<td><code>0.5</code></td>
 </tr>
 <tr>
 <td><code>selectorNoiseFrequencyX</code></td>
-<td>float / <code>0.01670927734375</code></td>
+<td>float</td>
+<td><code>0.01670927734375</code></td>
 </tr>
 <tr>
 <td><code>selectorNoiseFrequencyY</code></td>
-<td>float / <code>0.008354638671875</code></td>
+<td>float</td>
+<td><code>0.008354638671875</code></td>
 </tr>
 <tr>
 <td><code>selectorNoiseFrequencyZ</code></td>
-<td>float / <code>0.01670927734375</code></td>
+<td>float</td>
+<td><code>0.01670927734375</code></td>
 </tr>
 <tr>
 <td><code>selectorNoiseOctaves</code></td>
-<td>int / <code>8</code></td>
+<td>int</td>
+<td><code>8</code></td>
 </tr>
 <tr>
 <td><code>lowNoiseFactor</code></td>
-<td>float / <code>1</code></td>
+<td>float</td>
+<td><code>1</code></td>
 </tr>
 <tr>
 <td><code>lowNoiseOffset</code></td>
-<td>float / <code>0</code></td>
+<td>float</td>
+<td><code>0</code></td>
 </tr>
 <tr>
 <td><code>lowNoiseFrequencyX</code></td>
-<td>float / <code>0.005221649169921875</code></td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
 </tr>
 <tr>
 <td><code>lowNoiseFrequencyY</code></td>
-<td>float / <code>0.0026108245849609375</code></td>
+<td>float</td>
+<td><code>0.0026108245849609375</code></td>
 </tr>
 <tr>
 <td><code>lowNoiseFrequencyZ</code></td>
-<td>float / <code>0.005221649169921875</code></td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
 </tr>
 <tr>
 <td><code>lowNoiseOctaves</code></td>
-<td>int / <code>16</code></td>
+<td>int</td>
+<td><code>16</code></td>
 </tr>
 <tr>
 <td><code>highNoiseFactor</code></td>
-<td>float / <code>1</code></td>
+<td>float</td>
+<td><code>1</code></td>
 </tr>
 <tr>
 <td><code>highNoiseOffset</code></td>
-<td>float / <code>0</code></td>
+<td>float</td>
+<td><code>0</code></td>
 </tr>
 <tr>
 <td><code>highNoiseFrequencyX</code></td>
-<td>float / <code>0.005221649169921875</code></td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
 </tr>
 <tr>
 <td><code>highNoiseFrequencyY</code></td>
-<td>float / <code>0.0026108245849609375</code></td>
+<td>float</td>
+<td><code>0.0026108245849609375</code></td>
 </tr>
 <tr>
 <td><code>highNoiseFrequencyZ</code></td>
-<td>float / <code>0.005221649169921875</code></td>
+<td>float</td>
+<td><code>0.005221649169921875</code></td>
 </tr>
 <tr>
 <td><code>highNoiseOctaves</code></td>
-<td>int / <code>16</code></td>
+<td>int</td>
+<td><code>16</code></td>
 </tr>
 <tr>
 <td><code>cubeAreas</code></td>
-<td>array / empty; see <a href="cube-areas.html">cube areas</a></td>
+<td>array</td>
+<td>empty; see <a href="cube-areas.html">cube areas</a></td>
 </tr>
 <tr>
 <td><code>replacerConfig</code></td>
-<td>object / built-in defaults; see <a href="legacy-replacer-config.html">legacy replacer configuration</a></td>
+<td>object</td>
+<td>built-in defaults; see <a href="legacy-replacer-config.html">legacy replacer configuration</a></td>
 </tr>
 </tbody>
 </table></div>

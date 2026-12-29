@@ -116,49 +116,82 @@
 <thead>
 <tr>
 <th>Field</th>
-<th>Type / default and description</th>
+<th>Type</th>
+<th>Default when omitted</th>
+<th>Present in</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>blockstate</code></td>
-<td>BlockStateDesc / <code>null</code> (entry skipped) — V0 first onward. Block state placed by the vein. See <a href="blocks-and-biomes.html">block states</a>. If it names an unknown block the entry is skipped completely.</td>
+<td>BlockStateDesc</td>
+<td><code>null</code> (entry skipped)</td>
+<td>V0 first onward</td>
+<td>Block state placed by the vein. See <a href="blocks-and-biomes.html">block states</a>. If it names an unknown block the entry is skipped completely.</td>
 </tr>
 <tr>
 <td><code>biomes</code></td>
-<td>array of biome IDs or <code>null</code> / <code>null</code> — V0 first onward. <code>null</code> means no biome restriction (all biomes). Otherwise the entry only generates in the listed biomes (<a href="blocks-and-biomes.html#biomedesc-biomes"><code>BiomeDesc</code></a> registry IDs).</td>
+<td>array of biome IDs or <code>null</code></td>
+<td><code>null</code></td>
+<td>V0 first onward</td>
+<td><code>null</code> means no biome restriction (all biomes). Otherwise the entry only generates in the listed biomes (<a href="blocks-and-biomes.html#biomedesc-biomes"><code>BiomeDesc</code></a> registry IDs).</td>
 </tr>
 <tr>
 <td><code>genInBlockstates</code></td>
-<td>array of BlockStateDesc or <code>null</code> / <code>null</code> — V1–V4. Block states that the ore vein is allowed to replace. <code>null</code> (unspecified) means the vanilla default: only natural <code>minecraft:stone</code> variants (<code>stone</code>, <code>granite</code>, <code>diorite</code>, <code>andesite</code> via <code>BlockStone.VARIANT.isNatural()</code>). An array sets the exact set of replaceable states. Replaced by <code>placeBlockWhen</code> in V5; V5Fix converts an array to a position-<code>(0,0,0)</code> block-state match condition and <code>null</code> to <code>null</code>.</td>
+<td>array of BlockStateDesc or <code>null</code></td>
+<td><code>null</code></td>
+<td>V1 through V4</td>
+<td>Block states that the ore vein is allowed to replace. <code>null</code> (unspecified) means the vanilla default: only natural <code>minecraft:stone</code> variants (<code>stone</code>, <code>granite</code>, <code>diorite</code>, <code>andesite</code> via <code>BlockStone.VARIANT.isNatural()</code>). An array sets the exact set of replaceable states. Replaced by <code>placeBlockWhen</code> in V5; V5Fix converts an array to a position-<code>(0,0,0)</code> block-state match condition and <code>null</code> to <code>null</code>.</td>
 </tr>
 <tr>
 <td><code>placeBlockWhen</code></td>
-<td>GenerationCondition or <code>null</code> / <code>null</code> — V5 onward. Condition checked for every candidate block position inside each generated vein ellipsoid. <code>null</code> means the same vanilla default as above (natural stone only). See <a href="generation-conditions.html">generation conditions</a>.</td>
+<td>GenerationCondition or <code>null</code></td>
+<td><code>null</code></td>
+<td>V5 onward</td>
+<td>Condition checked for every candidate block position inside each generated vein ellipsoid. <code>null</code> means the same vanilla default as above (natural stone only). See <a href="generation-conditions.html">generation conditions</a>.</td>
 </tr>
 <tr>
 <td><code>generateWhen</code></td>
-<td>GenerationCondition or <code>null</code> / <code>null</code> — V5 onward. Condition checked on the candidate vein starting position before a vein is generated (after the random probability/height checks succeed). <code>null</code> means always generate. See <a href="generation-conditions.html">generation conditions</a>.</td>
+<td>GenerationCondition or <code>null</code></td>
+<td><code>null</code></td>
+<td>V5 onward</td>
+<td>Condition checked on the candidate vein starting position before a vein is generated (after the random probability/height checks succeed). <code>null</code> means always generate. See <a href="generation-conditions.html">generation conditions</a>.</td>
 </tr>
 <tr>
 <td><code>spawnSize</code></td>
-<td>int / <code>0</code> if omitted in raw JSON (generated defaults use preset values) — V0 first onward. Vein size parameter passed to <code>CustomVeinGenerator</code> as <code>stepCount</code>. It controls the length of the generated vein path and the maximum ellipsoid size; larger values make bigger veins.</td>
+<td>int</td>
+<td><code>0</code> if omitted in raw JSON; generated defaults use the values below</td>
+<td>V0 first onward</td>
+<td>Vein size parameter passed to <code>CustomVeinGenerator</code> as <code>stepCount</code>. It controls the length of the generated vein path and the maximum ellipsoid size; larger values make bigger veins.</td>
 </tr>
 <tr>
 <td><code>spawnTries</code></td>
-<td>int / <code>0</code> if omitted — V0 first onward. Number of generation attempts per cube.</td>
+<td>int</td>
+<td><code>0</code> if omitted</td>
+<td>V0 first onward</td>
+<td>Number of generation attempts per cube.</td>
 </tr>
 <tr>
 <td><code>spawnProbability</code></td>
-<td>float (double in V9) / <code>1.0</code> — V0 first onward. Probability multiplier per attempt (<code>random.nextDouble() &gt; probability</code> skips the attempt).</td>
+<td>float (double in V9)</td>
+<td><code>1.0</code></td>
+<td>V0 first onward</td>
+<td>Probability multiplier per attempt (<code>random.nextDouble() &gt; probability</code> skips the attempt).</td>
 </tr>
 <tr>
 <td><code>minHeight</code></td>
-<td>float (double in V9) / <code>-Infinity</code> — V0 first onward. Minimum normalized height. Converted to block Y as <code>round(minHeight * expectedHeightVariation + expectedBaseHeight)</code>. In pre-V1 <code>heightFactor</code> and <code>heightOffset</code> are used instead of the expected values.</td>
+<td>float (double in V9)</td>
+<td><code>-Infinity</code></td>
+<td>V0 first onward</td>
+<td>Minimum normalized height. Converted to block Y as <code>round(minHeight * expectedHeightVariation + expectedBaseHeight)</code>. In pre-V1 <code>heightFactor</code> and <code>heightOffset</code> are used instead of the expected values.</td>
 </tr>
 <tr>
 <td><code>maxHeight</code></td>
-<td>float (double in V9) / <code>Infinity</code> — V0 first onward. Maximum normalized height, converted with the same formula as <code>minHeight</code>. Inclusive bounds.</td>
+<td>float (double in V9)</td>
+<td><code>Infinity</code></td>
+<td>V0 first onward</td>
+<td>Maximum normalized height, converted with the same formula as <code>minHeight</code>. Inclusive bounds.</td>
 </tr>
 </tbody>
 </table></div>
@@ -167,21 +200,33 @@
 <thead>
 <tr>
 <th>Field</th>
-<th>Type / default and description</th>
+<th>Type</th>
+<th>Default when omitted</th>
+<th>Present in</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>heightMean</code></td>
-<td>float (double in V9) / <code>0.0</code> in V4+ fixer defaults; <code>0</code> builder default — V0 first onward. Mean height of the periodic bell curve, normalized (<code>blockY = round(heightMean * expectedHeightVariation + expectedBaseHeight)</code>).</td>
+<td>float (double in V9)</td>
+<td><code>0.0</code> in V4+ fixer defaults; <code>0</code> builder default</td>
+<td>V0 first onward</td>
+<td>Mean height of the periodic bell curve, normalized (<code>blockY = round(heightMean * expectedHeightVariation + expectedBaseHeight)</code>).</td>
 </tr>
 <tr>
 <td><code>heightStdDeviation</code></td>
-<td>float (double in V9) / <code>1.0</code> in V4+ fixer defaults — V0 first onward. Standard deviation of the bell curve as a fraction of <code>expectedHeightVariation</code> (<code>scaledStdDev = heightStdDeviation * expectedHeightVariation</code>).</td>
+<td>float (double in V9)</td>
+<td><code>1.0</code> in V4+ fixer defaults</td>
+<td>V0 first onward</td>
+<td>Standard deviation of the bell curve as a fraction of <code>expectedHeightVariation</code> (<code>scaledStdDev = heightStdDeviation * expectedHeightVariation</code>).</td>
 </tr>
 <tr>
 <td><code>heightSpacing</code></td>
-<td>float (double in V9) / <code>10.0</code> in V4+ fixer defaults — V0 first onward. Distance between repeated height bands, normalized and multiplied by <code>expectedHeightVariation</code>. If it is <code>0</code>, the generator treats it as <code>0.5</code> (temporary fix in <code>PopulatorUtils</code>).</td>
+<td>float (double in V9)</td>
+<td><code>10.0</code> in V4+ fixer defaults</td>
+<td>V0 first onward</td>
+<td>Distance between repeated height bands, normalized and multiplied by <code>expectedHeightVariation</code>. If it is <code>0</code>, the generator treats it as <code>0.5</code> (temporary fix in <code>PopulatorUtils</code>).</td>
 </tr>
 </tbody>
 </table></div>
