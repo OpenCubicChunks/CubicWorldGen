@@ -24,9 +24,10 @@ Presets are JSON text, but the accepted syntax depends on the format generation 
 - **Pre-V0 through V2.5:** the JSON string is stored in `level.dat` in the world information field `generatorOptions`. Minecraft NBT strings are limited to 65535 bytes of modified UTF-8, which is why V2.5 introduced minimization and why V3 moved presets out of `level.dat`.
 - **V3 and newer:** the preset is stored in the world folder at:
 
-  `world/data/cubicgen/custom_generator_settings.json`
+    `world/data/cubicgen/custom_generator_settings.json`
 
-  `MixinSaveHandler` reads this file when loading a CustomCubic world, saves it back when it had to be fixed, and copies `generatorOptions` from `level.dat` into this file the first time an older world is loaded. `MixinWorldInfo` stops writing `generatorOptions` into `level.dat` for CustomCubic worlds. The in-memory `WorldInfo.generatorOptions` is still used by the generator and GUI.
+    `MixinSaveHandler` reads this file when loading a CustomCubic world, saves it back when it had to be fixed, and copies `generatorOptions` from `level.dat` into this file the first time an older world is loaded. `MixinWorldInfo` stops writing `generatorOptions` into `level.dat` for CustomCubic worlds. The in-memory `WorldInfo.generatorOptions` is still used by the generator and GUI.
+
 - **V8 and newer (Hybrid World):** the Hybrid World (`CWG 0.0.207.0`, `f87c07f`, see [V8](v8)) stores per-dimension presets under the dimension save folder: `world/<dimension save folder>/data/cubicgen/custom_generator_settings.json`. Overworld uses the normal path. Hybrid defaults are generated per dimension (overworld/nether/end) when the file does not exist.
 
 ## Version field and fixer pipeline
