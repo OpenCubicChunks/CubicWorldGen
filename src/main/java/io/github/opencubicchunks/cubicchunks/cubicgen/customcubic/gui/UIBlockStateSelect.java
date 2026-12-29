@@ -23,14 +23,15 @@
  */
 package io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui;
 
-import com.google.common.eventbus.Subscribe;
+import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.wrap;
+
 import io.github.opencubicchunks.cubicchunks.cubicgen.CustomCubicMod;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.DummyWorld;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.GuiOverlay;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiBlockStateButton;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIOptionScrollbar;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UITextFieldFixed;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiTextArea;
 import net.malisis.core.client.gui.Anchor;
 import net.malisis.core.client.gui.ClipArea;
 import net.malisis.core.client.gui.GuiRenderer;
@@ -38,8 +39,6 @@ import net.malisis.core.client.gui.MalisisGui;
 import net.malisis.core.client.gui.component.container.UIContainer;
 import net.malisis.core.client.gui.component.control.UIScrollBar;
 import net.malisis.core.client.gui.component.decoration.UITooltip;
-import net.malisis.core.client.gui.component.interaction.UITextField;
-import net.malisis.core.client.gui.event.component.ContentUpdateEvent;
 import net.minecraft.block.Block;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.state.IBlockState;
@@ -352,18 +351,12 @@ public class UIBlockStateSelect<T extends UIBlockStateSelect<T>> extends UIConta
             int textFieldHeight = 12;
             int extraYSpace = 2;
             int scrollbarWidthHalf = 3;
-            add(new UITextFieldFixed(gui, "")
+            CwgGuiTextArea filterField = new CwgGuiTextArea(100, textFieldHeight);
+            filterField.onChange(area -> blockstateSelect.setFilterText(area.getText()));
+            add(wrap(gui, filterField)
                     .setPosition(-PADDING_HORIZ + scrollbarWidthHalf,
                             -(textFieldHeight - PADDING_VERT + extraYSpace),
-                            Anchor.TOP | Anchor.RIGHT)
-                    .setSize(100, 12).register(
-                            new Object() {
-                                @Subscribe
-                                public void onChange(ContentUpdateEvent<UITextField> event) {
-                                    blockstateSelect.setFilterText(event.getComponent().getText());
-                                }
-                            }
-                    ));
+                            Anchor.TOP | Anchor.RIGHT));
         }
 
     }

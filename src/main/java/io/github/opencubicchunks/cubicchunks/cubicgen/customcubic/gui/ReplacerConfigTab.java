@@ -27,9 +27,9 @@ import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.MalisisG
 import static io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui.CustomCubicGui.WIDTH_2_COL;
 
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiTextArea;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIVerticalTableLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.JsonObjectView;
-import net.malisis.core.client.gui.component.interaction.UITextField;
 
 public class ReplacerConfigTab {
 
@@ -49,8 +49,8 @@ public class ReplacerConfigTab {
     private static class UIReplacerEntry<T extends UIReplacerEntry<T>> extends UIVerticalTableLayout<T> {
 
         final JsonObjectView config;
-        UITextField minY;
-        UITextField maxY;
+        CwgGuiTextArea minY;
+        CwgGuiTextArea maxY;
 
         UIReplacerEntry(ExtraGui gui, JsonObjectView conf) {
             super(gui, 2);
@@ -61,9 +61,9 @@ public class ReplacerConfigTab {
         private void init(ExtraGui gui) {
             this.removeAll();
             int gridY = -1;
-            //add(floatInput(gui, malisisText("minY"), this.minY = new UITextField(gui, ""), (int) config.getDouble("minY")),
+            //add(floatInput(gui, malisisText("minY"), this.minY = new CwgGuiTextArea(0, 10), (int) config.getDouble("minY")),
             //        new UIVerticalTableLayout.GridLocation(WIDTH_2_COL * 0, ++gridY, WIDTH_2_COL));
-            //add(floatInput(gui, malisisText("maxY"), this.maxY = new UITextField(gui, ""), (int) config.getDouble("maxY")),
+            //add(floatInput(gui, malisisText("maxY"), this.maxY = new CwgGuiTextArea(0, 10), (int) config.getDouble("maxY")),
             //        new UIVerticalTableLayout.GridLocation(WIDTH_2_COL * 1, gridY, WIDTH_2_COL));
         }
     }
@@ -82,9 +82,9 @@ public class ReplacerConfigTab {
             //        public FilterType blockFilterType;
             //        public double minDensity;
             //        public double maxDensity;
-            //add(floatInput(gui, malisisText("minY"), this.minY = new UITextField(gui, ""), (int) config.getDouble("minY")),
+            //add(floatInput(gui, malisisText("minY"), this.minY = new CwgGuiTextArea(0, 10), (int) config.getDouble("minY")),
             //        new UIVerticalTableLayout.GridLocation(WIDTH_2_COL * 0, ++gridY, WIDTH_2_COL));
-            //add(floatInput(gui, malisisText("maxY"), this.maxY = new UITextField(gui, ""), (int) config.getDouble("maxY")),
+            //add(floatInput(gui, malisisText("maxY"), this.maxY = new CwgGuiTextArea(0, 10), (int) config.getDouble("maxY")),
             //        new UIVerticalTableLayout.GridLocation(WIDTH_2_COL * 1, gridY, WIDTH_2_COL));
         }
     }

@@ -30,15 +30,14 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGu
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSeparator;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSlider;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiTextArea;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.ICwgGuiComponent;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.WrappedVanillaComponent;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.converter.Converters;
 import net.malisis.core.client.gui.MalisisGui;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiLabel;
-import net.minecraft.client.gui.GuiTextField;
 
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
@@ -61,10 +60,6 @@ public class CwgGuiFactory {
         return WrappedVanillaComponent.of(gui, vanillaComponent);
     }
 
-    public static <T extends GuiTextField> WrappedVanillaComponent<T> wrap(MalisisGui gui, T vanillaComponent) {
-        return WrappedVanillaComponent.of(gui, vanillaComponent);
-    }
-
     public static <T extends Gui & ICwgGuiComponent> WrappedVanillaComponent<T> wrap(MalisisGui gui, T vanillaComponent) {
         return WrappedVanillaComponent.of(gui, vanillaComponent);
     }
@@ -73,8 +68,8 @@ public class CwgGuiFactory {
         return new CwgGuiSeparator(0, 0, 0);
     }
 
-    public static GuiTextField intTextField(int defaultValue) {
-        GuiTextField field = new GuiTextField(0, Minecraft.getMinecraft().fontRenderer, 0, 0, 0, 20);
+    public static CwgGuiTextArea intTextField(int defaultValue) {
+        CwgGuiTextArea field = new CwgGuiTextArea(0, 20);
         field.setValidator(str -> {
             if (str.isEmpty()) {
                 return true;
@@ -90,8 +85,8 @@ public class CwgGuiFactory {
         return field;
     }
 
-    public static GuiTextField doubleTextField(double defaultValue) {
-        GuiTextField field = new GuiTextField(0, Minecraft.getMinecraft().fontRenderer, 0, 0, 0, 20);
+    public static CwgGuiTextArea doubleTextField(double defaultValue) {
+        CwgGuiTextArea field = new CwgGuiTextArea(0, 20);
         field.setValidator(newStr -> {
             if (newStr.isEmpty()) {
                 return true;

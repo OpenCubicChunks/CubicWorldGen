@@ -24,10 +24,10 @@
 package io.github.opencubicchunks.cubicchunks.cubicgen.customcubic;
 
 import io.github.opencubicchunks.cubicchunks.cubicgen.CustomCubicMod;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiTextArea;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiCreateWorld;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.client.resources.I18n;
 
 import java.io.IOException;
@@ -42,7 +42,7 @@ public class MinimalCustomizeWorldGui extends GuiScreen {
     private String needMalisisCoreText1 = "MalisisCore not found!";
     private String needMalisisCoreText2 = "You need to install MalisisCore to use full world customization";
     private String needMalisisCoreText3 = "(Version at least " + CustomCubicMod.MALISIS_VERSION + " needed)";
-    private GuiTextField presetEdit;
+    private CwgGuiTextArea presetEdit;
     private boolean error;
     private GuiButton done;
 
@@ -56,7 +56,9 @@ public class MinimalCustomizeWorldGui extends GuiScreen {
         this.title = I18n.format("options.customizeTitle");
         this.buttonList.clear();
         this.done = this.addButton(new GuiButton(300, this.width / 2 - 45, this.height - 27, 90, 20, I18n.format("gui.done")));
-        this.presetEdit = new GuiTextField(301, fontRenderer, 10, 55, width - 20, 15);
+        this.presetEdit = new CwgGuiTextArea(width - 20, 15);
+        this.presetEdit.setX(10);
+        this.presetEdit.setY(55);
         this.presetEdit.setMaxStringLength(Integer.MAX_VALUE);
         this.presetEdit.setText(preset);
     }
@@ -79,13 +81,16 @@ public class MinimalCustomizeWorldGui extends GuiScreen {
     @Override
     protected void mouseClicked(int mouseX, int mouseY, int mouseButton) throws IOException {
         super.mouseClicked(mouseX, mouseY, mouseButton);
-        this.presetEdit.mouseClicked(mouseX, mouseY, mouseButton);
-    }
-
-    @Override
-    public void updateScreen() {
-        super.updateScreen();
-        this.presetEdit.updateCursorCounter();
+        boolean inside = mouseX >= this.presetEdit.getX() && mouseX < this.presetEdit.getX() + this.presetEdit.getWidth()
+                && mouseY >= this.presetEdit.getY() && mouseY < this.presetEdit.getY() + this.presetEdit.getHeight();
+        if (inside) {
+            this.presetEdit.setFocused(true);
+            if (mouseButton == 0) {
+                this.presetEdit.onMousePressed(this.mc, mouseX, mouseY, mouseButton);
+            }
+        } else {
+            this.presetEdit.setFocused(false);
+        }
     }
 
     @Override
@@ -94,7 +99,7 @@ public class MinimalCustomizeWorldGui extends GuiScreen {
 
         if (this.presetEdit.isFocused()) {
             this.error = false;
-            this.presetEdit.textboxKeyTyped(typedChar, keyCode);
+            this.presetEdit.onKeyTyped(typedChar, keyCode);
             this.preset = this.presetEdit.getText();
         }
     }
@@ -106,7 +111,8 @@ public class MinimalCustomizeWorldGui extends GuiScreen {
             this.done.packedFGColour = 0x00FFFFFF;
         }
         this.drawDefaultBackground();
-        this.presetEdit.drawTextBox();
+        this.presetEdit.preDraw(this.mc, mouseX, mouseY, partialTicks);
+        this.presetEdit.drawBackground(this.mc, mouseX, mouseY, partialTicks);
         this.drawCenteredString(this.fontRenderer, this.title, this.width / 2, 2, 0x00FFFFFF);
         this.drawCenteredString(this.fontRenderer, this.needMalisisCoreText1, this.width / 2, 12, 0x00FF5555);
         this.drawCenteredString(this.fontRenderer, this.needMalisisCoreText2, this.width / 2, 22, 0x00FF5555);

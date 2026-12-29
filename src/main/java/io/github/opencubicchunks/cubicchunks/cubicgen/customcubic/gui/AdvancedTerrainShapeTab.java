@@ -46,6 +46,7 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiCheckBox;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSlider;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiTextArea;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIVerticalTableLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.JsonObjectView;
@@ -53,7 +54,6 @@ import net.malisis.core.client.gui.component.UIComponent;
 import net.malisis.core.client.gui.component.container.UIContainer;
 import net.malisis.core.client.gui.component.interaction.UISelect;
 import net.malisis.core.client.gui.event.ComponentEvent;
-import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.util.EnumFacing;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
@@ -66,9 +66,9 @@ class AdvancedTerrainShapeTab {
     private final UIContainer<?> container;
 
     private final CwgGuiCheckBox lockExpectedHeights;
-    private final GuiTextField expectedBaseHeight;
-    private final GuiTextField expectedHeightVariation;
-    private final GuiTextField actualHeight;
+    private final CwgGuiTextArea expectedBaseHeight;
+    private final CwgGuiTextArea expectedHeightVariation;
+    private final CwgGuiTextArea actualHeight;
 
     private final CwgGuiSlider heightVariationFactor;
     private final CwgGuiSlider heightVariationSpecialFactor;
@@ -360,7 +360,7 @@ class AdvancedTerrainShapeTab {
         this.container = rootSplit;
     }
 
-    private static UIComponent<?> doubleInput(ExtraGui gui, String labelText, GuiTextField field) {
+    private static UIComponent<?> doubleInput(ExtraGui gui, String labelText, CwgGuiTextArea field) {
         UISplitLayout<?> split = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE, wrap(gui, label(LEFT_ALIGN, labelText)), wrap(gui, field));
         split.setSizeOf(UISplitLayout.Pos.SECOND, 40);
         split.autoFitToContent(true);

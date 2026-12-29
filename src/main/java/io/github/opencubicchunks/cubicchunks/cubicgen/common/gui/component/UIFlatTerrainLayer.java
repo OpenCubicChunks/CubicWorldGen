@@ -25,7 +25,6 @@ package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component;
 
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper.BlockStateDesc;
 import net.malisis.core.client.gui.component.container.UIContainer;
-import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.init.Blocks;
 
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.button;
@@ -54,8 +53,8 @@ public final class UIFlatTerrainLayer extends UIVerticalTableLayout<UIFlatTerrai
     private final CwgGuiLabel from;
     private final CwgGuiLabel to;
     private final CwgGuiSeparator separator;
-    private final GuiTextField fromField;
-    private final GuiTextField toField;
+    private final CwgGuiTextArea fromField;
+    private final CwgGuiTextArea toField;
 
     private final FlatCubicGui gui;
 

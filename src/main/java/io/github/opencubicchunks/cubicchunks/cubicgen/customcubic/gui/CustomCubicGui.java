@@ -32,18 +32,16 @@ import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.componen
 import blue.endless.jankson.JsonGrammar;
 import blue.endless.jankson.JsonObject;
 import blue.endless.jankson.api.DeserializationException;
-import com.google.common.eventbus.Subscribe;
 import io.github.opencubicchunks.cubicchunks.cubicgen.CustomCubicMod;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.GuiOverlay;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiButton;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.NoTranslationFont;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiTextArea;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIBorderLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIColoredPanel;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UITabbedContainer;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UITextFieldFixed;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.CustomGenSettingsSerialization;
 import io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.CustomGeneratorSettings;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.JsonObjectView;
@@ -53,8 +51,6 @@ import net.malisis.core.client.gui.Anchor;
 import net.malisis.core.client.gui.MalisisGui;
 import net.malisis.core.client.gui.component.UIComponent;
 import net.malisis.core.client.gui.component.container.UIContainer;
-import net.malisis.core.client.gui.component.interaction.UITextField;
-import net.malisis.core.client.gui.event.ComponentEvent;
 import net.minecraft.client.gui.GuiCreateWorld;
 import net.minecraft.client.resources.I18n;
 
@@ -175,11 +171,11 @@ public class CustomCubicGui extends ExtraGui {
         sharePreset.onClick(btn -> {
             new GuiOverlay(CustomCubicGui.this, gui -> {
                 CwgGuiButton doneShare, cancelShare;
-                UITextField textMinified, textExpanded;
+                CwgGuiTextArea textMinified, textExpanded;
 
                 UISplitLayout<?> presetsSplit = new UISplitLayout<>(gui, UISplitLayout.Type.STACKED,
-                        textMinified = new UITextFieldFixed(gui, "").setSize(0, 10),
-                        textExpanded = new UITextFieldFixed(gui, "", true)
+                        wrap(gui, textMinified = new CwgGuiTextArea(0, 10)),
+                        wrap(gui, textExpanded = new CwgGuiTextArea(10, 10, true))
                 ).setSizeOf(UISplitLayout.Pos.FIRST, 20).setPadding(0, 3);
 
                 UISplitLayout<?> presetsButtonsSplit = new UISplitLayout<>(gui, UISplitLayout.Type.STACKED,
@@ -190,46 +186,38 @@ public class CustomCubicGui extends ExtraGui {
                         ).setPadding(0, 3)
                 ).setSizeOf(UISplitLayout.Pos.SECOND, 26).setPadding(HORIZONTAL_PADDING, 0);
 
-                textMinified.register(new Object() {
-                    @Subscribe
-                    public void onChange(ComponentEvent.ValueChange<UITextField, String> event) {
-                        float scroll = textExpanded.getOffsetY();
-                        try {
-                            JsonObject jsonConf = CustomGeneratorSettings.asJsonObject(event.getNewValue());
-                            textExpanded.setText(getFormattedJson(jsonConf));
-                            textExpanded.setOffsetY(scroll, 0);// delta doesn't appear to be used
-                        } catch (Exception ex) {
-                            CustomCubicMod.LOGGER.catching(ex);
-                            textExpanded.setText(I18n.format("cubicgen.gui.cubicgen.presets.invalid_json"));
-                        }
+                textMinified.onChange(area -> {
+                    float scroll = textExpanded.getOffsetY();
+                    try {
+                        JsonObject jsonConf = CustomGeneratorSettings.asJsonObject(area.getText());
+                        textExpanded.setText(getFormattedJson(jsonConf));
+                        textExpanded.setOffsetY(scroll, 0);// delta doesn't appear to be used
+                    } catch (Exception ex) {
+                        CustomCubicMod.LOGGER.catching(ex);
+                        textExpanded.setText(I18n.format("cubicgen.gui.cubicgen.presets.invalid_json"));
                     }
                 });
 
-                textExpanded.register(new Object() {
-                    @Subscribe
-                    public void onChange(ComponentEvent.ValueChange<UITextField, String> event) {
-                        try {
-                            JsonObject jsonConf = CustomGeneratorSettings.asJsonObject(event.getNewValue());
-                            textMinified.setText(getSettingsJson(jsonConf));
-                        } catch (Exception ex) {
-                            CustomCubicMod.LOGGER.catching(ex);
-                            textMinified.setText(I18n.format("cubicgen.gui.cubicgen.presets.invalid_json"));
-                        }
+                textExpanded.onChange(area -> {
+                    try {
+                        JsonObject jsonConf = CustomGeneratorSettings.asJsonObject(area.getText());
+                        textMinified.setText(getSettingsJson(jsonConf));
+                    } catch (Exception ex) {
+                        CustomCubicMod.LOGGER.catching(ex);
+                        textMinified.setText(I18n.format("cubicgen.gui.cubicgen.presets.invalid_json"));
                     }
                 });
 
                 updateConfig();
 
-                textExpanded.setFont(NoTranslationFont.DEFAULT);
                 textExpanded.setText(getFormattedJson(jsonConf));
 
                 // if we don't set the size before setting the text and jumping to the end,
                 // the end will be shown at the beginning of the
                 // textField, making the text invisible by default
                 textMinified.setSize(gui.width - HORIZONTAL_PADDING * 2, 10);
-                textMinified.setFont(NoTranslationFont.DEFAULT);
                 textMinified.setText(getSettingsJson(jsonConf));
-                textMinified.getCursorPosition().jumpToEnd();
+                textMinified.setCursorPositionEnd();
 
                 doneShare.onClick(ben2 -> {
                         try {

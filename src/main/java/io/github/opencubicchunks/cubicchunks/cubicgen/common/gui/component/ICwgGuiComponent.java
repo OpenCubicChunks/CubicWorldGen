@@ -41,6 +41,8 @@ public interface ICwgGuiComponent {
     void setEnabled(boolean enabled);
     void setVisible(boolean visible);
 
+    default void setFocused(boolean focused) {}
+
     default void preDraw(Minecraft mc, int mouseX, int mouseY, float partialTick) {}
     void drawBackground(Minecraft mc, int mouseX, int mouseY, float partialTick);
     default void drawForeground(Minecraft mc, int mouseX, int mouseY, float partialTick) {}
@@ -60,6 +62,10 @@ public interface ICwgGuiComponent {
     }
 
     default boolean onScrollWheel(Minecraft mc, int x, int y, double delta) {
+        return false;
+    }
+
+    default boolean onDoubleClick(Minecraft mc, int mouseX, int mouseY, int mouseButton) {
         return false;
     }
 

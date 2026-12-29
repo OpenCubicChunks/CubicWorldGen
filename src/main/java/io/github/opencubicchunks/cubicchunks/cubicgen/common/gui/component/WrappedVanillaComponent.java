@@ -36,7 +36,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiLabel;
-import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderHelper;
 import org.lwjgl.opengl.GL11;
@@ -102,43 +101,6 @@ public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<Wr
                 () -> lbl.visible, val -> lbl.visible = val, () -> lbl.visible,
                 (mc, mouseX, mouseY, partialTick) -> lbl.drawLabel(mc, mouseX, mouseY),
                 GuiRender.NULL, MouseHandler.NULL, MouseHandler.NULL, MouseDragHandler.NULL, MouseScrollHandler.NULL, KeyHandler.NULL
-        );
-    }
-
-    public static <T extends GuiTextField> WrappedVanillaComponent<T> of(MalisisGui gui, T fld) {
-        return new WrappedVanillaComponent<>(
-                gui, fld,
-                () -> fld.x, () -> fld.y, x -> fld.x = x, y -> fld.y = y,
-                () -> fld.width, () -> fld.height, width -> {
-                    fld.width = width;
-                    // changing width affects line wrapping?
-                    fld.setSelectionPos(fld.getSelectionEnd());
-                }, height -> fld.height = height,
-                fld::getVisible, fld::setVisible, fld::getVisible,
-                (mc, mouseX, mouseY, partialTick) -> {
-                    // vanilla renders outline 1 px out of bounds...
-                    if (fld.getEnableBackgroundDrawing()) {
-                        fld.x += 1;
-                        fld.y += 1;
-                        fld.width -= 2;
-                        fld.height -= 2;
-                    }
-                    fld.drawTextBox();
-                    if (fld.getEnableBackgroundDrawing()) {
-                        fld.x -= 1;
-                        fld.y -= 1;
-                        fld.width += 2;
-                        fld.height += 2;
-                    }
-                },
-                GuiRender.NULL,
-                (mc, mouseX, mouseY, button) -> {
-                    if (button == 0) {
-                        return fld.mouseClicked(mouseX, mouseY, 0);
-                    }
-                    return false;
-                },
-                MouseHandler.NULL, MouseDragHandler.NULL, MouseScrollHandler.NULL, fld::textboxKeyTyped
         );
     }
 
@@ -234,6 +196,13 @@ public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<Wr
         return self();
     }
 
+    @Override public void setFocused(boolean focused) {
+        super.setFocused(focused);
+        if (vanillaComponent instanceof ICwgGuiComponent) {
+            ((ICwgGuiComponent) vanillaComponent).setFocused(focused);
+        }
+    }
+
     @Override public void drawBackground(GuiRenderer guiRenderer, int mouseX, int mouseY, float partialTick) {
         float offsetX = ((UIContainer<?>) getParent()).getOffsetX();
         float offsetY = ((UIContainer<?>) getParent()).getOffsetY();
@@ -316,6 +285,17 @@ public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<Wr
             return true;
         }
         return super.onScrollWheel(x, y, delta);
+    }
+
+    @Override public boolean onDoubleClick(int x, int y, MouseButton button) {
+        if (!(isEnabled.getAsBoolean() && isVisible.getAsBoolean())) {
+            return super.onDoubleClick(x, y, button);
+        }
+        if (vanillaComponent instanceof ICwgGuiComponent
+                && ((ICwgGuiComponent) vanillaComponent).onDoubleClick(Minecraft.getMinecraft(), x, y, button.getCode())) {
+            return true;
+        }
+        return super.onDoubleClick(x, y, button);
     }
 
     @Override public boolean onKeyTyped(char keyChar, int keyCode) {
