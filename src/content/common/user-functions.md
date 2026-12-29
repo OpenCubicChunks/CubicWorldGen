@@ -1,6 +1,6 @@
 # User functions
 
-Introduced with [V4](v4) [lakes](lakes) (`CWG 0.0.69.0`, `99ed381d`), `UserFunction` is a piecewise-linear function from a vertical coordinate (usually block Y) to a value (usually a probability).
+Introduced with [V4](v4) [lakes](lakes) (`CWG 0.0.69.0`, [`99ed381d`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/99ed381dc5817d49aa897eaec47c36acc876f886)), `UserFunction` is a piecewise-linear function from a vertical coordinate (usually block Y) to a value (usually a probability).
 
 ## JSON format
 

@@ -1,6 +1,6 @@
 # Replacers (V7 and newer)
 
-Starting with [V7](v7) (`CWG 0.0.170.0`, `6e2d0280`), the fixed [`replacerConfig`](legacy-replacer-config) map was replaced by an ordered JSON array named `replacers`. Each element is a replacer config object selected by its `type` field. V7Fix converts V6 presets to this list.
+Starting with [V7](v7) (`CWG 0.0.170.0`, [`6e2d0280`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/6e2d02805e6e293516715d0837c8883f8d4fdbfb)), the fixed [`replacerConfig`](legacy-replacer-config) map was replaced by an ordered JSON array named `replacers`. Each element is a replacer config object selected by its `type` field. V7Fix converts V6 presets to this list.
 
 ## How the replacer chain works
 

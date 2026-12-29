@@ -1,11 +1,11 @@
 # V0 (third revision) — biome replacer config
 
-Introduced in CubicChunks `0.0.842.0` (`25f83145`, “Add biome block replacer customization”), present at reference snapshot `0.0.843.0` (`8751d1f1`).
+Introduced in CubicChunks `0.0.842.0` ([`25f83145`](https://github.com/OpenCubicChunks/CubicChunks/tree/25f83145ad109508e4cb4a5131e2ec6a51517507), “Add biome block replacer customization”), present at reference snapshot `0.0.843.0` ([`8751d1f1`](https://github.com/OpenCubicChunks/CubicChunks/tree/8751d1f1a9ab74a251218023c8f6b5762a54c20c)).
 
 | Property | Value |
 | --- | --- |
 | Shipped by | CubicChunks `1.12.2-0.0.842.0`-`0.0.843.0` |
-| Reference snapshot | `8751d1f1a9ab74a251218023c8f6b5762a54c20c` (`1.12.2-0.0.843.0`) |
+| Reference snapshot | [`8751d1f1a9ab74a251218023c8f6b5762a54c20c`](https://github.com/OpenCubicChunks/CubicChunks/tree/8751d1f1a9ab74a251218023c8f6b5762a54c20c) (`1.12.2-0.0.843.0`) |
 | Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/8751d1f1a9ab74a251218023c8f6b5762a54c20c/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
 | Storage | `level.dat` `generatorOptions` |
 | `version` field | none |
@@ -99,7 +99,7 @@ Keys use the `cubicchunks:` prefix:
 - `cubicchunks:ocean_block` (block-state object, default `minecraft:water` default state)
 - `cubicchunks:terrain_fill_block` (block-state object, default `minecraft:stone` default state)
 
-`surface_depth_limit` is not present in this revision (it was added in V4 with default `9.0`). Note that in this revision the `overrides` map had reversed precedence in `BiomeBlockReplacerConfig.getValue` (`defaults` won over `overrides`); this was fixed in CC `0.0.849.0` (`03b8ac1c`). Value type conventions and semantics are the same as in the [legacy replacer config](legacy-replacer-config) page.
+`surface_depth_limit` is not present in this revision (it was added in V4 with default `9.0`). Note that in this revision the `overrides` map had reversed precedence in `BiomeBlockReplacerConfig.getValue` (`defaults` won over `overrides`); this was fixed in CC `0.0.849.0` ([`03b8ac1c`](https://github.com/OpenCubicChunks/CubicChunks/commit/03b8ac1ca22b6cc4a8f58ec777abcb098825ac71)). Value type conventions and semantics are the same as in the [legacy replacer config](legacy-replacer-config) page.
 
 ## Example
 

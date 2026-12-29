@@ -1,6 +1,6 @@
 # Cube areas / layers
 
-`cubeAreas` lets a preset override generator settings inside axis-aligned boxes measured in **cube coordinates** (a cube is 16×16×16 blocks). It was added in the [second V0 revision](v0-cube-areas) (`CC 0.0.839.0`, `39a018e2`).
+`cubeAreas` lets a preset override generator settings inside axis-aligned boxes measured in **cube coordinates** (a cube is 16×16×16 blocks). It was added in the [second V0 revision](v0-cube-areas) (`CC 0.0.839.0`, [`39a018e2`](https://github.com/OpenCubicChunks/CubicChunks/commit/39a018e2b937fbc3265f0450a9c25f39ffa902b4)).
 
 ## JSON format
 
@@ -34,13 +34,13 @@ Each entry is `[bounds, settings]`:
 ## Version behavior
 
 - **Second/third V0, V1, V2:** `cubeAreas` is serialized by Gson with `enableComplexMapKeySerialization`, which produces the same array-of-pairs shape. Values are normally full settings objects; missing fields deserialize to Java field defaults, not the parent.
-- **V2.5 (`CWG 0.0.30.0`, `157604cf`):** custom `Serializer` added (see [V2.5](v2.5)):
+- **V2.5 (`CWG 0.0.30.0`, [`157604cf`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/157604cf50fe4a8aadf382d438d689a15b9f2eaa)):** custom `Serializer` added (see [V2.5](v2.5)):
   - `deserializeWithDefault(value, ret, ctx)` uses the parent settings object as the defaults for each layer, so a layer can be partial and inherit every omitted top-level field from its parent.
   - serialization with `minimize=true` omits fields equal to defaults; each layer is compared against its parent settings (`serializeWithDefault(entry.getValue(), src, ctx)`).
-  - `CWG 0.0.33.0` (`b37bb7a`) fixed incorrect deserialization of presets with multiple layers.
-- **V3 (`CWG 0.0.35.0`, `f985f3f6`):** `version: 3` and external preset file (see [V3](v3) and [JSON syntax, storage and fixers](json-and-presets)); serialization no longer minimizes (the external file removed the 64 KiB `level.dat` string limit), every option is written explicitly, and each layer is serialized as its own full preset with its own `version: 3` marker. For compatibility, V3 layer deserialization still uses the parent object as defaults when fields are omitted, so partial layers still work. The V3 fixer resolves legacy compressed layer fields against parent values recursively. `V3LegacyFix` marks converted objects with `"v3fix": true` so they are not reprocessed as old legacy inputs during recursive conversion.
+  - `CWG 0.0.33.0` ([`b37bb7a`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/b37bb7ae3cba0ee369061b6a91227f5896babf16)) fixed incorrect deserialization of presets with multiple layers.
+- **V3 (`CWG 0.0.35.0`, [`f985f3f6`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/f985f3f6e46486b1819a621591b4dc11af19a8f0)):** `version: 3` and external preset file (see [V3](v3) and [JSON syntax, storage and fixers](json-and-presets)); serialization no longer minimizes (the external file removed the 64 KiB `level.dat` string limit), every option is written explicitly, and each layer is serialized as its own full preset with its own `version: 3` marker. For compatibility, V3 layer deserialization still uses the parent object as defaults when fields are omitted, so partial layers still work. The V3 fixer resolves legacy compressed layer fields against parent values recursively. `V3LegacyFix` marks converted objects with `"v3fix": true` so they are not reprocessed as old legacy inputs during recursive conversion.
 - **V4 and newer (`CWG 0.0.69.0` onward):** `cubeAreas` is a `CubeAreas` wrapper around `List<Map.Entry<IntAABB, CustomGeneratorSettings>>`. Layers are deserialized with normal `CustomGeneratorSettings` defaults; **inheritance across layers was intentionally removed**. Each layer must be a complete preset, or omitted fields take standard defaults rather than parent values. `V4Fix` converts each V3 layer through the fixer chain; V4+ presets cannot contain V3 or older layers (`UnsupportedPresetException`). See [V4](v4).
-- **`CWG 0.0.113.0` (`0cd8600`):** old presets with `cubeAreas` serialized as `{}` instead of `[]` are tolerated by the fixer (replaces with an empty array and notes the old value in a comment).
+- **`CWG 0.0.113.0` ([`0cd8600`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/0cd8600e3a743761c85eb19b034e832c4cca51bf)):** old presets with `cubeAreas` serialized as `{}` instead of `[]` are tolerated by the fixer (replaces with an empty array and notes the old value in a comment).
 
 ## Runtime semantics
 

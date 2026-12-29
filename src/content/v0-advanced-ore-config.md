@@ -1,11 +1,11 @@
 # V0 (first revision) — advanced ore configuration
 
-Introduced in CubicChunks `0.0.804.0` (`afb73688`, “WIP advanced ore generation config”) and present at the reference snapshot `0.0.838.0` (`0ae747d9`). There is still no `version` field.
+Introduced in CubicChunks `0.0.804.0` ([`afb73688`](https://github.com/OpenCubicChunks/CubicChunks/tree/afb73688e4db4da2fef7d15636798ee448b41ad2), “WIP advanced ore generation config”) and present at the reference snapshot `0.0.838.0` ([`0ae747d9`](https://github.com/OpenCubicChunks/CubicChunks/tree/0ae747d9a52a825e363b453dd600524ea01a7bb2)). There is still no `version` field.
 
 | Property | Value |
 | --- | --- |
 | Shipped by | CubicChunks `1.12.2-0.0.804.0`-`0.0.838.0` |
-| Reference snapshot | `0ae747d9a52a825e363b453dd600524ea01a7bb2` (`1.12.2-0.0.838.0`) |
+| Reference snapshot | [`0ae747d9a52a825e363b453dd600524ea01a7bb2`](https://github.com/OpenCubicChunks/CubicChunks/tree/0ae747d9a52a825e363b453dd600524ea01a7bb2) (`1.12.2-0.0.838.0`) |
 | Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/0ae747d9a52a825e363b453dd600524ea01a7bb2/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
 | Storage | `level.dat` `generatorOptions` |
 | `version` field | none |
@@ -84,7 +84,7 @@ The shared field semantics and generation algorithm are documented in [ores](ore
 
 There is no `genInBlockstates` yet; the vein generator always replaces natural stone variants. `placeBlockWhen`/`generateWhen` do not exist yet.
 
-The default `standardOres` list contains 13 entries (dirt, gravel, granite, diorite, andesite, coal, iron, gold, redstone, diamond, emerald, silverfish stone, mesa gold); `periodicGaussianOres` contains one lapis entry. In this snapshot the default iron entry was `spawnSize = 33`, `spawnTries = 10`, `spawnProbability = 256/64/(256/16)`; this bug was fixed in V1 (`CC 0.0.845.0`, `8e94b217`) to match vanilla (`9`, `20`, same probability).
+The default `standardOres` list contains 13 entries (dirt, gravel, granite, diorite, andesite, coal, iron, gold, redstone, diamond, emerald, silverfish stone, mesa gold); `periodicGaussianOres` contains one lapis entry. In this snapshot the default iron entry was `spawnSize = 33`, `spawnTries = 10`, `spawnProbability = 256/64/(256/16)`; this bug was fixed in V1 (`CC 0.0.845.0`, [`8e94b217`](https://github.com/OpenCubicChunks/CubicChunks/commit/8e94b2178347c6305c49092141a757c0d9cda6e7)) to match vanilla (`9`, `20`, same probability).
 
 ## Example
 

@@ -1,6 +1,6 @@
 # Legacy `replacerConfig` (V0 third through V6)
 
-From the [third V0 revision](v0-replacer-config) (CC `0.0.842.0`, `25f83145`) through [V6](v6), CustomCubic settings contained a single `replacerConfig` object instead of the [V7+ `replacers` array](replacers). It configured the fixed set of biome block replacer providers compiled into CWG.
+From the [third V0 revision](v0-replacer-config) (CC `0.0.842.0`, [`25f83145`](https://github.com/OpenCubicChunks/CubicChunks/commit/25f83145ad109508e4cb4a5131e2ec6a51517507)) through [V6](v6), CustomCubic settings contained a single `replacerConfig` object instead of the [V7+ `replacers` array](replacers). It configured the fixed set of biome block replacer providers compiled into CWG.
 
 ## Format
 
@@ -32,7 +32,7 @@ From the [third V0 revision](v0-replacer-config) (CC `0.0.842.0`, `25f83145`) th
 
 - `defaults` and `overrides` are objects keyed by a namespaced option ID. Values are either JSON numbers or [block-state objects](blocks-and-biomes) (`Name` + optional `Properties`).
 - The option namespace is `cubicchunks:` in the third V0 and V1 (`CC 0.0.842.0`-`0.0.852.0`) and `cubicgen:` from [V2](v2) (`CWG 0.0.12.0`) onward. Current fixers accept both (V3LegacyFix renames `cubicchunks:*` keys to `cubicgen:*`). The V2 data fixer at the reference snapshot contained a no-op string replacement, so old V1 worlds may still contain `cubicchunks:` keys; the legacy fixer handles them.
-- Lookup: `overrides` wins over `defaults` when the key exists in `overrides`. Before CC `0.0.849.0` (`03b8ac1c`) `BiomeBlockReplacerConfig.getValue` had the precedence backwards (`defaults` won); after that fix `overrides` takes precedence. Missing keys use the built-in default from the replacer providers.
+- Lookup: `overrides` wins over `defaults` when the key exists in `overrides`. Before CC `0.0.849.0` ([`03b8ac1c`](https://github.com/OpenCubicChunks/CubicChunks/commit/03b8ac1ca22b6cc4a8f58ec777abcb098825ac71)) `BiomeBlockReplacerConfig.getValue` had the precedence backwards (`defaults` won); after that fix `overrides` takes precedence. Missing keys use the built-in default from the replacer providers.
 - `surface_depth_limit` was introduced in V4 (`V4Fix` adds `9.0` if absent). It is not present in the third V0/V1/V2/V2.5/V3 config defaults.
 - The old config is **global**, not per-biome: keys are option IDs, not biome names. The built-in providers decide which options each biome uses.
 - In V4-V6 the generator calls `createBiomeBlockReplacerConfig()` on load, which copies top-level `waterLevel`, `expectedHeightVariation` and `expectedBaseHeight` into the defaults of `water_level`, `height_scale` and `height_offset`. Configure those three values using the top-level fields (or expect the top-level fields to overwrite the replacer defaults when the generator initializes). See [terrain and structures](terrain-and-structures) for those top-level fields.

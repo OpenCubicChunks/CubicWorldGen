@@ -9,7 +9,7 @@ These are the top-level options shared by most pre-V7 formats (and, where noted,
 | `waterLevel` | int | `63` | Pre-V0 through V6 (removed in V7) | Sea level used by the old generator, old [lake](lakes) generation and the [legacy replacer config](legacy-replacer-config). In V4-V6 it is copied into the default `cubicgen:water_level` replacer option. V7Fix converts the old ocean replacer to `maxY = waterLevel`, and mesa `waterHeight`/`mainSurface oceanLevel` use it. |
 | `caves` | boolean | `true` | Pre-V0 through V7 (removed in V8) | Enables/disables generated caves. `false` skipped the single default cave generator; `true` ran it. V8Fix converts `true` to the default one-element `caves` array and `false` to an empty array. See [caves](caves) for the V8+ cave configuration. |
 | `strongholds` | boolean | `true` | Pre-V0 through V9 | Enables stronghold generation and the stronghold feature generator (`CubicStrongholdGenerator`). |
-| `alternateStrongholdsPositions` | boolean | `false` | Pre-V0 (from CubicChunks `0.0.680.0`, `a67ca194`) through V9 | When `false`, strongholds are placed in a band near `expectedBaseHeight - expectedHeightVariation + 10`. When `true`, they can generate at arbitrary cube Y levels. Did not exist in earlier Pre-V0 builds; omitting it behaved as `false`. |
+| `alternateStrongholdsPositions` | boolean | `false` | Pre-V0 (from CubicChunks `0.0.680.0`, [`a67ca194`](https://github.com/OpenCubicChunks/CubicChunks/commit/a67ca194ae25c921976bf62fb67a90d06c234509)) through V9 | When `false`, strongholds are placed in a band near `expectedBaseHeight - expectedHeightVariation + 10`. When `true`, they can generate at arbitrary cube Y levels. Did not exist in earlier Pre-V0 builds; omitting it behaved as `false`. |
 | `villages` | boolean | `true` | Pre-V0 through V9 | Stored and shown in the GUI for compatibility with vanilla world options. In the CWG 1.12 CustomCubic generator these vanilla structure toggles are not implemented and the option has no generation effect. |
 | `mineshafts` | boolean | `true` | Pre-V0 through V9 | Same as `villages`; stored/compatibility option, not implemented by the CWG 1.12 CustomCubic generator. |
 | `temples` | boolean | `true` | Pre-V0 through V9 | Same as `villages`; stored/compatibility option, not implemented. |
@@ -72,7 +72,7 @@ where `height = biomeHeight * heightFactor + heightOffset` and `volatility = bio
 
 ## V9 sampling options
 
-Added in V9 (`CWG 0.0.227.0`, `a81a5f89`):
+Added in V9 (`CWG 0.0.227.0`, [`a81a5f89`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/a81a5f891b299dc8c9400b16a1b1efa6c3ee7c6f)):
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |

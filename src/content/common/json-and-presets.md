@@ -28,7 +28,7 @@ Presets are JSON text, but the accepted syntax depends on the format generation 
 
     `MixinSaveHandler` reads this file when loading a CustomCubic world, saves it back when it had to be fixed, and copies `generatorOptions` from `level.dat` into this file the first time an older world is loaded. `MixinWorldInfo` stops writing `generatorOptions` into `level.dat` for CustomCubic worlds. The in-memory `WorldInfo.generatorOptions` is still used by the generator and GUI.
 
-- **V8 and newer (Hybrid World):** the Hybrid World (`CWG 0.0.207.0`, `f87c07f`, see [V8](v8)) stores per-dimension presets under the dimension save folder: `world/<dimension save folder>/data/cubicgen/custom_generator_settings.json`. Overworld uses the normal path. Hybrid defaults are generated per dimension (overworld/nether/end) when the file does not exist.
+- **V8 and newer (Hybrid World):** the Hybrid World (`CWG 0.0.207.0`, [`f87c07f`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/f87c07f0a4ffc476f908d781cf69232ae5501548), see [V8](v8)) stores per-dimension presets under the dimension save folder: `world/<dimension save folder>/data/cubicgen/custom_generator_settings.json`. Overworld uses the normal path. Hybrid defaults are generated per dimension (overworld/nether/end) when the file does not exist.
 
 ### Why the preset moved out of level.dat
 
@@ -90,7 +90,7 @@ In short: old presets are read with Gson's lenient reader, converted into Jankso
 
 - For every known top-level field, `copyDirect`/`getOrDefault` looks in this order: the current object, then the parent object if one is non-null, then a hard-coded default. In the root conversion, the parent is an empty `JsonObject` sentinel, so missing fields get defaults.
 - For a legacy `cubeAreas` layer, the parent is the already-transformed parent settings object. Missing fields in old compressed layers therefore inherit from the parent recursively. If a legacy layer is encountered with no parent (for example a V3-or-older layer inside a V4+ preset), conversion fails with `UnsupportedPresetException("Cannot update legacy compressed preset layer without V3 or older parent preset...")`.
-- If `cubeAreas` exists but is not a JSON array (old presets sometimes serialized an empty map as `{}`), it is replaced with an empty array. The original value is recorded in the `cubeAreas` comment as `Old unknown value: ...` (added in `CWG 0.0.113.0`, commit `0cd8600`).
+- If `cubeAreas` exists but is not a JSON array (old presets sometimes serialized an empty map as `{}`), it is replaced with an empty array. The original value is recorded in the `cubeAreas` comment as `Old unknown value: ...` (added in `CWG 0.0.113.0`, commit [`0cd8600`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/0cd8600e3a743761c85eb19b034e832c4cca51bf)).
 - Every transformed object gets `"version": 3` and `"v3fix": true`.
 
 ### Derived expected heights
@@ -162,14 +162,14 @@ So `{}` is not rejected and is not treated as an empty V9 preset; it is upgraded
 
 ### Important version history of the fixer
 
-- **V3** (`CWG 0.0.35.0`, `f985f3f`): single `CustomGeneratorSettingsFixer` with `VERSION = 3` converting all older formats directly to V3, plus external file loading. `V3Preprocessor`, `V3LegacyFix` and the per-version fixer chain were split out during the V4 fixer redesign.
+- **V3** (`CWG 0.0.35.0`, [`f985f3f`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/f985f3f6e46486b1819a621591b4dc11af19a8f0)): single `CustomGeneratorSettingsFixer` with `VERSION = 3` converting all older formats directly to V3, plus external file loading. `V3Preprocessor`, `V3LegacyFix` and the per-version fixer chain were split out during the V4 fixer redesign.
 - **V4** (`CWG 0.0.69.0` work, reference `0.0.104.0`): `V3Preprocessor`, `V3LegacyFix`, `V4Fix`; legacy presets are converted to V3 first and then through the V4 fixer. V4+ layers cannot contain V3 or older layers.
 - **`0.0.92.0`-`0.0.93.0`**: Jankson update, fixer and preprocessor fixes, tests.
-- **`0.0.97.0`** (`6ab1097`): detection of very old worlds where `biomeSize`/`riverSize` never worked (pre-CWG `0.0.39.0`); those values are reset to `4`. It reads the `ModVersion` for `cubicgen` from `level.dat` and, for old CC-era worlds, uses the old CC build number. When no usable version is available, it heuristically treats a missing `replacerConfig` (or `replacerConfig.defaults` containing `cubicchunks:` keys) as pre-fix and resets `biomeSize`/`riverSize` to `4`. Version thresholds are CC 1.12.2 build `< 39`, 1.11.2 `< 49`, and 1.10.2 `< 60`.
-- **`0.0.103.0`** (`56b7445`): V3Preprocessor trailing-comma crash fix.
-- **`0.0.106.0`** (`ef2a48e`): V5Fix actually writes `version: 5` (it previously forgot to).
-- **`0.0.113.0`** (`0cd8600`): tolerate old presets with `cubeAreas` serialized as `{}` instead of `[]`.
-- **`0.0.141.0`** (`cd45c9f`): invalid presets now fail instead of loading partially empty data.
+- **`0.0.97.0`** ([`6ab1097`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/6ab1097c42137b1da57def273a998e93051a0f4c)): detection of very old worlds where `biomeSize`/`riverSize` never worked (pre-CWG `0.0.39.0`); those values are reset to `4`. It reads the `ModVersion` for `cubicgen` from `level.dat` and, for old CC-era worlds, uses the old CC build number. When no usable version is available, it heuristically treats a missing `replacerConfig` (or `replacerConfig.defaults` containing `cubicchunks:` keys) as pre-fix and resets `biomeSize`/`riverSize` to `4`. Version thresholds are CC 1.12.2 build `< 39`, 1.11.2 `< 49`, and 1.10.2 `< 60`.
+- **`0.0.103.0`** ([`56b7445`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/56b74457419315664472209ace3b9d73c7115bda)): V3Preprocessor trailing-comma crash fix.
+- **`0.0.106.0`** ([`ef2a48e`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/ef2a48e9c53a6f00365dd97d1ab5737604c3b6f4)): V5Fix actually writes `version: 5` (it previously forgot to).
+- **`0.0.113.0`** ([`0cd8600`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/0cd8600e3a743761c85eb19b034e832c4cca51bf)): tolerate old presets with `cubeAreas` serialized as `{}` instead of `[]`.
+- **`0.0.141.0`** ([`cd45c9f`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/cd45c9ff25f12a813ea65a66406436c56299d761)): invalid presets now fail instead of loading partially empty data.
 - **`0.0.174.0`-`0.0.181.0`**: `V7Fix` added and fixed (`0.0.176.0` drops `waterLevel`/`lavaOceans`, `0.0.178.0` fixes stone max density, `0.0.181.0` fixes crashes on older presets).
 - **`0.0.183.0`**: `V8Fix` added; updated in `0.0.195.0` and `0.0.197.0` to include `caveBlock`, `caveMinHeight`, `caveMaxHeight` in converted cave entries.
 - **`0.0.227.0`**: `V9Fix` added, sets `noiseSampleSizeX=4`, `noiseSampleSizeY=8`, `noiseSampleSizeZ=4`.

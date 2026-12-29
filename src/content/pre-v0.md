@@ -5,7 +5,7 @@ The earliest CustomCubic configuration, shipped inside **CubicChunks** before th
 | Property | Value |
 | --- | --- |
 | Shipped by | CubicChunks up to `1.12.2-0.0.803.0-SNAPSHOT` |
-| Reference snapshot | `23eb8377502d08fa0459effe61413399c24c94f3` (`1.12.2-0.0.803.0`, 2018-01-13) |
+| Reference snapshot | [`23eb8377502d08fa0459effe61413399c24c94f3`](https://github.com/OpenCubicChunks/CubicChunks/tree/23eb8377502d08fa0459effe61413399c24c94f3) (`1.12.2-0.0.803.0`, 2018-01-13) |
 | Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/23eb8377502d08fa0459effe61413399c24c94f3/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
 | `version` field | none |
 | Storage | `level.dat` `generatorOptions` |
@@ -25,7 +25,7 @@ All fields below are top-level keys in the JSON object. The world, old lake and 
 | `waterLevel` | int | `63` | Sea level used by old lake/water logic and copied into the replacer config's `water_level` default. |
 | `caves` | boolean | `true` | Enables the default cave generator. |
 | `strongholds` | boolean | `true` | Enables strongholds. |
-| `alternateStrongholdsPositions` | boolean | `false` | Allows strongholds at arbitrary Y instead of the band near the expected terrain height. Added in CubicChunks `0.0.680.0` (`a67ca194`); absent in earlier Pre-V0 builds (where it behaved as `false`). |
+| `alternateStrongholdsPositions` | boolean | `false` | Allows strongholds at arbitrary Y instead of the band near the expected terrain height. Added in CubicChunks `0.0.680.0` ([`a67ca194`](https://github.com/OpenCubicChunks/CubicChunks/commit/a67ca194ae25c921976bf62fb67a90d06c234509)); absent in earlier Pre-V0 builds (where it behaved as `false`). |
 | `villages` | boolean | `true` | Stored vanilla option; not implemented by the generator. |
 | `mineshafts` | boolean | `true` | Stored vanilla option; not implemented by the generator. |
 | `temples` | boolean | `true` | Stored vanilla option; not implemented by the generator. |
@@ -121,7 +121,7 @@ See [terrain and structures](terrain-and-structures) for exact semantics of thes
 
 ## Pre-V0 range notes
 
-- **CubicChunks `0.0.680.0` (`a67ca194`, 2017-07-28):** added `alternateStrongholdsPositions` (commit “Add strongholds, fix cave, ravine and strongholds configuration options, #232 partially done”). It is present through the reference snapshot `0.0.803.0`, but did not exist in earlier Pre-V0 builds. A Pre-V0 preset without the field is treated as `alternateStrongholdsPositions: false`, keeping strongholds in the band near the expected terrain height.
+- **CubicChunks `0.0.680.0` ([`a67ca194`](https://github.com/OpenCubicChunks/CubicChunks/commit/a67ca194ae25c921976bf62fb67a90d06c234509), 2017-07-28):** added `alternateStrongholdsPositions` (commit “Add strongholds, fix cave, ravine and strongholds configuration options, #232 partially done”). It is present through the reference snapshot `0.0.803.0`, but did not exist in earlier Pre-V0 builds. A Pre-V0 preset without the field is treated as `alternateStrongholdsPositions: false`, keeping strongholds in the band near the expected terrain height.
 
 ## Missing in Pre-V0
 

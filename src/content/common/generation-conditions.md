@@ -11,9 +11,9 @@ The deserializer checks keys in this order: `anyOf`, `allOf`, `noneOf`, `rand`, 
 | Composite `allOf` | `allOf`: array of conditions | true only if every nested condition is true | V5 |
 | Composite `anyOf` | `anyOf`: array of conditions | true if at least one nested condition is true | V5 |
 | Composite `noneOf` | `noneOf`: array of conditions | true only if no nested condition is true | V5 |
-| Random `rand` | `rand`: number (chance) | `random.nextFloat() < chance`, i.e. random per call using the world's `Random`. Chance is a probability in `[0,1]` (`0.5` = 50%). | `CWG 0.0.121.0` (`74e1833`) |
-| Position random `posRand` | `posRand`: number (chance) | deterministic hash of `(worldSeed, 0, x, y, z)` using xxHash64; takes 24 bits after `>>> 24`; true if `hash < chance * (1 << 24)`. Same position always gives the same result. | `CWG 0.0.121.0` (`74e1833`) |
-| Seeded position random `posRandSeed` | `posRandSeed`: number (chance), `seed`: long | same as `posRand` but mixes the extra `seed` into the hash, allowing different patterns per config. | `CWG 0.0.123.0` (`bc6f734`) |
+| Random `rand` | `rand`: number (chance) | `random.nextFloat() < chance`, i.e. random per call using the world's `Random`. Chance is a probability in `[0,1]` (`0.5` = 50%). | `CWG 0.0.121.0` ([`74e1833`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/74e18330033d387ea7144bd47c9b300939a7cac0)) |
+| Position random `posRand` | `posRand`: number (chance) | deterministic hash of `(worldSeed, 0, x, y, z)` using xxHash64; takes 24 bits after `>>> 24`; true if `hash < chance * (1 << 24)`. Same position always gives the same result. | `CWG 0.0.121.0` ([`74e1833`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/74e18330033d387ea7144bd47c9b300939a7cac0)) |
+| Seeded position random `posRandSeed` | `posRandSeed`: number (chance), `seed`: long | same as `posRand` but mixes the extra `seed` into the hash, allowing different patterns per config. | `CWG 0.0.123.0` ([`bc6f734`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/bc6f734485366a4d5bd4c65d43d3c2f401c32335)) |
 | [Block-state match](blocks-and-biomes) | `x`, `y`, `z` (ints, default `0`), `blocks` (one [BlockStateDesc](blocks-and-biomes) or array of BlockStateDesc) | checks the block state at `pos.add(x, y, z)` is equal to one of the listed block states (exact state including properties). | V5 |
 
 Notes:

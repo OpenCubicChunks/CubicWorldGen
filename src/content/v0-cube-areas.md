@@ -1,11 +1,11 @@
 # V0 (second revision) — cube areas / layers
 
-Introduced in CubicChunks `0.0.839.0` (`39a018e2`, “Support specifying different worldgen config for different cube-coord areas”), present at reference snapshot `0.0.841.0` (`118cb85a`).
+Introduced in CubicChunks `0.0.839.0` ([`39a018e2`](https://github.com/OpenCubicChunks/CubicChunks/commit/39a018e2b937fbc3265f0450a9c25f39ffa902b4), “Support specifying different worldgen config for different cube-coord areas”), present at reference snapshot `0.0.841.0` ([`118cb85a`](https://github.com/OpenCubicChunks/CubicChunks/tree/118cb85a2d623a57df32e7b55d00704174eef7a1)).
 
 | Property | Value |
 | --- | --- |
 | Shipped by | CubicChunks `1.12.2-0.0.839.0`-`0.0.841.0` |
-| Reference snapshot | `118cb85a2d623a57df32e7b55d00704174eef7a1` (`1.12.2-0.0.841.0`) |
+| Reference snapshot | [`118cb85a2d623a57df32e7b55d00704174eef7a1`](https://github.com/OpenCubicChunks/CubicChunks/tree/118cb85a2d623a57df32e7b55d00704174eef7a1) (`1.12.2-0.0.841.0`) |
 | Source | [CustomGeneratorSettings.java](https://github.com/OpenCubicChunks/CubicChunks/blob/118cb85a2d623a57df32e7b55d00704174eef7a1/src/main/java/cubicchunks/worldgen/generator/custom/CustomGeneratorSettings.java) in CubicChunks |
 | Storage | `level.dat` `generatorOptions` |
 | `version` field | none |

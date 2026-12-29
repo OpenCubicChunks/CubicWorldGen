@@ -1,6 +1,6 @@
 # Caves (V8 and newer)
 
-Before V8, `caves` was a boolean switch for a single built-in cave generator (documented with the other [world options](terrain-and-structures)). In [V8](v8) (`CWG 0.0.182.0`, `954167a9`) `caves` became an array of `CaveConfig` objects. Each entry creates its own `CubicCaveGenerator`; an empty array disables caves. `V8Fix` converts old `caves: true` to a one-entry default array and `caves: false` to `[]`; see [the fixer chain](json-and-presets).
+Before V8, `caves` was a boolean switch for a single built-in cave generator (documented with the other [world options](terrain-and-structures)). In [V8](v8) (`CWG 0.0.182.0`, [`954167a9`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/954167a9b2002fb0c98c3131d1e4d6f4b6f2e914)) `caves` became an array of `CaveConfig` objects. Each entry creates its own `CubicCaveGenerator`; an empty array disables caves. `V8Fix` converts old `caves: true` to a one-entry default array and `caves: false` to `[]`; see [the fixer chain](json-and-presets).
 
 ## CaveConfig fields
 
@@ -8,9 +8,9 @@ Defaults below are the field defaults in `CustomGeneratorSettings.CaveConfig` (t
 
 | Field | Type | Default | Added | Description |
 | --- | --- | --- | --- | --- |
-| `caveBlock` | [BlockStateDesc](blocks-and-biomes) | `minecraft:air` | `CWG 0.0.195.0` (`79bef3d`) | Block state placed when carving. Air is the normal use; a non-air block fills the cave with that block. |
-| `caveMinHeight` | int | `Integer.MIN_VALUE / 16` = `-134217728` | `CWG 0.0.197.0` (`471300f`) | Minimum cube Y for this cave generator. The check is `cubeYOrigin < caveMinHeight` (the value is compared with the cube's Y coordinate, not block Y; the comment in code calls it chunk/cube Y). |
-| `caveMaxHeight` | int | `Integer.MAX_VALUE / 16` = `134217727` | `CWG 0.0.197.0` (`471300f`) | Maximum cube Y; `cubeYOrigin > caveMaxHeight` disables generation for that cube. |
+| `caveBlock` | [BlockStateDesc](blocks-and-biomes) | `minecraft:air` | `CWG 0.0.195.0` ([`79bef3d`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/79bef3da10db8c2302072cbf544c7232302ff3b8)) | Block state placed when carving. Air is the normal use; a non-air block fills the cave with that block. |
+| `caveMinHeight` | int | `Integer.MIN_VALUE / 16` = `-134217728` | `CWG 0.0.197.0` ([`471300f`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/471300fcbd150ac02e66e9a669d328f0204ab4c1)) | Minimum cube Y for this cave generator. The check is `cubeYOrigin < caveMinHeight` (the value is compared with the cube's Y coordinate, not block Y; the comment in code calls it chunk/cube Y). |
+| `caveMaxHeight` | int | `Integer.MAX_VALUE / 16` = `134217727` | `CWG 0.0.197.0` ([`471300f`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/471300fcbd150ac02e66e9a669d328f0204ab4c1)) | Maximum cube Y; `cubeYOrigin > caveMaxHeight` disables generation for that cube. |
 | `caveRarity` | int | `16 * 7 / (2 * 2 * 2)` = `14` | `0.0.182.0` | 1 in `caveRarity` chance per cube to attempt caves at all (`random.nextInt(caveRarity) != 0` returns). Vanilla value is documented as `7 * 16 / 8`. |
 | `maxInitNodes` | int | `14` | `0.0.182.0` | Maximum number of starting nodes; the generator picks a random count via nested `nextInt(3)` bounded by `maxInitNodes + 1`. |
 | `largeNodeRarity` | int | `4` | `0.0.182.0` | 1 in this chance that an initial node is a large room node (`generateLargeNode`). |
