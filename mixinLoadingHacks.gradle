@@ -28,9 +28,21 @@ dependencies {
     }
 }
 
-configurations.configureEach {
-    if (canBeResolved) {
+if (hasCubicChunksBuild) {
+    // In a composite build, only the Mixin FML agent dependency jar needs the transform.
+    // Applying the attribute to runtimeClasspath would also transform the CubicChunks project
+    // jars, which makes IntelliJ's Gradle model drop those project dependencies whenever the
+    // corresponding project jars haven't been built yet.
+    configurations.create("hackMixinAgentJar") {
+        canBeConsumed = false
+        canBeResolved = true
         attributes.attribute(renamedForMixinFmlAgent, true)
+    }
+} else {
+    configurations.configureEach {
+        if (canBeResolved) {
+            attributes.attribute(renamedForMixinFmlAgent, true)
+        }
     }
 }
 
@@ -56,15 +68,7 @@ abstract class RenameForMixinFmlAgentTransform implements TransformAction<Parame
     @Override
     void transform(TransformOutputs outputs) {
         def input = inputArtifact.get().asFile
-        if (input.name.contains('CubicChunks')) {
-            if (!input.exists()) {
-                // For some reason, for this specific project (what is special here?), when intellij is importing it
-                // an exception in artifact transforms actually makes it fail to build the model
-                // An exception normally always happens in this situation (transforming a composite build dependency substitution)
-                // but for CubicWorldGen specifically it causes an error in intellij
-                // as a workaround, return here to not throw an exception, this seems to make intellij happy
-                return;
-            }
+        if (input.name.toLowerCase(Locale.ROOT).contains('cubicchunks')) {
             // skip transforming CC when it's a substituted build - this exists only for running in IDE
             // and in this case the actual project will be used when we don't transform
             if (!parameters.transformCubicChunksJar.get()) {

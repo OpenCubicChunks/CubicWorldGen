@@ -11,7 +11,7 @@ plugins {
     `maven-publish`
     signing
     idea
-    id("net.minecraftforge.gradle").version("6.0.18")
+    id("net.minecraftforge.gradle").version("6.0.54")
     id("wtf.gofancy.fancygradle").version("1.1.3-0")
     id("org.spongepowered.mixin").version("0.7-SNAPSHOT")
     id("com.github.johnrengelman.shadow").version("7.1.2")
@@ -35,11 +35,6 @@ group = "io.github.opencubicchunks"
 
 base {
     archivesName.set("CubicWorldGen")
-}
-
-mcGitVersion {
-    isSnapshot = true
-    setCommitVersion("tags/v0.0", "0.0")
 }
 
 java.toolchain.languageVersion.set(JavaLanguageVersion.of(8))
@@ -153,7 +148,16 @@ dependencies {
         isTransitive = false
     }
 
-    implementation(fg.deobf("curse.maven:hackForMixinFMLAgent_deobfedDeps_-223896:2680892"))
+    if (hasCubicChunksBuild) {
+        add("hackMixinAgentJar", fg.deobf("curse.maven:hackForMixinFMLAgent_deobfedDeps_-223896:2680892"))
+        val hackMixinAgentJar = files(configurations["hackMixinAgentJar"])
+        compileOnly(hackMixinAgentJar)
+        testCompileOnly(hackMixinAgentJar)
+        runtimeOnly(hackMixinAgentJar)
+        testRuntimeOnly(hackMixinAgentJar)
+    } else {
+        implementation(fg.deobf("curse.maven:hackForMixinFMLAgent_deobfedDeps_-223896:2680892"))
+    }
 
     shade("com.flowpowered:flow-noise:1.0.1-SNAPSHOT")
     shade("org.spongepowered:noise:2.0.0-SNAPSHOT")
