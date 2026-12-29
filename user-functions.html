@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Introduced with V4 lakes (CWG 0.0.69.0, 99ed381d), UserFunction is a piecewise-linear function from a vertical coordinate (usually block Y) to a value (usually a probability).">
+  <meta name="theme-color" content="#2b6cb0">
+  <title>User functions · CubicWorldGen Documentation</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("cwg-docs-theme");
+        if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-doc">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="brand-text"><strong>CubicWorldGen</strong><small>Documentation</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="header-link" href="search.html" aria-label="Search documentation" title="Search documentation">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.41-1.41-4.44-4.44A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
+        <span class="header-link-text">Search</span>
+      </a>
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-13a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Zm0 14a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm8-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM6 12a1 1 0 0 1-1 1H4a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm12.02-5.61a1 1 0 0 1 0 1.41l-.7.71a1 1 0 1 1-1.42-1.42l.71-.7a1 1 0 0 1 1.41 0ZM7.1 16.9a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.42l.7-.7a1 1 0 0 1 1.42 0Zm11.32.71a1 1 0 0 1-1.41 1.41l-.71-.7a1 1 0 0 1 1.42-1.42l.7.71ZM7.1 7.1a1 1 0 0 1-1.42 0l-.7-.71a1 1 0 0 1 1.41-1.41l.71.7a1 1 0 0 1 0 1.42Z"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.35 14.5A8.5 8.5 0 0 1 9.5 3.65a8.5 8.5 0 1 0 10.85 10.85Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <label class="sr-only" for="nav-filter">Filter navigation</label>
+        <input id="nav-filter" type="search" placeholder="Filter navigation…" autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" aria-label="Documentation navigation">
+        <div class="nav-group" data-nav-group>
+<div class="nav-group-title">Overview</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html" data-title="Home">Home</a></li>
+<li><a class="nav-link" href="preset-format.html" data-title="Preset format overview">Preset format overview</a></li>
+</ul></div>
+<div class="nav-group" data-nav-group>
+<div class="nav-group-title">Format versions</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="pre-v0.html" data-title="Pre-V0">Pre-V0</a></li>
+<li class="nav-subgroup">
+<div class="nav-subtitle">V0</div>
+<ul class="nav-sublist">
+<li><a class="nav-link" href="v0-advanced-ore-config.html" data-title="Advanced ore config">Advanced ore config</a></li>
+<li><a class="nav-link" href="v0-cube-areas.html" data-title="Cube areas">Cube areas</a></li>
+<li><a class="nav-link" href="v0-replacer-config.html" data-title="Replacer config">Replacer config</a></li>
+</ul></li>
+<li><a class="nav-link" href="v1.html" data-title="V1">V1</a></li>
+<li><a class="nav-link" href="v2.html" data-title="V2">V2</a></li>
+<li><a class="nav-link" href="v2.5.html" data-title="V2.5">V2.5</a></li>
+<li><a class="nav-link" href="v3.html" data-title="V3">V3</a></li>
+<li><a class="nav-link" href="v4.html" data-title="V4">V4</a></li>
+<li><a class="nav-link" href="v5.html" data-title="V5">V5</a></li>
+<li><a class="nav-link" href="v6.html" data-title="V6">V6</a></li>
+<li><a class="nav-link" href="v7.html" data-title="V7">V7</a></li>
+<li><a class="nav-link" href="v8.html" data-title="V8">V8</a></li>
+<li><a class="nav-link" href="v9.html" data-title="V9 (current)">V9 (current)</a></li>
+</ul></div>
+<div class="nav-group" data-nav-group>
+<div class="nav-group-title">Shared documentation</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
+<li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
+<li><a class="nav-link active" href="user-functions.html" data-title="User functions" aria-current="page">User functions</a></li>
+<li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
+<li><a class="nav-link" href="generation-conditions.html" data-title="Generation conditions">Generation conditions</a></li>
+<li><a class="nav-link" href="caves.html" data-title="Caves">Caves</a></li>
+<li><a class="nav-link" href="replacers.html" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
+<li><a class="nav-link" href="legacy-replacer-config.html" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
+<li><a class="nav-link" href="cube-areas.html" data-title="Cube areas / layers">Cube areas / layers</a></li>
+</ul></div>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/OpenCubicChunks/CubicWorldGen" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/OpenCubicChunks/CubicWorldGen/wiki" target="_blank" rel="noopener">Legacy wiki ↗</a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main" id="main-content">
+      <div class="main-inner">
+        <div class="content-column">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="crumb-sep">/</span> <span>Shared documentation</span> <span class="crumb-sep">/</span> <span>User functions</span></nav>
+          <article class="markdown-body">
+<h1 id="user-functions">User functions</h1>
+<p>Introduced with <a href="v4.html">V4</a> <a href="lakes.html">lakes</a> (<code>CWG 0.0.69.0</code>, <code>99ed381d</code>), <code>UserFunction</code> is a piecewise-linear function from a vertical coordinate (usually block Y) to a value (usually a probability).</p>
+<h2 id="json-format">JSON format</h2>
+<p>A user function is a JSON array of points:</p>
+<pre><code class="language-json">[
+  { &quot;y&quot;: -1, &quot;v&quot;: 0.0610 },
+  { &quot;y&quot;: 63, &quot;v&quot;: 0.0071 },
+  { &quot;y&quot;: 128, &quot;v&quot;: 0.0031 }
+]
+</code></pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type and description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>y</code></td>
+<td>float (V4-V8) / double (V9) — Input coordinate, normally block Y. Points should be sorted by ascending <code>y</code>.</td>
+</tr>
+<tr>
+<td><code>v</code></td>
+<td>float (V4-V8) / double (V9) — Output value at <code>y</code> (for probability functions, a value in <code>[0, 1]</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="evaluation-semantics">Evaluation semantics</h2>
+<p><code>UserFunction.getValue(y)</code>:</p>
+<ul>
+<li>returns <code>0</code> when the array is empty;</li>
+<li>returns the only point&rsquo;s <code>v</code> when there is exactly one point;</li>
+<li>otherwise linearly interpolates between the two points bracketing <code>y</code> (the implementation walks the sorted array and uses <code>lerp(unlerp(y, e1.y, e2.y), e1.v, e2.v)</code>). There is no clamping of the result; behavior outside the sampled range follows the first/last segment.</li>
+</ul>
+<p>The GUI editor keeps points sorted and requires at least one suitable point for meaningful probabilities. For probability functions, a missing or empty function yields probability 0 (lake entries never generate). Values above <code>1</code> act like <code>1</code> for random comparisons; negative values act like <code>0</code>.</p>
+<h2 id="uses">Uses</h2>
+<ul>
+<li><strong>Lake <code>surfaceProbability</code> and <code>mainProbability</code></strong> — see <a href="lakes.html">lakes</a>.</li>
+<li><strong>Replacer <code>randomYGradient.probabilityFunction</code></strong> — see <a href="replacers.html">replacers</a>. The replacer uses the value at block Y: <code>&gt;= 1</code> always places the block, <code>&lt;= 0</code> never places it, and otherwise compares a deterministic per-coordinate hash roll against the probability.</li>
+</ul>
+          </article>
+          <footer class="page-footer">
+            <span>CubicWorldGen Configuration Documentation</span>
+            <a href="#main-content">Back to top ↑</a>
+          </footer>
+        </div>
+        <aside class="toc" aria-label="On this page">
+  <div class="toc-title">On this page</div>
+  <ul class="toc-list depth-0"><li><a href="#json-format">JSON format</a></li><li><a href="#evaluation-semantics">Evaluation semantics</a></li><li><a href="#uses">Uses</a></li></ul>
+</aside>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

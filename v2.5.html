@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="V2.5 is the last V2-era layout before V3. It keeps the V2 schema exactly, but serializer output omits values equal to defaults so presets fit into the level.dat generatorOptions st">
+  <meta name="theme-color" content="#2b6cb0">
+  <title>V2.5 — minimized preset serialization · CubicWorldGen Documentation</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("cwg-docs-theme");
+        if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-doc">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="brand-text"><strong>CubicWorldGen</strong><small>Documentation</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="header-link" href="search.html" aria-label="Search documentation" title="Search documentation">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.41-1.41-4.44-4.44A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
+        <span class="header-link-text">Search</span>
+      </a>
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-13a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Zm0 14a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm8-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM6 12a1 1 0 0 1-1 1H4a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm12.02-5.61a1 1 0 0 1 0 1.41l-.7.71a1 1 0 1 1-1.42-1.42l.71-.7a1 1 0 0 1 1.41 0ZM7.1 16.9a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.42l.7-.7a1 1 0 0 1 1.42 0Zm11.32.71a1 1 0 0 1-1.41 1.41l-.71-.7a1 1 0 0 1 1.42-1.42l.7.71ZM7.1 7.1a1 1 0 0 1-1.42 0l-.7-.71a1 1 0 0 1 1.41-1.41l.71.7a1 1 0 0 1 0 1.42Z"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.35 14.5A8.5 8.5 0 0 1 9.5 3.65a8.5 8.5 0 1 0 10.85 10.85Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <label class="sr-only" for="nav-filter">Filter navigation</label>
+        <input id="nav-filter" type="search" placeholder="Filter navigation…" autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" aria-label="Documentation navigation">
+        <div class="nav-group" data-nav-group>
+<div class="nav-group-title">Overview</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html" data-title="Home">Home</a></li>
+<li><a class="nav-link" href="preset-format.html" data-title="Preset format overview">Preset format overview</a></li>
+</ul></div>
+<div class="nav-group" data-nav-group>
+<div class="nav-group-title">Format versions</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="pre-v0.html" data-title="Pre-V0">Pre-V0</a></li>
+<li class="nav-subgroup">
+<div class="nav-subtitle">V0</div>
+<ul class="nav-sublist">
+<li><a class="nav-link" href="v0-advanced-ore-config.html" data-title="Advanced ore config">Advanced ore config</a></li>
+<li><a class="nav-link" href="v0-cube-areas.html" data-title="Cube areas">Cube areas</a></li>
+<li><a class="nav-link" href="v0-replacer-config.html" data-title="Replacer config">Replacer config</a></li>
+</ul></li>
+<li><a class="nav-link" href="v1.html" data-title="V1">V1</a></li>
+<li><a class="nav-link" href="v2.html" data-title="V2">V2</a></li>
+<li><a class="nav-link active" href="v2.5.html" data-title="V2.5" aria-current="page">V2.5</a></li>
+<li><a class="nav-link" href="v3.html" data-title="V3">V3</a></li>
+<li><a class="nav-link" href="v4.html" data-title="V4">V4</a></li>
+<li><a class="nav-link" href="v5.html" data-title="V5">V5</a></li>
+<li><a class="nav-link" href="v6.html" data-title="V6">V6</a></li>
+<li><a class="nav-link" href="v7.html" data-title="V7">V7</a></li>
+<li><a class="nav-link" href="v8.html" data-title="V8">V8</a></li>
+<li><a class="nav-link" href="v9.html" data-title="V9 (current)">V9 (current)</a></li>
+</ul></div>
+<div class="nav-group" data-nav-group>
+<div class="nav-group-title">Shared documentation</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
+<li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
+<li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
+<li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
+<li><a class="nav-link" href="generation-conditions.html" data-title="Generation conditions">Generation conditions</a></li>
+<li><a class="nav-link" href="caves.html" data-title="Caves">Caves</a></li>
+<li><a class="nav-link" href="replacers.html" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
+<li><a class="nav-link" href="legacy-replacer-config.html" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
+<li><a class="nav-link" href="cube-areas.html" data-title="Cube areas / layers">Cube areas / layers</a></li>
+</ul></div>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/OpenCubicChunks/CubicWorldGen" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/OpenCubicChunks/CubicWorldGen/wiki" target="_blank" rel="noopener">Legacy wiki ↗</a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main" id="main-content">
+      <div class="main-inner">
+        <div class="content-column">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="crumb-sep">/</span> <span>Format versions</span> <span class="crumb-sep">/</span> <span>V2.5 — minimized preset serialization</span></nav>
+          <article class="markdown-body">
+<h1 id="v25-minimized-preset-serialization">V2.5 — minimized preset serialization</h1>
+<p>V2.5 is the last V2-era layout before V3. It keeps the V2 schema exactly, but serializer output omits values equal to defaults so presets fit into the <code>level.dat</code> <code>generatorOptions</code> string limit.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicWorldGen <code>1.12.2-0.0.30.0</code>-<code>0.0.34.0</code></td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td><code>CWG 0.0.30.0</code> (<code>157604cf50fe4a8aadf382d438d689a15b9f2eaa</code>, “Serialize CubicGeneratorSettings in smaller form that doesn&rsquo;t save unchanged settings”)</td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td><code>1.12.2-0.0.34.0</code> (<code>2173d7da55d5e1a46a3dbc24d2f56bb79f8751f1</code>)</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>level.dat</code> <code>generatorOptions</code></td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="lakes.html">lakes</a> (migration of the old lake options), <a href="cube-areas.html">cube areas / layers</a>, and <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
+<h2 id="changes-in-the-v25-range">Changes in the V2.5 range</h2>
+<ul>
+<li><strong><code>CWG 0.0.30.0</code> (<code>157604cf</code>):</strong> custom <code>Serializer(minimize)</code> for <code>CustomGeneratorSettings</code> and <code>BiomeBlockReplacerConfig</code>.</li>
+<li><strong><code>CWG 0.0.33.0</code> (<code>b37bb7ae</code>):</strong> fixed incorrect deserialization of presets with multiple <code>cubeAreas</code> layers.</li>
+<li><strong><code>CWG 0.0.34.0</code> (<code>2173d7da</code>):</strong> reference snapshot (only preview/noise fix; no format change).</li>
+</ul>
+<h2 id="serialization-behavior">Serialization behavior</h2>
+<ul>
+<li><strong>Root settings:</strong> <code>serializeWithDefault(src, defaults, ctx)</code> iterates all public fields and skips any field whose value is <code>Objects.equal</code> to <code>CustomGeneratorSettings.defaults()</code> when minimizing. The new-world GUI uses <code>toJson(true)</code> (minimize) when writing generator options; the data fixer uses <code>toJson(false)</code> for full output.</li>
+<li><strong>Layers (<code>cubeAreas</code>):</strong> each layer is serialized with the parent settings object as its default, and is always written (as an entry in the <code>cubeAreas</code> array) even if all fields are omitted. This means a layer containing only changed fields inherits everything else from its parent.</li>
+<li><strong>Replacer config:</strong> <code>BiomeBlockReplacerConfigSerializer(minimize)</code> omits entries from <code>defaults</code> equal to built-in <code>BiomeBlockReplacerConfig.defaults()</code>, but never omits anything from <code>overrides</code>.</li>
+<li><strong>Deserialization:</strong> <code>deserializeWithDefault(element, def, ctx)</code> reads only fields present in JSON; absent fields are copied from <code>def</code>. For root the default is <code>CustomGeneratorSettings.defaults()</code>; for each <code>cubeAreas</code> layer the default is the already-deserialized parent settings (<code>ret</code>). Therefore missing fields in a layer inherit from the parent, even if the preset was not written by the minimizer.</li>
+<li>Fields are still written in the order of Java reflection (<code>CustomGeneratorSettings.class.getFields()</code>); <code>version</code> does not exist yet.</li>
+</ul>
+<p>JSON syntax is still Gson lenient (<code>Infinity</code>, <code>-Infinity</code>, <code>NaN</code> accepted; see <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>), and <a href="blocks-and-biomes.html">block states</a> are still objects (<code>Name</code>/<code>Properties</code>).</p>
+<h2 id="complete-top-level-schema">Complete top-level schema</h2>
+<p>The V2.5 schema is identical to <a href="v2.html">V2</a>, with these fields all optional in JSON (omitted fields inherit from the parent/default). The terrain/noise and old lake/structure option semantics are documented in <a href="terrain-and-structures.html">terrain and structures</a>; ore entries follow <a href="ores.html">ores</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type / default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>waterLevel</code></td>
+<td>int / <code>63</code></td>
+</tr>
+<tr>
+<td><code>caves</code></td>
+<td>boolean / <code>true</code></td>
+</tr>
+<tr>
+<td><code>strongholds</code></td>
+<td>boolean / <code>true</code></td>
+</tr>
+<tr>
+<td><code>alternateStrongholdsPositions</code></td>
+<td>boolean / <code>false</code></td>
+</tr>
+<tr>
+<td><code>villages</code>, <code>mineshafts</code>, <code>temples</code>, <code>oceanMonuments</code>, <code>woodlandMansions</code></td>
+<td>boolean / <code>true</code> each</td>
+</tr>
+<tr>
+<td><code>ravines</code></td>
+<td>boolean / <code>true</code></td>
+</tr>
+<tr>
+<td><code>dungeons</code></td>
+<td>boolean / <code>true</code></td>
+</tr>
+<tr>
+<td><code>dungeonCount</code></td>
+<td>int / <code>7</code></td>
+</tr>
+<tr>
+<td><code>waterLakes</code></td>
+<td>boolean / <code>true</code></td>
+</tr>
+<tr>
+<td><code>waterLakeRarity</code></td>
+<td>int / <code>4</code></td>
+</tr>
+<tr>
+<td><code>lavaLakes</code></td>
+<td>boolean / <code>true</code></td>
+</tr>
+<tr>
+<td><code>lavaLakeRarity</code></td>
+<td>int / <code>8</code></td>
+</tr>
+<tr>
+<td><code>aboveSeaLavaLakeRarity</code></td>
+<td>int / <code>13</code></td>
+</tr>
+<tr>
+<td><code>lavaOceans</code></td>
+<td>boolean / <code>false</code></td>
+</tr>
+<tr>
+<td><code>biome</code></td>
+<td>int / <code>-1</code></td>
+</tr>
+<tr>
+<td><code>biomeSize</code></td>
+<td>int / <code>4</code></td>
+</tr>
+<tr>
+<td><code>riverSize</code></td>
+<td>int / <code>4</code></td>
+</tr>
+<tr>
+<td><code>standardOres</code></td>
+<td>array / 13 default entries; see <a href="ores.html">ores</a></td>
+</tr>
+<tr>
+<td><code>periodicGaussianOres</code></td>
+<td>array / 1 default entry; see <a href="ores.html">ores</a></td>
+</tr>
+<tr>
+<td><code>expectedBaseHeight</code></td>
+<td>float / <code>64</code></td>
+</tr>
+<tr>
+<td><code>expectedHeightVariation</code></td>
+<td>float / <code>64</code></td>
+</tr>
+<tr>
+<td><code>actualHeight</code></td>
+<td>float / <code>256</code></td>
+</tr>
+<tr>
+<td><code>heightVariationFactor</code></td>
+<td>float / <code>64</code></td>
+</tr>
+<tr>
+<td><code>specialHeightVariationFactorBelowAverageY</code></td>
+<td>float / <code>0.25</code></td>
+</tr>
+<tr>
+<td><code>heightVariationOffset</code></td>
+<td>float / <code>0</code></td>
+</tr>
+<tr>
+<td><code>heightFactor</code></td>
+<td>float / <code>64</code></td>
+</tr>
+<tr>
+<td><code>heightOffset</code></td>
+<td>float / <code>64</code></td>
+</tr>
+<tr>
+<td><code>depthNoiseFactor</code></td>
+<td>float / <code>1.024</code></td>
+</tr>
+<tr>
+<td><code>depthNoiseOffset</code></td>
+<td>float / <code>0</code></td>
+</tr>
+<tr>
+<td><code>depthNoiseFrequencyX</code></td>
+<td>float / <code>0.00152587890625</code></td>
+</tr>
+<tr>
+<td><code>depthNoiseFrequencyZ</code></td>
+<td>float / <code>0.00152587890625</code></td>
+</tr>
+<tr>
+<td><code>depthNoiseOctaves</code></td>
+<td>int / <code>16</code></td>
+</tr>
+<tr>
+<td><code>selectorNoiseFactor</code></td>
+<td>float / <code>12.75</code></td>
+</tr>
+<tr>
+<td><code>selectorNoiseOffset</code></td>
+<td>float / <code>0.5</code></td>
+</tr>
+<tr>
+<td><code>selectorNoiseFrequencyX</code></td>
+<td>float / <code>0.01670927734375</code></td>
+</tr>
+<tr>
+<td><code>selectorNoiseFrequencyY</code></td>
+<td>float / <code>0.008354638671875</code></td>
+</tr>
+<tr>
+<td><code>selectorNoiseFrequencyZ</code></td>
+<td>float / <code>0.01670927734375</code></td>
+</tr>
+<tr>
+<td><code>selectorNoiseOctaves</code></td>
+<td>int / <code>8</code></td>
+</tr>
+<tr>
+<td><code>lowNoiseFactor</code></td>
+<td>float / <code>1</code></td>
+</tr>
+<tr>
+<td><code>lowNoiseOffset</code></td>
+<td>float / <code>0</code></td>
+</tr>
+<tr>
+<td><code>lowNoiseFrequencyX</code></td>
+<td>float / <code>0.005221649169921875</code></td>
+</tr>
+<tr>
+<td><code>lowNoiseFrequencyY</code></td>
+<td>float / <code>0.0026108245849609375</code></td>
+</tr>
+<tr>
+<td><code>lowNoiseFrequencyZ</code></td>
+<td>float / <code>0.005221649169921875</code></td>
+</tr>
+<tr>
+<td><code>lowNoiseOctaves</code></td>
+<td>int / <code>16</code></td>
+</tr>
+<tr>
+<td><code>highNoiseFactor</code></td>
+<td>float / <code>1</code></td>
+</tr>
+<tr>
+<td><code>highNoiseOffset</code></td>
+<td>float / <code>0</code></td>
+</tr>
+<tr>
+<td><code>highNoiseFrequencyX</code></td>
+<td>float / <code>0.005221649169921875</code></td>
+</tr>
+<tr>
+<td><code>highNoiseFrequencyY</code></td>
+<td>float / <code>0.0026108245849609375</code></td>
+</tr>
+<tr>
+<td><code>highNoiseFrequencyZ</code></td>
+<td>float / <code>0.005221649169921875</code></td>
+</tr>
+<tr>
+<td><code>highNoiseOctaves</code></td>
+<td>int / <code>16</code></td>
+</tr>
+<tr>
+<td><code>cubeAreas</code></td>
+<td>array of <code>[IntAABB, partial settings]</code> / empty; layer fields inherit from parent (see <a href="cube-areas.html">cube areas</a>)</td>
+</tr>
+<tr>
+<td><code>replacerConfig</code></td>
+<td>object / built-in defaults; <code>cubicgen:</code> keys; defaults omitted when equal to built-in defaults, overrides kept (see <a href="legacy-replacer-config.html">legacy replacer configuration</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="example-minimized-preset">Example minimized preset</h2>
+<p>Because defaults are omitted, a minimal preset can be very small:</p>
+<pre><code class="language-json">{
+  &quot;waterLevel&quot;: 100,
+  &quot;lavaOceans&quot;: true,
+  &quot;expectedBaseHeight&quot;: 110,
+  &quot;expectedHeightVariation&quot;: 109,
+  &quot;cubeAreas&quot;: [
+    [
+      { &quot;minX&quot;: 0, &quot;minY&quot;: -4, &quot;minZ&quot;: 0, &quot;maxX&quot;: 3, &quot;maxY&quot;: 0, &quot;maxZ&quot;: 3 },
+      { &quot;biome&quot;: 1 }
+    ]
+  ],
+  &quot;replacerConfig&quot;: {
+    &quot;defaults&quot;: { &quot;cubicgen:height_scale&quot;: 109.0 },
+    &quot;overrides&quot;: {}
+  }
+}
+</code></pre>
+<p>In this example the layer only changes <code>biome</code>; every other field of the layer is inherited from the root object.</p>
+<p>Still absent: <code>version</code> (V3), <code>lakes</code> (V4), <code>placeBlockWhen</code>/<code>generateWhen</code> (V5/V6), <code>replacers</code> (V7), <code>caves</code> array (V8), <code>noiseSampleSize*</code> (V9). V3 removes minimization again because external files no longer have the <code>level.dat</code> 64 KiB limit, but keeps partial-layer inheritance.</p>
+          </article>
+          <footer class="page-footer">
+            <span>CubicWorldGen Configuration Documentation</span>
+            <a href="#main-content">Back to top ↑</a>
+          </footer>
+        </div>
+        <aside class="toc" aria-label="On this page">
+  <div class="toc-title">On this page</div>
+  <ul class="toc-list depth-0"><li><a href="#changes-in-the-v25-range">Changes in the V2.5 range</a></li><li><a href="#serialization-behavior">Serialization behavior</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-minimized-preset">Example minimized preset</a></li></ul>
+</aside>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

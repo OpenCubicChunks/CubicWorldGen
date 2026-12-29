@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GenerationCondition is a JSON object describing a boolean predicate evaluated at a BlockPos with access to the world, random instance, and world seed. Introduced in V5 for ores (pl">
+  <meta name="theme-color" content="#2b6cb0">
+  <title>Generation conditions · CubicWorldGen Documentation</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("cwg-docs-theme");
+        if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-doc">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="brand-text"><strong>CubicWorldGen</strong><small>Documentation</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="header-link" href="search.html" aria-label="Search documentation" title="Search documentation">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.41-1.41-4.44-4.44A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
+        <span class="header-link-text">Search</span>
+      </a>
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-13a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Zm0 14a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm8-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM6 12a1 1 0 0 1-1 1H4a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm12.02-5.61a1 1 0 0 1 0 1.41l-.7.71a1 1 0 1 1-1.42-1.42l.71-.7a1 1 0 0 1 1.41 0ZM7.1 16.9a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.42l.7-.7a1 1 0 0 1 1.42 0Zm11.32.71a1 1 0 0 1-1.41 1.41l-.71-.7a1 1 0 0 1 1.42-1.42l.7.71ZM7.1 7.1a1 1 0 0 1-1.42 0l-.7-.71a1 1 0 0 1 1.41-1.41l.71.7a1 1 0 0 1 0 1.42Z"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.35 14.5A8.5 8.5 0 0 1 9.5 3.65a8.5 8.5 0 1 0 10.85 10.85Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <label class="sr-only" for="nav-filter">Filter navigation</label>
+        <input id="nav-filter" type="search" placeholder="Filter navigation…" autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" aria-label="Documentation navigation">
+        <div class="nav-group" data-nav-group>
+<div class="nav-group-title">Overview</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html" data-title="Home">Home</a></li>
+<li><a class="nav-link" href="preset-format.html" data-title="Preset format overview">Preset format overview</a></li>
+</ul></div>
+<div class="nav-group" data-nav-group>
+<div class="nav-group-title">Format versions</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="pre-v0.html" data-title="Pre-V0">Pre-V0</a></li>
+<li class="nav-subgroup">
+<div class="nav-subtitle">V0</div>
+<ul class="nav-sublist">
+<li><a class="nav-link" href="v0-advanced-ore-config.html" data-title="Advanced ore config">Advanced ore config</a></li>
+<li><a class="nav-link" href="v0-cube-areas.html" data-title="Cube areas">Cube areas</a></li>
+<li><a class="nav-link" href="v0-replacer-config.html" data-title="Replacer config">Replacer config</a></li>
+</ul></li>
+<li><a class="nav-link" href="v1.html" data-title="V1">V1</a></li>
+<li><a class="nav-link" href="v2.html" data-title="V2">V2</a></li>
+<li><a class="nav-link" href="v2.5.html" data-title="V2.5">V2.5</a></li>
+<li><a class="nav-link" href="v3.html" data-title="V3">V3</a></li>
+<li><a class="nav-link" href="v4.html" data-title="V4">V4</a></li>
+<li><a class="nav-link" href="v5.html" data-title="V5">V5</a></li>
+<li><a class="nav-link" href="v6.html" data-title="V6">V6</a></li>
+<li><a class="nav-link" href="v7.html" data-title="V7">V7</a></li>
+<li><a class="nav-link" href="v8.html" data-title="V8">V8</a></li>
+<li><a class="nav-link" href="v9.html" data-title="V9 (current)">V9 (current)</a></li>
+</ul></div>
+<div class="nav-group" data-nav-group>
+<div class="nav-group-title">Shared documentation</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
+<li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
+<li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
+<li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
+<li><a class="nav-link active" href="generation-conditions.html" data-title="Generation conditions" aria-current="page">Generation conditions</a></li>
+<li><a class="nav-link" href="caves.html" data-title="Caves">Caves</a></li>
+<li><a class="nav-link" href="replacers.html" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
+<li><a class="nav-link" href="legacy-replacer-config.html" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
+<li><a class="nav-link" href="cube-areas.html" data-title="Cube areas / layers">Cube areas / layers</a></li>
+</ul></div>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/OpenCubicChunks/CubicWorldGen" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/OpenCubicChunks/CubicWorldGen/wiki" target="_blank" rel="noopener">Legacy wiki ↗</a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main" id="main-content">
+      <div class="main-inner">
+        <div class="content-column">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="crumb-sep">/</span> <span>Shared documentation</span> <span class="crumb-sep">/</span> <span>Generation conditions</span></nav>
+          <article class="markdown-body">
+<h1 id="generation-conditions">Generation conditions</h1>
+<p><code>GenerationCondition</code> is a JSON object describing a boolean predicate evaluated at a <code>BlockPos</code> with access to the world, random instance, and world seed. Introduced in <a href="v5.html">V5</a> for <a href="ores.html">ores</a> (<code>placeBlockWhen</code>, <code>generateWhen</code>) and reused for <a href="lakes.html">lakes</a> in <a href="v6.html">V6</a> (<code>generateWhen</code>).</p>
+<p>The deserializer checks keys in this order: <code>anyOf</code>, <code>allOf</code>, <code>noneOf</code>, <code>rand</code>, <code>posRand</code>, <code>posRandSeed</code>, otherwise it treats the object as a block-state match condition (using <code>x</code>, <code>y</code>, <code>z</code>, <code>blocks</code>).</p>
+<h2 id="condition-types">Condition types</h2>
+<p>All forms are available from V5 unless noted: <code>rand</code> and <code>posRand</code> were added in <code>CWG 0.0.121.0</code> (<code>74e1833</code>), and <code>posRandSeed</code> in <code>CWG 0.0.123.0</code> (<code>bc6f734</code>).</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Fields and semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Composite <code>allOf</code></td>
+<td><code>allOf</code>: array of conditions — true only if every nested condition is true</td>
+</tr>
+<tr>
+<td>Composite <code>anyOf</code></td>
+<td><code>anyOf</code>: array of conditions — true if at least one nested condition is true</td>
+</tr>
+<tr>
+<td>Composite <code>noneOf</code></td>
+<td><code>noneOf</code>: array of conditions — true only if no nested condition is true</td>
+</tr>
+<tr>
+<td>Random <code>rand</code></td>
+<td><code>rand</code>: number (chance) — <code>random.nextFloat() &lt; chance</code>, i.e. random per call using the world&rsquo;s <code>Random</code>. Chance is a probability in <code>[0,1]</code> (<code>0.5</code> = 50%).</td>
+</tr>
+<tr>
+<td>Position random <code>posRand</code></td>
+<td><code>posRand</code>: number (chance) — deterministic hash of <code>(worldSeed, 0, x, y, z)</code> using xxHash64; takes 24 bits after <code>&gt;&gt;&gt; 24</code>; true if <code>hash &lt; chance * (1 &lt;&lt; 24)</code>. Same position always gives the same result.</td>
+</tr>
+<tr>
+<td>Seeded position random <code>posRandSeed</code></td>
+<td><code>posRandSeed</code>: number (chance), <code>seed</code>: long — same as <code>posRand</code> but mixes the extra <code>seed</code> into the hash, allowing different patterns per config.</td>
+</tr>
+<tr>
+<td><a href="blocks-and-biomes.html">Block-state match</a></td>
+<td><code>x</code>, <code>y</code>, <code>z</code> (ints, default <code>0</code>), <code>blocks</code> (one <a href="blocks-and-biomes.html">BlockStateDesc</a> or array of BlockStateDesc) — checks the block state at <code>pos.add(x, y, z)</code> is equal to one of the listed block states (exact state including properties).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes:</p>
+<ul>
+<li><code>rand</code> and <code>posRand</code> are concentration-distribution related for ores: <code>placeBlockWhen</code> with <code>rand</code>/<code>posRand</code> is evaluated for every candidate block inside a vein ellipsoid, so it thins blocks within each vein; <code>generateWhen</code> is evaluated once per vein attempt at the vein start.</li>
+<li><code>posRand</code> is suitable for uniform spatial thinning because the hash depends only on position and world seed.</li>
+<li><code>blocks</code> in a block-state match is serialized as a single block state when the set contains one entry, or a JSON array when it contains multiple entries. Both forms are accepted on input. In V5/V6 <a href="blocks-and-biomes.html">block states</a> must use the object form (<code>Name</code>/<code>Properties</code>); in V7+ the string shorthand is also accepted.</li>
+<li>Conditions are nullable in their containing fields. <code>null</code> means “no condition” as described in <a href="ores.html">ores</a> and <a href="lakes.html">lakes</a>.</li>
+<li>Missing <code>blocks</code> in a block-state match fails deserialization (the blocks field is required in practice).</li>
+<li>Composite objects may have more than one composite key, but only the first recognized key in the order above is used.</li>
+</ul>
+<h2 id="examples">Examples</h2>
+<pre><code class="language-json">{
+  &quot;allOf&quot;: [
+    { &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:air&quot; } },
+    { &quot;x&quot;: 0, &quot;y&quot;: -1, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:grass&quot;, &quot;Properties&quot;: { &quot;snowy&quot;: &quot;false&quot; } } }
+  ]
+}
+</code></pre>
+<p>Place an ore only at positions where the target is air and the block below is grass:</p>
+<pre><code class="language-json">&quot;generateWhen&quot;: {
+  &quot;allOf&quot;: [
+    { &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:air&quot; } },
+    { &quot;x&quot;: 0, &quot;y&quot;: -1, &quot;z&quot;: 0, &quot;blocks&quot;: { &quot;Name&quot;: &quot;minecraft:grass&quot;, &quot;Properties&quot;: { &quot;snowy&quot;: &quot;false&quot; } } }
+  ]
+}
+</code></pre>
+<p>Place blocks only in natural stone (V7+ shorthand):</p>
+<pre><code class="language-json">&quot;placeBlockWhen&quot;: {
+  &quot;blocks&quot;: [&quot;stone&quot;, &quot;granite&quot;, &quot;diorite&quot;, &quot;andesite&quot;]
+}
+</code></pre>
+<p>Generate approximately 10% of the time at a given position, independently of random call order:</p>
+<pre><code class="language-json">&quot;generateWhen&quot;: { &quot;posRandSeed&quot;: 0.1, &quot;seed&quot;: 12345 }
+</code></pre>
+          </article>
+          <footer class="page-footer">
+            <span>CubicWorldGen Configuration Documentation</span>
+            <a href="#main-content">Back to top ↑</a>
+          </footer>
+        </div>
+        <aside class="toc" aria-label="On this page">
+  <div class="toc-title">On this page</div>
+  <ul class="toc-list depth-0"><li><a href="#condition-types">Condition types</a></li><li><a href="#examples">Examples</a></li></ul>
+</aside>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

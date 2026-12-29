@@ -1,0 +1,43 @@
+# Caves (V8 and newer)
+
+Before V8, `caves` was a boolean switch for a single built-in cave generator (documented with the other [world options](terrain-and-structures)). In [V8](v8) (`CWG 0.0.182.0`, `954167a9`) `caves` became an array of `CaveConfig` objects. Each entry creates its own `CubicCaveGenerator`; an empty array disables caves. `V8Fix` converts old `caves: true` to a one-entry default array and `caves: false` to `[]`; see [the fixer chain](json-and-presets).
+
+## CaveConfig fields
+
+Defaults below are the field defaults in `CustomGeneratorSettings.CaveConfig` (the value used if the key is omitted in JSON); generated presets (`defaults()` and `V8Fix`) write all of them. Unless noted, all fields were introduced with the initial V8 format (`0.0.182.0`, `954167a9`). `caveBlock` was added in `CWG 0.0.195.0` (`79bef3d`) and `caveMinHeight`/`caveMaxHeight` in `CWG 0.0.197.0` (`471300f`), without changing `version` from 8.
+
+| Field | Type / default and description |
+| --- | --- |
+| `caveBlock` | [BlockStateDesc](blocks-and-biomes) / `minecraft:air` — Block state placed when carving. Air is the normal use; a non-air block fills the cave with that block. |
+| `caveMinHeight` | int / `Integer.MIN_VALUE / 16` = `-134217728` — Minimum cube Y for this cave generator. The check is `cubeYOrigin < caveMinHeight` (the value is compared with the cube's Y coordinate, not block Y; the comment in code calls it chunk/cube Y). |
+| `caveMaxHeight` | int / `Integer.MAX_VALUE / 16` = `134217727` — Maximum cube Y; `cubeYOrigin > caveMaxHeight` disables generation for that cube. |
+| `caveRarity` | int / `16 * 7 / (2 * 2 * 2)` = `14` — 1 in `caveRarity` chance per cube to attempt caves at all (`random.nextInt(caveRarity) != 0` returns). Vanilla value is documented as `7 * 16 / 8`. |
+| `maxInitNodes` | int / `14` — Maximum number of starting nodes; the generator picks a random count via nested `nextInt(3)` bounded by `maxInitNodes + 1`. |
+| `largeNodeRarity` | int / `4` — 1 in this chance that an initial node is a large room node (`generateLargeNode`). |
+| `largeNodeMaxBranches` | int / `4` — Maximum number of extra branches from a large node (`subBranches += random.nextInt(largeNodeMaxBranches)`). |
+| `bigCaveRarity` | int / `10` — 1 in this chance a branch starts bigger (`baseHorizSize *= random.nextFloat()*random.nextFloat()*3 + 1`). |
+| `caveSizeAdd` | double / `1.5` — Value added to cave radius (`caveSizeHoriz = caveSizeAdd + sin(...) * baseCaveSize`). |
+| `steepStepRarity` | int / `6` — 1 in this chance per step to use `steeperFlattenFactor` instead of `flattenFactor`. |
+| `flattenFactor` | float (double in V9) / `0.7` — Multiplier applied to the Y direction component after each step (normal flattening). |
+| `steeperFlattenFactor` | float (double in V9) / `0.92` — Multiplier used on steep steps. |
+| `directionChangeFactor` | float (double in V9) / `0.1` — Multiplier applied to horizontal/vertical direction change random values each step. |
+| `prevHorizDirectionChangeWeight` | float (double in V9) / `0.75` — Decay factor applied to previous horizontal direction change before adding a new random change. |
+| `prevVertDirectionChangeWeight` | float (double in V9) / `0.9` — Decay factor applied to previous vertical direction change. |
+| `maxAddDirectionChangeHoriz` | float (double in V9) / `4.0` — Maximum additional horizontal direction change per step (random triangular distribution). |
+| `maxAddDirectionChangeVert` | float (double in V9) / `2.0` — Maximum additional vertical direction change per step. |
+| `carveStepRarity` | int / `4` — 1 in this chance per step to actually carve blocks (`generateNode` checks `random.nextInt(carveStepRarity) == 0 && !finalStep`). |
+| `caveFloorDepth` | double / `-0.7` — Normalized depth floor for carving ellipsoids: `distY > caveFloorDepth` required to carve. `-1` gives a round cave with no flat floor, `1` fills the cave completely, `0` leaves the lower half filled with stone. |
+| `isBlockReplaceable` | array of [BlockStateDesc](blocks-and-biomes) / empty array by field initializer; generated defaults and `V8Fix` use `["minecraft:grass", "minecraft:dirt", "minecraft:stone"]` — Blocks that the cave may replace. Unknown block IDs are ignored (see [block state error behavior](blocks-and-biomes#notes-and-error-behavior)). If the array is empty, no blocks can be carved by this cave generator. |
+
+`V8Fix` was updated at the same time as the added fields to emit their defaults for converted older presets. V9 changed the float cave fields to double (JSON numbers are unchanged).
+
+## How a cave entry is used
+
+`CustomTerrainGenerator.init` creates one `CubicCaveGenerator(cave)` per entry in `settings.caves` and posts `InitCubicStructureGeneratorEvent(EventType.CAVE, ...)` for each, so mods can replace them. During cube generation `CubicCaveGenerator`:
+
+1. Returns immediately if `cubeY < caveMinHeight || cubeY > caveMaxHeight || random.nextInt(caveRarity) != 0`.
+2. Chooses a number of starting nodes bounded by `maxInitNodes`.
+3. Generates large nodes with probability `1 / largeNodeRarity`, adds up to `largeNodeMaxBranches` sub-branches, generates a main branch with probability `1 / bigCaveRarity` for a bigger cave, and walks each branch with flattened direction changes and periodic carving.
+4. Replaces only blocks in `isBlockReplaceable` with `caveBlock` inside the carved ellipsoids.
+
+Ravines remain controlled only by the top-level `ravines` boolean in [terrain and structures](terrain-and-structures); there is no per-ravine config object in any preset version.

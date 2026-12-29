@@ -1,0 +1,49 @@
+# Cube areas / layers
+
+`cubeAreas` lets a preset override generator settings inside axis-aligned boxes measured in **cube coordinates** (a cube is 16×16×16 blocks). It was added in the [second V0 revision](v0-cube-areas) (`CC 0.0.839.0`, `39a018e2`).
+
+## JSON format
+
+`cubeAreas` is an array of two-element arrays:
+
+```json
+"cubeAreas": [
+  [
+    { "minX": -10, "minY": 0, "minZ": -10, "maxX": 10, "maxY": 4, "maxZ": 10 },
+    {
+      "standardOres": [
+        {
+          "blockstate": { "Name": "minecraft:diamond_ore" },
+          "spawnSize": 8,
+          "spawnTries": 50,
+          "spawnProbability": 1.0,
+          "minHeight": -1.0,
+          "maxHeight": 1.0
+        }
+      ]
+    }
+  ]
+]
+```
+
+Each entry is `[bounds, settings]`:
+
+- **Bounds** (`IntAABB`): `minX`, `minY`, `minZ`, `maxX`, `maxY`, `maxZ` are integers in cube coordinates. The bounds are inclusive: `x >= minX && x <= maxX && y >= minY && y <= maxY && z >= minZ && z <= maxZ` (`IntAABB.contains`).
+- **Settings** (`CustomGeneratorSettings`): a nested preset object. The layer has the same top-level schema as the parent preset (see [Preset format](Preset-Format) and the [common option documentation](terrain-and-structures)). Depending on version, missing fields either inherit from the parent (V2.5/V3) or fall back to the standard defaults (earlier Gson parsing and V4+). The example above uses the [ore format](ores) and [block states](blocks-and-biomes).
+
+## Version behavior
+
+- **Second/third V0, V1, V2:** `cubeAreas` is serialized by Gson with `enableComplexMapKeySerialization`, which produces the same array-of-pairs shape. Values are normally full settings objects; missing fields deserialize to Java field defaults, not the parent.
+- **V2.5 (`CWG 0.0.30.0`, `157604cf`):** custom `Serializer` added (see [V2.5](v2.5)):
+  - `deserializeWithDefault(value, ret, ctx)` uses the parent settings object as the defaults for each layer, so a layer can be partial and inherit every omitted top-level field from its parent.
+  - serialization with `minimize=true` omits fields equal to defaults; each layer is compared against its parent settings (`serializeWithDefault(entry.getValue(), src, ctx)`).
+  - `CWG 0.0.33.0` (`b37bb7a`) fixed incorrect deserialization of presets with multiple layers.
+- **V3 (`CWG 0.0.35.0`, `f985f3f6`):** `version: 3` and external preset file (see [V3](v3) and [JSON syntax, storage and fixers](json-and-presets)); serialization no longer minimizes (the external file removed the 64 KiB `level.dat` string limit) but layer deserialization still uses the parent object as defaults, so partial layers inherit. The V3 fixer also resolves legacy layer fields against parent values recursively. `V3LegacyFix` marks converted objects with `"v3fix": true` so they are not reprocessed as old legacy inputs.
+- **V4 and newer (`CWG 0.0.69.0` onward):** `cubeAreas` is a `CubeAreas` wrapper around `List<Map.Entry<IntAABB, CustomGeneratorSettings>>`. Layers are deserialized with normal `CustomGeneratorSettings` defaults; **inheritance across layers was intentionally removed**. Each layer must be a complete preset, or omitted fields take standard defaults rather than parent values. `V4Fix` converts each V3 layer through the fixer chain; V4+ presets cannot contain V3 or older layers (`UnsupportedPresetException`). See [V4](v4).
+- **`CWG 0.0.113.0` (`0cd8600`):** old presets with `cubeAreas` serialized as `{}` instead of `[]` are tolerated by the fixer (replaces with an empty array and notes the old value in a comment).
+
+## Runtime semantics
+
+`CustomTerrainGenerator.init` creates a child `CustomTerrainGenerator` for each layer, using the layer's settings and a biome provider built from the layer's `biome`/`biomeSize`/`riverSize`. During `generateCube`, `populate` and structure generation, it iterates the layer map and uses the first layer whose `IntAABB.contains(cubeX, cubeY, cubeZ)` returns true; otherwise it uses the main settings. Overlapping layers therefore have unspecified/iteration-order-dependent behavior in older versions (HashMap) and array order in V4+ (`List`); avoid overlapping cube areas.
+
+A layer is a full generator settings object, so it can override any top-level option ([ores](ores), [lakes](lakes), [replacers](replacers), [terrain and structures](terrain-and-structures), [caves](caves) in V8+, etc.) but only inside its cube-coordinate box. Biomes are generated per-layer (`fillCubeBiomes = !isMainLayer` fills 3D cube biomes from the layer's biome source); see [block states and biomes](blocks-and-biomes).

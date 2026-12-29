@@ -1,0 +1,120 @@
+# V0 (third revision) — biome replacer config
+
+Introduced in CubicChunks `0.0.842.0` (`25f83145`, “Add biome block replacer customization”), present at reference snapshot `0.0.843.0` (`8751d1f1`).
+
+| Property | Value |
+| --- | --- |
+| Shipped by | CubicChunks `1.12.2-0.0.842.0`-`0.0.843.0` |
+| Reference snapshot | `8751d1f1a9ab74a251218023c8f6b5762a54c20c` (`1.12.2-0.0.843.0`) |
+| Storage | `level.dat` `generatorOptions` |
+| `version` field | none |
+
+Shared documentation: [JSON syntax, storage and the fixer chain](json-and-presets), [block states, blocks, biomes and biome filters](blocks-and-biomes), [terrain, world shape and structure options](terrain-and-structures), [ores](ores), [legacy replacer configuration](legacy-replacer-config), and [cube areas / layers](cube-areas).
+
+## Changes from the second V0
+
+Added one top-level option:
+
+| Option | Type / default and description |
+| --- | --- |
+| `replacerConfig` | object `{ "defaults": {...}, "overrides": {...} }` / built-in defaults of all replacer providers — Configuration for the fixed biome block replacer providers. Keys use the `cubicchunks:` namespace in this version. See [legacy replacer config](legacy-replacer-config). |
+
+`CustomGeneratorSettings` now has a `BiomeBlockReplacerConfig` field with a custom Gson serializer/deserializer. `createBiomeBlockReplacerConfig()` sets defaults `cubicchunks:water_level`, `cubicchunks:height_scale`, `cubicchunks:height_offset` from the top-level `waterLevel`, `heightFactor` (in V0; `expectedHeightVariation` from V1 onward) and `heightOffset` (in V0; `expectedBaseHeight` from V1 onward).
+
+## Complete top-level schema
+
+All options from [V0 cube areas](v0-cube-areas) are present, with these updates. The terrain/noise and old lake/structure option semantics are documented in [terrain and structures](terrain-and-structures); block states use the [object form](blocks-and-biomes).
+
+- `replacerConfig` is added as described above.
+- `heightFactor` and `heightOffset` still control both terrain and the default `height_scale`/`height_offset` of the replacer config.
+- There are still no `expectedBaseHeight`/`expectedHeightVariation`/`actualHeight` (added in V1).
+- There is still no `genInBlockstates` (added in V1).
+
+| Option | Type / default |
+| --- | --- |
+| `waterLevel` | int / `63` |
+| `caves` | boolean / `true` |
+| `strongholds` | boolean / `true` |
+| `alternateStrongholdsPositions` | boolean / `false` |
+| `villages`, `mineshafts`, `temples`, `oceanMonuments`, `woodlandMansions` | boolean / `true` each |
+| `ravines` | boolean / `true` |
+| `dungeons` | boolean / `true` |
+| `dungeonCount` | int / `7` |
+| `waterLakes` | boolean / `true` |
+| `waterLakeRarity` | int / `4` |
+| `lavaLakes` | boolean / `true` |
+| `lavaLakeRarity` | int / `8` |
+| `aboveSeaLavaLakeRarity` | int / `13` |
+| `lavaOceans` | boolean / `false` |
+| `biome` | int / `-1` |
+| `biomeSize` | int / `4` |
+| `riverSize` | int / `4` |
+| `standardOres` | array / default 13 ores; see [ores](ores) |
+| `periodicGaussianOres` | array / default lapis; see [ores](ores) |
+| `heightVariationFactor` | float / `64` |
+| `specialHeightVariationFactorBelowAverageY` | float / `0.25` |
+| `heightVariationOffset` | float / `0` |
+| `heightFactor` | float / `64` |
+| `heightOffset` | float / `64` |
+| `depthNoiseFactor` | float / `1.024` |
+| `depthNoiseOffset` | float / `0` |
+| `depthNoiseFrequencyX` | float / `0.00152587890625` |
+| `depthNoiseFrequencyZ` | float / `0.00152587890625` |
+| `depthNoiseOctaves` | int / `16` |
+| `selectorNoiseFactor` | float / `12.75` |
+| `selectorNoiseOffset` | float / `0.5` |
+| `selectorNoiseFrequencyX` | float / `0.01670927734375` |
+| `selectorNoiseFrequencyY` | float / `0.008354638671875` |
+| `selectorNoiseFrequencyZ` | float / `0.01670927734375` |
+| `selectorNoiseOctaves` | int / `8` |
+| `lowNoiseFactor` | float / `1` |
+| `lowNoiseOffset` | float / `0` |
+| `lowNoiseFrequencyX` | float / `0.005221649169921875` |
+| `lowNoiseFrequencyY` | float / `0.0026108245849609375` |
+| `lowNoiseFrequencyZ` | float / `0.005221649169921875` |
+| `lowNoiseOctaves` | int / `16` |
+| `highNoiseFactor` | float / `1` |
+| `highNoiseOffset` | float / `0` |
+| `highNoiseFrequencyX` | float / `0.005221649169921875` |
+| `highNoiseFrequencyY` | float / `0.0026108245849609375` |
+| `highNoiseFrequencyZ` | float / `0.005221649169921875` |
+| `highNoiseOctaves` | int / `16` |
+| `cubeAreas` | array / empty; see [cube areas](cube-areas) |
+| `replacerConfig` | object / built-in defaults; see [legacy replacer configuration](legacy-replacer-config) |
+
+## Legacy replacer config options in this revision
+
+Keys use the `cubicchunks:` prefix:
+
+- `cubicchunks:water_level` (number, `63.0`)
+- `cubicchunks:height_scale` (number, `64.0`)
+- `cubicchunks:height_offset` (number, `64.0`)
+- `cubicchunks:biome_fill_depth_factor` (number, `2.3333333333333335`)
+- `cubicchunks:biome_fill_depth_offset` (number, `3.0`)
+- `cubicchunks:biome_fill_noise_freq` (number, `0.0078125`)
+- `cubicchunks:biome_fill_noise_octaves` (number, `4.0`)
+- `cubicchunks:mesa_depth` (number, `16.0`)
+- `cubicchunks:horizontal_gradient_depth_decrease_weight` (number, `1.0`)
+- `cubicchunks:ocean_block` (block-state object, default `minecraft:water` default state)
+- `cubicchunks:terrain_fill_block` (block-state object, default `minecraft:stone` default state)
+
+`surface_depth_limit` is not present in this revision (it was added in V4 with default `9.0`). Note that in this revision the `overrides` map had reversed precedence in `BiomeBlockReplacerConfig.getValue` (`defaults` won over `overrides`); this was fixed in CC `0.0.849.0` (`03b8ac1c`). Value type conventions and semantics are the same as in the [legacy replacer config](legacy-replacer-config) page.
+
+## Example
+
+```json
+{
+  "waterLevel": 63,
+  "lavaOceans": false,
+  "replacerConfig": {
+    "defaults": {
+      "cubicchunks:ocean_block": { "Name": "minecraft:water", "Properties": { "level": "0" } },
+      "cubicchunks:terrain_fill_block": { "Name": "minecraft:stone", "Properties": { "variant": "stone" } }
+    },
+    "overrides": {}
+  },
+  "cubeAreas": []
+}
+```
+
+Still absent: `expectedBaseHeight`/`expectedHeightVariation`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).

@@ -1,0 +1,56 @@
+# Ores
+
+Ores are split into two lists:
+
+- `standardOres` — uniformly distributed ores (`StandardOreConfig`)
+- `periodicGaussianOres` — periodic bell-curve distributed ores (`PeriodicGaussianOreConfig`)
+
+Both lists are JSON arrays of objects. In all versions each entry is processed for every cube in which the cube's biome passes the entry's biome restriction; `spawnTries` random attempts are made. Height bounds and normalization use the shared [expected heights](terrain-and-structures#terrain-shape-options) from the parent settings.
+
+## Common fields (both ore types)
+
+| Field | Type / default and description |
+| --- | --- |
+| `blockstate` | BlockStateDesc / `null` (entry skipped) — V0 first onward. Block state placed by the vein. See [block states](blocks-and-biomes). If it names an unknown block the entry is skipped completely. |
+| `biomes` | array of biome IDs or `null` / `null` — V0 first onward. `null` means no biome restriction (all biomes). Otherwise the entry only generates in the listed biomes ([`BiomeDesc`](blocks-and-biomes#biomedesc-biomes) registry IDs). |
+| `genInBlockstates` | array of BlockStateDesc or `null` / `null` — V1–V4. Block states that the ore vein is allowed to replace. `null` (unspecified) means the vanilla default: only natural `minecraft:stone` variants (`stone`, `granite`, `diorite`, `andesite` via `BlockStone.VARIANT.isNatural()`). An array sets the exact set of replaceable states. Replaced by `placeBlockWhen` in V5; V5Fix converts an array to a position-`(0,0,0)` block-state match condition and `null` to `null`. |
+| `placeBlockWhen` | GenerationCondition or `null` / `null` — V5 onward. Condition checked for every candidate block position inside each generated vein ellipsoid. `null` means the same vanilla default as above (natural stone only). See [generation conditions](generation-conditions). |
+| `generateWhen` | GenerationCondition or `null` / `null` — V5 onward. Condition checked on the candidate vein starting position before a vein is generated (after the random probability/height checks succeed). `null` means always generate. See [generation conditions](generation-conditions). |
+| `spawnSize` | int / `0` if omitted in raw JSON (generated defaults use preset values) — V0 first onward. Vein size parameter passed to `CustomVeinGenerator` as `stepCount`. It controls the length of the generated vein path and the maximum ellipsoid size; larger values make bigger veins. |
+| `spawnTries` | int / `0` if omitted — V0 first onward. Number of generation attempts per cube. |
+| `spawnProbability` | float (double in V9) / `1.0` — V0 first onward. Probability multiplier per attempt (`random.nextDouble() > probability` skips the attempt). |
+| `minHeight` | float (double in V9) / `-Infinity` — V0 first onward. Minimum normalized height. Converted to block Y as `round(minHeight * expectedHeightVariation + expectedBaseHeight)`. In pre-V1 `heightFactor` and `heightOffset` are used instead of the expected values. |
+| `maxHeight` | float (double in V9) / `Infinity` — V0 first onward. Maximum normalized height, converted with the same formula as `minHeight`. Inclusive bounds. |
+
+### Periodic gaussian fields (additional)
+
+| Field | Type / default and description |
+| --- | --- |
+| `heightMean` | float (double in V9) / `0.0` in V4+ fixer defaults; `0` builder default — V0 first onward. Mean height of the periodic bell curve, normalized (`blockY = round(heightMean * expectedHeightVariation + expectedBaseHeight)`). |
+| `heightStdDeviation` | float (double in V9) / `1.0` in V4+ fixer defaults — V0 first onward. Standard deviation of the bell curve as a fraction of `expectedHeightVariation` (`scaledStdDev = heightStdDeviation * expectedHeightVariation`). |
+| `heightSpacing` | float (double in V9) / `10.0` in V4+ fixer defaults — V0 first onward. Distance between repeated height bands, normalized and multiplied by `expectedHeightVariation`. If it is `0`, the generator treats it as `0.5` (temporary fix in `PopulatorUtils`). |
+
+The periodic probability at block Y is `spawnProbability * bellCurveProbabilityCyclic(y, mean, stdDev, spacing)`; the attempt is skipped if the random roll exceeds that value. `minHeight`/`maxHeight` are still applied first.
+
+Default note: `StandardOreConfig` initializes `spawnProbability = 1.0`, `minHeight = -Infinity`, `maxHeight = Infinity`, while `PeriodicGaussianOreConfig` has no field initializers for those fields in the Java classes (the builder/fixer always writes them). Generated presets and converted presets therefore always contain all fields; when hand-editing a periodic entry, write `spawnProbability`, `minHeight` and `maxHeight` explicitly rather than relying on omission.
+
+## How ore generation works
+
+`DefaultDecorator.Ores.generate` loops over `standardOres` and `periodicGaussianOres` for every cube. For each entry it skips unknown block states and entries whose biome filter (`biomes`) does not include the cube's biome. `CubicOreGenEvent.Pre` and `Post` events wrap the loops and `CWGEventFactory.generateOre` can disable a single ore's generation.
+
+For each surviving ore:
+
+1. `spawnTries` attempts are made. Each attempt picks a height (uniform for standard ores, bell-curve-weighted for periodic ores), checks the probability and `minHeight`/`maxHeight` bounds, and picks a random X/Z position in the cube.
+2. If `generateWhen != null`, it is evaluated at that candidate starting `BlockPos`; if it returns false, the attempt is skipped.
+3. `CustomVeinGenerator.generate` creates a randomized elongated path of `spawnSize` steps, each filling an ellipsoid of candidate blocks. For every candidate block inside the ellipsoid it tests `placeBlockWhen` (or the vanilla natural-stone check if `placeBlockWhen == null`); matching blocks are set to `blockstate`.
+
+`CustomVeinGenerator`'s default replace condition is natural stone variants; it does not replace air, dirt, or other blocks unless `genInBlockstates`/`placeBlockWhen` says so.
+
+## Version history
+
+- **Pre-V0:** all ore settings were individual top-level fields grouped by ore (see [Pre-V0](pre-v0)). There was no `standardOres`/`periodicGaussianOres`.
+- **V0 first** (`CC 0.0.804.0`, `afb73688`): introduced the `standardOres` and `periodicGaussianOres` arrays with the common fields above (see [V0 advanced ore config](v0-advanced-ore-config)). The old per-ore fields were removed in code; `registerDataFixers` converts old worlds by moving each old field group into an array entry (adding defaults when a field was missing). In early `0.0.804.0`-`0.0.838.0` snapshots the default iron entry had `spawnSize = 33`, `spawnTries = 10`; this was fixed in V1 (`CC 0.0.845.0`, `8e94b217`) to vanilla's `spawnSize = 9`, `spawnTries = 20`.
+- **V1** (`CC 0.0.844.0`, `1e62eb8a`): added `genInBlockstates` to both ore types. The field is serialized as a JSON array of block states. See [V1](v1).
+- **V4** (`CWG 0.0.69.0` work): switched to `BlockStateDesc` wrappers and Jankson serialization; the JSON object field layout is unchanged. See [V4](v4).
+- **V5** (`CWG 0.0.105.0`, `248e8ada`): replaced `genInBlockstates` with `placeBlockWhen` and added `generateWhen`; both are `GenerationCondition` objects or `null`. `V5Fix` performs the conversion. The `rand` and `posRand` condition kinds were added in `CWG 0.0.121.0` (`74e1833`), and `posRandSeed` in `CWG 0.0.123.0` (`bc6f734`), without a format version bump. See [V5](v5).
+- **V9** (`CWG 0.0.227.0`, `a81a5f89`): changed all numeric ore fields from Java `float` to `double`; JSON numbers are unchanged but gain double precision. See [V9](v9).

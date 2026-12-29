@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="cubeAreas lets a preset override generator settings inside axis-aligned boxes measured in cube coordinates (a cube is 16×16×16 blocks). It was added in the second V0 revision (CC 0">
+  <meta name="theme-color" content="#2b6cb0">
+  <title>Cube areas / layers · CubicWorldGen Documentation</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("cwg-docs-theme");
+        if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-doc">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="brand-text"><strong>CubicWorldGen</strong><small>Documentation</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="header-link" href="search.html" aria-label="Search documentation" title="Search documentation">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.41-1.41-4.44-4.44A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
+        <span class="header-link-text">Search</span>
+      </a>
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-13a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Zm0 14a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm8-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM6 12a1 1 0 0 1-1 1H4a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm12.02-5.61a1 1 0 0 1 0 1.41l-.7.71a1 1 0 1 1-1.42-1.42l.71-.7a1 1 0 0 1 1.41 0ZM7.1 16.9a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.42l.7-.7a1 1 0 0 1 1.42 0Zm11.32.71a1 1 0 0 1-1.41 1.41l-.71-.7a1 1 0 0 1 1.42-1.42l.7.71ZM7.1 7.1a1 1 0 0 1-1.42 0l-.7-.71a1 1 0 0 1 1.41-1.41l.71.7a1 1 0 0 1 0 1.42Z"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.35 14.5A8.5 8.5 0 0 1 9.5 3.65a8.5 8.5 0 1 0 10.85 10.85Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <label class="sr-only" for="nav-filter">Filter navigation</label>
+        <input id="nav-filter" type="search" placeholder="Filter navigation…" autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" aria-label="Documentation navigation">
+        <div class="nav-group" data-nav-group>
+<div class="nav-group-title">Overview</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html" data-title="Home">Home</a></li>
+<li><a class="nav-link" href="preset-format.html" data-title="Preset format overview">Preset format overview</a></li>
+</ul></div>
+<div class="nav-group" data-nav-group>
+<div class="nav-group-title">Format versions</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="pre-v0.html" data-title="Pre-V0">Pre-V0</a></li>
+<li class="nav-subgroup">
+<div class="nav-subtitle">V0</div>
+<ul class="nav-sublist">
+<li><a class="nav-link" href="v0-advanced-ore-config.html" data-title="Advanced ore config">Advanced ore config</a></li>
+<li><a class="nav-link" href="v0-cube-areas.html" data-title="Cube areas">Cube areas</a></li>
+<li><a class="nav-link" href="v0-replacer-config.html" data-title="Replacer config">Replacer config</a></li>
+</ul></li>
+<li><a class="nav-link" href="v1.html" data-title="V1">V1</a></li>
+<li><a class="nav-link" href="v2.html" data-title="V2">V2</a></li>
+<li><a class="nav-link" href="v2.5.html" data-title="V2.5">V2.5</a></li>
+<li><a class="nav-link" href="v3.html" data-title="V3">V3</a></li>
+<li><a class="nav-link" href="v4.html" data-title="V4">V4</a></li>
+<li><a class="nav-link" href="v5.html" data-title="V5">V5</a></li>
+<li><a class="nav-link" href="v6.html" data-title="V6">V6</a></li>
+<li><a class="nav-link" href="v7.html" data-title="V7">V7</a></li>
+<li><a class="nav-link" href="v8.html" data-title="V8">V8</a></li>
+<li><a class="nav-link" href="v9.html" data-title="V9 (current)">V9 (current)</a></li>
+</ul></div>
+<div class="nav-group" data-nav-group>
+<div class="nav-group-title">Shared documentation</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
+<li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
+<li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
+<li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
+<li><a class="nav-link" href="generation-conditions.html" data-title="Generation conditions">Generation conditions</a></li>
+<li><a class="nav-link" href="caves.html" data-title="Caves">Caves</a></li>
+<li><a class="nav-link" href="replacers.html" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
+<li><a class="nav-link" href="legacy-replacer-config.html" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
+<li><a class="nav-link active" href="cube-areas.html" data-title="Cube areas / layers" aria-current="page">Cube areas / layers</a></li>
+</ul></div>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/OpenCubicChunks/CubicWorldGen" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/OpenCubicChunks/CubicWorldGen/wiki" target="_blank" rel="noopener">Legacy wiki ↗</a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main" id="main-content">
+      <div class="main-inner">
+        <div class="content-column">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="crumb-sep">/</span> <span>Shared documentation</span> <span class="crumb-sep">/</span> <span>Cube areas / layers</span></nav>
+          <article class="markdown-body">
+<h1 id="cube-areas-layers">Cube areas / layers</h1>
+<p><code>cubeAreas</code> lets a preset override generator settings inside axis-aligned boxes measured in <strong>cube coordinates</strong> (a cube is 16×16×16 blocks). It was added in the <a href="v0-cube-areas.html">second V0 revision</a> (<code>CC 0.0.839.0</code>, <code>39a018e2</code>).</p>
+<h2 id="json-format">JSON format</h2>
+<p><code>cubeAreas</code> is an array of two-element arrays:</p>
+<pre><code class="language-json">&quot;cubeAreas&quot;: [
+  [
+    { &quot;minX&quot;: -10, &quot;minY&quot;: 0, &quot;minZ&quot;: -10, &quot;maxX&quot;: 10, &quot;maxY&quot;: 4, &quot;maxZ&quot;: 10 },
+    {
+      &quot;standardOres&quot;: [
+        {
+          &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:diamond_ore&quot; },
+          &quot;spawnSize&quot;: 8,
+          &quot;spawnTries&quot;: 50,
+          &quot;spawnProbability&quot;: 1.0,
+          &quot;minHeight&quot;: -1.0,
+          &quot;maxHeight&quot;: 1.0
+        }
+      ]
+    }
+  ]
+]
+</code></pre>
+<p>Each entry is <code>[bounds, settings]</code>:</p>
+<ul>
+<li><strong>Bounds</strong> (<code>IntAABB</code>): <code>minX</code>, <code>minY</code>, <code>minZ</code>, <code>maxX</code>, <code>maxY</code>, <code>maxZ</code> are integers in cube coordinates. The bounds are inclusive: <code>x &gt;= minX &amp;&amp; x &lt;= maxX &amp;&amp; y &gt;= minY &amp;&amp; y &lt;= maxY &amp;&amp; z &gt;= minZ &amp;&amp; z &lt;= maxZ</code> (<code>IntAABB.contains</code>).</li>
+<li><strong>Settings</strong> (<code>CustomGeneratorSettings</code>): a nested preset object. The layer has the same top-level schema as the parent preset (see <a href="preset-format.html">Preset format</a> and the <a href="terrain-and-structures.html">common option documentation</a>). Depending on version, missing fields either inherit from the parent (V2.5/V3) or fall back to the standard defaults (earlier Gson parsing and V4+). The example above uses the <a href="ores.html">ore format</a> and <a href="blocks-and-biomes.html">block states</a>.</li>
+</ul>
+<h2 id="version-behavior">Version behavior</h2>
+<ul>
+<li><strong>Second/third V0, V1, V2:</strong> <code>cubeAreas</code> is serialized by Gson with <code>enableComplexMapKeySerialization</code>, which produces the same array-of-pairs shape. Values are normally full settings objects; missing fields deserialize to Java field defaults, not the parent.</li>
+<li><strong>V2.5 (<code>CWG 0.0.30.0</code>, <code>157604cf</code>):</strong> custom <code>Serializer</code> added (see <a href="v2.5.html">V2.5</a>):</li>
+<li><code>deserializeWithDefault(value, ret, ctx)</code> uses the parent settings object as the defaults for each layer, so a layer can be partial and inherit every omitted top-level field from its parent.</li>
+<li>serialization with <code>minimize=true</code> omits fields equal to defaults; each layer is compared against its parent settings (<code>serializeWithDefault(entry.getValue(), src, ctx)</code>).</li>
+<li><code>CWG 0.0.33.0</code> (<code>b37bb7a</code>) fixed incorrect deserialization of presets with multiple layers.</li>
+<li><strong>V3 (<code>CWG 0.0.35.0</code>, <code>f985f3f6</code>):</strong> <code>version: 3</code> and external preset file (see <a href="v3.html">V3</a> and <a href="json-and-presets.html">JSON syntax, storage and fixers</a>); serialization no longer minimizes (the external file removed the 64 KiB <code>level.dat</code> string limit) but layer deserialization still uses the parent object as defaults, so partial layers inherit. The V3 fixer also resolves legacy layer fields against parent values recursively. <code>V3LegacyFix</code> marks converted objects with <code>"v3fix": true</code> so they are not reprocessed as old legacy inputs.</li>
+<li><strong>V4 and newer (<code>CWG 0.0.69.0</code> onward):</strong> <code>cubeAreas</code> is a <code>CubeAreas</code> wrapper around <code>List&lt;Map.Entry&lt;IntAABB, CustomGeneratorSettings&gt;&gt;</code>. Layers are deserialized with normal <code>CustomGeneratorSettings</code> defaults; <strong>inheritance across layers was intentionally removed</strong>. Each layer must be a complete preset, or omitted fields take standard defaults rather than parent values. <code>V4Fix</code> converts each V3 layer through the fixer chain; V4+ presets cannot contain V3 or older layers (<code>UnsupportedPresetException</code>). See <a href="v4.html">V4</a>.</li>
+<li><strong><code>CWG 0.0.113.0</code> (<code>0cd8600</code>):</strong> old presets with <code>cubeAreas</code> serialized as <code>{}</code> instead of <code>[]</code> are tolerated by the fixer (replaces with an empty array and notes the old value in a comment).</li>
+</ul>
+<h2 id="runtime-semantics">Runtime semantics</h2>
+<p><code>CustomTerrainGenerator.init</code> creates a child <code>CustomTerrainGenerator</code> for each layer, using the layer&rsquo;s settings and a biome provider built from the layer&rsquo;s <code>biome</code>/<code>biomeSize</code>/<code>riverSize</code>. During <code>generateCube</code>, <code>populate</code> and structure generation, it iterates the layer map and uses the first layer whose <code>IntAABB.contains(cubeX, cubeY, cubeZ)</code> returns true; otherwise it uses the main settings. Overlapping layers therefore have unspecified/iteration-order-dependent behavior in older versions (HashMap) and array order in V4+ (<code>List</code>); avoid overlapping cube areas.</p>
+<p>A layer is a full generator settings object, so it can override any top-level option (<a href="ores.html">ores</a>, <a href="lakes.html">lakes</a>, <a href="replacers.html">replacers</a>, <a href="terrain-and-structures.html">terrain and structures</a>, <a href="caves.html">caves</a> in V8+, etc.) but only inside its cube-coordinate box. Biomes are generated per-layer (<code>fillCubeBiomes = !isMainLayer</code> fills 3D cube biomes from the layer&rsquo;s biome source); see <a href="blocks-and-biomes.html">block states and biomes</a>.</p>
+          </article>
+          <footer class="page-footer">
+            <span>CubicWorldGen Configuration Documentation</span>
+            <a href="#main-content">Back to top ↑</a>
+          </footer>
+        </div>
+        <aside class="toc" aria-label="On this page">
+  <div class="toc-title">On this page</div>
+  <ul class="toc-list depth-0"><li><a href="#json-format">JSON format</a></li><li><a href="#version-behavior">Version behavior</a></li><li><a href="#runtime-semantics">Runtime semantics</a></li></ul>
+</aside>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

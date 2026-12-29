@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The earliest CustomCubic configuration, shipped inside CubicChunks before the advanced ore config was added.">
+  <meta name="theme-color" content="#2b6cb0">
+  <title>Pre-V0 preset format · CubicWorldGen Documentation</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("cwg-docs-theme");
+        if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-doc">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="brand-text"><strong>CubicWorldGen</strong><small>Documentation</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="header-link" href="search.html" aria-label="Search documentation" title="Search documentation">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.41-1.41-4.44-4.44A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
+        <span class="header-link-text">Search</span>
+      </a>
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-13a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Zm0 14a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm8-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM6 12a1 1 0 0 1-1 1H4a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm12.02-5.61a1 1 0 0 1 0 1.41l-.7.71a1 1 0 1 1-1.42-1.42l.71-.7a1 1 0 0 1 1.41 0ZM7.1 16.9a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.42l.7-.7a1 1 0 0 1 1.42 0Zm11.32.71a1 1 0 0 1-1.41 1.41l-.71-.7a1 1 0 0 1 1.42-1.42l.7.71ZM7.1 7.1a1 1 0 0 1-1.42 0l-.7-.71a1 1 0 0 1 1.41-1.41l.71.7a1 1 0 0 1 0 1.42Z"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.35 14.5A8.5 8.5 0 0 1 9.5 3.65a8.5 8.5 0 1 0 10.85 10.85Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <label class="sr-only" for="nav-filter">Filter navigation</label>
+        <input id="nav-filter" type="search" placeholder="Filter navigation…" autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" aria-label="Documentation navigation">
+        <div class="nav-group" data-nav-group>
+<div class="nav-group-title">Overview</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html" data-title="Home">Home</a></li>
+<li><a class="nav-link" href="preset-format.html" data-title="Preset format overview">Preset format overview</a></li>
+</ul></div>
+<div class="nav-group" data-nav-group>
+<div class="nav-group-title">Format versions</div>
+<ul class="nav-list">
+<li><a class="nav-link active" href="pre-v0.html" data-title="Pre-V0" aria-current="page">Pre-V0</a></li>
+<li class="nav-subgroup">
+<div class="nav-subtitle">V0</div>
+<ul class="nav-sublist">
+<li><a class="nav-link" href="v0-advanced-ore-config.html" data-title="Advanced ore config">Advanced ore config</a></li>
+<li><a class="nav-link" href="v0-cube-areas.html" data-title="Cube areas">Cube areas</a></li>
+<li><a class="nav-link" href="v0-replacer-config.html" data-title="Replacer config">Replacer config</a></li>
+</ul></li>
+<li><a class="nav-link" href="v1.html" data-title="V1">V1</a></li>
+<li><a class="nav-link" href="v2.html" data-title="V2">V2</a></li>
+<li><a class="nav-link" href="v2.5.html" data-title="V2.5">V2.5</a></li>
+<li><a class="nav-link" href="v3.html" data-title="V3">V3</a></li>
+<li><a class="nav-link" href="v4.html" data-title="V4">V4</a></li>
+<li><a class="nav-link" href="v5.html" data-title="V5">V5</a></li>
+<li><a class="nav-link" href="v6.html" data-title="V6">V6</a></li>
+<li><a class="nav-link" href="v7.html" data-title="V7">V7</a></li>
+<li><a class="nav-link" href="v8.html" data-title="V8">V8</a></li>
+<li><a class="nav-link" href="v9.html" data-title="V9 (current)">V9 (current)</a></li>
+</ul></div>
+<div class="nav-group" data-nav-group>
+<div class="nav-group-title">Shared documentation</div>
+<ul class="nav-list">
+<li><a class="nav-link" href="json-and-presets.html" data-title="JSON syntax, storage and fixers">JSON syntax, storage and fixers</a></li>
+<li><a class="nav-link" href="blocks-and-biomes.html" data-title="Block states, blocks, biomes and filters">Block states, blocks, biomes and filters</a></li>
+<li><a class="nav-link" href="terrain-and-structures.html" data-title="Terrain, world shape and structures">Terrain, world shape and structures</a></li>
+<li><a class="nav-link" href="ores.html" data-title="Ores">Ores</a></li>
+<li><a class="nav-link" href="user-functions.html" data-title="User functions">User functions</a></li>
+<li><a class="nav-link" href="lakes.html" data-title="Lakes">Lakes</a></li>
+<li><a class="nav-link" href="generation-conditions.html" data-title="Generation conditions">Generation conditions</a></li>
+<li><a class="nav-link" href="caves.html" data-title="Caves">Caves</a></li>
+<li><a class="nav-link" href="replacers.html" data-title="Replacers (V7+)">Replacers (V7+)</a></li>
+<li><a class="nav-link" href="legacy-replacer-config.html" data-title="Legacy replacer config (V0.3–V6)">Legacy replacer config (V0.3–V6)</a></li>
+<li><a class="nav-link" href="cube-areas.html" data-title="Cube areas / layers">Cube areas / layers</a></li>
+</ul></div>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="https://github.com/OpenCubicChunks/CubicWorldGen" target="_blank" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/OpenCubicChunks/CubicWorldGen/wiki" target="_blank" rel="noopener">Legacy wiki ↗</a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main" id="main-content">
+      <div class="main-inner">
+        <div class="content-column">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span class="crumb-sep">/</span> <span>Format versions</span> <span class="crumb-sep">/</span> <span>Pre-V0 preset format</span></nav>
+          <article class="markdown-body">
+<h1 id="pre-v0-preset-format">Pre-V0 preset format</h1>
+<p>The earliest CustomCubic configuration, shipped inside <strong>CubicChunks</strong> before the advanced ore config was added.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipped by</td>
+<td>CubicChunks up to <code>1.12.2-0.0.803.0-SNAPSHOT</code></td>
+</tr>
+<tr>
+<td>Reference snapshot</td>
+<td><code>23eb8377502d08fa0459effe61413399c24c94f3</code> (<code>1.12.2-0.0.803.0</code>, 2018-01-13)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><code>cubicchunks-worldgen-generator-custom/CustomGeneratorSettings.java</code> in CubicChunks</td>
+</tr>
+<tr>
+<td><code>version</code> field</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><code>level.dat</code> <code>generatorOptions</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>This format was later converted automatically by the CC data fixer and is still accepted by the modern fixer through <code>V3Preprocessor</code> + <code>V3LegacyFix</code> (see <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>).</p>
+<p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states and biomes</a>, <a href="terrain-and-structures.html">terrain and structures</a> (including exact noise/height option semantics), and <a href="ores.html">ores</a>.</p>
+<h2 id="top-level-options">Top-level options</h2>
+<p>All fields below are top-level keys in the JSON object. The world, old lake and terrain/noise fields have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for the exact meanings.</p>
+<h3 id="world-and-structure-options">World and structure options</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type / default and description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>waterLevel</code></td>
+<td>int / <code>63</code> — Sea level used by old lake/water logic and copied into the replacer config&rsquo;s <code>water_level</code> default.</td>
+</tr>
+<tr>
+<td><code>caves</code></td>
+<td>boolean / <code>true</code> — Enables the default cave generator.</td>
+</tr>
+<tr>
+<td><code>strongholds</code></td>
+<td>boolean / <code>true</code> — Enables strongholds.</td>
+</tr>
+<tr>
+<td><code>alternateStrongholdsPositions</code></td>
+<td>boolean / <code>false</code> — Allows strongholds at arbitrary Y instead of the band near the expected terrain height.</td>
+</tr>
+<tr>
+<td><code>villages</code></td>
+<td>boolean / <code>true</code> — Stored vanilla option; not implemented by the generator.</td>
+</tr>
+<tr>
+<td><code>mineshafts</code></td>
+<td>boolean / <code>true</code> — Stored vanilla option; not implemented by the generator.</td>
+</tr>
+<tr>
+<td><code>temples</code></td>
+<td>boolean / <code>true</code> — Stored vanilla option; not implemented by the generator.</td>
+</tr>
+<tr>
+<td><code>oceanMonuments</code></td>
+<td>boolean / <code>true</code> — Stored vanilla option; not implemented by the generator.</td>
+</tr>
+<tr>
+<td><code>woodlandMansions</code></td>
+<td>boolean / <code>true</code> — Stored vanilla option; not implemented by the generator.</td>
+</tr>
+<tr>
+<td><code>ravines</code></td>
+<td>boolean / <code>true</code> — Enables ravines.</td>
+</tr>
+<tr>
+<td><code>dungeons</code></td>
+<td>boolean / <code>true</code> — Enables dungeons.</td>
+</tr>
+<tr>
+<td><code>dungeonCount</code></td>
+<td>int / <code>7</code> — Dungeon attempts per cube.</td>
+</tr>
+<tr>
+<td><code>waterLakes</code></td>
+<td>boolean / <code>true</code> — Enables water lakes.</td>
+</tr>
+<tr>
+<td><code>waterLakeRarity</code></td>
+<td>int / <code>4</code> — 1-in-N chance for a water lake attempt per cube.</td>
+</tr>
+<tr>
+<td><code>lavaLakes</code></td>
+<td>boolean / <code>true</code> — Enables lava lakes.</td>
+</tr>
+<tr>
+<td><code>lavaLakeRarity</code></td>
+<td>int / <code>8</code> — 1-in-N chance for a lava lake below sea level.</td>
+</tr>
+<tr>
+<td><code>aboveSeaLavaLakeRarity</code></td>
+<td>int / <code>13</code> — Additional 1-in-N chance for lava lakes above sea level.</td>
+</tr>
+<tr>
+<td><code>lavaOceans</code></td>
+<td>boolean / <code>false</code> — Old flag for lava instead of water oceans.</td>
+</tr>
+<tr>
+<td><code>biome</code></td>
+<td>int / <code>-1</code> — <code>-1</code> = normal biome distribution; otherwise a numeric biome ID for a single biome.</td>
+</tr>
+<tr>
+<td><code>biomeSize</code></td>
+<td>int / <code>4</code> — Vanilla biome generator biome size.</td>
+</tr>
+<tr>
+<td><code>riverSize</code></td>
+<td>int / <code>4</code> — Vanilla biome generator river size.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="legacy-per-ore-options">Legacy per-ore options</h3>
+<p>There were no <code>standardOres</code> or <code>periodicGaussianOres</code> arrays. Instead every ore had top-level fields. Ore generation and the common field semantics are documented in <a href="ores.html">ores</a>. For each prefix in:</p>
+<p><code>dirt</code>, <code>gravel</code>, <code>granite</code>, <code>diorite</code>, <code>andesite</code>, <code>coalOre</code>, <code>ironOre</code>, <code>goldOre</code>, <code>redstoneOre</code>, <code>diamondOre</code>, <code>lapisLazuli</code>, <code>hillsEmeraldOre</code>, <code>hillsSilverfishStone</code>, <code>mesaAddedGoldOre</code></p>
+<p>the following keys exist (exact names are the prefix plus the suffix):</p>
+<ul>
+<li><code>&lt;prefix&gt;SpawnSize</code> — int, vein <code>spawnSize</code> (step count)</li>
+<li><code>&lt;prefix&gt;SpawnTries</code> — int, attempts per cube</li>
+<li><code>&lt;prefix&gt;SpawnProbability</code> — float, probability multiplier</li>
+<li><code>&lt;prefix&gt;SpawnMinHeight</code> — float, normalized minimum height (<code>-Infinity</code> in defaults)</li>
+<li><code>&lt;prefix&gt;SpawnMaxHeight</code> — float, normalized maximum height (<code>Infinity</code> in defaults)</li>
+</ul>
+<p>Exceptions:</p>
+<ul>
+<li><code>hillsEmeraldOre</code> has <strong>no</strong> <code>hillsEmeraldOreSpawnSize</code> field. When converting it, the fixer supplies <code>spawnSize = 3</code> (the original builder had no size field).</li>
+<li><code>lapisLazuli</code> additionally has <code>lapisLazuliHeightMean</code>, <code>lapisLazuliHeightStdDeviation</code>, <code>lapisLazuliHeightSpacing</code> (periodic gaussian ore parameters).</li>
+</ul>
+<p>The fixed block and biome assignments and default values were hard-coded. For readability the table is split into generation parameters and height limits / target blocks:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Generation parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dirt</code></td>
+<td>default size 33, tries 10, probability <code>1 / (256/16)</code></td>
+</tr>
+<tr>
+<td><code>gravel</code></td>
+<td>default size 33, tries 8, probability <code>1 / (256/16)</code></td>
+</tr>
+<tr>
+<td><code>granite</code></td>
+<td>default size 33, tries 10, probability <code>256/80/(256/16)</code></td>
+</tr>
+<tr>
+<td><code>diorite</code></td>
+<td>default size 33, tries 10, probability <code>256/80/(256/16)</code></td>
+</tr>
+<tr>
+<td><code>andesite</code></td>
+<td>default size 33, tries 10, probability <code>256/80/(256/16)</code></td>
+</tr>
+<tr>
+<td><code>coalOre</code></td>
+<td>default size 17, tries 20, probability <code>256/128/(256/16)</code></td>
+</tr>
+<tr>
+<td><code>ironOre</code></td>
+<td>default size 9, tries 20, probability <code>256/64/(256/16)</code></td>
+</tr>
+<tr>
+<td><code>goldOre</code></td>
+<td>default size 9, tries 2, probability <code>256/32/(256/16)</code></td>
+</tr>
+<tr>
+<td><code>redstoneOre</code></td>
+<td>default size 8, tries 8, probability <code>256/16/(256/16)</code></td>
+</tr>
+<tr>
+<td><code>diamondOre</code></td>
+<td>default size 8, tries 1, probability <code>256/16/(256/16)</code></td>
+</tr>
+<tr>
+<td><code>lapisLazuli</code></td>
+<td>default size 7, tries 1, probability <code>0.933307775</code></td>
+</tr>
+<tr>
+<td><code>hillsEmeraldOre</code></td>
+<td>default size (none; fixer uses 3), tries 11, probability <code>0.5 * 256/28/(256/16)</code></td>
+</tr>
+<tr>
+<td><code>hillsSilverfishStone</code></td>
+<td>default size 7, tries 7, probability <code>256/64/(256/16)</code></td>
+</tr>
+<tr>
+<td><code>mesaAddedGoldOre</code></td>
+<td>default size 20, tries 2, probability <code>256/32/(256/16)</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Height limits and block / biomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dirt</code></td>
+<td>height <code>-Infinity</code> to <code>Infinity</code>; <code>minecraft:dirt</code> (default state) / all</td>
+</tr>
+<tr>
+<td><code>gravel</code></td>
+<td>height <code>-Infinity</code> to <code>Infinity</code>; <code>minecraft:gravel</code> / all</td>
+</tr>
+<tr>
+<td><code>granite</code></td>
+<td>height <code>-Infinity</code> to <code>(80-64)/64 = 0.25</code>; <code>minecraft:stone</code> variant granite / all</td>
+</tr>
+<tr>
+<td><code>diorite</code></td>
+<td>height <code>-Infinity</code> to <code>0.25</code>; <code>minecraft:stone</code> variant diorite / all</td>
+</tr>
+<tr>
+<td><code>andesite</code></td>
+<td>height <code>-Infinity</code> to <code>0.25</code>; <code>minecraft:stone</code> variant andesite / all</td>
+</tr>
+<tr>
+<td><code>coalOre</code></td>
+<td>height <code>-Infinity</code> to <code>1</code>; <code>minecraft:coal_ore</code> / all</td>
+</tr>
+<tr>
+<td><code>ironOre</code></td>
+<td>height <code>-Infinity</code> to <code>0</code>; <code>minecraft:iron_ore</code> / all</td>
+</tr>
+<tr>
+<td><code>goldOre</code></td>
+<td>height <code>-Infinity</code> to <code>-0.5</code>; <code>minecraft:gold_ore</code> / all</td>
+</tr>
+<tr>
+<td><code>redstoneOre</code></td>
+<td>height <code>-Infinity</code> to <code>-0.75</code>; <code>minecraft:redstone_ore</code> / all</td>
+</tr>
+<tr>
+<td><code>diamondOre</code></td>
+<td>height <code>-Infinity</code> to <code>-0.75</code>; <code>minecraft:diamond_ore</code> / all</td>
+</tr>
+<tr>
+<td><code>lapisLazuli</code></td>
+<td>height <code>-Infinity</code> to <code>-0.5</code>; <code>minecraft:lapis_ore</code> / all</td>
+</tr>
+<tr>
+<td><code>hillsEmeraldOre</code></td>
+<td>height <code>-Infinity</code> to <code>-0.5</code>; <code>minecraft:emerald_ore</code> / extreme hills variants</td>
+</tr>
+<tr>
+<td><code>hillsSilverfishStone</code></td>
+<td>height <code>-Infinity</code> to <code>0</code>; <code>minecraft:monster_egg</code> variant stone / extreme hills variants</td>
+</tr>
+<tr>
+<td><code>mesaAddedGoldOre</code></td>
+<td>height <code>-0.5</code> to <code>0.25</code>; <code>minecraft:gold_ore</code> / mesa variants</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lapis Lazuli also has periodic gaussian defaults <code>heightMean = -0.75</code>, <code>heightStdDeviation = 0.11231704455</code>, <code>heightSpacing = 3.0</code>. <code>(256/16)</code> is the number of cubes in a vanilla chunk (<code>Cube.SIZE = 16</code>). In this format ore min/max heights are normalized using <code>heightFactor</code> and <code>heightOffset</code> (not the V1+ expected heights).</p>
+<h3 id="terrain-shape-options">Terrain shape options</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type / default and description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>heightVariationFactor</code></td>
+<td>float / <code>64</code> — Vertical terrain variation amplitude.</td>
+</tr>
+<tr>
+<td><code>specialHeightVariationFactorBelowAverageY</code></td>
+<td>float / <code>0.25</code> — Volatility multiplier below the terrain height.</td>
+</tr>
+<tr>
+<td><code>heightVariationOffset</code></td>
+<td>float / <code>0</code> — Offset added to volatility.</td>
+</tr>
+<tr>
+<td><code>heightFactor</code></td>
+<td>float / <code>64</code> — Scale of biome height contribution (<code>height = biomeHeight * heightFactor + heightOffset</code>). Also used to scale ore heights pre-V1.</td>
+</tr>
+<tr>
+<td><code>heightOffset</code></td>
+<td>float / <code>64</code> — Base terrain height. Also used as ore height base pre-V1.</td>
+</tr>
+<tr>
+<td><code>depthNoiseFactor</code></td>
+<td>float / <code>1.024</code> — Depth noise multiplier.</td>
+</tr>
+<tr>
+<td><code>depthNoiseOffset</code></td>
+<td>float / <code>0</code> — Depth noise offset.</td>
+</tr>
+<tr>
+<td><code>depthNoiseFrequencyX</code></td>
+<td>float / <code>0.00152587890625</code> — Depth noise X frequency.</td>
+</tr>
+<tr>
+<td><code>depthNoiseFrequencyZ</code></td>
+<td>float / <code>0.00152587890625</code> — Depth noise Z frequency.</td>
+</tr>
+<tr>
+<td><code>depthNoiseOctaves</code></td>
+<td>int / <code>16</code> — Depth noise octaves.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseFactor</code></td>
+<td>float / <code>12.75</code> — Selector noise multiplier.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseOffset</code></td>
+<td>float / <code>0.5</code> — Selector noise offset.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseFrequencyX</code></td>
+<td>float / <code>0.01670927734375</code> — Selector noise X frequency.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseFrequencyY</code></td>
+<td>float / <code>0.008354638671875</code> — Selector noise Y frequency.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseFrequencyZ</code></td>
+<td>float / <code>0.01670927734375</code> — Selector noise Z frequency.</td>
+</tr>
+<tr>
+<td><code>selectorNoiseOctaves</code></td>
+<td>int / <code>8</code> — Selector noise octaves.</td>
+</tr>
+<tr>
+<td><code>lowNoiseFactor</code></td>
+<td>float / <code>1</code> — Low terrain noise multiplier.</td>
+</tr>
+<tr>
+<td><code>lowNoiseOffset</code></td>
+<td>float / <code>0</code> — Low terrain noise offset.</td>
+</tr>
+<tr>
+<td><code>lowNoiseFrequencyX</code></td>
+<td>float / <code>0.005221649169921875</code> — Low noise X frequency.</td>
+</tr>
+<tr>
+<td><code>lowNoiseFrequencyY</code></td>
+<td>float / <code>0.0026108245849609375</code> — Low noise Y frequency.</td>
+</tr>
+<tr>
+<td><code>lowNoiseFrequencyZ</code></td>
+<td>float / <code>0.005221649169921875</code> — Low noise Z frequency.</td>
+</tr>
+<tr>
+<td><code>lowNoiseOctaves</code></td>
+<td>int / <code>16</code> — Low noise octaves.</td>
+</tr>
+<tr>
+<td><code>highNoiseFactor</code></td>
+<td>float / <code>1</code> — High terrain noise multiplier.</td>
+</tr>
+<tr>
+<td><code>highNoiseOffset</code></td>
+<td>float / <code>0</code> — High terrain noise offset.</td>
+</tr>
+<tr>
+<td><code>highNoiseFrequencyX</code></td>
+<td>float / <code>0.005221649169921875</code> — High noise X frequency.</td>
+</tr>
+<tr>
+<td><code>highNoiseFrequencyY</code></td>
+<td>float / <code>0.0026108245849609375</code> — High noise Y frequency.</td>
+</tr>
+<tr>
+<td><code>highNoiseFrequencyZ</code></td>
+<td>float / <code>0.005221649169921875</code> — High noise Z frequency.</td>
+</tr>
+<tr>
+<td><code>highNoiseOctaves</code></td>
+<td>int / <code>16</code> — High noise octaves.</td>
+</tr>
+</tbody>
+</table></div>
+<p>See <a href="terrain-and-structures.html">terrain and structures</a> for exact semantics of these terrain and noise options, and <a href="blocks-and-biomes.html">block states and biomes</a> for the <code>biome</code> option.</p>
+<h2 id="missing-in-pre-v0">Missing in Pre-V0</h2>
+<ul>
+<li>No <code>version</code> field.</li>
+<li>No <code>standardOres</code> / <code>periodicGaussianOres</code> arrays.</li>
+<li>No <code>cubeAreas</code>.</li>
+<li>No <code>replacerConfig</code>; the biome replacer config is built internally from <code>waterLevel</code>, <code>heightFactor</code>, <code>heightOffset</code> and hard-coded defaults (the later explicit format is described in <a href="legacy-replacer-config.html">legacy replacer config</a>).</li>
+<li>No <code>expectedBaseHeight</code> / <code>expectedHeightVariation</code> / <code>actualHeight</code>.</li>
+</ul>
+<h2 id="example-fragment">Example fragment</h2>
+<pre><code class="language-json">{
+  &quot;waterLevel&quot;: 63,
+  &quot;caves&quot;: true,
+  &quot;strongholds&quot;: true,
+  &quot;biome&quot;: -1,
+  &quot;biomeSize&quot;: 4,
+  &quot;riverSize&quot;: 4,
+  &quot;dirtSpawnSize&quot;: 33,
+  &quot;dirtSpawnTries&quot;: 10,
+  &quot;dirtSpawnProbability&quot;: 0.0625,
+  &quot;dirtSpawnMinHeight&quot;: -Infinity,
+  &quot;dirtSpawnMaxHeight&quot;: Infinity,
+  &quot;ironOreSpawnSize&quot;: 9,
+  &quot;ironOreSpawnTries&quot;: 20,
+  &quot;ironOreSpawnProbability&quot;: 0.25,
+  &quot;ironOreSpawnMinHeight&quot;: -Infinity,
+  &quot;ironOreSpawnMaxHeight&quot;: 0,
+  &quot;lapisLazuliSpawnSize&quot;: 7,
+  &quot;lapisLazuliSpawnTries&quot;: 1,
+  &quot;lapisLazuliSpawnProbability&quot;: 0.933307775,
+  &quot;lapisLazuliHeightMean&quot;: -0.75,
+  &quot;lapisLazuliHeightStdDeviation&quot;: 0.11231704455,
+  &quot;lapisLazuliHeightSpacing&quot;: 3.0,
+  &quot;heightVariationFactor&quot;: 64,
+  &quot;heightFactor&quot;: 64,
+  &quot;heightOffset&quot;: 64
+}
+</code></pre>
+<p>The full set of 58 ore-related keys in this format includes all keys listed in the prefix table; omitted fields use the defaults above.</p>
+          </article>
+          <footer class="page-footer">
+            <span>CubicWorldGen Configuration Documentation</span>
+            <a href="#main-content">Back to top ↑</a>
+          </footer>
+        </div>
+        <aside class="toc" aria-label="On this page">
+  <div class="toc-title">On this page</div>
+  <ul class="toc-list depth-0"><li><a href="#top-level-options">Top-level options</a><ul class="toc-list depth-1"><li><a href="#world-and-structure-options">World and structure options</a></li><li><a href="#legacy-per-ore-options">Legacy per-ore options</a></li><li><a href="#terrain-shape-options">Terrain shape options</a></li></ul></li><li><a href="#missing-in-pre-v0">Missing in Pre-V0</a></li><li><a href="#example-fragment">Example fragment</a></li></ul>
+</aside>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
