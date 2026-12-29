@@ -43,17 +43,17 @@ The parts of the format that are shared by several versions are documented separ
 
 A CustomCubic preset is a JSON object; see [JSON syntax, storage and the fixer chain](json-and-presets) and [block states and biomes](blocks-and-biomes) for the shared representations. With the exception of the early development snapshots, every option is optional when reading a preset: omitted fields fall back to the defaults listed in the version pages. The top-level options changed as follows:
 
-- **Pre-V0** had one group of options per vanilla ore (see [Pre-V0](pre-v0)).
-- **V0** replaced those with `standardOres` and `periodicGaussianOres` ([ores](ores)), added `cubeAreas` ([cube areas](cube-areas)), then added `replacerConfig` ([legacy replacer configuration](legacy-replacer-config)).
-- **V1** added `expectedBaseHeight`, `expectedHeightVariation`, `actualHeight` ([terrain and structures](terrain-and-structures)) and `genInBlockstates` for ores.
-- **V2** moved the mod to the `cubicgen` namespace; replacer option keys changed from `cubicchunks:*` to `cubicgen:*`.
-- **V2.5** added minimized serialization (omitting values equal to defaults).
-- **V3** added the `version: 3` field, the external `custom_generator_settings.json` file, layer inheritance and the first unified fixer.
-- **V4** replaced the old water/lava lake options with a configurable `lakes` array ([lakes](lakes), [user functions](user-functions)), removed serialization minimization and layer inheritance, and switched parsing to Jankson (comments supported).
-- **V5** replaced ore `genInBlockstates` with the general `placeBlockWhen` condition ([generation conditions](generation-conditions)) and added `generateWhen`.
-- **V6** added `generateWhen` to lake entries.
-- **V7** replaced `replacerConfig` with the ordered `replacers` array ([replacers](replacers)) and removed the top-level `waterLevel` and `lavaOceans` fields.
-- **V8** replaced the `caves` boolean with a `caves` array of configurable cave generators ([caves](caves)).
-- **V9** added `noiseSampleSizeX/Y/Z` ([terrain and structures](terrain-and-structures#v9-sampling-options)) and switched floating point settings from `float` to `double`.
+- **[Pre-V0](pre-v0)** had one group of options per vanilla ore.
+- **[V0](v0-advanced-ore-config)** replaced those with `standardOres` and `periodicGaussianOres` ([ores](ores)), added `cubeAreas` ([cube areas](cube-areas)), then added `replacerConfig` ([legacy replacer configuration](legacy-replacer-config)).
+- **[V1](v1)** added `expectedBaseHeight`, `expectedHeightVariation`, `actualHeight` ([terrain and structures](terrain-and-structures)) and `genInBlockstates` for ores.
+- **[V2](v2)** moved the mod to the `cubicgen` namespace; replacer option keys changed from `cubicchunks:*` to `cubicgen:*`.
+- **[V2.5](v2.5)** added minimized serialization (omitting values equal to defaults).
+- **[V3](v3)** added the `version: 3` field, the external `custom_generator_settings.json` file, layer inheritance and the first unified fixer.
+- **[V4](v4)** replaced the old water/lava lake options with a configurable `lakes` array ([lakes](lakes), [user functions](user-functions)), removed serialization minimization and layer inheritance, and switched parsing to Jankson (comments supported).
+- **[V5](v5)** replaced ore `genInBlockstates` with the general `placeBlockWhen` condition ([generation conditions](generation-conditions)) and added `generateWhen`.
+- **[V6](v6)** added `generateWhen` to lake entries.
+- **[V7](v7)** replaced `replacerConfig` with the ordered `replacers` array ([replacers](replacers)) and removed the top-level `waterLevel` and `lavaOceans` fields.
+- **[V8](v8)** replaced the `caves` boolean with a `caves` array of configurable cave generators ([caves](caves)).
+- **[V9](v9)** added `noiseSampleSizeX/Y/Z` ([terrain and structures](terrain-and-structures#v9-sampling-options)) and switched floating point settings from `float` to `double`.
 
 See the individual version pages for the complete option tables, defaults, examples and exact build numbers.

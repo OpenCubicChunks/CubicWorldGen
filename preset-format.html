@@ -222,18 +222,18 @@
 <h2 id="quick-format-overview">Quick format overview</h2>
 <p>A CustomCubic preset is a JSON object; see <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a> and <a href="blocks-and-biomes.html">block states and biomes</a> for the shared representations. With the exception of the early development snapshots, every option is optional when reading a preset: omitted fields fall back to the defaults listed in the version pages. The top-level options changed as follows:</p>
 <ul>
-<li><strong>Pre-V0</strong> had one group of options per vanilla ore (see <a href="pre-v0.html">Pre-V0</a>).</li>
-<li><strong>V0</strong> replaced those with <code>standardOres</code> and <code>periodicGaussianOres</code> (<a href="ores.html">ores</a>), added <code>cubeAreas</code> (<a href="cube-areas.html">cube areas</a>), then added <code>replacerConfig</code> (<a href="legacy-replacer-config.html">legacy replacer configuration</a>).</li>
-<li><strong>V1</strong> added <code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>, <code>actualHeight</code> (<a href="terrain-and-structures.html">terrain and structures</a>) and <code>genInBlockstates</code> for ores.</li>
-<li><strong>V2</strong> moved the mod to the <code>cubicgen</code> namespace; replacer option keys changed from <code>cubicchunks:*</code> to <code>cubicgen:*</code>.</li>
-<li><strong>V2.5</strong> added minimized serialization (omitting values equal to defaults).</li>
-<li><strong>V3</strong> added the <code>version: 3</code> field, the external <code>custom_generator_settings.json</code> file, layer inheritance and the first unified fixer.</li>
-<li><strong>V4</strong> replaced the old water/lava lake options with a configurable <code>lakes</code> array (<a href="lakes.html">lakes</a>, <a href="user-functions.html">user functions</a>), removed serialization minimization and layer inheritance, and switched parsing to Jankson (comments supported).</li>
-<li><strong>V5</strong> replaced ore <code>genInBlockstates</code> with the general <code>placeBlockWhen</code> condition (<a href="generation-conditions.html">generation conditions</a>) and added <code>generateWhen</code>.</li>
-<li><strong>V6</strong> added <code>generateWhen</code> to lake entries.</li>
-<li><strong>V7</strong> replaced <code>replacerConfig</code> with the ordered <code>replacers</code> array (<a href="replacers.html">replacers</a>) and removed the top-level <code>waterLevel</code> and <code>lavaOceans</code> fields.</li>
-<li><strong>V8</strong> replaced the <code>caves</code> boolean with a <code>caves</code> array of configurable cave generators (<a href="caves.html">caves</a>).</li>
-<li><strong>V9</strong> added <code>noiseSampleSizeX/Y/Z</code> (<a href="terrain-and-structures.html#v9-sampling-options">terrain and structures</a>) and switched floating point settings from <code>float</code> to <code>double</code>.</li>
+<li><strong><a href="pre-v0.html">Pre-V0</a></strong> had one group of options per vanilla ore.</li>
+<li><strong><a href="v0-advanced-ore-config.html">V0</a></strong> replaced those with <code>standardOres</code> and <code>periodicGaussianOres</code> (<a href="ores.html">ores</a>), added <code>cubeAreas</code> (<a href="cube-areas.html">cube areas</a>), then added <code>replacerConfig</code> (<a href="legacy-replacer-config.html">legacy replacer configuration</a>).</li>
+<li><strong><a href="v1.html">V1</a></strong> added <code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>, <code>actualHeight</code> (<a href="terrain-and-structures.html">terrain and structures</a>) and <code>genInBlockstates</code> for ores.</li>
+<li><strong><a href="v2.html">V2</a></strong> moved the mod to the <code>cubicgen</code> namespace; replacer option keys changed from <code>cubicchunks:*</code> to <code>cubicgen:*</code>.</li>
+<li><strong><a href="v2.5.html">V2.5</a></strong> added minimized serialization (omitting values equal to defaults).</li>
+<li><strong><a href="v3.html">V3</a></strong> added the <code>version: 3</code> field, the external <code>custom_generator_settings.json</code> file, layer inheritance and the first unified fixer.</li>
+<li><strong><a href="v4.html">V4</a></strong> replaced the old water/lava lake options with a configurable <code>lakes</code> array (<a href="lakes.html">lakes</a>, <a href="user-functions.html">user functions</a>), removed serialization minimization and layer inheritance, and switched parsing to Jankson (comments supported).</li>
+<li><strong><a href="v5.html">V5</a></strong> replaced ore <code>genInBlockstates</code> with the general <code>placeBlockWhen</code> condition (<a href="generation-conditions.html">generation conditions</a>) and added <code>generateWhen</code>.</li>
+<li><strong><a href="v6.html">V6</a></strong> added <code>generateWhen</code> to lake entries.</li>
+<li><strong><a href="v7.html">V7</a></strong> replaced <code>replacerConfig</code> with the ordered <code>replacers</code> array (<a href="replacers.html">replacers</a>) and removed the top-level <code>waterLevel</code> and <code>lavaOceans</code> fields.</li>
+<li><strong><a href="v8.html">V8</a></strong> replaced the <code>caves</code> boolean with a <code>caves</code> array of configurable cave generators (<a href="caves.html">caves</a>).</li>
+<li><strong><a href="v9.html">V9</a></strong> added <code>noiseSampleSizeX/Y/Z</code> (<a href="terrain-and-structures.html#v9-sampling-options">terrain and structures</a>) and switched floating point settings from <code>float</code> to <code>double</code>.</li>
 </ul>
 <p>See the individual version pages for the complete option tables, defaults, examples and exact build numbers.</p>
           </article>
