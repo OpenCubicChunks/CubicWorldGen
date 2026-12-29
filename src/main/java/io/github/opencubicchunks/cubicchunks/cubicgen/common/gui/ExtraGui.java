@@ -51,6 +51,7 @@ public abstract class ExtraGui extends MalisisGui {
     private boolean debug = false;
 
     private List<UIComponent<?>> toAddLater = new ArrayList<>();
+    private int clearingScreenDepth;
 
     {
         try {
@@ -73,7 +74,7 @@ public abstract class ExtraGui extends MalisisGui {
         });
     }
 
-    // a workaround to make UISelect have correct Z order
+    // add top-level popup components after regular screen components so they render on top
     public <T> void delayedAdd(UIComponent<?> toAdd) {
         this.toAddLater.add(toAdd);
     }
@@ -90,7 +91,10 @@ public abstract class ExtraGui extends MalisisGui {
 
     @Override public void removeFromScreen(UIComponent<?> component) {
         addedComponents.remove(component);
-        super.removeFromScreen(component);
+        toAddLater.remove(component);
+        if (clearingScreenDepth == 0) {
+            super.removeFromScreen(component);
+        }
     }
 
     @Override public void close() {
@@ -103,9 +107,15 @@ public abstract class ExtraGui extends MalisisGui {
     }
 
     @Override public void clearScreen() {
-        addedComponents.clear();
-        set.clear();
-        super.clearScreen();
+        clearingScreenDepth++;
+        try {
+            addedComponents.clear();
+            toAddLater.clear();
+            set.clear();
+            super.clearScreen();
+        } finally {
+            clearingScreenDepth--;
+        }
     }
 
     @Override

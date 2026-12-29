@@ -43,6 +43,8 @@ public interface ICwgGuiComponent {
 
     default void setFocused(boolean focused) {}
 
+    default void setOverlayHost(ICwgGuiOverlayHost host) {}
+
     default void preDraw(Minecraft mc, int mouseX, int mouseY, float partialTick) {}
     void drawBackground(Minecraft mc, int mouseX, int mouseY, float partialTick);
     default void drawForeground(Minecraft mc, int mouseX, int mouseY, float partialTick) {}

@@ -35,11 +35,11 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.BiomeOption;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiCheckBox;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiDropdownMenu;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSlider;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIVerticalTableLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.JsonObjectView;
 import net.malisis.core.client.gui.component.UIComponent;
-import net.malisis.core.client.gui.component.interaction.UISelect;
 import net.minecraft.world.biome.Biome;
 
 class BasicSettingsTab {
@@ -55,7 +55,7 @@ class BasicSettingsTab {
     private final CwgGuiCheckBox woodlandMansions;
     private final CwgGuiCheckBox dungeons;
     private final CwgGuiCheckBox alternateStrongholdsPositions;
-    private final UISelect<BiomeOption> biome;
+    private final CwgGuiDropdownMenu<BiomeOption> biome;
 
     private final CwgGuiSlider dungeonCount;
 
@@ -94,7 +94,7 @@ class BasicSettingsTab {
                 .add(wrap(gui, this.alternateStrongholdsPositions = checkBox("alternate_strongholds", conf.getBool("alternateStrongholdsPositions"))),
                         new UIVerticalTableLayout.GridLocation(WIDTH_2_COL * 0, 4, WIDTH_2_COL))
 
-                .add(this.biome = makeBiomeList(gui, conf.getInt("biome")),
+                .add(wrap(gui, this.biome = makeBiomeList(gui, conf.getInt("biome"))),
                         new UIVerticalTableLayout.GridLocation(WIDTH_2_COL * 0, 6, WIDTH_2_COL))
                 .add(wrap(gui, this.dungeonCount = CwgGuiFactory.intSlider(1, 100, conf.getInt("dungeonCount"), "dungeon_count")),
                         new UIVerticalTableLayout.GridLocation(WIDTH_2_COL * 1, 6, WIDTH_2_COL))

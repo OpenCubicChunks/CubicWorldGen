@@ -31,7 +31,7 @@ import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFa
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.symmetricExponentialSlider;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.wrap;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.MalisisGuiUtils.makeUISelect;
-import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.MalisisGuiUtils.malisisText;
+import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.MalisisGuiUtils.vanillaText;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel.Type.CENTERED;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel.Type.LEFT_ALIGN;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui.CustomCubicGui.HORIZONTAL_INSETS;
@@ -41,10 +41,10 @@ import static io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui.Cus
 import static io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui.CustomCubicGui.WIDTH_2_COL;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui.CustomCubicGui.WIDTH_3_COL;
 
-import com.google.common.eventbus.Subscribe;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiCheckBox;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiDropdownMenu;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSlider;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiTextArea;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout;
@@ -52,8 +52,7 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIVer
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.JsonObjectView;
 import net.malisis.core.client.gui.component.UIComponent;
 import net.malisis.core.client.gui.component.container.UIContainer;
-import net.malisis.core.client.gui.component.interaction.UISelect;
-import net.malisis.core.client.gui.event.ComponentEvent;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.util.EnumFacing;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
@@ -106,7 +105,7 @@ class AdvancedTerrainShapeTab {
     // preview
     private final CwgGuiCheckBox keepPreviewVisible;
     private final CwgGuiSlider biomeScaleSlider, biomeOffsetSlider;
-    private final UISelect<EnumFacing.Axis> horizontalAxis;
+    private final CwgGuiDropdownMenu<EnumFacing.Axis> horizontalAxis;
     private final CwgGuiCheckBox lockXZ;
     private final CwgGuiCheckBox showPreview;
     private final DoubleSupplier getWaterLevel;
@@ -269,8 +268,8 @@ class AdvancedTerrainShapeTab {
                         new UIVerticalTableLayout.GridLocation(0, ++gridY, 4))
                 .add(wrap(gui, lockXZ = checkBox("lock_xz_together", true)),
                         new UIVerticalTableLayout.GridLocation(0, ++gridY, 4))
-                .add(horizontalAxis = makeUISelect(gui, Arrays.asList(EnumFacing.Axis.X, EnumFacing.Axis.Z))
-                                .setLabelPattern(malisisText("preview_horizontal_axis", ": %s")),
+                .add(wrap(gui, horizontalAxis = makeUISelect(gui, Arrays.asList(EnumFacing.Axis.X, EnumFacing.Axis.Z))
+                                .setLabelFunction(axis -> I18n.format(vanillaText("preview_horizontal_axis")) + ": " + axis)),
                         new UIVerticalTableLayout.GridLocation(0, ++gridY, 4));
         settingsContrainer.setSize(settingsSize, previewHeight);
 
@@ -295,12 +294,7 @@ class AdvancedTerrainShapeTab {
         lockExpectedHeights.onClick(check -> updateExpectedHeightsIfNeeded());
         biomeScaleSlider.onUpdate(slider -> preview.setBiomeScale((float) slider.getSliderValue()));
         biomeOffsetSlider.onUpdate(slider -> preview.setBiomeOffset((float) slider.getSliderValue()));
-        horizontalAxis.register(new Object() {
-            @Subscribe
-            public void onUpdate(ComponentEvent.ValueChange<UISelect<EnumFacing.Axis>, EnumFacing.Axis> evt) {
-                preview.setShownAxis(evt.getNewValue());
-            }
-        });
+        horizontalAxis.onChange(preview::setShownAxis);
         lockXZ.onClick(check -> setLockedXZ(check.isChecked()));
         showPreview.onClick(check -> preview.setEnabled(check.isChecked()));
         depthNoisePeriodX.onUpdate(slider -> {

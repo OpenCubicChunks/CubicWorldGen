@@ -24,6 +24,7 @@
 package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component;
 
 import io.github.opencubicchunks.cubicchunks.cubicgen.asm.mixin.common.accessor.IGuiLabel;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import net.malisis.core.client.gui.ClipArea;
 import net.malisis.core.client.gui.GuiRenderer;
 import net.malisis.core.client.gui.MalisisGui;
@@ -40,15 +41,19 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderHelper;
 import org.lwjgl.opengl.GL11;
 
+import java.util.IdentityHashMap;
+import java.util.Map;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 
 @Deprecated // this is temporary for incremental migration only
-public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<WrappedVanillaComponent<T>> implements IClipable {
+public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<WrappedVanillaComponent<T>>
+        implements IClipable, ICwgGuiOverlayHost {
 
     private final T vanillaComponent;
+    private final Map<CwgGuiComponent, WrappedVanillaComponent<?>> overlays = new IdentityHashMap<>();
     private final IntSupplier getX;
     private final IntSupplier getY;
     private final IntConsumer setX;
@@ -154,6 +159,10 @@ public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<Wr
         this.mouseScroll = mouseScroll;
         this.keyHandler = keyHandler;
 
+        if (vanillaComponent instanceof ICwgGuiComponent) {
+            ((ICwgGuiComponent) vanillaComponent).setOverlayHost(this);
+        }
+
         setSize(getWidth.getAsInt(), getHeight.getAsInt());
         setPosition(getX.getAsInt(), getY.getAsInt());
         // render foreground from fake tooltip for proper z-ordering
@@ -196,10 +205,77 @@ public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<Wr
         return self();
     }
 
+    @Override public void setParent(UIComponent<?> parent) {
+        super.setParent(parent);
+        if (parent == null) {
+            removeOverlays();
+        }
+    }
+
+    private void removeOverlays() {
+        if (overlays.isEmpty()) {
+            return;
+        }
+        for (WrappedVanillaComponent<?> overlay : overlays.values()) {
+            getGui().removeFromScreen(overlay);
+        }
+        overlays.clear();
+    }
+
     @Override public void setFocused(boolean focused) {
         super.setFocused(focused);
         if (vanillaComponent instanceof ICwgGuiComponent) {
             ((ICwgGuiComponent) vanillaComponent).setFocused(focused);
+        }
+    }
+
+    @Override public boolean isVisible() {
+        return super.isVisible() && (isVisible == null || isVisible.getAsBoolean());
+    }
+
+    @Override public int getOwnerScreenX() {
+        return screenX();
+    }
+
+    @Override public int getOwnerScreenY() {
+        return screenY();
+    }
+
+    @Override public int getOwnerHeight() {
+        return getHeight();
+    }
+
+    @Override public void addOverlay(CwgGuiComponent overlay) {
+        if (overlays.containsKey(overlay)) {
+            return;
+        }
+        WrappedVanillaComponent<CwgGuiComponent> overlayWrapper = WrappedVanillaComponent.of(getGui(), overlay);
+        overlayWrapper.setZIndex(300);
+        overlays.put(overlay, overlayWrapper);
+        MalisisGui gui = getGui();
+        if (gui instanceof ExtraGui) {
+            ((ExtraGui) gui).delayedAdd(overlayWrapper);
+        } else {
+            gui.addToScreen(overlayWrapper);
+        }
+    }
+
+    @Override public void updateOverlayBounds(CwgGuiComponent overlay, int x, int y, int width, int height) {
+        WrappedVanillaComponent<?> overlayWrapper = overlays.get(overlay);
+        if (overlayWrapper == null) {
+            return;
+        }
+        if (overlayWrapper.getX() != x || overlayWrapper.getY() != y) {
+            overlayWrapper.setPosition(x, y);
+        }
+        if (overlayWrapper.getWidth() != width || overlayWrapper.getHeight() != height) {
+            overlayWrapper.setSize(width, height);
+        }
+    }
+
+    @Override public void focusOwner(CwgGuiComponent owner) {
+        if (owner == vanillaComponent) {
+            setFocused(true);
         }
     }
 

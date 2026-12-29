@@ -42,6 +42,7 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.GuiOverlay;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiBlockStateButton;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiButton;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiCheckBox;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiDropdownMenu;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiUserFunctionEdit;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIList;
@@ -57,7 +58,6 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper.BlockDesc;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper.BlockStateDesc;
 import net.malisis.core.client.gui.component.UIComponent;
 import net.malisis.core.client.gui.component.container.UIContainer;
-import net.malisis.core.client.gui.component.interaction.UISelect;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
@@ -196,7 +196,7 @@ public class LakeSettingsTab {
         private final CwgGuiLabel biomeSelectionLabel;
 
         private final UISplitLayout<?> biomeSelectionSplit;
-        private final UISelect<CustomGeneratorSettings.FilterType> biomeSelectMode;
+        private final CwgGuiDropdownMenu<CustomGeneratorSettings.FilterType> biomeSelectMode;
         private final CwgGuiButton selectAllBiomesBtn;
         private final CwgGuiButton invertBiomeSelection;
         private final UIVerticalTableLayout<?> biomeTable;
@@ -246,7 +246,7 @@ public class LakeSettingsTab {
             UIContainer<?> biomeSelectionLeft = new UIVerticalTableLayout<>(gui, 1)
                     .setInsets(1, 1, 0, 0);
             biomeSelectionLeft.add(
-                    biomeSelectMode = makeUISelect(gui, Arrays.asList(CustomGeneratorSettings.FilterType.values())),
+                    wrap(gui, biomeSelectMode = makeUISelect(gui, Arrays.asList(CustomGeneratorSettings.FilterType.values()))),
                     wrap(gui, selectAllBiomesBtn = button("select_all")),
                     wrap(gui, invertBiomeSelection = button("invert_selection"))
             );

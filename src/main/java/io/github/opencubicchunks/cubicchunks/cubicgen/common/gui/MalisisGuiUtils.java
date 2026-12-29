@@ -25,10 +25,10 @@ package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui;
 
 import com.google.common.base.Converter;
 import io.github.opencubicchunks.cubicchunks.cubicgen.CustomCubicMod;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiDropdownMenu;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIRangeSlider;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.converter.Converters;
 import net.malisis.core.client.gui.MalisisGui;
-import net.malisis.core.client.gui.component.interaction.UISelect;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.biome.Biome;
@@ -91,15 +91,11 @@ public class MalisisGuiUtils {
         return slider;
     }
 
-    public static <T> UISelect<T> makeUISelect(MalisisGui gui, Iterable<T> values) {
-        UISelect<T> select = new UISelect<T>(gui, 10, values) {{
-            gui.removeFromScreen(this.optionsContainer);
-            ((ExtraGui) gui).delayedAdd(this.optionsContainer);
-        }};
-        return select;
+    public static <T> CwgGuiDropdownMenu<T> makeUISelect(MalisisGui gui, Iterable<T> values) {
+        return new CwgGuiDropdownMenu<>(10, values);
     }
 
-    public static UISelect<BiomeOption> makeBiomeList(MalisisGui gui, int selectedId) {
+    public static CwgGuiDropdownMenu<BiomeOption> makeBiomeList(MalisisGui gui, int selectedId) {
         List<BiomeOption> biomes = new ArrayList<>();
         Map<Integer, BiomeOption> byId = new HashMap<>();
         biomes.add(BiomeOption.ALL);
@@ -108,7 +104,7 @@ public class MalisisGuiUtils {
             biomes.add(bo);
             byId.put(Biome.REGISTRY.getIDForObject(biome), bo);
         }
-        UISelect<BiomeOption> select = makeUISelect(gui, biomes);
+        CwgGuiDropdownMenu<BiomeOption> select = makeUISelect(gui, biomes);
 
         select.select(byId.getOrDefault(selectedId, BiomeOption.ALL));
 

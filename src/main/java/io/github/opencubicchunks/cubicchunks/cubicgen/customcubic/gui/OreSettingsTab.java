@@ -30,6 +30,7 @@ import com.google.common.eventbus.Subscribe;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiBlockStateButton;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiCheckBox;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiDropdownMenu;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSlider;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UILayout;
@@ -47,7 +48,6 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper.BlockStateD
 import net.malisis.core.client.gui.component.UIComponent;
 import net.malisis.core.client.gui.component.container.UIContainer;
 import net.malisis.core.client.gui.component.interaction.UIButton;
-import net.malisis.core.client.gui.component.interaction.UISelect;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
@@ -283,7 +283,7 @@ class OreSettingsTab {
             this.block = new CwgGuiBlockStateButton(conf.getBlockState("blockstate"));
             this.name = label(LEFT_ALIGN);
             UIButton delete = new UIButton(gui, malisisText("delete")).setSize(10, 20).setAutoSize(false);
-            UISelect<OreGenType> type = makeUISelect(gui, Arrays.asList(OreGenType.values()));
+            CwgGuiDropdownMenu<OreGenType> type = makeUISelect(gui, Arrays.asList(OreGenType.values()));
 
             this.size = intSlider(1, 50, conf.getInt("spawnSize"), "spawn_size");
             this.attempts = intSlider(1, 40, conf.getInt("spawnTries"), "spawn_tries");
@@ -310,7 +310,7 @@ class OreSettingsTab {
                     conf.getFloat("minHeight"), conf.getFloat("maxHeight"), baseHeight, heightVariation);
 
             UISplitLayout<?> deleteTypeArea =
-                    new UISplitLayout<>(gui, Type.STACKED, delete, type).sizeWeights(1, 1).setSizeOf(UISplitLayout.Pos.SECOND, 10)
+                    new UISplitLayout<>(gui, Type.STACKED, delete, wrap(gui, type)).sizeWeights(1, 1).setSizeOf(UISplitLayout.Pos.SECOND, 10)
                             .setSize(0, 30);
             UIVerticalTableLayout<?> mainArea = new UIVerticalTableLayout<>(gui, 6).autoFitToContent(true);
 
@@ -332,21 +332,18 @@ class OreSettingsTab {
                 }
             });
             this.selectBiomes.onClick(check -> allowSelectBiomes(biomesArea, check.isChecked()));
-            type.register(new Object() {
-                @Subscribe
-                public void onClick(UISelect.SelectEvent<OreGenType> evt) {
-                    if (evt.getNewValue() == genType) {
-                        return;
-                    }
-                    if (evt.getNewValue() == OreGenType.UNIFORM) {
-                        conf = JsonObjectView.of(PERIODIC_TO_STANDARD_TRANSFORM.transform(toJson(), null));
-                        genType = OreGenType.UNIFORM;
-                    } else {
-                        conf = JsonObjectView.of(STANDARD_TO_PERIODIC_TRANSFORM.transform(toJson(), null));
-                        genType = OreGenType.PERIODIC_GAUSSIAN;
-                    }
-                    init(gui);
+            type.onChange(newType -> {
+                if (newType == genType) {
+                    return;
                 }
+                if (newType == OreGenType.UNIFORM) {
+                    conf = JsonObjectView.of(PERIODIC_TO_STANDARD_TRANSFORM.transform(toJson(), null));
+                    genType = OreGenType.UNIFORM;
+                } else {
+                    conf = JsonObjectView.of(STANDARD_TO_PERIODIC_TRANSFORM.transform(toJson(), null));
+                    genType = OreGenType.PERIODIC_GAUSSIAN;
+                }
+                init(gui);
             });
             type.select(genType);
 
