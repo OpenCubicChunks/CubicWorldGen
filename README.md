@@ -20,6 +20,7 @@ The site is published with GitHub Pages at:
 The following are rebuilt by `scripts/build_site.py` and committed only because GitHub Pages serves them directly:
 
 - `index.html`, `preset-format.html`, `*.html` — generated static pages and `404.html`.
+- `version.json` — generated build ID used by the client-side stale-page check.
 - `assets/` — copied/generated site assets (`assets/css/style.css`, `assets/js/site.js`, `assets/js/search-index.js`, `assets/img/favicon.svg`).
 
 Generated HTML files begin with a `GENERATED FILE` comment; the build script also marks generated CSS/JS/SVG copies and `assets/js/search-index.js`.

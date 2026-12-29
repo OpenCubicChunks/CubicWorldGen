@@ -82,6 +82,10 @@ def page_file(slug: str) -> str:
     return "index.html" if slug.lower() == "home" else f"{slug.lower()}.html"
 
 
+def page_url(slug: str, build_id: str) -> str:
+    return f"{page_file(slug)}?v={build_id}"
+
+
 def collect_sources() -> dict[str, Path]:
     sources: dict[str, Path] = {}
     for path in sorted(CONTENT.rglob("*.md")):
@@ -159,7 +163,7 @@ def extract_description(md_text: str) -> str:
     return SITE_TAGLINE
 
 
-def render_nav(active_slug: str) -> str:
+def render_nav(active_slug: str, build_id: str) -> str:
     parts = []
     for group, entries in NAV:
         parts.append(f'<div class="nav-group" data-nav-group>')
@@ -171,19 +175,19 @@ def render_nav(active_slug: str) -> str:
                 parts.append(f'<div class="nav-subtitle">{html.escape(entry["label"])}</div>')
                 parts.append('<ul class="nav-sublist">')
                 for child in entry["children"]:
-                    parts.append(render_nav_item(child, active_slug))
+                    parts.append(render_nav_item(child, active_slug, build_id))
                 parts.append('</ul></li>')
             else:
-                parts.append(render_nav_item(entry, active_slug))
+                parts.append(render_nav_item(entry, active_slug, build_id))
         parts.append('</ul></div>')
     return "\n".join(parts)
 
 
-def render_nav_item(entry: dict, active_slug: str) -> str:
+def render_nav_item(entry: dict, active_slug: str, build_id: str) -> str:
     active = entry["slug"].lower() == active_slug.lower()
     cls = "nav-link active" if active else "nav-link"
     current = ' aria-current="page"' if active else ""
-    url = page_file(entry["slug"])
+    url = page_url(entry["slug"], build_id)
     return (
         f'<li><a class="{cls}" href="{url}" data-title="{html.escape(entry["label"])}"{current}>'
         f'{html.escape(entry["label"])}</a></li>'
@@ -221,7 +225,7 @@ def template(
     build_id: str = "",
 ) -> str:
     page_title = SITE_TITLE if title == SITE_TITLE else f"{title} · {SITE_TITLE}"
-    breadcrumb = ['<a href="index.html">Home</a>']
+    breadcrumb = [f'<a href="index.html?v={build_id}">Home</a>']
     if breadcrumb_group and active_slug.lower() != "home":
         breadcrumb.append(f"<span>{html.escape(breadcrumb_group)}</span>")
     if active_slug.lower() != "home" and title != SITE_TITLE:
@@ -261,12 +265,12 @@ def template(
     <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html?v={build_id}">
       <span class="brand-mark" aria-hidden="true">◈</span>
       <span class="brand-text"><strong>CubicWorldGen</strong><small>Documentation</small></span>
     </a>
     <div class="header-actions">
-      <a class="header-link" href="search.html" aria-label="Search documentation" title="Search documentation">
+      <a class="header-link" href="search.html?v={build_id}" aria-label="Search documentation" title="Search documentation">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 1 0 3.96 11.66l4.44 4.44 1.41-1.41-4.44-4.44A6.5 6.5 0 0 0 9.5 3Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
         <span class="header-link-text">Search</span>
       </a>
@@ -284,7 +288,7 @@ def template(
         <input id="nav-filter" type="search" placeholder="Filter navigation…" autocomplete="off">
       </div>
       <nav class="sidebar-nav" aria-label="Documentation navigation">
-        {render_nav(active_slug)}
+        {render_nav(active_slug, build_id)}
       </nav>
       <div class="sidebar-footer">
         <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub repository ↗</a>
@@ -375,7 +379,7 @@ def build() -> None:
                 target = target[:-3]
             key_target = target.lower()
             if key_target in slug_map:
-                new_href = slug_map[key_target] + sep + anchor
+                new_href = f"{slug_map[key_target]}?v={build_id}{sep}{anchor}"
                 return f'href={quote}{new_href}{quote}'
             return match.group(0)
 
@@ -406,7 +410,7 @@ def build() -> None:
             {
                 "title": page_title,
                 "label": label_for.get(key, page_title),
-                "url": page_file(key),
+                "url": page_url(key, build_id),
                 "group": group_for.get(key, ""),
                 "headings": headings,
                 "text": plain_text,
@@ -444,10 +448,10 @@ def build() -> None:
     )
 
     # 404 page.
-    not_found_body = '''<h1>Page not found</h1>
+    not_found_body = f'''<h1>Page not found</h1>
 <p>The page you requested does not exist in the CubicWorldGen documentation.</p>
-<p><a class="button" href="index.html">Go to the documentation home</a></p>
-<p>You can also try the <a href="search.html">search page</a>.</p>'''
+<p><a class="button" href="index.html?v={build_id}">Go to the documentation home</a></p>
+<p>You can also try the <a href="search.html?v={build_id}">search page</a>.</p>'''
     not_found = template(
         title="Page not found",
         description="Page not found in the CubicWorldGen documentation.",
@@ -456,8 +460,12 @@ def build() -> None:
         build_id=build_id,
     )
     (ROOT / "404.html").write_text(not_found, encoding="utf-8")
+    (ROOT / "version.json").write_text(
+        json.dumps({"build": build_id}, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
 
-    print(f"Built {len(sources)} content pages, search index and 404 page into {ROOT}")
+    print(f"Built {len(sources)} content pages, search index, version info and 404 page into {ROOT}")
 
 
 if __name__ == "__main__":
