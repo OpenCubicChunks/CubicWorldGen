@@ -86,6 +86,8 @@ The terrain/noise and old lake/structure fields below have the same semantics as
 
 ## Example: complete preset with one full layer
 
+Both the root and the layer are complete serialized settings objects in this period-accurate example; the layer differs only in `biome: 20` and includes its own full ore lists and empty `cubeAreas` map. Because there is no minimization or layer inheritance in this revision, a hand-written layer that omits fields gets constructor defaults (including empty ore lists), not the parent's values. Also still absent: `replacerConfig` (next revision), `expected*`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).
+
 ```json
 {
   "waterLevel": 63,
@@ -486,4 +488,28 @@ The terrain/noise and old lake/structure fields below have the same semantics as
 }
 ```
 
-Both the root and the layer are complete serialized settings objects in this period-accurate example; the layer differs only in `biome: 20` and includes its own full ore lists and empty `cubeAreas` map. Because there is no minimization or layer inheritance in this revision, a hand-written layer that omits fields gets constructor defaults (including empty ore lists), not the parent's values. Also still absent: `replacerConfig` (next revision), `expected*`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).
+## Feature fragments
+
+`...` marks unchanged fields or elements; these fragments are excerpts, not complete presets. The first fragment isolates the cube-area pair already used in the example above.
+
+### Cube-area bounds and settings
+
+```json
+{
+  ...
+  "cubeAreas": [
+    [
+      { "minX": -8, "minY": 0, "minZ": -8, "maxX": 8, "maxY": 3, "maxZ": 8 },
+      {
+        ...
+        "waterLevel": 50,
+        "biome": 1,
+        ...
+      }
+    ]
+  ],
+  ...
+}
+```
+
+`cubeAreas` is a map from `IntAABB` bounds to a full `CustomGeneratorSettings` object, written by Gson with complex map keys as an array of `[bounds, settings]` pairs. Bounds are inclusive cube coordinates (`minX <= x <= maxX`, `minY <= y <= maxY`, `minZ <= z <= maxZ`); a layer's settings replace the root settings for every cube whose coordinates fall inside its box. The layer in the fragment is abbreviated with `...`: in this revision it must be a complete settings object (as in the full example above) and has no automatic inheritance from the root. The default empty `cubeAreas` map serializes as `{}`.

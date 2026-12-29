@@ -117,6 +117,8 @@ Keys use the `cubicchunks:` prefix:
 
 ## Example: complete default preset
 
+This is the complete default serialized preset at the reference snapshot: every root field, all 13 standard + 1 lapis periodic ore entries (with the early-iron `spawnSize: 33`, `spawnTries: 10` values), an empty `cubeAreas` map, and the full 11-key `cubicchunks:` replacer defaults with empty overrides. Still absent: `expectedBaseHeight`/`expectedHeightVariation`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).
+
 ```json
 {
   "waterLevel": 63,
@@ -329,4 +331,32 @@ Keys use the `cubicchunks:` prefix:
 }
 ```
 
-This is the complete default serialized preset at the reference snapshot: every root field, all 13 standard + 1 lapis periodic ore entries (with the early-iron `spawnSize: 33`, `spawnTries: 10` values), an empty `cubeAreas` map, and the full 11-key `cubicchunks:` replacer defaults with empty overrides. Still absent: `expectedBaseHeight`/`expectedHeightVariation`/`actualHeight`/`genInBlockstates` (V1), `version` (V3).
+## Feature fragments
+
+`...` marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.
+
+### Replacer defaults and overrides
+
+```json
+{
+  ...
+  "waterLevel": 63,
+  ...
+  "replacerConfig": {
+    "defaults": {
+      ...
+      "cubicchunks:water_level": 63.0,
+      "cubicchunks:height_scale": 64.0,
+      "cubicchunks:height_offset": 64.0,
+      "cubicchunks:mesa_depth": 24.0,
+      "cubicchunks:ocean_block": { "Name": "minecraft:lava", "Properties": { "level": "0" } },
+      "cubicchunks:terrain_fill_block": { "Name": "minecraft:stone", "Properties": { "variant": "stone" } },
+      ...
+    },
+    "overrides": {}
+  },
+  ...
+}
+```
+
+`replacerConfig` configures the fixed biome block replacer providers. `defaults` and `overrides` are objects keyed by namespaced option IDs (`cubicchunks:` in this revision); values are numbers or block-state objects. In this revision a present `replacerConfig` is built from only the supplied keys, so both maps and all built-in option keys should be present (omitting the whole field on input uses the built-in defaults). `terrain_fill_block` is placed where density is positive; `ocean_block` is placed in air below `water_level`; `mesa_depth` and the noise options tune the fixed surface replacers. `createBiomeBlockReplacerConfig()` copies top-level `waterLevel`, `heightFactor` and `heightOffset` into `water_level`, `height_scale` and `height_offset`. In this exact revision `defaults` wins over `overrides` because of a precedence bug (fixed in CC `0.0.849.0`), so effective overrides for existing keys belong in `defaults` until then.

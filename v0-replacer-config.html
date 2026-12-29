@@ -7,7 +7,7 @@
   <meta name="description" content="Introduced in CubicChunks 0.0.842.0 (25f83145, “Add biome block replacer customization”), present at reference snapshot 0.0.843.0 (8751d1f1).">
   <meta name="theme-color" content="#2b6cb0">
   <title>V0 (third revision) — biome replacer config · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=62c0eb091f" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=65ed40ccc9" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=62c0eb091f">
+  <link rel="stylesheet" href="assets/css/style.css?v=65ed40ccc9">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -452,6 +452,7 @@
 </ul>
 <p><code>surface_depth_limit</code> is not present in this revision (it was added in V4 with default <code>9.0</code>). Note that in this revision the <code>overrides</code> map had reversed precedence in <code>BiomeBlockReplacerConfig.getValue</code> (<code>defaults</code> won over <code>overrides</code>); this was fixed in CC <code>0.0.849.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/03b8ac1ca22b6cc4a8f58ec777abcb098825ac71"><code>03b8ac1c</code></a>). Value type conventions and semantics are the same as in the <a href="legacy-replacer-config.html">legacy replacer config</a> page.</p>
 <h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<p>This is the complete default serialized preset at the reference snapshot: every root field, all 13 standard + 1 lapis periodic ore entries (with the early-iron <code>spawnSize: 33</code>, <code>spawnTries: 10</code> values), an empty <code>cubeAreas</code> map, and the full 11-key <code>cubicchunks:</code> replacer defaults with empty overrides. Still absent: <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code>/<code>actualHeight</code>/<code>genInBlockstates</code> (V1), <code>version</code> (V3).</p>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
   &quot;caves&quot;: true,
@@ -662,7 +663,30 @@
   }
 }
 </code></pre>
-<p>This is the complete default serialized preset at the reference snapshot: every root field, all 13 standard + 1 lapis periodic ore entries (with the early-iron <code>spawnSize: 33</code>, <code>spawnTries: 10</code> values), an empty <code>cubeAreas</code> map, and the full 11-key <code>cubicchunks:</code> replacer defaults with empty overrides. Still absent: <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code>/<code>actualHeight</code>/<code>genInBlockstates</code> (V1), <code>version</code> (V3).</p>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="replacer-defaults-and-overrides">Replacer defaults and overrides</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;waterLevel&quot;: 63,
+  ...
+  &quot;replacerConfig&quot;: {
+    &quot;defaults&quot;: {
+      ...
+      &quot;cubicchunks:water_level&quot;: 63.0,
+      &quot;cubicchunks:height_scale&quot;: 64.0,
+      &quot;cubicchunks:height_offset&quot;: 64.0,
+      &quot;cubicchunks:mesa_depth&quot;: 24.0,
+      &quot;cubicchunks:ocean_block&quot;: { &quot;Name&quot;: &quot;minecraft:lava&quot;, &quot;Properties&quot;: { &quot;level&quot;: &quot;0&quot; } },
+      &quot;cubicchunks:terrain_fill_block&quot;: { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;stone&quot; } },
+      ...
+    },
+    &quot;overrides&quot;: {}
+  },
+  ...
+}
+</code></pre>
+<p><code>replacerConfig</code> configures the fixed biome block replacer providers. <code>defaults</code> and <code>overrides</code> are objects keyed by namespaced option IDs (<code>cubicchunks:</code> in this revision); values are numbers or block-state objects. In this revision a present <code>replacerConfig</code> is built from only the supplied keys, so both maps and all built-in option keys should be present (omitting the whole field on input uses the built-in defaults). <code>terrain_fill_block</code> is placed where density is positive; <code>ocean_block</code> is placed in air below <code>water_level</code>; <code>mesa_depth</code> and the noise options tune the fixed surface replacers. <code>createBiomeBlockReplacerConfig()</code> copies top-level <code>waterLevel</code>, <code>heightFactor</code> and <code>heightOffset</code> into <code>water_level</code>, <code>height_scale</code> and <code>height_offset</code>. In this exact revision <code>defaults</code> wins over <code>overrides</code> because of a precedence bug (fixed in CC <code>0.0.849.0</code>), so effective overrides for existing keys belong in <code>defaults</code> until then.</p>
           </article>
           <footer class="page-footer">
             <span>CubicWorldGen Configuration Documentation</span>
@@ -671,11 +695,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#changes-from-the-second-v0">Changes from the second V0</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#legacy-replacer-config-options-in-this-revision">Legacy replacer config options in this revision</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#changes-from-the-second-v0">Changes from the second V0</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#legacy-replacer-config-options-in-this-revision">Legacy replacer config options in this revision</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#replacer-defaults-and-overrides">Replacer defaults and overrides</a></li></ul></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=62c0eb091f" defer></script>
+  <script src="assets/js/site.js?v=65ed40ccc9" defer></script>
 </body>
 </html>

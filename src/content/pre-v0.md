@@ -138,6 +138,8 @@ See [terrain and structures](terrain-and-structures) for exact semantics of thes
 
 ## Example: complete default preset
 
+This is the complete default preset produced by `CustomGeneratorSettings.defaults().toJson()` at the reference snapshot. Every non-null field is written explicitly by Gson.
+
 ```json
 {
   "waterLevel": 63,
@@ -264,4 +266,73 @@ See [terrain and structures](terrain-and-structures) for exact semantics of thes
 }
 ```
 
-The complete default preset above has 49 non-ore settings and 72 ore-related keys: 13 prefixes with the five standard fields (minus the nonexistent `hillsEmeraldOreSpawnSize`) plus the three extra `lapisLazuli` periodic fields. This matches the full `toJson()` output of the reference snapshot. A hand-written preset may omit fields and use the defaults above, but CWG-generated presets always wrote all of them.
+The complete default preset has 49 non-ore settings and 72 ore-related keys: 13 prefixes with the five standard fields (minus the nonexistent `hillsEmeraldOreSpawnSize`) plus the three extra `lapisLazuli` periodic fields. A hand-written preset may omit fields and use the defaults above, but CWG-generated presets always wrote all of them.
+
+## Feature fragments
+
+In the fragments below, `...` marks unchanged default fields or surrounding entries; the fragments are illustrative excerpts, not complete presets.
+
+### Legacy standard ore fields
+
+```json
+{
+  ...
+  "ironOreSpawnSize": 9,
+  "ironOreSpawnTries": 20,
+  "ironOreSpawnProbability": 0.25,
+  "ironOreSpawnMinHeight": -Infinity,
+  "ironOreSpawnMaxHeight": 0.0,
+  "goldOreSpawnSize": 9,
+  "goldOreSpawnTries": 2,
+  "goldOreSpawnProbability": 0.5,
+  "goldOreSpawnMinHeight": -Infinity,
+  "goldOreSpawnMaxHeight": -0.5,
+  ...
+}
+```
+
+Each prefix (`dirt`, `ironOre`, `goldOre`, ...) is one independent ore configuration. `SpawnSize` is the block count passed to vanilla `WorldGenMinable`, `SpawnTries` is the number of attempts per cube, `SpawnProbability` is a per-attempt probability multiplier, and `SpawnMinHeight`/`SpawnMaxHeight` are normalized height bounds converted with `heightFactor` and `heightOffset`. The block state and biome filter are hard-coded per prefix rather than stored in JSON. `hillsEmeraldOre` has no `SpawnSize` key.
+
+### Periodic lapis fields
+
+```json
+{
+  ...
+  "lapisLazuliSpawnSize": 7,
+  "lapisLazuliSpawnTries": 1,
+  "lapisLazuliSpawnProbability": 0.93330777,
+  "lapisLazuliHeightMean": -0.75,
+  "lapisLazuliHeightStdDeviation": 0.11231705,
+  "lapisLazuliHeightSpacing": 3.0,
+  "lapisLazuliSpawnMinHeight": -Infinity,
+  "lapisLazuliSpawnMaxHeight": -0.5,
+  ...
+}
+```
+
+`lapisLazuli` is the only Pre-V0 ore with a periodic bell-curve placement: `HeightMean` centers the curve, `HeightStdDeviation` controls its width, and `HeightSpacing` repeats it in bands along Y. `SpawnMinHeight`/`SpawnMaxHeight` still clamp the allowed range.
+
+### Terrain shape and noise
+
+```json
+{
+  ...
+  "heightVariationFactor": 64.0,
+  "specialHeightVariationFactorBelowAverageY": 0.25,
+  "heightVariationOffset": 0.0,
+  "heightFactor": 64.0,
+  "heightOffset": 64.0,
+  "depthNoiseFactor": 1.024,
+  ...
+  "selectorNoiseFactor": 12.75,
+  "selectorNoiseOffset": 0.5,
+  ...
+  "lowNoiseFactor": 1.0,
+  "highNoiseFactor": 1.0,
+  ...
+  "highNoiseOctaves": 16,
+  ...
+}
+```
+
+These fields control the terrain noise and shape: the height factors/offset scale and offset biome height and terrain variation, while the selector, depth, low and high noise blocks configure the noise multipliers, offsets, frequencies and octave counts listed in the table above. In Pre-V0 `heightFactor`/`heightOffset` are also the normalization values for ore heights.

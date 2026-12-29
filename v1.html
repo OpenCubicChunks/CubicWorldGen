@@ -7,7 +7,7 @@
   <meta name="description" content="V1 is the last CustomCubic preset format shipped in CubicChunks before the generator moved to the CubicWorldGen module. It has no version field yet.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V1 — genInBlockstates and expected heights · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=62c0eb091f" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=65ed40ccc9" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=62c0eb091f">
+  <link rel="stylesheet" href="assets/css/style.css?v=65ed40ccc9">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -540,6 +540,7 @@
 </tbody>
 </table></div>
 <h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<p>This is the complete default serialized preset at the reference snapshot. Every <code>standardOres</code> and <code>periodicGaussianOres</code> entry has <code>biomes</code> and <code>genInBlockstates</code> set to <code>null</code>, so those keys are absent in the output (Gson omits null fields). The example also includes the complete 11-key <code>cubicchunks:</code> replacer config, the default iron values (<code>spawnSize: 9</code>, <code>spawnTries: 20</code>), and expected heights <code>64/64/256</code>.</p>
 <pre><code class="language-json">{
   &quot;waterLevel&quot;: 63,
   &quot;caves&quot;: true,
@@ -753,7 +754,39 @@
   }
 }
 </code></pre>
-<p>This is the complete default serialized preset at the reference snapshot. Every <code>standardOres</code> and <code>periodicGaussianOres</code> entry has <code>biomes</code> and <code>genInBlockstates</code> set to <code>null</code>, so those keys are absent in the output (Gson omits null fields). If <code>genInBlockstates</code> is non-null, it is serialized as an array such as <code>[{ "Name": "minecraft:stone", "Properties": { "variant": "stone" } }]</code>. The example also includes the complete 11-key <code>cubicchunks:</code> replacer config and the default iron values (<code>spawnSize: 9</code>, <code>spawnTries: 20</code>).</p>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="expected-heights">Expected heights</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;expectedBaseHeight&quot;: 100.0,
+  &quot;expectedHeightVariation&quot;: 128.0,
+  &quot;actualHeight&quot;: 320.0,
+  ...
+}
+</code></pre>
+<p><code>expectedBaseHeight</code> and <code>expectedHeightVariation</code> replace <code>heightFactor</code>/<code>heightOffset</code> for ore and lake height math: a normalized height <code>h</code> becomes <code>round(h * expectedHeightVariation + expectedBaseHeight)</code> blocks. <code>actualHeight</code> advertises the generated Y range (<code>calculateGenerationHeightRange</code> returns <code>0..actualHeight</code>). The full default preset above uses <code>64.0</code>, <code>64.0</code> and <code>256.0</code>.</p>
+<h3 id="ore-geninblockstates">Ore <code>genInBlockstates</code></h3>
+<pre><code class="language-json">{
+  ...
+  &quot;standardOres&quot;: [
+    ...
+    {
+      ...
+      &quot;blockstate&quot;: { &quot;Name&quot;: &quot;minecraft:gold_ore&quot; },
+      &quot;biomes&quot;: [&quot;minecraft:mesa&quot;, &quot;minecraft:mesa_rock&quot;],
+      &quot;genInBlockstates&quot;: [
+        { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;stone&quot; } },
+        { &quot;Name&quot;: &quot;minecraft:stone&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;granite&quot; } }
+      ],
+      ...
+    },
+    ...
+  ],
+  ...
+}
+</code></pre>
+<p><code>genInBlockstates</code> is an array of block-state objects passed to vanilla <code>WorldGenMinable</code> as the set of blocks the vein may replace. <code>null</code> (and therefore an omitted key in Gson output) means the vanilla default: natural stone variants only. It exists on both <code>StandardOreConfig</code> and <code>PeriodicGaussianOreConfig</code>. <code>biomes</code> is an array of biome registry names; omitting it leaves the entry unrestricted.</p>
 <h2 id="migration-notes">Migration notes</h2>
 <ul>
 <li>The old data fixers (<code>registerDataFixers</code>) run at fix versions <code>-1</code>, <code>0</code>, <code>1</code>, <code>2</code>; they add <code>expectedBaseHeight</code>/<code>expectedHeightVariation</code>/<code>actualHeight</code>, <code>cubeAreas</code>, <code>replacerConfig</code>, and convert legacy ore fields to arrays if needed.</li>
@@ -768,11 +801,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#changes-in-the-v1-range">Changes in the V1 range</a></li><li><a href="#changes-from-the-third-v0">Changes from the third V0</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#migration-notes">Migration notes</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#omitted-field-behavior">Omitted-field behavior</a></li><li><a href="#changes-in-the-v1-range">Changes in the V1 range</a></li><li><a href="#changes-from-the-third-v0">Changes from the third V0</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#expected-heights">Expected heights</a></li><li><a href="#ore-geninblockstates">Ore genInBlockstates</a></li></ul></li><li><a href="#migration-notes">Migration notes</a></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=62c0eb091f" defer></script>
+  <script src="assets/js/site.js?v=65ed40ccc9" defer></script>
 </body>
 </html>

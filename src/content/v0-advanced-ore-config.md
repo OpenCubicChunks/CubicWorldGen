@@ -101,6 +101,8 @@ The generated `CustomGeneratorSettings.defaults()` list contains 13 `standardOre
 
 ## Example: complete default preset
 
+This is the complete default preset serialized by CWG at the reference snapshot, including all 13 standard + 1 periodic entries (with the early-iron values `spawnSize: 33`, `spawnTries: 10`), all terrain/noise settings, and the full ore lists. Null `biomes` keys are absent because Gson omits null fields; restricted entries show their biome array after `blockstate`.
+
 ```json
 {
   "waterLevel": 63,
@@ -296,7 +298,59 @@ The generated `CustomGeneratorSettings.defaults()` list contains 13 `standardOre
 }
 ```
 
-This is the complete default serialized preset at the reference snapshot, including all 13 standard + 1 periodic entries (with the early-iron values `spawnSize: 33`, `spawnTries: 10`), all terrain/noise settings, and the full ore lists. Null `biomes` keys are absent because Gson omits null fields; restricted entries show their biome array after `blockstate`.
+## Feature fragments
+
+`...` marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.
+
+### Standard ore entry
+
+```json
+{
+  ...
+  "standardOres": [
+    ...
+    {
+      "blockstate": { "Name": "minecraft:iron_ore" },
+      "biomes": ["minecraft:desert", "minecraft:desert_hills"],
+      "spawnSize": 9,
+      "spawnTries": 20,
+      "spawnProbability": 0.25,
+      "minHeight": -Infinity,
+      "maxHeight": 0.0
+    },
+    ...
+  ],
+  ...
+}
+```
+
+`standardOres` replaces all legacy top-level ore fields. Each object supplies its own `blockstate` and optional `biomes` array (registry names); `biomes` omitted/empty means all biomes. `spawnSize`, `spawnTries`, `spawnProbability`, `minHeight` and `maxHeight` have the same roles as in Pre-V0, with heights normalized by `heightFactor`/`heightOffset` in this revision. The data fixer converts old worlds by building these objects from the legacy fields.
+
+### Periodic gaussian ore entry
+
+```json
+{
+  ...
+  "periodicGaussianOres": [
+    ...
+    {
+      "blockstate": { "Name": "minecraft:lapis_ore" },
+      "spawnSize": 7,
+      "spawnTries": 1,
+      "spawnProbability": 0.93330777,
+      "heightMean": -0.75,
+      "heightStdDeviation": 0.11231705,
+      "heightSpacing": 3.0,
+      "minHeight": -Infinity,
+      "maxHeight": -0.5
+    },
+    ...
+  ],
+  ...
+}
+```
+
+`periodicGaussianOres` holds ores placed with a repeating bell-curve height distribution. In addition to the standard ore fields it has `heightMean`, `heightStdDeviation` and `heightSpacing`; the attempt probability is multiplied by the bell-curve probability at the sampled Y, while `minHeight`/`maxHeight` still clamp the range.
 
 ## Not present yet
 

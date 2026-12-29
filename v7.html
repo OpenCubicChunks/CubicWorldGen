@@ -7,7 +7,7 @@
   <meta name="description" content="V7 replaced the legacy replacerConfig map with the flexible, ordered replacers array and removed the obsolete top-level waterLevel and lavaOceans options.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V7 — ordered replacer list · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=62c0eb091f" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=65ed40ccc9" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=62c0eb091f">
+  <link rel="stylesheet" href="assets/css/style.css?v=65ed40ccc9">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -447,31 +447,365 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="example">Example</h2>
+<h2 id="example-complete-default-preset">Example: complete default preset</h2>
+<p>This is the complete default preset serialized by V7: <code>version: 7</code>, <code>caves: true</code>, both default lakes, all 13 standard + 1 periodic ore entries, all 8 default replacers in order, <code>cubeAreas: []</code>, and the removed <code>waterLevel</code>/<code>lavaOceans</code>/<code>replacerConfig</code> fields absent.</p>
 <pre><code class="language-json">{
-  &quot;version&quot;: 7,
   &quot;caves&quot;: true,
-  &quot;lakes&quot;: [],
-  &quot;standardOres&quot;: [],
-  &quot;periodicGaussianOres&quot;: [],
+  &quot;strongholds&quot;: true,
+  &quot;alternateStrongholdsPositions&quot;: false,
+  &quot;villages&quot;: true,
+  &quot;mineshafts&quot;: true,
+  &quot;temples&quot;: true,
+  &quot;oceanMonuments&quot;: true,
+  &quot;woodlandMansions&quot;: true,
+  &quot;ravines&quot;: true,
+  &quot;dungeons&quot;: true,
+  &quot;dungeonCount&quot;: 7,
+  &quot;lakes&quot;: [
+    {
+      &quot;block&quot;: &quot;minecraft:lava&quot;,
+      &quot;biomes&quot;: [],
+      &quot;biomeSelect&quot;: &quot;EXCLUDE&quot;,
+      &quot;surfaceProbability&quot;: [
+        {
+          &quot;y&quot;: -1.0,
+          &quot;v&quot;: 0.06108487769961357
+        },
+        {
+          &quot;y&quot;: 0.0,
+          &quot;v&quot;: 0.06108487769961357
+        },
+        {
+          &quot;y&quot;: 31.0,
+          &quot;v&quot;: 0.032675087451934814
+        },
+        {
+          &quot;y&quot;: 63.0,
+          &quot;v&quot;: 0.007101680152118206
+        },
+        {
+          &quot;y&quot;: 95.0,
+          &quot;v&quot;: 0.004936832934617996
+        },
+        {
+          &quot;y&quot;: 127.0,
+          &quot;v&quot;: 0.003164479276165366
+        },
+        {
+          &quot;y&quot;: 128.0,
+          &quot;v&quot;: 0.003164479276165366
+        }
+      ],
+      &quot;mainProbability&quot;: [
+        {
+          &quot;y&quot;: 0.0,
+          &quot;v&quot;: 0.015209125354886055
+        },
+        {
+          &quot;y&quot;: 7.0,
+          &quot;v&quot;: 0.015209125354886055
+        },
+        {
+          &quot;y&quot;: 8.0,
+          &quot;v&quot;: 0.0151477986946702
+        },
+        {
+          &quot;y&quot;: 62.0,
+          &quot;v&quot;: 0.011836133897304535
+        },
+        {
+          &quot;y&quot;: 63.0,
+          &quot;v&quot;: 0.0011774806771427393
+        },
+        {
+          &quot;y&quot;: 127.0,
+          &quot;v&quot;: 7.849871180951595E-4
+        },
+        {
+          &quot;y&quot;: 128.0,
+          &quot;v&quot;: 7.849871180951595E-4
+        }
+      ],
+      &quot;generateWhen&quot;: null
+    },
+    {
+      &quot;block&quot;: &quot;minecraft:water&quot;,
+      &quot;biomes&quot;: [
+        &quot;minecraft:desert&quot;,
+        &quot;minecraft:desert_hills&quot;
+      ],
+      &quot;biomeSelect&quot;: &quot;EXCLUDE&quot;,
+      &quot;surfaceProbability&quot;: [
+        {
+          &quot;y&quot;: -1.0,
+          &quot;v&quot;: 0.25
+        },
+        {
+          &quot;y&quot;: 0.0,
+          &quot;v&quot;: 0.25
+        },
+        {
+          &quot;y&quot;: 128.0,
+          &quot;v&quot;: 0.125
+        },
+        {
+          &quot;y&quot;: 129.0,
+          &quot;v&quot;: 0.125
+        }
+      ],
+      &quot;mainProbability&quot;: [
+        {
+          &quot;y&quot;: 0.0,
+          &quot;v&quot;: 0.015625
+        }
+      ],
+      &quot;generateWhen&quot;: null
+    }
+  ],
+  &quot;biome&quot;: -1,
+  &quot;biomeSize&quot;: 4,
+  &quot;riverSize&quot;: 4,
+  &quot;standardOres&quot;: [
+    {
+      &quot;blockstate&quot;: &quot;dirt&quot;,
+      &quot;biomes&quot;: null,
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 33,
+      &quot;spawnTries&quot;: 10,
+      &quot;spawnProbability&quot;: 0.0625,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: Infinity
+    },
+    {
+      &quot;blockstate&quot;: &quot;gravel&quot;,
+      &quot;biomes&quot;: null,
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 33,
+      &quot;spawnTries&quot;: 8,
+      &quot;spawnProbability&quot;: 0.0625,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: Infinity
+    },
+    {
+      &quot;blockstate&quot;: {
+        &quot;Name&quot;: &quot;stone&quot;,
+        &quot;Properties&quot;: {
+          &quot;variant&quot;: &quot;granite&quot;
+        }
+      },
+      &quot;biomes&quot;: null,
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 33,
+      &quot;spawnTries&quot;: 10,
+      &quot;spawnProbability&quot;: 0.20000000298023224,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: 0.25
+    },
+    {
+      &quot;blockstate&quot;: {
+        &quot;Name&quot;: &quot;stone&quot;,
+        &quot;Properties&quot;: {
+          &quot;variant&quot;: &quot;diorite&quot;
+        }
+      },
+      &quot;biomes&quot;: null,
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 33,
+      &quot;spawnTries&quot;: 10,
+      &quot;spawnProbability&quot;: 0.20000000298023224,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: 0.25
+    },
+    {
+      &quot;blockstate&quot;: {
+        &quot;Name&quot;: &quot;stone&quot;,
+        &quot;Properties&quot;: {
+          &quot;variant&quot;: &quot;andesite&quot;
+        }
+      },
+      &quot;biomes&quot;: null,
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 33,
+      &quot;spawnTries&quot;: 10,
+      &quot;spawnProbability&quot;: 0.20000000298023224,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: 0.25
+    },
+    {
+      &quot;blockstate&quot;: &quot;coal_ore&quot;,
+      &quot;biomes&quot;: null,
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 17,
+      &quot;spawnTries&quot;: 20,
+      &quot;spawnProbability&quot;: 0.125,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: 1.0
+    },
+    {
+      &quot;blockstate&quot;: &quot;iron_ore&quot;,
+      &quot;biomes&quot;: null,
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 9,
+      &quot;spawnTries&quot;: 20,
+      &quot;spawnProbability&quot;: 0.25,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: 0.0
+    },
+    {
+      &quot;blockstate&quot;: &quot;gold_ore&quot;,
+      &quot;biomes&quot;: null,
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 9,
+      &quot;spawnTries&quot;: 2,
+      &quot;spawnProbability&quot;: 0.5,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: -0.5
+    },
+    {
+      &quot;blockstate&quot;: &quot;redstone_ore&quot;,
+      &quot;biomes&quot;: null,
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 8,
+      &quot;spawnTries&quot;: 8,
+      &quot;spawnProbability&quot;: 1.0,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: -0.75
+    },
+    {
+      &quot;blockstate&quot;: &quot;diamond_ore&quot;,
+      &quot;biomes&quot;: null,
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 8,
+      &quot;spawnTries&quot;: 1,
+      &quot;spawnProbability&quot;: 1.0,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: -0.75
+    },
+    {
+      &quot;blockstate&quot;: &quot;emerald_ore&quot;,
+      &quot;biomes&quot;: [
+        &quot;minecraft:extreme_hills_with_trees&quot;,
+        &quot;minecraft:mutated_extreme_hills&quot;,
+        &quot;minecraft:extreme_hills&quot;,
+        &quot;minecraft:mutated_extreme_hills_with_trees&quot;,
+        &quot;minecraft:smaller_extreme_hills&quot;
+      ],
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 1,
+      &quot;spawnTries&quot;: 11,
+      &quot;spawnProbability&quot;: 0.2857142984867096,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: 0.0
+    },
+    {
+      &quot;blockstate&quot;: &quot;monster_egg&quot;,
+      &quot;biomes&quot;: [
+        &quot;minecraft:extreme_hills_with_trees&quot;,
+        &quot;minecraft:mutated_extreme_hills&quot;,
+        &quot;minecraft:extreme_hills&quot;,
+        &quot;minecraft:mutated_extreme_hills_with_trees&quot;,
+        &quot;minecraft:smaller_extreme_hills&quot;
+      ],
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 7,
+      &quot;spawnTries&quot;: 7,
+      &quot;spawnProbability&quot;: 0.25,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: -0.5
+    },
+    {
+      &quot;blockstate&quot;: &quot;gold_ore&quot;,
+      &quot;biomes&quot;: [
+        &quot;minecraft:mutated_mesa_rock&quot;,
+        &quot;minecraft:mesa&quot;,
+        &quot;minecraft:mutated_mesa_clear_rock&quot;,
+        &quot;minecraft:mesa_rock&quot;,
+        &quot;minecraft:mesa_clear_rock&quot;,
+        &quot;minecraft:mutated_mesa&quot;
+      ],
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 20,
+      &quot;spawnTries&quot;: 2,
+      &quot;spawnProbability&quot;: 0.5,
+      &quot;minHeight&quot;: -0.5,
+      &quot;maxHeight&quot;: 0.25
+    }
+  ],
+  &quot;periodicGaussianOres&quot;: [
+    {
+      &quot;blockstate&quot;: &quot;lapis_ore&quot;,
+      &quot;biomes&quot;: null,
+      &quot;placeBlockWhen&quot;: null,
+      &quot;generateWhen&quot;: null,
+      &quot;spawnSize&quot;: 7,
+      &quot;spawnTries&quot;: 1,
+      &quot;spawnProbability&quot;: 0.9333077669143677,
+      &quot;heightMean&quot;: -0.75,
+      &quot;heightStdDeviation&quot;: 0.1123170480132103,
+      &quot;heightSpacing&quot;: 3.0,
+      &quot;minHeight&quot;: -Infinity,
+      &quot;maxHeight&quot;: -0.5
+    }
+  ],
+  &quot;expectedBaseHeight&quot;: 64.0,
+  &quot;expectedHeightVariation&quot;: 64.0,
+  &quot;actualHeight&quot;: 256.0,
+  &quot;heightVariationFactor&quot;: 64.0,
+  &quot;specialHeightVariationFactorBelowAverageY&quot;: 0.25,
+  &quot;heightVariationOffset&quot;: 0.0,
+  &quot;heightFactor&quot;: 64.0,
+  &quot;heightOffset&quot;: 64.0,
+  &quot;depthNoiseFactor&quot;: 1.0240000486373901,
+  &quot;depthNoiseOffset&quot;: 0.0,
+  &quot;depthNoiseFrequencyX&quot;: 0.00152587890625,
+  &quot;depthNoiseFrequencyZ&quot;: 0.00152587890625,
+  &quot;depthNoiseOctaves&quot;: 16,
+  &quot;selectorNoiseFactor&quot;: 12.75,
+  &quot;selectorNoiseOffset&quot;: 0.5,
+  &quot;selectorNoiseFrequencyX&quot;: 0.016709277406334877,
+  &quot;selectorNoiseFrequencyY&quot;: 0.008354638703167439,
+  &quot;selectorNoiseFrequencyZ&quot;: 0.016709277406334877,
+  &quot;selectorNoiseOctaves&quot;: 8,
+  &quot;lowNoiseFactor&quot;: 1.0,
+  &quot;lowNoiseOffset&quot;: 0.0,
+  &quot;lowNoiseFrequencyX&quot;: 0.005221649073064327,
+  &quot;lowNoiseFrequencyY&quot;: 0.0026108245365321636,
+  &quot;lowNoiseFrequencyZ&quot;: 0.005221649073064327,
+  &quot;lowNoiseOctaves&quot;: 16,
+  &quot;highNoiseFactor&quot;: 1.0,
+  &quot;highNoiseOffset&quot;: 0.0,
+  &quot;highNoiseFrequencyX&quot;: 0.005221649073064327,
+  &quot;highNoiseFrequencyY&quot;: 0.0026108245365321636,
+  &quot;highNoiseFrequencyZ&quot;: 0.005221649073064327,
+  &quot;highNoiseOctaves&quot;: 16,
   &quot;replacers&quot;: [
     {
       &quot;type&quot;: &quot;densityRange&quot;,
-      &quot;minY&quot;: -2147483648,
-      &quot;maxY&quot;: 2147483647,
-      &quot;biomeFilter&quot;: null,
       &quot;blockInRange&quot;: &quot;stone&quot;,
       &quot;blockOutOfRange&quot;: null,
       &quot;filterBlocks&quot;: [],
       &quot;blockFilterType&quot;: &quot;EXCLUDE&quot;,
       &quot;minDensity&quot;: 0.0,
-      &quot;maxDensity&quot;: Infinity
+      &quot;maxDensity&quot;: Infinity,
+      &quot;minY&quot;: -2147483648,
+      &quot;maxY&quot;: 2147483647,
+      &quot;biomeFilter&quot;: null
     },
     {
       &quot;type&quot;: &quot;mainSurface&quot;,
-      &quot;minY&quot;: -2147483648,
-      &quot;maxY&quot;: 2147483647,
-      &quot;biomeFilter&quot;: null,
       &quot;surfaceDepthNoiseType&quot;: &quot;SIMPLEX_SPONGE_NOISE&quot;,
       &quot;surfaceDepthNoiseSeed&quot;: 0,
       &quot;surfaceDepthNoiseFrequencyX&quot;: 0.0078125,
@@ -484,12 +818,291 @@
       &quot;horizontalGradientDepthDecreaseWeight&quot;: 1.0,
       &quot;oceanLevel&quot;: 63.0,
       &quot;overrideTop&quot;: null,
-      &quot;overrideFiller&quot;: null
+      &quot;overrideFiller&quot;: null,
+      &quot;minY&quot;: -2147483648,
+      &quot;maxY&quot;: 2147483647,
+      &quot;biomeFilter&quot;: {
+        &quot;type&quot;: &quot;allOf&quot;,
+        &quot;filters&quot;: [
+          {
+            &quot;type&quot;: &quot;excludeClass&quot;,
+            &quot;classNames&quot;: [
+              &quot;net.minecraft.world.biome.BiomeSavannaMutated&quot;,
+              &quot;net.minecraft.world.biome.BiomeMesa&quot;
+            ],
+            &quot;matchType&quot;: &quot;RAW_EXACT&quot;
+          },
+          {
+            &quot;type&quot;: &quot;exclude&quot;,
+            &quot;biomes&quot;: [
+              &quot;minecraft:redwood_taiga&quot;,
+              &quot;minecraft:redwood_taiga_hills&quot;,
+              &quot;minecraft:mutated_redwood_taiga&quot;,
+              &quot;minecraft:mutated_redwood_taiga_hills&quot;
+            ]
+          }
+        ]
+      }
+    },
+    {
+      &quot;type&quot;: &quot;depthBasedSurface&quot;,
+      &quot;topThresholds&quot;: [
+        {
+          &quot;y&quot;: 3.5833333333333335,
+          &quot;b&quot;: &quot;stone&quot;
+        },
+        {
+          &quot;y&quot;: 2.8333333333333335,
+          &quot;b&quot;: {
+            &quot;Name&quot;: &quot;dirt&quot;,
+            &quot;Properties&quot;: {
+              &quot;variant&quot;: &quot;coarse_dirt&quot;
+            }
+          }
+        }
+      ],
+      &quot;fillerThresholds&quot;: [
+        {
+          &quot;y&quot;: 3.5833333333333335,
+          &quot;b&quot;: &quot;stone&quot;
+        }
+      ],
+      &quot;surfaceDepthNoiseType&quot;: &quot;SIMPLEX_SPONGE_NOISE&quot;,
+      &quot;surfaceDepthNoiseSeed&quot;: 0,
+      &quot;surfaceDepthNoiseFrequencyX&quot;: 0.0078125,
+      &quot;surfaceDepthNoiseFrequencyY&quot;: 0.0,
+      &quot;surfaceDepthNoiseFrequencyZ&quot;: 0.0078125,
+      &quot;surfaceDepthNoiseOctaves&quot;: 4,
+      &quot;surfaceDepthNoiseFactor&quot;: 2.75,
+      &quot;surfaceDepthNoiseOffset&quot;: 3.0,
+      &quot;maxSurfaceDepth&quot;: 9.0,
+      &quot;horizontalGradientDepthDecreaseWeight&quot;: 1.0,
+      &quot;oceanLevel&quot;: 63.0,
+      &quot;overrideTop&quot;: null,
+      &quot;overrideFiller&quot;: null,
+      &quot;minY&quot;: -2147483648,
+      &quot;maxY&quot;: 2147483647,
+      &quot;biomeFilter&quot;: {
+        &quot;type&quot;: &quot;includeClass&quot;,
+        &quot;classNames&quot;: [
+          &quot;net.minecraft.world.biome.BiomeSavannaMutated&quot;
+        ],
+        &quot;matchType&quot;: &quot;RAW_EXACT&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;depthBasedSurface&quot;,
+      &quot;topThresholds&quot;: [
+        {
+          &quot;y&quot;: 3.5833333333333335,
+          &quot;b&quot;: {
+            &quot;Name&quot;: &quot;dirt&quot;,
+            &quot;Properties&quot;: {
+              &quot;variant&quot;: &quot;coarse_dirt&quot;
+            }
+          }
+        },
+        {
+          &quot;y&quot;: 2.6833333333333336,
+          &quot;b&quot;: {
+            &quot;Name&quot;: &quot;dirt&quot;,
+            &quot;Properties&quot;: {
+              &quot;variant&quot;: &quot;podzol&quot;
+            }
+          }
+        }
+      ],
+      &quot;fillerThresholds&quot;: [],
+      &quot;surfaceDepthNoiseType&quot;: &quot;SIMPLEX_SPONGE_NOISE&quot;,
+      &quot;surfaceDepthNoiseSeed&quot;: 0,
+      &quot;surfaceDepthNoiseFrequencyX&quot;: 0.0078125,
+      &quot;surfaceDepthNoiseFrequencyY&quot;: 0.0,
+      &quot;surfaceDepthNoiseFrequencyZ&quot;: 0.0078125,
+      &quot;surfaceDepthNoiseOctaves&quot;: 4,
+      &quot;surfaceDepthNoiseFactor&quot;: 2.75,
+      &quot;surfaceDepthNoiseOffset&quot;: 3.0,
+      &quot;maxSurfaceDepth&quot;: 9.0,
+      &quot;horizontalGradientDepthDecreaseWeight&quot;: 1.0,
+      &quot;oceanLevel&quot;: 63.0,
+      &quot;overrideTop&quot;: null,
+      &quot;overrideFiller&quot;: null,
+      &quot;minY&quot;: -2147483648,
+      &quot;maxY&quot;: 2147483647,
+      &quot;biomeFilter&quot;: {
+        &quot;type&quot;: &quot;include&quot;,
+        &quot;biomes&quot;: [
+          &quot;minecraft:redwood_taiga&quot;,
+          &quot;minecraft:redwood_taiga_hills&quot;,
+          &quot;minecraft:mutated_redwood_taiga&quot;,
+          &quot;minecraft:mutated_redwood_taiga_hills&quot;
+        ]
+      }
+    },
+    {
+      &quot;type&quot;: &quot;mesaSurface&quot;,
+      &quot;mesaDepth&quot;: 16.0,
+      &quot;heightOffset&quot;: 64.0,
+      &quot;heightScale&quot;: 64.0,
+      &quot;waterHeight&quot;: 63.0,
+      &quot;surfaceDepthNoiseType&quot;: &quot;SIMPLEX_SPONGE_NOISE&quot;,
+      &quot;surfaceDepthNoiseSeed&quot;: 0,
+      &quot;surfaceDepthNoiseFrequencyX&quot;: 0.0078125,
+      &quot;surfaceDepthNoiseFrequencyY&quot;: 0.0,
+      &quot;surfaceDepthNoiseFrequencyZ&quot;: 0.0078125,
+      &quot;surfaceDepthNoiseOctaves&quot;: 4,
+      &quot;surfaceDepthNoiseFactor&quot;: 2.75,
+      &quot;surfaceDepthNoiseOffset&quot;: 3.0,
+      &quot;clayBandsOverride&quot;: null,
+      &quot;clayBandsOffsetNoiseSource&quot;: &quot;MESA_CLAY_BANDS_OFFSET_NOISE&quot;,
+      &quot;clayBandsNoiseFrequencyX&quot;: 0.001953125,
+      &quot;clayBandsNoiseFrequencyY&quot;: 0.0,
+      &quot;clayBandsNoiseFrequencyZ&quot;: 0.001953125,
+      &quot;clayBandsNoiseFactor&quot;: 1.0,
+      &quot;clayBandsNoiseOffset&quot;: 0.0,
+      &quot;customClayBandsNoiseSeed&quot;: 0,
+      &quot;customClayBandsNoiseOctaves&quot;: 0,
+      &quot;minY&quot;: -2147483648,
+      &quot;maxY&quot;: 2147483647,
+      &quot;biomeFilter&quot;: {
+        &quot;type&quot;: &quot;includeClass&quot;,
+        &quot;classNames&quot;: [
+          &quot;net.minecraft.world.biome.BiomeMesa&quot;
+        ],
+        &quot;matchType&quot;: &quot;RAW_EXACT&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;densityRange&quot;,
+      &quot;blockInRange&quot;: &quot;water&quot;,
+      &quot;blockOutOfRange&quot;: null,
+      &quot;filterBlocks&quot;: [
+        &quot;air&quot;
+      ],
+      &quot;blockFilterType&quot;: &quot;INCLUDE&quot;,
+      &quot;minDensity&quot;: -Infinity,
+      &quot;maxDensity&quot;: Infinity,
+      &quot;minY&quot;: -2147483648,
+      &quot;maxY&quot;: 63,
+      &quot;biomeFilter&quot;: null
+    },
+    {
+      &quot;type&quot;: &quot;noiseBasedSurfaceDecoration&quot;,
+      &quot;surfaceDensityThreshold&quot;: 0.0,
+      &quot;groundBlock&quot;: &quot;water&quot;,
+      &quot;featureBlock&quot;: &quot;waterlily&quot;,
+      &quot;noiseSource&quot;: &quot;GRASS_COLOR_NOISE&quot;,
+      &quot;noiseFreqX&quot;: 0.25,
+      &quot;noiseFreqY&quot;: 0.0,
+      &quot;noiseFreqZ&quot;: 0.25,
+      &quot;noiseFactor&quot;: 1.0,
+      &quot;noiseOffset&quot;: 0.0,
+      &quot;customNoiseSeed&quot;: 0,
+      &quot;customNoiseOctaves&quot;: 0,
+      &quot;featureMinNoise&quot;: 0.0,
+      &quot;featureMaxNoise&quot;: 0.12,
+      &quot;groundMinNoise&quot;: 0.0,
+      &quot;groundMaxNoise&quot;: Infinity,
+      &quot;minY&quot;: 63,
+      &quot;maxY&quot;: 64,
+      &quot;biomeFilter&quot;: {
+        &quot;type&quot;: &quot;includeClass&quot;,
+        &quot;classNames&quot;: [
+          &quot;net.minecraft.world.biome.BiomeSwamp&quot;
+        ],
+        &quot;matchType&quot;: &quot;RAW_WITH_SUBCLASSES&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;randomYGradient&quot;,
+      &quot;blockToPlace&quot;: &quot;bedrock&quot;,
+      &quot;probabilityFunction&quot;: [
+        {
+          &quot;y&quot;: -1.073741824E9,
+          &quot;v&quot;: 1.0
+        },
+        {
+          &quot;y&quot;: -1.073741819E9,
+          &quot;v&quot;: 0.0
+        }
+      ],
+      &quot;seed&quot;: 0,
+      &quot;minY&quot;: -1073741824,
+      &quot;maxY&quot;: -1073741819,
+      &quot;biomeFilter&quot;: null
     }
   ],
-  &quot;cubeAreas&quot;: []
+  &quot;cubeAreas&quot;: [],
+  &quot;version&quot;: 7
 }
 </code></pre>
+<h2 id="feature-fragments">Feature fragments</h2>
+<p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
+<h3 id="ordered-replacers-and-block-state-shorthand">Ordered replacers and block-state shorthand</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;replacers&quot;: [
+    ...
+    {
+      &quot;type&quot;: &quot;densityRange&quot;,
+      &quot;blockInRange&quot;: &quot;stone&quot;,
+      &quot;blockOutOfRange&quot;: null,
+      &quot;filterBlocks&quot;: [],
+      &quot;blockFilterType&quot;: &quot;EXCLUDE&quot;,
+      &quot;minDensity&quot;: 0.0,
+      &quot;maxDensity&quot;: Infinity,
+      &quot;minY&quot;: -2147483648,
+      &quot;maxY&quot;: 2147483647,
+      &quot;biomeFilter&quot;: null
+    },
+    {
+      &quot;type&quot;: &quot;densityRange&quot;,
+      &quot;blockInRange&quot;: &quot;water&quot;,
+      &quot;blockOutOfRange&quot;: null,
+      &quot;filterBlocks&quot;: [&quot;air&quot;],
+      &quot;blockFilterType&quot;: &quot;INCLUDE&quot;,
+      &quot;minDensity&quot;: -Infinity,
+      &quot;maxDensity&quot;: Infinity,
+      &quot;minY&quot;: -2147483648,
+      &quot;maxY&quot;: 63,
+      &quot;biomeFilter&quot;: null
+    },
+    ...
+  ],
+  ...
+}
+</code></pre>
+<p><code>replacers</code> replaces <code>replacerConfig</code>, and <code>waterLevel</code> and <code>lavaOceans</code> are removed; the ocean level and liquid are now properties of a <code>densityRange</code> entry. The array is an ordered chain: each block starts as air, and every replacer whose <code>minY</code>/<code>maxY</code> and <code>biomeFilter</code> match runs in array order, turning the previous block into its result. Each object&rsquo;s <code>type</code> selects the config class (<code>densityRange</code>, <code>mainSurface</code>, <code>depthBasedSurface</code>, <code>mesaSurface</code>, <code>noiseBasedSurfaceDecoration</code>, <code>randomYGradient</code>). Block states can now be plain strings such as <code>"stone"</code>, <code>"water"</code> and <code>"dirt"</code> for default states (the <code>minecraft:</code> prefix is omitted in shorthand); states with non-default properties remain objects with <code>Name</code> and <code>Properties</code>. <code>V7Fix</code> expands the old replacer config into these eight default entries.</p>
+<h3 id="biome-filters-and-non-default-block-states">Biome filters and non-default block states</h3>
+<pre><code class="language-json">{
+  ...
+  &quot;replacers&quot;: [
+    ...
+    {
+      &quot;type&quot;: &quot;mainSurface&quot;,
+      ...
+      &quot;biomeFilter&quot;: {
+        &quot;type&quot;: &quot;allOf&quot;,
+        &quot;filters&quot;: [
+          {
+            &quot;type&quot;: &quot;excludeClass&quot;,
+            &quot;classNames&quot;: [&quot;net.minecraft.world.biome.BiomeMesa&quot;],
+            &quot;matchType&quot;: &quot;RAW_EXACT&quot;
+          },
+          {
+            &quot;type&quot;: &quot;exclude&quot;,
+            &quot;biomes&quot;: [&quot;minecraft:redwood_taiga&quot;]
+          }
+        ]
+      },
+      &quot;overrideTop&quot;: { &quot;Name&quot;: &quot;minecraft:dirt&quot;, &quot;Properties&quot;: { &quot;variant&quot;: &quot;coarse_dirt&quot; } },
+      ...
+    },
+    ...
+  ],
+  ...
+}
+</code></pre>
+<p><code>biomeFilter</code> selects which biomes a replacer applies to; <code>null</code> means all biomes. A filter is a typed object (<code>include</code>, <code>exclude</code>, <code>includeClass</code>, <code>excludeClass</code>) or a composite (<code>allOf</code>, <code>anyOf</code>, <code>noneOf</code>) evaluated once per biome. <code>mainSurface</code> uses the surface depth noise fields, <code>oceanLevel</code>, optional <code>overrideTop</code>/<code>overrideFiller</code>, and other type-specific fields to replace biome top/filler blocks. Default-state blocks use string shorthand, while a state with properties such as coarse dirt uses the object form. Replacer order is significant, so custom entries must be placed where their result should feed later entries.</p>
 <h2 id="notes">Notes</h2>
 <ul>
 <li>In <code>V7Fix</code>, two depth-based replacer entries (mutated savanna and redwood taiga) use fixed threshold values derived from the old hard-coded surface replacers, and the swamp/bedrock entries use fixed defaults; only shared old config values (<code>water_level</code>, <code>biome_fill_*</code>, <code>mesa_depth</code>, <code>height_*</code>, <code>surface_depth_limit</code>, <code>ocean_block</code>, <code>terrain_fill_block</code>) are carried across.</li>
@@ -504,11 +1117,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#changes-from-v6">Changes from V6</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example">Example</a></li><li><a href="#notes">Notes</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#changes-from-v6">Changes from V6</a></li><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#feature-fragments">Feature fragments</a><ul class="toc-list depth-1"><li><a href="#ordered-replacers-and-block-state-shorthand">Ordered replacers and block-state shorthand</a></li><li><a href="#biome-filters-and-non-default-block-states">Biome filters and non-default block states</a></li></ul></li><li><a href="#notes">Notes</a></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=62c0eb091f" defer></script>
+  <script src="assets/js/site.js?v=65ed40ccc9" defer></script>
 </body>
 </html>
