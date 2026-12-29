@@ -7,7 +7,7 @@
   <meta name="description" content="V4 modernized the preset file: JSON is parsed with Jankson (comments supported), the old water/lava lake flags became a configurable lakes list, serialization minimization was remo">
   <meta name="theme-color" content="#2b6cb0">
   <title>V4 — lakes, Jankson, no minimization, no inheritance · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=65ed40ccc9" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=36f27ac4b3" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=65ed40ccc9">
+  <link rel="stylesheet" href="assets/css/style.css?v=36f27ac4b3">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -456,7 +456,7 @@
 <td><code>replacerConfig</code></td>
 <td>object <code>{defaults, overrides}</code></td>
 <td>built-in defaults</td>
-<td>Legacy replacer configuration; keys <code>cubicgen:*</code>; <code>surface_depth_limit</code> default <code>9.0</code> added. See <a href="legacy-replacer-config.html">legacy replacer config</a>.</td>
+<td>Legacy replacer configuration; keys <code>cubicgen:*</code>; <code>surface_depth_limit</code> default <code>9.0</code> added. V4&rsquo;s Jankson GUI writes <code>cubicgen:water_level</code> into <code>defaults</code> from the water-level slider, and the runtime still refreshes linked <code>defaults</code> entries from top-level fields; see <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">legacy replacer config</a>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -804,7 +804,7 @@
   ...
 }
 </code></pre>
-<p>V4 adds the <code>cubicgen:surface_depth_limit</code> replacer option (default <code>9.0</code>), which limits the maximum surface depth used by the surface replacers. <code>V4Fix</code> adds it when converting an older preset, and V4&rsquo;s deserializer still uses the legacy replacer config object with <code>cubicgen:</code> keys.</p>
+<p>V4 adds the <code>cubicgen:surface_depth_limit</code> replacer option (default <code>9.0</code>), which limits the maximum surface depth used by the surface replacers. <code>V4Fix</code> adds it when converting an older preset, and V4&rsquo;s deserializer still uses the legacy replacer config object with <code>cubicgen:</code> keys. V4&rsquo;s Jankson GUI edits the JSON tree directly: <code>BasicSettingsTab.writeConfig</code> writes <code>cubicgen:water_level</code> into <code>replacerConfig.defaults</code> from the water-level slider, while <code>createBiomeBlockReplacerConfig()</code> continues to copy <code>waterLevel</code>, <code>expectedHeightVariation</code> and <code>expectedBaseHeight</code> into linked <code>defaults</code> entries at generator initialization. Manual overrides were still intended to go into <code>overrides</code>; in practice users edited <code>defaults</code> directly. See <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">Historical design: defaults vs overrides</a>.</p>
 <h2 id="v4-intermediate-versions">V4 intermediate versions</h2>
 <ul>
 <li><code>0.0.69.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/99ed381dc5817d49aa897eaec47c36acc876f886"><code>99ed381d</code></a>): initial unfinished lake configuration, UserFunction GUI and Jankson serialization; <code>V4Fix</code>, <code>V3LegacyFix</code>, <code>V3Preprocessor</code> introduced.</li>
@@ -840,6 +840,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=65ed40ccc9" defer></script>
+  <script src="assets/js/site.js?v=36f27ac4b3" defer></script>
 </body>
 </html>

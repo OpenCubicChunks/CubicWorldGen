@@ -7,7 +7,7 @@
   <meta name="description" content="Presets are JSON text, but the accepted syntax depends on the format generation (see the preset format overview for the list of versions):">
   <meta name="theme-color" content="#2b6cb0">
   <title>JSON syntax, storage and the fixer chain · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=65ed40ccc9" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=36f27ac4b3" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=65ed40ccc9">
+  <link rel="stylesheet" href="assets/css/style.css?v=36f27ac4b3">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -202,7 +202,7 @@
 <li><strong>V0 first through V2</strong> also use Gson&rsquo;s default reflective adapter on <code>CustomGeneratorSettings</code>, whose no-arg constructor runs field initializers for all root fields. However <code>standardOres</code> and <code>periodicGaussianOres</code> are initialized to empty <code>ArrayList</code>s, not to the default ore lists. <code>CustomGeneratorSettings.defaults()</code> builds the 13 standard + 1 periodic default entries, but it is only called for an empty string (<code>fromJson("")</code>), by the data fixers/GUI, or by V2.5&rsquo;s serializer; it is not used to fill missing fields in V0-V2 JSON. Thus <code>{}</code> in V0-V2 has no ores at all, not the vanilla-like defaults.</li>
 <li><strong>Nested ore entries are a Gson <code>Unsafe</code> quirk in V0-V3:</strong> <code>StandardOreConfig</code> and <code>PeriodicGaussianOreConfig</code> in these versions have only a private constructor with parameters and no no-arg constructor. Gson therefore allocates them through <code>Unsafe</code> without running constructors or field initializers. If a field is omitted inside an ore entry, it becomes the JVM default (<code>0</code>, <code>0.0</code>, <code>false</code>, or <code>null</code>), not the initializer value shown in the field tables. For example, omitting <code>spawnProbability</code> makes it <code>0.0</code> (not <code>1.0</code>), omitting <code>minHeight</code>/<code>maxHeight</code> makes them <code>0.0</code> (not <code>-Infinity</code>/<code>Infinity</code>), and omitting periodic <code>heightStdDeviation</code>/<code>heightSpacing</code> makes them <code>0.0</code>. Always write every non-null ore-entry field explicitly in hand-written V0-V3 presets; null-valued <code>biomes</code> and <code>genInBlockstates</code> may be omitted (Gson omits null fields itself). The CWG-generated default presets are created through builders/constructors, so their entries contain all non-null fields.</li>
 <li><strong><code>cubeAreas</code> layers in V0 second through V2</strong> are deserialized as ordinary <code>CustomGeneratorSettings</code> values with Gson&rsquo;s no-arg constructor and reflectively initialized fields. A layer is therefore an independent settings object whose omitted fields use the root constructor defaults (including empty ore lists), <strong>not</strong> values inherited from the parent. A missing/non-array layer field or one with only <code>biome</code> is valid, but omitted <code>standardOres</code>/<code>periodicGaussianOres</code> in the layer means no ores for that layer.</li>
-<li><strong><code>replacerConfig</code> in V0 third through V2:</strong> if the whole field is omitted, its field initializer <code>BiomeBlockReplacerConfig.defaults()</code> supplies the full built-in option defaults. If <code>replacerConfig</code> is present, its custom Gson deserializer creates a new <strong>empty</strong> <code>BiomeBlockReplacerConfig</code> and reads only the keys present in <code>defaults</code> and <code>overrides</code>. Both <code>"defaults"</code> and <code>"overrides"</code> objects must exist, and omitting option keys leaves them missing from the config; provider lookups then return <code>null</code> and can fail (NPE). Hand-written presets should include all built-in option defaults from the <a href="legacy-replacer-config.html">legacy replacer config</a> table.</li>
+<li><strong><code>replacerConfig</code> in V0 third through V2:</strong> if the whole field is omitted, its field initializer <code>BiomeBlockReplacerConfig.defaults()</code> supplies the full built-in option defaults. If <code>replacerConfig</code> is present, its custom Gson deserializer creates a new <strong>empty</strong> <code>BiomeBlockReplacerConfig</code> and reads only the keys present in <code>defaults</code> and <code>overrides</code>. Both <code>"defaults"</code> and <code>"overrides"</code> objects must exist, and omitting option keys leaves them missing from the config; provider lookups then return <code>null</code> and can fail (NPE). Hand-written presets should include all built-in option defaults from the <a href="legacy-replacer-config.html">legacy replacer config</a> table. The original purpose of the two maps—CWG-generated/GUI-linked values in <code>defaults</code>, manual edits in <code>overrides</code>—is described in <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">the legacy replacer history</a>.</li>
 <li><strong>V2.5</strong> replaces the root reflective deserializer with a custom <code>Serializer</code> whose defaults object is <code>CustomGeneratorSettings.defaults()</code>, so every omitted root field (including the ore lists) is copied from that default settings object. The <code>cubeAreas</code> field is rebuilt from the JSON array; if absent or not an array it becomes an empty map. For each layer, <code>deserializeWithDefault(value, parent, ctx)</code> copies omitted fields from the already-deserialized parent settings object, so layers inherit parent values. <code>replacerConfig</code> when present starts from <code>BiomeBlockReplacerConfig.defaults()</code> and applies the supplied maps, so partial <code>defaults</code> entries work in V2.5 (unlike V0.3-V2), but <code>"defaults"</code> and <code>"overrides"</code> keys are still required. Omitted fields inside individual ore entries still suffer the Gson <code>Unsafe</code> behavior described above.</li>
 </ul>
 <h2 id="storage-location">Storage location</h2>
@@ -361,6 +361,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=65ed40ccc9" defer></script>
+  <script src="assets/js/site.js?v=36f27ac4b3" defer></script>
 </body>
 </html>

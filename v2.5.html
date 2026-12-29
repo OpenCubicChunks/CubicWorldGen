@@ -7,7 +7,7 @@
   <meta name="description" content="V2.5 is the last V2-era layout before V3. It keeps the V2 schema exactly, but serializer output omits values equal to defaults so presets fit into the level.dat generatorOptions st">
   <meta name="theme-color" content="#2b6cb0">
   <title>V2.5 — minimized preset serialization · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=65ed40ccc9" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=36f27ac4b3" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=65ed40ccc9">
+  <link rel="stylesheet" href="assets/css/style.css?v=36f27ac4b3">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -699,7 +699,7 @@
   ...
 }
 </code></pre>
-<p>Unlike V0 third/V1/V2, V2.5&rsquo;s replacer deserializer starts from <code>BiomeBlockReplacerConfig.defaults()</code> and overlays the supplied <code>defaults</code> and <code>overrides</code> maps, so partial <code>defaults</code> entries are valid and missing keys fall back to built-in defaults. Both <code>"defaults"</code> and <code>"overrides"</code> objects must still be present. When minimizing, entries in <code>defaults</code> equal to built-in defaults are omitted, while every entry in <code>overrides</code> is always written.</p>
+<p>Unlike V0 third/V1/V2, V2.5&rsquo;s replacer deserializer starts from <code>BiomeBlockReplacerConfig.defaults()</code> and overlays the supplied <code>defaults</code> and <code>overrides</code> maps, so partial <code>defaults</code> entries are valid and missing keys fall back to built-in defaults. Both <code>"defaults"</code> and <code>"overrides"</code> objects must still be present. When minimizing, entries in <code>defaults</code> equal to built-in defaults are omitted, while every entry in <code>overrides</code> is always written—a direct reflection of the original design intent that <code>defaults</code> was CWG-maintained and <code>overrides</code> was manually maintained. In practice preset authors edited <code>defaults</code> directly; see <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">Historical design: defaults vs overrides</a>.</p>
 <p>Still absent: <code>version</code> (V3), <code>lakes</code> (V4), <code>placeBlockWhen</code>/<code>generateWhen</code> (V5/V6), <code>replacers</code> (V7), <code>caves</code> array (V8), <code>noiseSampleSize*</code> (V9). V3 removes minimization again because external files no longer have the <code>level.dat</code> 64 KiB limit, but keeps partial-layer inheritance.</p>
           </article>
           <footer class="page-footer">
@@ -714,6 +714,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=65ed40ccc9" defer></script>
+  <script src="assets/js/site.js?v=36f27ac4b3" defer></script>
 </body>
 </html>

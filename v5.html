@@ -7,7 +7,7 @@
   <meta name="description" content="V5 replaced vanilla WorldGenMinable with a custom ore vein generator and replaced ore genInBlockstates with the general placeBlockWhen condition, and added generateWhen to both ore">
   <meta name="theme-color" content="#2b6cb0">
   <title>V5 — generation conditions for ores · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=65ed40ccc9" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=36f27ac4b3" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=65ed40ccc9">
+  <link rel="stylesheet" href="assets/css/style.css?v=36f27ac4b3">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -454,7 +454,7 @@
 <td><code>replacerConfig</code></td>
 <td>object <code>{defaults, overrides}</code></td>
 <td>built-in defaults</td>
-<td>Legacy replacer configuration; see <a href="legacy-replacer-config.html">legacy replacer config</a>.</td>
+<td>Legacy replacer configuration; from <code>0.0.111.0</code> the GUI also writes <code>cubicgen:ocean_block</code> from <code>lavaOceans</code> (and <code>cubicgen:water_level</code> from <code>waterLevel</code>) into <code>defaults</code>. See <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">legacy replacer config</a>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -468,7 +468,7 @@
 <h2 id="other-v5-fixes-affecting-loading">Other V5 fixes affecting loading</h2>
 <ul>
 <li><code>0.0.109.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/61a47d36c902a23de791669017027810368e195b"><code>61a47d3</code></a>): fix trailing commas breaking conversion.</li>
-<li><code>0.0.111.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/99cc00bef0df10ff4df05cb1d9a37fa4472d22cd"><code>99cc00b</code></a>): fixed lava oceans option.</li>
+<li><code>0.0.111.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/99cc00bef0df10ff4df05cb1d9a37fa4472d22cd"><code>99cc00b</code></a>): fixed the <code>lavaOceans</code> option by making <code>BasicSettingsTab.writeConfig</code> write <code>cubicgen:ocean_block</code> (<code>minecraft:lava</code> or <code>minecraft:water</code>, <code>level: 0.0</code>) into <code>replacerConfig.defaults</code> alongside <code>cubicgen:water_level</code>; the commit message notes this will be removed when replacer configs are added to the GUI. Together with <code>createBiomeBlockReplacerConfig()</code> deriving <code>water_level</code>/<code>height_scale</code>/<code>height_offset</code> from top-level fields, this is the GUI-level linkage that motivated the legacy <code>defaults</code>/<code>overrides</code> split (see <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">historical design</a>).</li>
 <li><code>0.0.113.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/0cd8600e3a743761c85eb19b034e832c4cca51bf"><code>0cd8600</code></a>): fixed crash on <code>cubeAreas</code> serialized as <code>{}</code>.</li>
 <li><code>0.0.115.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/ee28486a8898edfc352e53c098ac3de6e65f4038"><code>ee28486</code></a>): fixed ore settings tab serialization/changing ore type.</li>
 <li><code>0.0.125.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/d389c3601d1cec944af2dfb2fc76babefc1a149e"><code>d389c36</code></a>): added command to reload preset from file.</li>
@@ -831,6 +831,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=65ed40ccc9" defer></script>
+  <script src="assets/js/site.js?v=36f27ac4b3" defer></script>
 </body>
 </html>

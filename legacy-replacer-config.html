@@ -7,7 +7,7 @@
   <meta name="description" content="From the third V0 revision (CC 0.0.842.0, 25f83145) through V6, CustomCubic settings contained a single replacerConfig object instead of the V7+ replacers array. It configured the ">
   <meta name="theme-color" content="#2b6cb0">
   <title>Legacy `replacerConfig` (V0 third through V6) · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=65ed40ccc9" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=36f27ac4b3" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=65ed40ccc9">
+  <link rel="stylesheet" href="assets/css/style.css?v=36f27ac4b3">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -133,11 +133,20 @@
 <ul>
 <li><code>defaults</code> and <code>overrides</code> are objects keyed by a namespaced option ID. Values are either JSON numbers or <a href="blocks-and-biomes.html">block-state objects</a> (<code>Name</code> + optional <code>Properties</code>). The snippet above shows the pre-V4 11-key default set; <code>cubicchunks:</code> replaces <code>cubicgen:</code> in V0 third and V1.</li>
 <li>The option namespace is <code>cubicchunks:</code> in the third V0 and V1 (<code>CC 0.0.842.0</code>-<code>0.0.852.0</code>) and <code>cubicgen:</code> from <a href="v2.html">V2</a> (<code>CWG 0.0.12.0</code>) onward. Current fixers accept both (V3LegacyFix renames <code>cubicchunks:*</code> keys to <code>cubicgen:*</code>). The V2 data fixer at the reference snapshot contained a no-op string replacement, so old V1 worlds may still contain <code>cubicchunks:</code> keys; the legacy fixer handles them.</li>
-<li>Lookup: <code>overrides</code> wins over <code>defaults</code> when the key exists in <code>overrides</code>. Before CC <code>0.0.849.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/03b8ac1ca22b6cc4a8f58ec777abcb098825ac71"><code>03b8ac1c</code></a>) <code>BiomeBlockReplacerConfig.getValue</code> had the precedence backwards (<code>defaults</code> won); after that fix <code>overrides</code> takes precedence. Pre-V2.5 CWG serialized the full built-in <code>defaults</code> map and an empty <code>overrides</code> object in every preset. On reading: if the whole <code>replacerConfig</code> field is absent, the field initializer supplies built-in defaults; if the object is present in V0 third/V1/V2, its custom deserializer builds an empty config from only the supplied keys (missing option keys are not filled in and provider lookups can fail); in V2.5 a present object starts from built-in defaults and overlays the supplied maps. <code>V3LegacyFix</code> materializes missing defaults when upgrading old presets.</li>
+<li>Lookup: <code>overrides</code> wins over <code>defaults</code> when the key exists in <code>overrides</code>. Before CC <code>0.0.849.0</code> (<a href="https://github.com/OpenCubicChunks/CubicChunks/commit/03b8ac1ca22b6cc4a8f58ec777abcb098825ac71"><code>03b8ac1c</code></a>) <code>BiomeBlockReplacerConfig.getValue</code> had the precedence backwards (<code>defaults</code> won); after that fix <code>overrides</code> takes precedence. On reading: if the whole <code>replacerConfig</code> field is absent, the field initializer supplies built-in defaults; if the object is present in V0 third/V1/V2, its custom deserializer builds an empty config from only the supplied keys (missing option keys are not filled in and provider lookups can fail); in V2.5 and V3 a present object starts from built-in defaults and overlays the supplied maps (both <code>defaults</code> and <code>overrides</code> keys are required); in V4+ the deserializer also starts from built-in defaults and overlays whichever of <code>defaults</code>/<code>overrides</code> are present. <code>V3LegacyFix</code> materializes missing defaults when upgrading old presets.</li>
 <li><code>surface_depth_limit</code> was introduced in V4 (<code>V4Fix</code> adds <code>9.0</code> if absent). It is not present in the third V0/V1/V2/V2.5/V3 config defaults.</li>
 <li>The old config is <strong>global</strong>, not per-biome: keys are option IDs, not biome names. The built-in providers decide which options each biome uses.</li>
-<li>In V4-V6 the generator calls <code>createBiomeBlockReplacerConfig()</code> on load, which copies top-level <code>waterLevel</code>, <code>expectedHeightVariation</code> and <code>expectedBaseHeight</code> into the defaults of <code>water_level</code>, <code>height_scale</code> and <code>height_offset</code>. Configure those three values using the top-level fields (or expect the top-level fields to overwrite the replacer defaults when the generator initializes). See <a href="terrain-and-structures.html">terrain and structures</a> for those top-level fields.</li>
 </ul>
+<h2 id="historical-design-defaults-vs-overrides">Historical design: <code>defaults</code> vs <code>overrides</code></h2>
+<p>The two maps existed to separate <strong>CWG-maintained values</strong> from <strong>manual JSON edits</strong>. The original intent was that <code>defaults</code> would never be edited by hand: it held the provider defaults and values linked to other settings, which the GUI or generator code could rewrite freely. A user who wanted to change an option in a preset would add that option only to <code>overrides</code>, which takes precedence and would survive the automatic updates. In practice almost nobody used it that way: preset authors edited <code>defaults</code> directly (or mixed edits between both maps), and <code>overrides</code> was usually left empty.</p>
+<p>Why linked values needed a generated layer:</p>
+<ul>
+<li><code>createBiomeBlockReplacerConfig()</code> runs when the generator initializes and calls <code>setDefault(...)</code> for <code>water_level</code>, <code>height_scale</code> and <code>height_offset</code>, copying top-level <code>waterLevel</code>, <code>heightFactor</code>/<code>heightOffset</code> (third V0) or <code>expectedHeightVariation</code>/<code>expectedBaseHeight</code> (V1 onward). Those entries live in <code>defaults</code>, so editing the same key in <code>defaults</code> was overwritten at runtime; the intended place to override them was <code>overrides</code> (once the precedence bug in CC <code>0.0.849.0</code> was fixed).</li>
+<li>The Jankson GUI (V4+) writes linked values straight into <code>replacerConfig.defaults</code>. At the V4 reference snapshot, <code>BasicSettingsTab.writeConfig</code> writes <code>cubicgen:water_level</code> from the water-level slider. In V5 and V6 it also constructs <code>cubicgen:ocean_block</code> (<code>minecraft:lava</code> or <code>minecraft:water</code>, with <code>level: 0.0</code>) from the <code>lavaOceans</code> checkbox; this was added in <code>CWG 0.0.111.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/99cc00bef0df10ff4df05cb1d9a37fa4472d22cd"><code>99cc00b</code></a>, “Fixed lava oceans option &hellip; This will be removed when replacer configs are added to GUI”). <code>createBiomeBlockReplacerConfig()</code> also continues to update <code>water_level</code>/<code>height_scale</code>/<code>height_offset</code> defaults from top-level fields in V4-V6.</li>
+<li>The older Gson GUI (V0 third through V3) did not expose individual replacer options: <code>CustomCubicGui</code> kept the loaded <code>replacerConfig</code> in a <code>replacerConf</code> field and restored it when saving, while <code>createBiomeBlockReplacerConfig()</code> performed the top-level-field linkage at generator initialization.</li>
+<li>The old <code>lavaLakes</code>/<code>waterLakes</code> checkboxes were lake-populator toggles in Pre-V4, not replacer options; V4 replaced them with the <code>lakes</code> array. The replacer ocean-liquid link came from <code>lavaOceans</code> (and the fixers derive <code>ocean_block</code> from it when converting older presets).</li>
+</ul>
+<p>This design was fragile because it depended on GUI and generator code rewriting hidden defaults while users were told to maintain a separate shadow map. V2.5&rsquo;s minimizer preserved the distinction mechanically (it omits <code>defaults</code> entries equal to built-in defaults but always writes <code>overrides</code>), and V3+ deserializers changed to start from built-in defaults and overlay the JSON maps. When <a href="v7.html">V7</a> replaced the fixed replacer config with the explicit ordered <a href="replacers.html"><code>replacers</code></a> array, the <code>defaults</code>/<code>overrides</code> split was removed entirely. <code>V7Fix</code> reads old options from <code>overrides</code> first and then <code>defaults</code> (<code>getOldReplacerOption</code>), honoring the intended precedence, and emits the eight default replacer entries.</p>
 <h2 id="options">Options</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -155,21 +164,21 @@
 <td>number</td>
 <td><code>63.0</code></td>
 <td>OceanWaterReplacer, SurfaceDefaultReplacer, MesaSurfaceReplacer, SwampWaterWithLilypadReplacer</td>
-<td>Sea level for water fill, surface depth checks and swamp/mesa logic. Mirrors top-level <code>waterLevel</code>.</td>
+<td>Sea level for water fill, surface depth checks and swamp/mesa logic. Linked to top-level <code>waterLevel</code>: <code>createBiomeBlockReplacerConfig()</code> and, from V4, the GUI write this into <code>defaults</code>.</td>
 </tr>
 <tr>
 <td><code>height_scale</code></td>
 <td>number</td>
 <td><code>64.0</code></td>
 <td>MesaSurfaceReplacer</td>
-<td>Scale used to convert vanilla mesa pillar heights to CWG heights. Mirrors top-level <code>expectedHeightVariation</code>.</td>
+<td>Scale used to convert vanilla mesa pillar heights to CWG heights. Linked to top-level <code>heightFactor</code> (third V0) or <code>expectedHeightVariation</code> (V1+); <code>createBiomeBlockReplacerConfig()</code> updates this <code>defaults</code> entry.</td>
 </tr>
 <tr>
 <td><code>height_offset</code></td>
 <td>number</td>
 <td><code>64.0</code></td>
 <td>MesaSurfaceReplacer</td>
-<td>Offset used to convert vanilla mesa pillar heights to CWG heights. Mirrors top-level <code>expectedBaseHeight</code>.</td>
+<td>Offset used to convert vanilla mesa pillar heights to CWG heights. Linked to top-level <code>heightOffset</code> (third V0) or <code>expectedBaseHeight</code> (V1+); <code>createBiomeBlockReplacerConfig()</code> updates this <code>defaults</code> entry.</td>
 </tr>
 <tr>
 <td><code>biome_fill_depth_factor</code></td>
@@ -225,7 +234,7 @@
 <td>block state object</td>
 <td><code>minecraft:water</code> default state (<code>Properties.level = 0</code>)</td>
 <td>OceanWaterReplacer</td>
-<td>Block/liquid placed in air below <code>water_level</code>; set to <code>minecraft:lava</code> for lava oceans. V3LegacyFix derives it from top-level <code>lavaOceans</code> when missing.</td>
+<td>Block/liquid placed in air below <code>water_level</code>; set to <code>minecraft:lava</code> for lava oceans. From V5 (<code>CWG 0.0.111.0</code>) the GUI writes this <code>defaults</code> entry from the <code>lavaOceans</code> checkbox; <code>V3LegacyFix</code> derives it from <code>lavaOceans</code> when converting older presets.</td>
 </tr>
 <tr>
 <td><code>terrain_fill_block</code></td>
@@ -256,11 +265,11 @@
         </div>
         <aside class="toc" aria-label="On this page">
   <div class="toc-title">On this page</div>
-  <ul class="toc-list depth-0"><li><a href="#format">Format</a></li><li><a href="#options">Options</a></li><li><a href="#fixed-replacer-providers">Fixed replacer providers</a></li></ul>
+  <ul class="toc-list depth-0"><li><a href="#format">Format</a></li><li><a href="#historical-design-defaults-vs-overrides">Historical design: defaults vs overrides</a></li><li><a href="#options">Options</a></li><li><a href="#fixed-replacer-providers">Fixed replacer providers</a></li></ul>
 </aside>
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=65ed40ccc9" defer></script>
+  <script src="assets/js/site.js?v=36f27ac4b3" defer></script>
 </body>
 </html>

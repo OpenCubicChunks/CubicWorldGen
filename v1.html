@@ -7,7 +7,7 @@
   <meta name="description" content="V1 is the last CustomCubic preset format shipped in CubicChunks before the generator moved to the CubicWorldGen module. It has no version field yet.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V1 — genInBlockstates and expected heights · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=65ed40ccc9" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=36f27ac4b3" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=65ed40ccc9">
+  <link rel="stylesheet" href="assets/css/style.css?v=36f27ac4b3">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -211,7 +211,7 @@
 <p>Changed defaults:</p>
 <ul>
 <li>Default iron ore is now <code>spawnSize 9</code>, <code>spawnTries 20</code> (previously <code>33</code>/<code>10</code> in the first V0 revision).</li>
-<li><code>createBiomeBlockReplacerConfig()</code> now sets replacer defaults <code>height_scale</code> from <code>expectedHeightVariation</code> and <code>height_offset</code> from <code>expectedBaseHeight</code> (in V0 these came from <code>heightFactor</code>/<code>heightOffset</code>).</li>
+<li><code>createBiomeBlockReplacerConfig()</code> now sets replacer <code>defaults</code> entries <code>height_scale</code> from <code>expectedHeightVariation</code> and <code>height_offset</code> from <code>expectedBaseHeight</code> (in V0 these came from <code>heightFactor</code>/<code>heightOffset</code>), alongside <code>water_level</code> from <code>waterLevel</code>. These are exactly the linked values the <code>defaults</code>/<code>overrides</code> split was designed around: CWG refreshes <code>defaults</code>, while <code>overrides</code> was meant for manual changes (and now actually wins after the CC <code>0.0.849.0</code> precedence fix). See <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">Historical design: defaults vs overrides</a>.</li>
 </ul>
 <h2 id="complete-top-level-schema">Complete top-level schema</h2>
 <p>The terrain/noise and old lake/structure options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">terrain and structures</a> for their exact meanings. Block states use the <a href="blocks-and-biomes.html">object form</a>, ore entries follow <a href="ores.html">ores</a>, layers follow <a href="cube-areas.html">cube areas</a>, and the replacer config follows <a href="legacy-replacer-config.html">legacy replacer configuration</a>.</p>
@@ -535,7 +535,7 @@
 <td><code>replacerConfig</code></td>
 <td>object <code>{defaults, overrides}</code></td>
 <td>built-in defaults</td>
-<td>Legacy replacer config; keys use <code>cubicchunks:</code> in V1. See <a href="legacy-replacer-config.html">legacy replacer config</a>.</td>
+<td>Legacy replacer config; keys use <code>cubicchunks:</code> in V1. <code>defaults</code> was intended for CWG-generated/linked values and <code>overrides</code> for manual JSON edits; see <a href="legacy-replacer-config.html">legacy replacer config</a> and its historical design section.</td>
 </tr>
 </tbody>
 </table></div>
@@ -806,6 +806,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=65ed40ccc9" defer></script>
+  <script src="assets/js/site.js?v=36f27ac4b3" defer></script>
 </body>
 </html>

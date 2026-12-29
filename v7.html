@@ -7,7 +7,7 @@
   <meta name="description" content="V7 replaced the legacy replacerConfig map with the flexible, ordered replacers array and removed the obsolete top-level waterLevel and lavaOceans options.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V7 — ordered replacer list · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=65ed40ccc9" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=36f27ac4b3" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=65ed40ccc9">
+  <link rel="stylesheet" href="assets/css/style.css?v=36f27ac4b3">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -143,7 +143,7 @@
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">terrain, world shape and structure options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="caves.html">caves</a>, <a href="replacers.html">replacers</a>, <a href="legacy-replacer-config.html">legacy replacer configuration</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
 <h2 id="changes-from-v6">Changes from V6</h2>
 <ul>
-<li><strong>Replaced <code>replacerConfig</code> with <code>replacers</code>:</strong> each element is a typed replacer config object (<code>densityRange</code>, <code>mainSurface</code>, <code>depthBasedSurface</code>, <code>mesaSurface</code>, <code>noiseBasedSurfaceDecoration</code>, <code>randomYGradient</code>). See <a href="replacers.html">replacers</a>.</li>
+<li><strong>Replaced <code>replacerConfig</code> with <code>replacers</code>:</strong> each element is a typed replacer config object (<code>densityRange</code>, <code>mainSurface</code>, <code>depthBasedSurface</code>, <code>mesaSurface</code>, <code>noiseBasedSurfaceDecoration</code>, <code>randomYGradient</code>). See <a href="replacers.html">replacers</a>. This also abandoned the legacy <code>defaults</code>/<code>overrides</code> split: the ordered list is edited directly, with no hidden generated-default layer or linked GUI values. <code>V7Fix</code> still reads old options from <code>overrides</code> first and then <code>defaults</code> (<code>getOldReplacerOption</code>); see <a href="legacy-replacer-config.html#historical-design-defaults-vs-overrides">legacy replacer config history</a>.</li>
 <li><strong>Removed <code>waterLevel</code></strong> (ocean level is now <code>maxY</code> of the ocean <code>densityRange</code> replacer; surface/mesa use <code>oceanLevel</code>/<code>waterHeight</code> fields).</li>
 <li><strong>Removed <code>lavaOceans</code></strong> (the ocean replacer&rsquo;s <code>blockInRange</code> controls water vs lava).</li>
 <li><strong>Block-state shorthand:</strong> V7 accepts plain string block IDs as block states and emits them for default states (<code>"stone"</code>, <code>"water"</code>, etc.). Object form (<code>Name</code>/<code>Properties</code>) is still accepted.</li>
@@ -1122,6 +1122,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=65ed40ccc9" defer></script>
+  <script src="assets/js/site.js?v=36f27ac4b3" defer></script>
 </body>
 </html>
