@@ -35,7 +35,7 @@ public class V9Fix implements IJsonFix {
 
     private final JsonTransformer<Function<JsonObject, JsonObject>> transformer = JsonTransformer.<Function<JsonObject, JsonObject>>builder("V8 -> "
                     + "V9")
-            .valueTransform("version", (e, ctx) -> new JsonPrimitive(8))
+            .valueTransform("version", (e, ctx) -> new JsonPrimitive(9))
             .passthroughFor(
                     "strongholds", "alternateStrongholdsPositions",
                     "villages", "mineshafts", "temples", "oceanMonuments", "woodlandMansions", "ravines",
