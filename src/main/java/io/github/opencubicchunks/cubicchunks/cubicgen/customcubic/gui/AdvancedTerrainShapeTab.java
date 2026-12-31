@@ -46,6 +46,7 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiCheckBox;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiDropdownMenu;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSlider;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSplitLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiTextArea;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiVerticalTableLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout;
@@ -357,10 +358,11 @@ class AdvancedTerrainShapeTab {
     }
 
     private static UIComponent<?> doubleInput(ExtraGui gui, String labelText, CwgGuiTextArea field) {
-        UISplitLayout<?> split = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE, wrap(gui, label(LEFT_ALIGN, labelText)), wrap(gui, field));
-        split.setSizeOf(UISplitLayout.Pos.SECOND, 40);
+        CwgGuiSplitLayout<?> split = new CwgGuiSplitLayout<>(CwgGuiSplitLayout.Type.SIDE_BY_SIDE,
+                label(LEFT_ALIGN, labelText), field);
+        split.setSizeOf(CwgGuiSplitLayout.Pos.SECOND, 40);
         split.autoFitToContent(true);
-        return split;
+        return wrap(gui, split);
     }
 
     private UITerrainPreview.TerrainPreviewDataAccess makeDataAccess() {
