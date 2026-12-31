@@ -134,9 +134,23 @@ public class CwgGuiVerticalTableLayout<T extends CwgGuiVerticalTableLayout<T>>
         if (getWidth() <= 0) {
             return;
         }
-        updateNoInsetRowHeights();
         int width = getWidth() - getLeftPadding() - getRightPadding();
         final double noInsetSizeX = width / (float) columns;
+
+        // Assign cell widths before measuring row heights so nested content-driven layouts can
+        // calculate their height for the width they are actually going to get.
+        for (ICwgGuiComponent comp : children) {
+            GridLocation loc = locationOf(comp);
+            if (loc == null) {
+                continue;
+            }
+            int cellWidth = (int) (noInsetSizeX * loc.cellsX - insetLeft - insetRight);
+            comp.setCwgWidth(cellWidth);
+            if (comp instanceof CwgGuiLayout<?>) {
+                ((CwgGuiLayout<?>) comp).checkLayout();
+            }
+        }
+        updateNoInsetRowHeights();
 
         int currentY = 0;
         for (int rowNumber = 0; rowNumber < totalRows; rowNumber++) {

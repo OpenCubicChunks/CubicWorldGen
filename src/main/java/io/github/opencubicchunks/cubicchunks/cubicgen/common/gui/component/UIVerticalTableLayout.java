@@ -137,10 +137,24 @@ public class UIVerticalTableLayout<T extends UIVerticalTableLayout<T>> extends U
         if (getParent() == null) {
             return;
         }
-        updateNoInsetRowHeights();
         int width = getWidth() - getLeftPadding() - getRightPadding();
 
         final double noInsetSizeX = width / (float) columns;
+
+        // Assign cell widths before measuring row heights so nested content-driven layouts can
+        // calculate their height for the width they are actually going to get.
+        for (UIComponent<?> comp : components) {
+            GridLocation loc = locationOf(comp);
+            if (loc == null) {
+                continue;
+            }
+            int cellWidth = (int) (noInsetSizeX * loc.cellsX - insetLeft - insetRight);
+            comp.setSize(cellWidth, comp.getRawHeight());
+            if (comp instanceof UILayout<?>) {
+                ((UILayout<?>) comp).checkLayout();
+            }
+        }
+        updateNoInsetRowHeights();
 
         int currentY = 0;
         for (int rowNumber = 0; rowNumber < totalRows; rowNumber++) {
