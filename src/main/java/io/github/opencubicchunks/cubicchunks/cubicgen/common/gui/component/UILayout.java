@@ -199,8 +199,10 @@ public abstract class UILayout<T extends UILayout<T>> extends UIContainer<T> {
     @Override
     public float getScrollStep() {
         float contentSize = scrollbar.isHorizontal() ? getContentWidth() - getWidth() : (getContentHeight() - getHeight());
-        float scrollStep = super.getScrollStep() * CustomCubicConfig.guiScrollStep;
-        float scrollFraction = scrollStep / contentSize;
+        if (contentSize <= 0) {
+            return 0;
+        }
+        float scrollFraction = CustomCubicConfig.guiScrollStepPixels / contentSize;
         if (Float.isFinite(scrollFraction) && scrollFraction > 0) {
             return scrollFraction;
         }

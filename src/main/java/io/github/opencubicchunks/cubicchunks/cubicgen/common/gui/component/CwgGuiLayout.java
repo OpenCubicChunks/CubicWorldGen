@@ -25,7 +25,6 @@ package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component;
 
 import io.github.opencubicchunks.cubicchunks.cubicgen.CustomCubicConfig;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.util.math.MathHelper;
 import org.lwjgl.BufferUtils;
@@ -380,14 +379,8 @@ public abstract class CwgGuiLayout<T extends CwgGuiLayout<T>> extends CwgGuiComp
         applyScrollPositions();
     }
 
-    public float getScrollStep() {
-        int contentSize = contentHeight - getHeight();
-        if (contentSize <= 0) {
-            return 0;
-        }
-        float scrollStep = (GuiScreen.isCtrlKeyDown() ? 0.125F : 0.025F) * CustomCubicConfig.guiScrollStep;
-        float scrollFraction = scrollStep / contentSize;
-        return Float.isFinite(scrollFraction) && scrollFraction > 0 ? scrollFraction : 0;
+    public int getScrollStepPixels() {
+        return Math.max(1, CustomCubicConfig.guiScrollStepPixels);
     }
 
     private int getScrollbarX() {
@@ -643,14 +636,18 @@ public abstract class CwgGuiLayout<T extends CwgGuiLayout<T>> extends CwgGuiComp
         if (child != null && child.onScrollWheel(mc, x, y, delta)) {
             return true;
         }
-        float step = getScrollStep();
-        if (step <= 0) {
+        int range = contentHeight - getHeight();
+        int stepPixels = getScrollStepPixels();
+        if (range <= 0 || stepPixels <= 0) {
             return false;
         }
-        float oldOffset = getOffsetY();
-        float newOffset = MathHelper.clamp(oldOffset - (float) delta * step, 0, 1);
-        setOffsetY(newOffset, 0);
-        return !(delta > 0 && oldOffset == 0 || delta < 0 && oldOffset == 1);
+        int oldOffset = yOffset;
+        int newOffset = MathHelper.clamp((int) Math.round(oldOffset - delta * stepPixels), 0, range);
+        if (newOffset != oldOffset) {
+            yOffset = newOffset;
+            applyScrollPositions();
+        }
+        return !(delta > 0 && oldOffset == 0 || delta < 0 && oldOffset == range);
     }
 
     @Override

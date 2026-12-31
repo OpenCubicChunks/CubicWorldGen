@@ -235,7 +235,19 @@ public class UIOptionScrollbar extends UIScrollBar implements IDragTickable {
         int pos = relativeScrollPos(x, y);
         int posCenter = (int) (getLength() * getOffset());
         float mult = 0.5f * (pos < posCenter ? -1 : 1);
-        scrollBy(((IScrollable) parent).getScrollStep() * mult);
+        scrollBy(getScrollStepFraction() * mult);
+    }
+
+    private float getScrollStepFraction() {
+        IScrollable scrollable = getScrollable();
+        int contentSize = isHorizontal()
+                ? scrollable.getContentWidth() - getParent().getWidth()
+                : scrollable.getContentHeight() - getParent().getHeight();
+        if (contentSize <= 0) {
+            return 0;
+        }
+        float scrollFraction = CustomCubicConfig.guiScrollStepPixels / (float) contentSize;
+        return Float.isFinite(scrollFraction) && scrollFraction > 0 ? scrollFraction : 0;
     }
 
     private int relativeScrollPos(int x, int y) {
@@ -301,7 +313,7 @@ public class UIOptionScrollbar extends UIScrollBar implements IDragTickable {
         if ((isHorizontal() != GuiScreen.isShiftKeyDown()) && !isHovered()) {
             return super.onScrollWheel(x, y, delta);
         }
-        float step = getScrollable().getScrollStep();
+        float step = getScrollStepFraction();
         if (step <= 0) {
             return false;
         }
