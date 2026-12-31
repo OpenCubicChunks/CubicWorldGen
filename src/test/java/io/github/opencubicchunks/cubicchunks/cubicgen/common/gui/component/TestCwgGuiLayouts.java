@@ -241,6 +241,70 @@ public class TestCwgGuiLayouts {
         layout.preDraw(null, 0, 0, 0);
     }
 
+    @Test
+    public void dragContinuesToPressedChildOutsideBounds() {
+        DragTestComponent preview = new DragTestComponent(50, 40);
+        DragTestComponent sibling = new DragTestComponent(50, 40);
+        CwgGuiSplitLayout<?> layout = new CwgGuiSplitLayout<>(CwgGuiSplitLayout.Type.STACKED, preview, sibling);
+        layout.setSize(100, 100);
+        layout.checkLayout();
+
+        // Press inside the first child (its handler does not need to return true for layout capture).
+        layout.onMousePressed(null, 10, 5, 0);
+        // Drag far outside the layout and over the other child; the pressed child must keep receiving drags.
+        assertTrue(layout.onMouseDragged(null, 10, 5, 180, 140, 0));
+        assertEquals(1, preview.dragCount);
+        assertEquals(0, sibling.dragCount);
+
+        layout.onMouseReleased(null, 180, 140, 0);
+        assertFalse(layout.onMouseDragged(null, 180, 140, 190, 150, 0));
+    }
+
+    @Test
+    public void splitLayoutChildDragIsNotHijackedBySeparator() {
+        DragTestComponent first = new DragTestComponent(40, 20);
+        DragTestComponent second = new DragTestComponent(20, 20);
+        CwgGuiSplitLayout<?> layout = new CwgGuiSplitLayout<>(CwgGuiSplitLayout.Type.SIDE_BY_SIDE, first, second)
+                .setSeparatorSize(4)
+                .setSizeOf(CwgGuiSplitLayout.Pos.FIRST, 40)
+                .userResizable(true);
+        layout.setSize(100, 40);
+        layout.checkLayout();
+        assertEquals(40, first.getWidth());
+        assertEquals(56, second.getWidth());
+
+        layout.onMousePressed(null, 20, 10, 0);
+        // Moving the cursor across and past the separator must continue dragging the pressed child.
+        assertTrue(layout.onMouseDragged(null, 20, 10, 42, 10, 0));
+        assertTrue(layout.onMouseDragged(null, 42, 10, 70, 10, 0));
+        layout.checkLayout();
+        assertEquals(40, first.getWidth());
+        assertEquals(2, first.dragCount);
+        assertEquals(0, second.dragCount);
+
+        layout.onMouseReleased(null, 70, 10, 0);
+        // Dragging the separator itself still resizes the split.
+        assertTrue(layout.onMousePressed(null, 41, 10, 0));
+        assertTrue(layout.onMouseDragged(null, 41, 10, 70, 10, 0));
+        layout.onMouseReleased(null, 70, 10, 0);
+        layout.checkLayout();
+        assertEquals(69, first.getWidth());
+        assertEquals(27, second.getWidth());
+    }
+
+    private static class DragTestComponent extends TestComponent {
+        int dragCount;
+
+        DragTestComponent(int width, int height) {
+            super(width, height);
+        }
+
+        @Override public boolean onMouseDragged(Minecraft mc, int prevMouseX, int prevMouseY, int x, int y, int mouseButton) {
+            dragCount++;
+            return true;
+        }
+    }
+
     private static class TestComponent implements ICwgGuiComponent {
         private int x;
         private int y;

@@ -23,11 +23,17 @@
  */
 package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component;
 
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.gui.Gui;
+import org.lwjgl.BufferUtils;
+import org.lwjgl.opengl.GL11;
 
+import java.nio.IntBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -37,8 +43,36 @@ public abstract class CwgGuiComponent extends Gui implements ICwgGuiComponent {
 
     private int x, y, width, height;
     private boolean enabled = true, visible = true, hovered;
+    private static final IntBuffer CURRENT_SCISSOR = BufferUtils.createIntBuffer(16);
+
     private final List<String> tooltipLines = new ArrayList<>();
     private Consumer<? super CwgGuiComponent> onClick;
+
+    protected static void pushScissor(Minecraft mc, int x, int y, int width, int height) {
+        int scale = new ScaledResolution(mc).getScaleFactor();
+        int left = x * scale;
+        int bottom = mc.displayHeight - (y + height) * scale;
+        int right = left + width * scale;
+        int top = bottom + height * scale;
+
+        if (GL11.glIsEnabled(GL11.GL_SCISSOR_TEST)) {
+            CURRENT_SCISSOR.clear();
+            GL11.glGetInteger(GL11.GL_SCISSOR_BOX, CURRENT_SCISSOR);
+            left = Math.max(left, CURRENT_SCISSOR.get(0));
+            bottom = Math.max(bottom, CURRENT_SCISSOR.get(1));
+            right = Math.min(right, CURRENT_SCISSOR.get(0) + CURRENT_SCISSOR.get(2));
+            top = Math.min(top, CURRENT_SCISSOR.get(1) + CURRENT_SCISSOR.get(3));
+        }
+
+        GL11.glPushAttrib(GL11.GL_SCISSOR_BIT);
+        GL11.glEnable(GL11.GL_SCISSOR_TEST);
+        GL11.glScissor(left, bottom, Math.max(0, right - left), Math.max(0, top - bottom));
+    }
+
+    protected static void popScissor() {
+        GL11.glDisable(GL11.GL_SCISSOR_TEST);
+        GL11.glPopAttrib();
+    }
 
     public CwgGuiComponent(int width, int height) {
         this.width = width;
@@ -125,12 +159,25 @@ public abstract class CwgGuiComponent extends Gui implements ICwgGuiComponent {
 
     @Override public void drawForeground(Minecraft mc, int mouseX, int mouseY, float partialTick) {
         if (hovered && !tooltipLines.isEmpty()) {
-            try {
-                Minecraft.getMinecraft().currentScreen.drawHoveringText(tooltipLines, mouseX, mouseY);
-            } finally {
-                RenderHelper.disableStandardItemLighting();
-                GlStateManager.disableRescaleNormal();
+            GuiScreen screen = Minecraft.getMinecraft().currentScreen;
+            if (screen instanceof ExtraGui && ((ExtraGui) screen).isRenderingDeferredForeground()) {
+                ((ExtraGui) screen).deferTooltip(tooltipLines, mouseX, mouseY);
+            } else {
+                drawTooltipLines(tooltipLines, mouseX, mouseY);
             }
+        }
+    }
+
+    public static void drawTooltipLines(List<String> lines, int mouseX, int mouseY) {
+        GuiScreen screen = Minecraft.getMinecraft().currentScreen;
+        if (screen == null) {
+            return;
+        }
+        try {
+            screen.drawHoveringText(lines, mouseX, mouseY);
+        } finally {
+            RenderHelper.disableStandardItemLighting();
+            GlStateManager.disableRescaleNormal();
         }
     }
 

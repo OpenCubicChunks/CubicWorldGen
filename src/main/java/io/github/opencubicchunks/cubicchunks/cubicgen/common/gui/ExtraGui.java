@@ -23,13 +23,14 @@
  */
 package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui;
 
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiComponent;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.IDragTickable;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UILayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.WrappedVanillaComponent;
 import net.malisis.core.client.gui.MalisisGui;
 import net.malisis.core.client.gui.component.UIComponent;
 import net.malisis.core.client.gui.component.container.UIContainer;
 import net.malisis.core.util.MouseButton;
+import net.minecraft.client.renderer.GlStateManager;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
@@ -53,6 +54,11 @@ public abstract class ExtraGui extends MalisisGui {
 
     private List<UIComponent<?>> toAddLater = new ArrayList<>();
     private int clearingScreenDepth;
+
+    private final List<WrappedVanillaComponent<?>> deferredForegrounds = new ArrayList<>();
+    private final List<DeferredTooltip> deferredTooltips = new ArrayList<>();
+    private boolean deferringForeground;
+    private boolean renderingDeferredForeground;
 
     {
         try {
@@ -112,10 +118,70 @@ public abstract class ExtraGui extends MalisisGui {
         try {
             addedComponents.clear();
             toAddLater.clear();
+            deferredForegrounds.clear();
+            deferredTooltips.clear();
             set.clear();
             super.clearScreen();
         } finally {
             clearingScreenDepth--;
+        }
+    }
+
+    @Override
+    public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+        deferredForegrounds.clear();
+        deferredTooltips.clear();
+        deferringForeground = true;
+        try {
+            super.drawScreen(mouseX, mouseY, partialTicks);
+        } finally {
+            deferringForeground = false;
+        }
+        List<WrappedVanillaComponent<?>> toDraw = new ArrayList<>(deferredForegrounds);
+        deferredForegrounds.clear();
+        renderingDeferredForeground = true;
+        try {
+            for (WrappedVanillaComponent<?> component : toDraw) {
+                component.drawDeferredForeground(renderer, mouseX, mouseY, partialTicks);
+            }
+        } finally {
+            renderingDeferredForeground = false;
+        }
+        List<DeferredTooltip> tooltips = new ArrayList<>(deferredTooltips);
+        deferredTooltips.clear();
+        for (DeferredTooltip tooltip : tooltips) {
+            CwgGuiComponent.drawTooltipLines(tooltip.lines, tooltip.mouseX, tooltip.mouseY);
+        }
+        // Match the state MalisisGui.drawScreen leaves behind after its normal component pass.
+        GlStateManager.enableLighting();
+        GlStateManager.enableDepth();
+    }
+
+    public boolean isDeferringForeground() {
+        return deferringForeground;
+    }
+
+    public boolean isRenderingDeferredForeground() {
+        return renderingDeferredForeground;
+    }
+
+    public void deferForeground(WrappedVanillaComponent<?> component) {
+        deferredForegrounds.add(component);
+    }
+
+    public void deferTooltip(List<String> lines, int mouseX, int mouseY) {
+        deferredTooltips.add(new DeferredTooltip(new ArrayList<>(lines), mouseX, mouseY));
+    }
+
+    private static final class DeferredTooltip {
+        private final List<String> lines;
+        private final int mouseX;
+        private final int mouseY;
+
+        private DeferredTooltip(List<String> lines, int mouseX, int mouseY) {
+            this.lines = lines;
+            this.mouseX = mouseX;
+            this.mouseY = mouseY;
         }
     }
 
@@ -132,10 +198,6 @@ public abstract class ExtraGui extends MalisisGui {
     }
 
     private void layout(UIComponent<?> comp) {
-        // layout() parent twice as re-layout for children may change result for the parent
-        if (comp instanceof UILayout<?>) {
-            ((UILayout<?>) comp).checkLayout();
-        }
         if (comp instanceof WrappedVanillaComponent<?>) {
             ((WrappedVanillaComponent<?>) comp).updateWrappedLayout();
         }
@@ -148,9 +210,6 @@ public abstract class ExtraGui extends MalisisGui {
                 throw new Error(e);
             }
             components.forEach(this::layout);
-        }
-        if (comp instanceof UILayout<?>) {
-            ((UILayout<?>) comp).checkLayout();
         }
     }
 

@@ -26,12 +26,8 @@ package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component;
 import io.github.opencubicchunks.cubicchunks.cubicgen.CustomCubicConfig;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.DynamicLerpAnimation;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.util.math.MathHelper;
-import org.lwjgl.BufferUtils;
-import org.lwjgl.opengl.GL11;
 
-import java.nio.IntBuffer;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -50,7 +46,6 @@ import javax.annotation.Nullable;
 public abstract class CwgGuiLayout<T extends CwgGuiLayout<T>> extends CwgGuiComponent implements ICwgGuiOverlayHost {
 
     private static final int SCROLLBAR_WIDTH = 6;
-    private static final IntBuffer CURRENT_SCISSOR = BufferUtils.createIntBuffer(16);
 
     protected final List<ICwgGuiComponent> children = new ArrayList<>();
     private final Map<ICwgGuiComponent, Integer> localX = new IdentityHashMap<>();
@@ -761,34 +756,6 @@ public abstract class CwgGuiLayout<T extends CwgGuiLayout<T>> extends CwgGuiComp
                 popScissor();
             }
         }
-    }
-
-    private static void pushScissor(Minecraft mc, int x, int y, int width, int height) {
-        int scale = new ScaledResolution(mc).getScaleFactor();
-        int left = x * scale;
-        int bottom = mc.displayHeight - (y + height) * scale;
-        int right = left + width * scale;
-        int top = bottom + height * scale;
-
-        // Preserve any clipping currently active in the parent (for example a MalisisCore container)
-        // instead of replacing it with this layout's bounds.
-        if (GL11.glIsEnabled(GL11.GL_SCISSOR_TEST)) {
-            CURRENT_SCISSOR.clear();
-            GL11.glGetInteger(GL11.GL_SCISSOR_BOX, CURRENT_SCISSOR);
-            left = Math.max(left, CURRENT_SCISSOR.get(0));
-            bottom = Math.max(bottom, CURRENT_SCISSOR.get(1));
-            right = Math.min(right, CURRENT_SCISSOR.get(0) + CURRENT_SCISSOR.get(2));
-            top = Math.min(top, CURRENT_SCISSOR.get(1) + CURRENT_SCISSOR.get(3));
-        }
-
-        GL11.glPushAttrib(GL11.GL_SCISSOR_BIT);
-        GL11.glEnable(GL11.GL_SCISSOR_TEST);
-        GL11.glScissor(left, bottom, Math.max(0, right - left), Math.max(0, top - bottom));
-    }
-
-    private static void popScissor() {
-        GL11.glDisable(GL11.GL_SCISSOR_TEST);
-        GL11.glPopAttrib();
     }
 
     // #endregion

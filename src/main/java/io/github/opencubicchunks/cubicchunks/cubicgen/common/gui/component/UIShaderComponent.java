@@ -23,55 +23,104 @@
  */
 package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component;
 
-import net.malisis.core.client.gui.GuiRenderer;
-import net.malisis.core.client.gui.MalisisGui;
-import net.malisis.core.client.gui.component.UIComponent;
-import net.malisis.core.renderer.MalisisRenderer;
-import net.malisis.core.renderer.icon.Icon;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.shader.ShaderManager;
+import org.lwjgl.opengl.GL11;
 
-public class UIShaderComponent<T extends UIShaderComponent<T>> extends UIComponent<T> {
+/**
+ * Pure Cwg component that renders a shader-driven textured quad. Subclasses can override
+ * {@link #shaderDraw(Minecraft, int, int, float)} to set shader uniforms and call super to draw the quad.
+ */
+public class UIShaderComponent<T extends UIShaderComponent<T>> extends CwgGuiComponent {
 
-    protected Icon icon;
     protected ShaderManager shader;
 
-    public UIShaderComponent(MalisisGui gui, ShaderManager shader) {
-        super(gui);
+    public UIShaderComponent(ShaderManager shader) {
+        super(300, 128);
         this.shader = shader;
-        this.setSize(300, 128);
-
-        this.icon = new Icon();
     }
 
-    @Override public void drawBackground(GuiRenderer guiRenderer, int mouseX, int mouseY, float partialTicks) {
-    }
-
-    @Override public void drawForeground(GuiRenderer guiRenderer, int mouseX, int mouseY, float partialTicks) {
-        preShaderDraw(guiRenderer, mouseX, mouseY, partialTicks);
-        if (this.isEnabled()) {
-            guiRenderer.next(DefaultVertexFormats.POSITION_TEX);
-            shader.useShader();
-            this.rp.icon.set(icon);
-            shaderDraw(guiRenderer, mouseX, mouseY, partialTicks);
-            guiRenderer.next(MalisisRenderer.malisisVertexFormat);
-            shader.endShader();
-            GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
+    @Override
+    public void drawBackground(Minecraft mc, int mouseX, int mouseY, float partialTick) {
+        preShaderDraw(mc, mouseX, mouseY, partialTick);
+        if (!isEnabled() || getWidth() <= 0 || getHeight() <= 0) {
+            return;
         }
-        postShaderDraw(guiRenderer, mouseX, mouseY, partialTicks);
+
+        boolean cullEnabled = GL11.glIsEnabled(GL11.GL_CULL_FACE);
+        boolean blendEnabled = GL11.glIsEnabled(GL11.GL_BLEND);
+        pushScissor(mc, getX(), getY(), getWidth(), getHeight());
+        try {
+            shader.useShader();
+            try {
+                BufferBuilder buffer = Tessellator.getInstance().getBuffer();
+                buffer.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_TEX);
+                shaderDraw(mc, mouseX, mouseY, partialTick);
+                Tessellator.getInstance().draw();
+            } finally {
+                shader.endShader();
+                GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
+                if (cullEnabled) {
+                    GlStateManager.enableCull();
+                } else {
+                    GlStateManager.disableCull();
+                }
+                if (blendEnabled) {
+                    GlStateManager.enableBlend();
+                } else {
+                    GlStateManager.disableBlend();
+                }
+            }
+        } finally {
+            popScissor();
+        }
     }
 
-    protected void preShaderDraw(GuiRenderer guiRenderer, int mouseX, int mouseY, float partialTicks) {
+    @Override
+    public void drawForeground(Minecraft mc, int mouseX, int mouseY, float partialTick) {
+        pushScissor(mc, getX(), getY(), getWidth(), getHeight());
+        try {
+            postShaderDraw(mc, mouseX, mouseY, partialTick);
+        } finally {
+            popScissor();
+        }
+        super.drawForeground(mc, mouseX, mouseY, partialTick);
+    }
+
+    protected void preShaderDraw(Minecraft mc, int mouseX, int mouseY, float partialTick) {
         // default implementation, noop
     }
 
-    protected void shaderDraw(GuiRenderer guiRenderer, int mouseX, int mouseY, float partialTicks) {
-        guiRenderer.drawShape(this.shape, rp);
+    protected void shaderDraw(Minecraft mc, int mouseX, int mouseY, float partialTick) {
+        drawShaderQuad();
     }
 
-    protected void postShaderDraw(GuiRenderer guiRenderer, int mouseX, int mouseY, float partialTicks) {
+    /**
+     * Draws the shader quad with UV coordinates centered around zero, spanning
+     * {@code [-width/2, width/2]} and {@code [-height/2, height/2]}. The preview shader interprets
+     * these UV coordinates as screen-space positions relative to the preview center.
+     */
+    protected void drawShaderQuad() {
+        float x = getX();
+        float y = getY();
+        float width = getWidth();
+        float height = getHeight();
+        float halfWidth = width / 2.0F;
+        float halfHeight = height / 2.0F;
+
+        BufferBuilder buffer = Tessellator.getInstance().getBuffer();
+        buffer.pos(x, y, 0.0D).tex(-halfWidth, halfHeight).endVertex();
+        buffer.pos(x, y + height, 0.0D).tex(-halfWidth, -halfHeight).endVertex();
+        buffer.pos(x + width, y + height, 0.0D).tex(halfWidth, -halfHeight).endVertex();
+        buffer.pos(x + width, y, 0.0D).tex(halfWidth, halfHeight).endVertex();
+    }
+
+    protected void postShaderDraw(Minecraft mc, int mouseX, int mouseY, float partialTick) {
         // default implementation, noop
     }
 }

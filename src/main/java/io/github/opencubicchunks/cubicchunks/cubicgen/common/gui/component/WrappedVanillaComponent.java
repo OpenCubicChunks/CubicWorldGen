@@ -30,8 +30,8 @@ import net.malisis.core.client.gui.MalisisGui;
 import net.malisis.core.client.gui.component.IClipable;
 import net.malisis.core.client.gui.component.UIComponent;
 import net.malisis.core.client.gui.component.container.UIContainer;
-import net.malisis.core.client.gui.component.decoration.UITooltip;
 import net.malisis.core.client.gui.event.component.SpaceChangeEvent;
+import net.malisis.core.renderer.RenderType;
 import net.malisis.core.util.MouseButton;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
@@ -120,18 +120,6 @@ public final class WrappedVanillaComponent<T extends ICwgGuiComponent> extends U
 
         setSize(getWidth.getAsInt(), getHeight.getAsInt());
         setPosition(getX.getAsInt(), getY.getAsInt());
-        // render foreground from fake tooltip for proper z-ordering
-        this.setTooltip(new UITooltip(malisisGui, "") {
-            @Override public void drawBackground(GuiRenderer renderer, int mouseX, int mouseY, float partialTick) {
-            }
-
-            @Override public void drawForeground(GuiRenderer guiRenderer, int mouseX, int mouseY, float partialTick) {
-                guiRenderer.draw();
-                drawForeground.draw(Minecraft.getMinecraft(), mouseX, mouseY, partialTick);
-                guiRenderer.next();
-                resyncGlState(guiRenderer);
-            }
-        });
     }
 
     public T get() {
@@ -349,7 +337,65 @@ public final class WrappedVanillaComponent<T extends ICwgGuiComponent> extends U
         GlStateManager.shadeModel(GL11.GL_SMOOTH);
     }
 
-    @Override public void drawForeground(GuiRenderer renderer, int mouseX, int mouseY, float partialTick) {
+    @Override public void drawForeground(GuiRenderer guiRenderer, int mouseX, int mouseY, float partialTick) {
+        MalisisGui gui = getGui();
+        if (gui instanceof ExtraGui && ((ExtraGui) gui).isDeferringForeground()) {
+            // Pure foreground must be drawn after the Malisis component traversal to keep z-ordering,
+            // but independent of hover state and with the component's clip area applied.
+            ((ExtraGui) gui).deferForeground(this);
+            return;
+        }
+        drawForegroundNow(guiRenderer, mouseX, mouseY, partialTick);
+    }
+
+    private void drawForegroundNow(GuiRenderer guiRenderer, int mouseX, int mouseY, float partialTick) {
+        ClipArea area = getClipArea();
+        if (!area.noClip && (area.width() <= 0 || area.height() <= 0)) {
+            return;
+        }
+        boolean clipped = !area.noClip;
+        if (clipped) {
+            guiRenderer.startClipping(area);
+        }
+        try {
+            guiRenderer.draw();
+            resyncGlState(guiRenderer);
+            drawForeground.draw(Minecraft.getMinecraft(), mouseX, mouseY, partialTick);
+            guiRenderer.next();
+            resyncGlState(guiRenderer);
+        } finally {
+            if (clipped) {
+                guiRenderer.endClipping(area);
+            }
+        }
+    }
+
+    public void drawDeferredForeground(GuiRenderer guiRenderer, int mouseX, int mouseY, float partialTick) {
+        if (!isVisible()) {
+            return;
+        }
+        ClipArea area = getClipArea();
+        if (!area.noClip && (area.width() <= 0 || area.height() <= 0)) {
+            return;
+        }
+        boolean clipped = !area.noClip;
+        guiRenderer.prepare(RenderType.GUI);
+        // prepare() starts an empty Malisis vertex batch; finish it so pure components (and vanilla
+        // tooltips) can begin their own Tessellator buffer without hitting "Already building!".
+        guiRenderer.draw();
+        if (clipped) {
+            guiRenderer.startClipping(area);
+        }
+        try {
+            resyncGlState(guiRenderer);
+            drawForeground.draw(Minecraft.getMinecraft(), mouseX, mouseY, partialTick);
+            guiRenderer.draw();
+        } finally {
+            if (clipped) {
+                guiRenderer.endClipping(area);
+            }
+            guiRenderer.clean();
+        }
     }
 
     @Override public boolean onButtonPress(int x, int y, MouseButton button) {

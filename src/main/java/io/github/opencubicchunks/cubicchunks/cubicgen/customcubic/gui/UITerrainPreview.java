@@ -24,7 +24,6 @@
 package io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui;
 
 import static com.flowpowered.noise.Noise.gradientNoise3D;
-import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.MalisisGuiUtils.malisisText;
 
 import com.flowpowered.noise.NoiseQuality;
 import com.flowpowered.noise.Utils;
@@ -33,17 +32,10 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.ConversionUtils;
 import io.github.opencubicchunks.cubicchunks.cubicgen.CustomCubicMod;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIShaderComponent;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.render.DynamicTexture;
-import net.malisis.core.client.gui.ClipArea;
-import net.malisis.core.client.gui.GuiRenderer;
-import net.malisis.core.client.gui.component.IClipable;
-import net.malisis.core.client.gui.element.SimpleGuiShape;
-import net.malisis.core.renderer.animation.Animation;
-import net.malisis.core.renderer.animation.transformation.ITransformable;
-import net.malisis.core.renderer.font.FontOptions;
-import net.malisis.core.renderer.font.MalisisFont;
-import net.malisis.core.util.MouseButton;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.client.shader.ShaderManager;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.MathHelper;
@@ -60,7 +52,9 @@ import java.util.List;
 import java.util.Random;
 import java.util.function.DoubleSupplier;
 
-public class UITerrainPreview extends UIShaderComponent<UITerrainPreview> implements ITransformable.Scale, IClipable {
+public class UITerrainPreview extends UIShaderComponent<UITerrainPreview> {
+
+    private static final long ZOOM_ANIMATION_DURATION_NANOS = 250_000_000L; // 5 ticks at 20 TPS
 
     private static ShaderManager shader;
     private static final BufferedImage perlinTexture;
@@ -109,21 +103,26 @@ public class UITerrainPreview extends UIShaderComponent<UITerrainPreview> implem
     }
 
     private Matrix4f previewTransform = new Matrix4f();
-    private Animation<Scale> zoomAnim;
     private float biomeScale = 0.01f, biomeOffset = 0;
     private EnumFacing.Axis shownAxis;
     private TerrainPreviewDataAccess dataAccess;
 
-    public UITerrainPreview(CustomCubicGui gui, TerrainPreviewDataAccess dataAccess) {
-        super(gui, getShaderAndInitGL(gui));
+    private boolean zoomAnimating;
+    private float zoomAnimationStart;
+    private float zoomAnimationTarget;
+    private float zoomAnimationOffsetX;
+    private float zoomAnimationOffsetY;
+    private long zoomAnimationStartTime;
+
+    public UITerrainPreview(TerrainPreviewDataAccess dataAccess) {
+        super(getShaderAndInitGL());
         this.dataAccess = dataAccess;
-        this.icon.flip(false, true);
         this.previewTransform.m31 = 64; // set y offset
     }
 
-    private static ShaderManager getShaderAndInitGL(CustomCubicGui gui) {
+    private static ShaderManager getShaderAndInitGL() {
         if (shader == null) {
-            shader = createShader(gui);
+            shader = createShader();
         }
         return shader;
     }
@@ -136,44 +135,60 @@ public class UITerrainPreview extends UIShaderComponent<UITerrainPreview> implem
         this.biomeOffset = biomeOffset;
     }
 
-    @Override public boolean onScrollWheel(int x, int y, int delta) {
+    @Override public boolean onScrollWheel(Minecraft mc, int x, int y, double delta) {
         float factor = (float) Math.sqrt(2);
         if (delta > 0) {
             factor = 1 / factor;
         }
-        DynamicZoomTransform transform;
-        if (zoomAnim != null && !zoomAnim.isFinished()) {
-            transform = ((DynamicZoomTransform) zoomAnim.getTransformation());
-            getGui().stopAnimation(zoomAnim);
-        } else {
-            transform = new DynamicZoomTransform();
-            transform.setTarget(getZoom());
+        if (!zoomAnimating) {
+            zoomAnimationTarget = getZoom();
         }
-        transform.setStart(getZoom());
-        transform.scaleTarget(factor);
-        transform.forTicks(5).delay(0).offset(x - screenX() - getWidth() / 2, y - screenY() - getHeight() / 2, 0);
-        this.zoomAnim = new Animation<>(this, transform);
-        getGui().animate(this.zoomAnim);
+        zoomAnimationStart = getZoom();
+        zoomAnimationTarget *= factor;
+        zoomAnimationOffsetX = x - getX() - getWidth() / 2.0F;
+        zoomAnimationOffsetY = y - getY() - getHeight() / 2.0F;
+        zoomAnimationStartTime = System.nanoTime();
+        zoomAnimating = true;
         return true;
     }
 
-    @Override public void scale(float x, float y, float z, float offsetX, float offsetY, float offsetZ) {
-        //System.out.println(offsetX + ", " + offsetY);
+    @Override public boolean onMousePressed(Minecraft mc, int mouseX, int mouseY, int mouseButton) {
+        return isEnabled() && isVisible() && mouseButton == 0;
+    }
+
+    @Override public boolean onMouseDragged(Minecraft mc, int prevMouseX, int prevMouseY, int mouseX, int mouseY, int mouseButton) {
+        previewTransform = previewTransform.translate(new Vector2f(prevMouseX - mouseX, mouseY - prevMouseY));
+        return true;
+    }
+
+    @Override public void preDraw(Minecraft mc, int mouseX, int mouseY, float partialTick) {
+        super.preDraw(mc, mouseX, mouseY, partialTick);
+        tickZoomAnimation();
+    }
+
+    private void tickZoomAnimation() {
+        if (!zoomAnimating) {
+            return;
+        }
+        long elapsed = System.nanoTime() - zoomAnimationStartTime;
+        float progress = MathHelper.clamp(elapsed / (float) ZOOM_ANIMATION_DURATION_NANOS, 0.0F, 1.0F);
+        float zoom = zoomAnimationStart + (zoomAnimationTarget - zoomAnimationStart) * progress;
+        applyScale(zoom, zoom, zoom, zoomAnimationOffsetX, zoomAnimationOffsetY, 0.0F);
+        if (progress >= 1.0F) {
+            zoomAnimating = false;
+            zoomAnimationStart = zoomAnimationTarget;
+        }
+    }
+
+    private void applyScale(float x, float y, float z, float offsetX, float offsetY, float offsetZ) {
         previewTransform.translate(new Vector2f(offsetX, -offsetY))
                 .scale(new Vector3f(x / previewTransform.m00, y / previewTransform.m11, z / previewTransform.m22))
                 .translate(new Vector2f(-offsetX, offsetY));
     }
 
-    @Override public boolean onDrag(int lastX, int lastY, int x, int y, MouseButton button) {
-        previewTransform = previewTransform.translate(new Vector2f(lastX - x, y - lastY));
-        return true;
-    }
 
-
-    @Override protected void shaderDraw(GuiRenderer guiRenderer, int mouseX, int mouseY, float partialTicks) {
+    @Override protected void shaderDraw(Minecraft mc, int mouseX, int mouseY, float partialTicks) {
         //previewTransform.m30 = (float) Math.sin((System.currentTimeMillis()%10000)*0.001f)*20;
-        this.icon.setUVs(-getWidth() / 2, -getHeight() / 2, getWidth() / 2, getHeight() / 2);
-
         final float biomeCount = ForgeRegistries.BIOMES.getValuesCollection().size();
 
         shader.getShaderUniformOrDefault("previewTransform").set(getZoomOffsetMatrix());
@@ -218,27 +233,28 @@ public class UITerrainPreview extends UIShaderComponent<UITerrainPreview> implem
                 (float) dataAccess.highNoiseFrequencyY.getAsDouble());
         shader.getShaderUniformOrDefault("highOctaves").set((int) dataAccess.highNoiseOctaves.getAsDouble(), 0, 0, 0);
 
-        super.shaderDraw(guiRenderer, mouseX, mouseY, partialTicks);
+        super.shaderDraw(mc, mouseX, mouseY, partialTicks);
     }
 
-    @Override protected void postShaderDraw(GuiRenderer guiRenderer, int mouseX, int mouseY, float partialTicks) {
+    @Override protected void postShaderDraw(Minecraft mc, int mouseX, int mouseY, float partialTicks) {
+        FontRenderer font = mc.fontRenderer;
         if (!this.isEnabled()) {
-            FontOptions fo = FontOptions.builder().color(0xFFFFFF).shadow().build();
-            String text = malisisText("preview_disabled");
-            float textWidth = MalisisFont.minecraftFont.getStringWidth(text, fo);
-            float textHeight = MalisisFont.minecraftFont.getStringHeight();
-            guiRenderer.drawText(MalisisFont.minecraftFont, text, getWidth() / 2 - textWidth / 2, getHeight() / 2 - textHeight / 2, 0, fo);
+            String text = I18n.format(CustomCubicMod.MODID + ".gui.cubicgen.preview_disabled");
+            int textWidth = font.getStringWidth(text);
+            int textHeight = font.FONT_HEIGHT;
+            GlStateManager.enableBlend();
+            font.drawStringWithShadow(text, getX() + getWidth() / 2 - textWidth / 2,
+                    getY() + getHeight() / 2 - textHeight / 2, 0xFFFFFF);
+            GlStateManager.disableBlend();
             return;
         }
-        GlStateManager.enableTexture2D();
-        drawXScale();
-        drawYScale();
-        drawBiomeNames();
-        renderer.next();// required to workaround
+        drawXScale(mc, font);
+        drawYScale(mc, font);
+        drawBiomeNames(mc, font);
     }
 
 
-    private void drawBiomeNames() {
+    private void drawBiomeNames(Minecraft mc, FontRenderer font) {
 
         int biomeCount = ForgeRegistries.BIOMES.getValues().size();
         // TODO: attempt explaion why these work, found by trial and error
@@ -258,10 +274,8 @@ public class UITerrainPreview extends UIShaderComponent<UITerrainPreview> implem
 
         float end = getWidth();
 
-        FontOptions fo = new FontOptions.FontOptionsBuilder().color(0xFFFFFF).shadow(true).build();
-        MalisisFont font = MalisisFont.minecraftFont;
-
         List<Biome> biomes = ForgeRegistries.BIOMES.getValues();
+        GlStateManager.enableBlend();
         for (float x = biomeStartOffsetPixels; x <= end; x += biomeWidthMCPixels) {
             int idx = Math.floorMod(Math.round(x / biomeWidthMCPixels + offsetIdFromLeft), biomeCount);
 
@@ -276,34 +290,23 @@ public class UITerrainPreview extends UIShaderComponent<UITerrainPreview> implem
                 continue;
             }
             String biomeName = biomes.get(idx).getBiomeName();
-            if (font.getStringWidth(biomeName, fo) > maxWidth) {
-                while (font.getStringWidth(biomeName + "...", fo) > maxWidth) {
+            if (font.getStringWidth(biomeName) > maxWidth) {
+                while (!biomeName.isEmpty() && font.getStringWidth(biomeName + "...") > maxWidth) {
                     biomeName = biomeName.substring(0, biomeName.length() - 1);
                 }
                 biomeName += "...";
             }
-            renderer.drawText(MalisisFont.minecraftFont, biomeName, (int) displayX + 2, 0, 0, fo);
+            font.drawStringWithShadow(biomeName, getX() + (int) displayX + 2, getY(), 0xFFFFFF);
         }
-        renderer.next();
-
-        GlStateManager.disableTexture2D();
-        SimpleGuiShape shape = new SimpleGuiShape();
-        shape.setSize(1, getHeight());
+        GlStateManager.disableBlend();
 
         for (float x = biomeStartOffsetPixels; x <= end; x += biomeWidthMCPixels) {
-            shape.storeState();
-            shape.setPosition(MathHelper.floor(x), 0);
-            rp.setColor(0x77FF77);
-            rp.alpha.set(0x80);
-            renderer.drawShape(shape, rp);
-
-            shape.resetState();
+            int lineX = getX() + MathHelper.floor(x);
+            drawRect(lineX, getY(), lineX + 1, getY() + getHeight(), 0x8077FF77);
         }
-        renderer.next();
-        GlStateManager.enableTexture2D();
     }
 
-    private void drawXScale() {
+    private void drawXScale(Minecraft mc, FontRenderer font) {
         if (getWidth() <= 0 || getHeight() <= 0) {
             return;
         }
@@ -322,33 +325,23 @@ public class UITerrainPreview extends UIShaderComponent<UITerrainPreview> implem
         }
         int start = MathHelper.roundUp(MathHelper.floor(blockLeft), increment);
 
-        FontOptions fo = new FontOptions.FontOptionsBuilder().color(0xFFFFFF).shadow(true).build();
+        GlStateManager.enableBlend();
         for (int x = start; x <= blockRight; x += increment) {
             int pos = (int) xToPos(x);
-            int strWidth = (int) (MalisisFont.minecraftFont.getStringWidth(String.valueOf(Math.abs(x)), fo) / 2 +
-                    (x < 0 ? MalisisFont.minecraftFont.getStringWidth("-", fo) : 0));
+            int strWidth = (int) (font.getStringWidth(String.valueOf(Math.abs(x))) / 2 +
+                    (x < 0 ? font.getStringWidth("-") : 0));
             int strPos = pos - strWidth + 1;
-            renderer.drawText(MalisisFont.minecraftFont, String.valueOf(x), strPos, getHeight() - 10, 0, fo);
+            font.drawStringWithShadow(String.valueOf(x), getX() + strPos, getY() + getHeight() - 10, 0xFFFFFF);
         }
+        GlStateManager.disableBlend();
 
-        renderer.next();
-        GlStateManager.disableTexture2D();
-        SimpleGuiShape shape = new SimpleGuiShape();
-        shape.setSize(1, 2);
         for (int x = start; x <= blockRight; x += increment) {
             int pos = (int) xToPos(x);
-            int strWidth = (int) (MalisisFont.minecraftFont.getStringWidth(String.valueOf(x), fo) / 2);
-            shape.storeState();
-            shape.setPosition(pos, getHeight() - 1);
-            renderer.drawShape(shape, rp);
-
-            shape.resetState();
+            drawRect(getX() + pos, getY() + getHeight() - 1, getX() + pos + 1, getY() + getHeight() + 1, 0xFFFFFFFF);
         }
-        renderer.next();
-        GlStateManager.enableTexture2D();
     }
 
-    private void drawYScale() {
+    private void drawYScale(Minecraft mc, FontRenderer font) {
         float blockBottom = posToY(getHeight());// bottom -> getHeight()
         float blockTop = posToY(0);
 
@@ -358,17 +351,17 @@ public class UITerrainPreview extends UIShaderComponent<UITerrainPreview> implem
         }
         int start = MathHelper.roundUp(MathHelper.floor(blockBottom), increment);
 
-        FontOptions fo = new FontOptions.FontOptionsBuilder().color(0xFFFFFF).shadow(true).build();
+        GlStateManager.enableBlend();
         for (int y = start; y <= blockTop; y += increment) {
             int pos = (int) yToPos(y);
             if (pos < 15 || pos > getHeight() - 15) {
                 continue;
             }
-            int strHeight = (int) (MalisisFont.minecraftFont.getStringHeight() / 2);
+            int strHeight = (int) (font.FONT_HEIGHT / 2);
             // use the "-" character as graph mark
-            renderer.drawText(MalisisFont.minecraftFont, "- " + y, 0, pos - strHeight, 0, fo);
+            font.drawStringWithShadow("- " + y, getX(), getY() + pos - strHeight, 0xFFFFFF);
         }
-
+        GlStateManager.disableBlend();
     }
 
 
@@ -437,7 +430,7 @@ public class UITerrainPreview extends UIShaderComponent<UITerrainPreview> implem
         return previewTransform.transpose(new Matrix4f());
     }
 
-    private static ShaderManager createShader(CustomCubicGui gui) {
+    private static ShaderManager createShader() {
         // Note: the actual resource location name used will be "shaders/program/" + resourceName + ".json"
         ShaderManager shader = null;
         try {
@@ -553,17 +546,6 @@ public class UITerrainPreview extends UIShaderComponent<UITerrainPreview> implem
         ix1 = Utils.linearInterp(n0, n1, xs);
         iy1 = Utils.linearInterp(ix0, ix1, ys);
         return Utils.linearInterp(iy0, iy1, zs);
-    }
-
-    @Override public ClipArea getClipArea() {
-        return new ClipArea(this);
-    }
-
-    @Override public void setClipContent(boolean clip) {
-    }
-
-    @Override public boolean shouldClipContent() {
-        return true;
     }
 
     public void setShownAxis(EnumFacing.Axis shownAxis) {

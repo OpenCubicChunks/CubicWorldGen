@@ -374,17 +374,9 @@ public class CwgGuiSplitLayout<T extends CwgGuiSplitLayout<T>> extends CwgGuiSta
     }
 
     @Override public boolean onMouseDragged(Minecraft mc, int prevMouseX, int prevMouseY, int mouseX, int mouseY, int mouseButton) {
-        if (isUserResizable() && mouseButton == 0) {
-            int lastCoord = splitCoord(prevMouseX, prevMouseY);
-            int currCoord = splitCoord(mouseX, mouseY);
-            if (isMovingSplit || isSeparator(lastCoord)) {
-                if (!isMovingSplit) {
-                    separatorClickOffset = currCoord - getSizeFirst();
-                    isMovingSplit = true;
-                }
-                resizeTo(currCoord - separatorClickOffset);
-                return true;
-            }
+        if (isMovingSplit && mouseButton == 0) {
+            resizeTo(splitCoord(mouseX, mouseY) - separatorClickOffset);
+            return true;
         }
         return super.onMouseDragged(mc, prevMouseX, prevMouseY, mouseX, mouseY, mouseButton);
     }

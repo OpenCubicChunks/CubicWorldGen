@@ -35,6 +35,7 @@ import org.lwjgl.opengl.GL11;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.texture.ITextureObject;
 import net.minecraft.client.renderer.texture.TextureMap;
@@ -83,40 +84,59 @@ public class CwgGuiBlockStateButton extends CwgGuiComponent {
             return;
         }
         IBlockState state = blockState.getBlockState();
+        boolean blendEnabled = GL11.glIsEnabled(GL11.GL_BLEND);
+        boolean depthEnabled = GL11.glIsEnabled(GL11.GL_DEPTH_TEST);
+
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         GlStateManager.enableBlend();
         GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
                 GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         GlStateManager.enableDepth();
         GlStateManager.enableRescaleNormal();
+        RenderHelper.disableStandardItemLighting();
 
         BufferBuilder buffer = Tessellator.getInstance().getBuffer();
         ITextureObject blockTexture = Minecraft.getMinecraft().getTextureManager().getTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-        GL11.glBindTexture(GL11.GL_TEXTURE_2D, blockTexture.getGlTextureId());
+        // Keep GlStateManager's texture cache in sync; raw glBindTexture here used to make later
+        // font/texture draws reuse the block atlas when the cached texture happened to match.
+        GlStateManager.bindTexture(blockTexture.getGlTextureId());
         VertexFormat format = DefaultVertexFormats.BLOCK;
         GlStateManager.pushMatrix();
-        GlStateManager.translate(this.getX(), this.getY() + 16f, 100.0F);
-        GlStateManager.scale(12.0F, 12.0F, -12.0F);
-        GlStateManager.rotate(210.0F, 1.0F, 0.0F, 0.0F);
-        GlStateManager.rotate(45.0F, 0.0F, 1.0F, 0.0F);
-        buffer.begin(GL11.GL_QUADS, format);
-        Minecraft.getMinecraft().getBlockRendererDispatcher().renderBlock(state, BlockPos.ORIGIN,
-                DummyWorld.getInstanceWithBlockState(state), buffer);
-        Tessellator.getInstance().draw();
-        if (state.getBlock().hasTileEntity(state)) {
-            TileEntity te = state.getBlock().createTileEntity(null, state);
-            if (te != null) {
-                TileEntitySpecialRenderer<TileEntity> tileentityspecialrenderer =
-                        TileEntityRendererDispatcher.instance.getRenderer(te);
-                if (tileentityspecialrenderer != null) {
-                    TileEntityItemStackRenderer.instance.renderByItem(new ItemStack(state.getBlock()));
+        try {
+            GlStateManager.translate(this.getX(), this.getY() + 16f, 100.0F);
+            GlStateManager.scale(12.0F, 12.0F, -12.0F);
+            GlStateManager.rotate(210.0F, 1.0F, 0.0F, 0.0F);
+            GlStateManager.rotate(45.0F, 0.0F, 1.0F, 0.0F);
+            buffer.begin(GL11.GL_QUADS, format);
+            Minecraft.getMinecraft().getBlockRendererDispatcher().renderBlock(state, BlockPos.ORIGIN,
+                    DummyWorld.getInstanceWithBlockState(state), buffer);
+            Tessellator.getInstance().draw();
+            if (state.getBlock().hasTileEntity(state)) {
+                TileEntity te = state.getBlock().createTileEntity(null, state);
+                if (te != null) {
+                    TileEntitySpecialRenderer<TileEntity> tileentityspecialrenderer =
+                            TileEntityRendererDispatcher.instance.getRenderer(te);
+                    if (tileentityspecialrenderer != null) {
+                        TileEntityItemStackRenderer.instance.renderByItem(new ItemStack(state.getBlock()));
+                    }
                 }
             }
+        } finally {
+            GlStateManager.popMatrix();
+            RenderHelper.disableStandardItemLighting();
+            GlStateManager.enableColorMaterial();
+            GlStateManager.disableRescaleNormal();
+            if (depthEnabled) {
+                GlStateManager.enableDepth();
+            } else {
+                GlStateManager.disableDepth();
+            }
+            if (blendEnabled) {
+                GlStateManager.enableBlend();
+            } else {
+                GlStateManager.disableBlend();
+            }
         }
-        GlStateManager.popMatrix();
-        GlStateManager.disableRescaleNormal();
-        GlStateManager.disableBlend();
-        GlStateManager.enableDepth();
     }
 
 
