@@ -38,6 +38,8 @@ Ores are listed in two groups: `standardOres` for ores spread evenly through the
 
 The periodic probability at block Y is `spawnProbability * bellCurveProbabilityCyclic(y, mean, stdDev, spacing)`; the attempt is skipped if the random roll exceeds that value. `minHeight`/`maxHeight` are still applied first.
 
+**Required fields in V4+:** starting with V4, every ore entry must contain every field for its ore type, using explicit `null` for nullable fields such as `biomes`, `genInBlockstates`, `placeBlockWhen` and `generateWhen`. The "Default when omitted" columns below document generated defaults and the legacy Gson V0-V3 omission behavior; they do not make those fields optional in V4+ (see [required fields in V4 and newer](json-and-presets#required-fields-in-v4-and-newer)).
+
 ## Technical details
 
 ### Defaults and omitted fields in ore entries

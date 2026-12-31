@@ -10,7 +10,7 @@ The table is a full reference to the available settings; the basic idea is that 
 
 ## CaveConfig fields
 
-Defaults below are the field defaults in `CustomGeneratorSettings.CaveConfig` (the value used if the key is omitted in JSON); generated presets (`defaults()` and `V8Fix`) write all of them.
+Defaults below are the field defaults in `CustomGeneratorSettings.CaveConfig` and the values generated presets (`defaults()` and `V8Fix`) write. Caves are V8+, so they are part of the modern formats: every field is required and a cave entry missing a field is invalid (see [required fields in V4 and newer](json-and-presets#required-fields-in-v4-and-newer)). Current deserialization may still fill omitted fields from Java initializers because the full validator has not been implemented, but such V8+ presets are invalid.
 
 | Field | Type | Default | Added | Description |
 | --- | --- | --- | --- | --- |

@@ -29,9 +29,9 @@ Replacer order is significant. The standard default preset order is:
 
 ## Common replacer fields
 
-Every replacer object supports these fields, plus its `type`:
+Every replacer object is part of the modern V7+ schema, so all fields required by its `type` must be present; missing fields make the preset invalid (see [required fields in V4 and newer](json-and-presets#required-fields-in-v4-and-newer)). Every replacer object supports these fields, plus its `type`:
 
-| Field | Type | Default if omitted | Description |
+| Field | Type | Generated default | Description |
 | --- | --- | --- | --- |
 | `type` | string | required | Discriminator: `densityRange`, `mainSurface`, `depthBasedSurface`, `mesaSurface`, `noiseBasedSurfaceDecoration`, `randomYGradient`. The deserializer rejects unknown values. |
 | `minY` | int | `0` | Minimum block Y (inclusive) where the replacer may run. Values below/above skip the replacer. |

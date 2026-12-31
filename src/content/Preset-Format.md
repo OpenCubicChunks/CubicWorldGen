@@ -13,6 +13,8 @@ These pages are published as the CubicWorldGen documentation site; use the sideb
 
 ## Common documentation
 
+**Legacy vs modern formats:** V3 and older are legacy formats; V4 through V9 are the modern formats. Starting with V4, all preset fields are meant to always exist and a preset missing a required field is invalid; see [required fields in V4 and newer](json-and-presets#required-fields-in-v4-and-newer).
+
 The parts of the format that are shared by several versions are documented separately and linked from the relevant version pages:
 
 - [JSON syntax, storage and the fixer chain](json-and-presets)
@@ -30,7 +32,7 @@ The parts of the format that are shared by several versions are documented separ
 
 ## Quick format overview
 
-A CustomCubic preset is a JSON object; see [JSON syntax, storage and the fixer chain](json-and-presets) and [block states and biomes](blocks-and-biomes) for the shared representations. Reading omission behavior varies by version: root fields generally fall back to Java defaults, but in V0-V2 omitted ore lists become **empty** and omitted fields inside an ore entry become zeros/nulls (Gson's `Unsafe` allocation), and V2.5 introduced minimization and parent inheritance for layers. Importantly, pre-V2.5 CWG's own serializer wrote **every non-null field**, so real-world presets of those versions looked like the complete default presets shown on the version pages rather than sparse overrides. See [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3). The top-level options changed as follows:
+A CustomCubic preset is a JSON object; see [JSON syntax, storage and the fixer chain](json-and-presets) and [block states and biomes](blocks-and-biomes) for the shared representations. **Starting with V4 (all modern formats), every schema field is meant to always exist and a preset missing any required field is invalid**; generated presets always write every field, including explicit `null` for nullable fields, and the intended full validator is not implemented yet (see [required fields in V4 and newer](json-and-presets#required-fields-in-v4-and-newer)). V3 and older are legacy formats with version-specific omission behavior: root fields generally fall back to Java defaults, V0-V2 omitted ore lists become **empty**, omitted fields inside an ore entry become zeros/nulls (Gson's `Unsafe` allocation), and V2.5 introduced minimization and parent inheritance for layers. Importantly, pre-V2.5 CWG's own serializer wrote **every non-null field**, so real-world presets of those versions looked like the complete default presets shown on the version pages rather than sparse overrides. See [defaults and omitted fields before V3](json-and-presets#defaults-and-omitted-fields-before-v3). The top-level options changed as follows:
 
 - **[Pre-V0](pre-v0)** had one group of options per vanilla ore.
 - **[V0](v0-advanced-ore-config)** replaced those with `standardOres` and `periodicGaussianOres` ([ores](ores)), added `cubeAreas` ([cube areas](cube-areas)), then added `replacerConfig` ([legacy replacer configuration](legacy-replacer-config)).
@@ -38,7 +40,7 @@ A CustomCubic preset is a JSON object; see [JSON syntax, storage and the fixer c
 - **[V2](v2)** moved the mod to the `cubicgen` namespace; replacer option keys changed from `cubicchunks:*` to `cubicgen:*`.
 - **[V2.5](v2.5)** added minimized serialization (omitting values equal to defaults).
 - **[V3](v3)** added the `version: 3` field, the external `custom_generator_settings.json` file, layer inheritance and the first unified fixer.
-- **[V4](v4)** replaced the old water/lava lake options with a configurable `lakes` array ([lakes](lakes), [user functions](user-functions)), removed serialization minimization and layer inheritance, and switched parsing to Jankson (comments supported).
+- **[V4](v4)** replaced the old water/lava lake options with a configurable `lakes` array ([lakes](lakes), [user functions](user-functions)), removed serialization minimization and layer inheritance, switched parsing to Jankson (comments supported), and established the modern schema in which all fields must exist ([required fields](json-and-presets#required-fields-in-v4-and-newer)).
 - **[V5](v5)** replaced ore `genInBlockstates` with the general `placeBlockWhen` condition ([generation conditions](generation-conditions)) and added `generateWhen`.
 - **[V6](v6)** added `generateWhen` to lake entries.
 - **[V7](v7)** replaced `replacerConfig` with the ordered `replacers` array ([replacers](replacers)) and removed the top-level `waterLevel` and `lavaOceans` fields.
@@ -66,6 +68,6 @@ Each format page has a reference snapshot used while checking the source code. T
 | [V6](v6) | CubicWorldGen `0.0.151.0`-`0.0.169.0` | `0.0.151.0` ([`1bf5781d`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/1bf5781dfb5d765fcdd7ed61d9d9774f3ef46b17), lake `generateWhen`) | `1.12.2-0.0.169.0` ([`d97d7dcb`](https://github.com/OpenCubicChunks/CubicWorldGen/tree/d97d7dcbf280ce929e4551c524703270a8b33aaf)) |
 | [V7](v7) | CubicWorldGen `0.0.170.0`-`0.0.181.0` | `0.0.170.0` ([`6e2d0280`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/6e2d02805e6e293516715d0837c8883f8d4fdbfb), new `replacers` list) | `1.12.2-0.0.181.0` ([`cb87d6aa`](https://github.com/OpenCubicChunks/CubicWorldGen/tree/cb87d6aa037ff13c0a2d41630bc02ab06acfb78c)) |
 | [V8](v8) | CubicWorldGen `0.0.182.0`-`0.0.226.0` | `0.0.182.0` ([`954167a9`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/954167a9b2002fb0c98c3131d1e4d6f4b6f2e914), cave customization) | `1.12.2-0.0.226.0` ([`20a752a0`](https://github.com/OpenCubicChunks/CubicWorldGen/tree/20a752a0c0a4222bbcd44171fad2d02c823b7e12)) |
-| [V9](v9) | CubicWorldGen `0.0.227.0`-`0.0.232.0` (current) | `0.0.227.0` ([`a81a5f89`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/a81a5f891b299dc8c9400b16a1b1efa6c3ee7c6f), noise sample scales and doubles) | `1.12.2-0.0.232.0` ([`28802333`](https://github.com/OpenCubicChunks/CubicWorldGen/tree/28802333f5c7baa10b93cc7c8c3d5fc698e1c858)) |
+| [V9](v9) | CubicWorldGen `0.0.227.0`-`0.0.246.0` (current) | `0.0.227.0` ([`a81a5f89`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/a81a5f891b299dc8c9400b16a1b1efa6c3ee7c6f), noise sample scales and doubles) | `1.12.2-0.0.246.0` ([`d74348d`](https://github.com/OpenCubicChunks/CubicWorldGen/tree/d74348d789ba82b40813c7230da73db9407ac877)) |
 
 Commit hashes and build numbers come from the generated version logs in `build/generated/version-log/version-log.txt` of the two repositories. A few format changes landed inside a version range without changing the format version number; those are called out on the individual version pages.

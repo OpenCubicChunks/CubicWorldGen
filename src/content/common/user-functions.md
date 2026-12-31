@@ -40,4 +40,4 @@ A user function is a JSON array of points:
 - returns the only point's `v` when there is exactly one point;
 - otherwise linearly interpolates between the two points bracketing `y` (the implementation walks the sorted array and uses `lerp(unlerp(y, e1.y, e2.y), e1.v, e2.v)`). There is no clamping of the result; behavior outside the sampled range follows the first/last segment.
 
-The GUI editor keeps points sorted and requires at least one suitable point for meaningful probabilities. For probability functions, a missing or empty function yields probability 0 (lake entries never generate). Values above `1` act like `1` for random comparisons; negative values act like `0`.
+The GUI editor keeps points sorted and requires at least one suitable point for meaningful probabilities. In the modern V4+ schema every function field and every point's `y` and `v` fields must be present; a missing function field is invalid. An explicitly empty array `[]` evaluates to probability 0 (so a lake with an empty probability function never generates). Values above `1` act like `1` for random comparisons; negative values act like `0`.

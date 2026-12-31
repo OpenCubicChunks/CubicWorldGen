@@ -7,7 +7,7 @@
   <meta name="description" content="These are the terrain shape and noise settings shared by all preset versions (with version differences noted below). They match the Advanced settings tab (Page 5 of 5, AdvancedTerr">
   <meta name="theme-color" content="#2b6cb0">
   <title>Terrain shape and noise options · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=378a1d9658" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
+  <link rel="stylesheet" href="assets/css/style.css?v=378a1d9658">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -530,7 +530,7 @@ solid   = density &gt; 0
 <p><code>actualHeight</code> (V1+) is an <strong>advertised generation-height bound</strong>, not a terrain-generation limit. It does not clamp terrain, ore/lake heights, caves or replacers, and it is separate from CubicChunks&rsquo; configured build-height bounds (<code>minHeight</code>/<code>maxHeight</code> in <code>WorldSavedCubicChunksData</code>). The cube world can still contain cubes below Y=0 or above <code>actualHeight</code>.</p>
 <h4 id="how-the-value-is-used">How the value is used</h4>
 <ul>
-<li><strong>CWG world type:</strong> <a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomCubicWorldType.java"><code>CustomCubicWorldType.calculateGenerationHeightRange</code></a> returns <code>new IntRange(0, (int) opts.actualHeight)</code> (with a <code>TODO</code> about minimum height). The cast truncates fractions toward zero (<code>272.25</code> becomes <code>272</code>); JSON may contain fractional values (several CWG test presets do, for example <code>449.5999755859375</code>). <code>CustomGeneratorSettings.validate()</code> validates only the V9 <code>noiseSampleSize*</code> fields, so <code>actualHeight</code> has no range check. No other CWG generator code reads it; besides the world type, it is only read by the GUI and legacy fixer.</li>
+<li><strong>CWG world type:</strong> <a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/d74348d789ba82b40813c7230da73db9407ac877/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomCubicWorldType.java"><code>CustomCubicWorldType.calculateGenerationHeightRange</code></a> returns <code>new IntRange(0, (int) opts.actualHeight)</code> (with a <code>TODO</code> about minimum height). The cast truncates fractions toward zero (<code>272.25</code> becomes <code>272</code>); JSON may contain fractional values (several CWG test presets do, for example <code>449.5999755859375</code>). <code>CustomGeneratorSettings.validate()</code> validates only the V9 <code>noiseSampleSize*</code> fields, so <code>actualHeight</code> has no range check. No other CWG generator code reads it; besides the world type, it is only read by the GUI and legacy fixer.</li>
 <li><strong>CubicChunks world initialization:</strong> <code>CommonEventHandler.onWorldAttachCapabilities</code> starts with <code>[0, provider.getOriginalActualHeight()]</code> and replaces it with <code>calculateGenerationHeightRange(world)</code> only when the world type is an <code>ICubicWorldType</code> <strong>and</strong> <code>hasCubicGeneratorForWorld(world)</code> is true. Current <code>CustomCubicWorldType.hasCubicGeneratorForWorld</code> compares the dimension&rsquo;s provider class with the overworld provider&rsquo;s class (CWG commit <a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/68c76c9ced698a29b1a87545b01cedba67672c9e"><code>68c76c9</code></a>, Feb 2020; earlier versions checked dimension ID <code>0</code>, then <code>WorldProviderSurface.class</code>). Thus the preset&rsquo;s <code>actualHeight</code> drives the generation range for overworld-like dimensions using the CustomCubic cube generator; the vanilla Nether/End and other compatibility dimensions keep their provider height (128 for the Nether, 256 for other vanilla providers unless a mod provider overrides <code>getActualHeight()</code>). CC <a href="https://github.com/OpenCubicChunks/CubicChunks/commit/1128f2d2fb80ffe0c3c9b9fe63ffd9fda514d128"><code>1128f2d2</code></a> (Oct 2018) added the <code>hasCubicGeneratorForWorld</code> check to this generation-range calculation, fixing air above the Nether in CustomCubic worlds.</li>
 <li><strong>Stored and synced:</strong> <code>MixinWorld.initCubicWorld</code> stores the range as <code>minGenerationHeight</code>/<code>maxGenerationHeight</code> (separate from the <code>minHeight</code>/<code>maxHeight</code> build bounds), and <code>PacketCubicWorldData</code> sends both ranges to clients. <strong>Implementation caveat:</strong> the current packet constructor recomputes <code>calculateGenerationHeightRange(world)</code> for every <code>ICubicWorldType</code> without repeating the <code>hasCubicGeneratorForWorld</code> check, so the client&rsquo;s generation maximum can be <code>(int) actualHeight</code> even in a compatibility dimension where the server&rsquo;s range fell back to the provider height.</li>
 <li><strong><code>World.getActualHeight()</code> / <code>WorldProvider.getActualHeight()</code>:</strong> <code>MixinWorldProvider</code> injects into <code>getActualHeight</code>: for a cubic world whose world type is an <code>ICubicWorldType</code>, it returns <code>world.getMaxGenerationHeight()</code>; otherwise vanilla <code>WorldProvider</code> behavior remains (<code>nether ? 128 : 256</code>, or a mod provider&rsquo;s override). Its <code>getHeight()</code> is overwritten to return <code>world.getMaxHeight()</code> (the CubicChunks build-height max, from the saved height bounds, not <code>actualHeight</code>). Therefore vanilla and mod code calling <code>world.getActualHeight()</code> sees <code>(int) actualHeight</code> for CustomCubic generator dimensions, not necessarily how high the terrain was generated.</li>
@@ -590,6 +590,6 @@ solid   = density &gt; 0
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=548e3482e8" defer></script>
+  <script src="assets/js/site.js?v=378a1d9658" defer></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <meta name="description" content="Starting with V7 (CWG 0.0.170.0, 6e2d0280), the fixed replacerConfig map was replaced by an ordered JSON array named replacers. Each element is a replacer config object selected by">
   <meta name="theme-color" content="#2b6cb0">
   <title>Replacers (V7 and newer) · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=378a1d9658" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
+  <link rel="stylesheet" href="assets/css/style.css?v=378a1d9658">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -130,13 +130,13 @@
 <li><code>randomYGradient</code> — bedrock at the bottom of the world</li>
 </ol>
 <h2 id="common-replacer-fields">Common replacer fields</h2>
-<p>Every replacer object supports these fields, plus its <code>type</code>:</p>
+<p>Every replacer object is part of the modern V7+ schema, so all fields required by its <code>type</code> must be present; missing fields make the preset invalid (see <a href="json-and-presets.html#required-fields-in-v4-and-newer">required fields in V4 and newer</a>). Every replacer object supports these fields, plus its <code>type</code>:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Default if omitted</th>
+<th>Generated default</th>
 <th>Description</th>
 </tr>
 </thead>
@@ -568,6 +568,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=548e3482e8" defer></script>
+  <script src="assets/js/site.js?v=378a1d9658" defer></script>
 </body>
 </html>

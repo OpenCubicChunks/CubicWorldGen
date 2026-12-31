@@ -7,7 +7,7 @@
   <meta name="description" content="V8 replaces the single caves boolean with an array of configurable cave generators. All other V7 fields are unchanged.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V8 — cave customization · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=378a1d9658" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
+  <link rel="stylesheet" href="assets/css/style.css?v=378a1d9658">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -154,7 +154,7 @@
 }
 </code></pre>
 </details>
-<p><code>caves</code> changed from a boolean to an array of <code>CaveConfig</code> objects. Each entry creates an independent <code>CubicCaveGenerator</code>; <code>caveBlock</code> is placed where carving succeeds, <code>caveMinHeight</code>/<code>caveMaxHeight</code> restrict cube Y (cube coordinates, not block Y), <code>caveRarity</code> controls the chance per cube, the node/branch/rarity/size fields shape the generated tunnel network, and <code>isBlockReplaceable</code> lists the blocks that may be replaced (an empty list disables carving for that entry). Block states here use V7 string shorthand. <code>caveBlock</code>, <code>caveMinHeight</code> and <code>caveMaxHeight</code> were added during the V8 range (<code>0.0.195.0</code>/<code>0.0.197.0</code>) without bumping <code>version</code>; <code>V8Fix</code> writes them and omitted fields fall back to air/full-range defaults.</p>
+<p><code>caves</code> changed from a boolean to an array of <code>CaveConfig</code> objects. Each entry creates an independent <code>CubicCaveGenerator</code>; <code>caveBlock</code> is placed where carving succeeds, <code>caveMinHeight</code>/<code>caveMaxHeight</code> restrict cube Y (cube coordinates, not block Y), <code>caveRarity</code> controls the chance per cube, the node/branch/rarity/size fields shape the generated tunnel network, and <code>isBlockReplaceable</code> lists the blocks that may be replaced (an empty list disables carving for that entry). Block states here use V7 string shorthand. <code>caveBlock</code>, <code>caveMinHeight</code> and <code>caveMaxHeight</code> were added during the V8 range (<code>0.0.195.0</code>/<code>0.0.197.0</code>) without bumping <code>version</code>; <code>V8Fix</code> writes them, and in valid V8 presets they are required fields like every other field in the modern schema; current deserialization may still fall back to air/full-range initializer values when they are missing because the full validator is not implemented, but those presets are invalid.</p>
 <h3 id="disabling-caves-and-multiple-cave-generators">Disabling caves and multiple cave generators</h3>
 <pre><code class="language-json">{
   ...
@@ -845,7 +845,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Fields added in <code>0.0.195.0</code>/<code>0.0.197.0</code> are optional when reading V8 JSON: omitted <code>caveBlock</code> defaults to air and omitted height bounds default to the full integer range (field initializers in <code>CaveConfig</code>). V8Fix writes them for converted presets.</p>
+<p>Fields added in <code>0.0.195.0</code>/<code>0.0.197.0</code> are required in valid V8 JSON like every other modern-format field; <code>V8Fix</code> writes them for converted presets. Current deserialization may still accept omitted <code>caveBlock</code>/height bounds by using the <code>CaveConfig</code> field initializers (air and the full integer range) because the required-fields validator is not implemented yet, but a V8 preset missing any required field is invalid (see <a href="json-and-presets.html#required-fields-in-v4-and-newer">required fields in V4 and newer</a>).</p>
 <h3 id="complete-top-level-schema">Complete top-level schema</h3>
 <p>The terrain/noise options below have the same semantics as in later versions; see <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a> for their exact meanings. Block states may use the <a href="blocks-and-biomes.html">string shorthand</a>, ore entries and conditions follow <a href="ores.html">ores</a> and <a href="generation-conditions.html">generation conditions</a>, lakes and their probability functions follow <a href="lakes.html">lakes</a> and <a href="user-functions.html">user functions</a>, caves follow <a href="caves.html">caves</a>, replacers follow <a href="replacers.html">replacers</a>, and layers follow <a href="cube-areas.html">cube areas</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
@@ -1190,6 +1190,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=548e3482e8" defer></script>
+  <script src="assets/js/site.js?v=378a1d9658" defer></script>
 </body>
 </html>

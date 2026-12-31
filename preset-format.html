@@ -7,7 +7,7 @@
   <meta name="description" content="This documentation describes every JSON format version of the CustomCubic world type preset used by Cubic World Generation (CWG) for Minecraft 1.12.2. The format grew out of the Cu">
   <meta name="theme-color" content="#2b6cb0">
   <title>CubicWorldGen CustomCubic preset format · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=378a1d9658" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
+  <link rel="stylesheet" href="assets/css/style.css?v=378a1d9658">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -117,6 +117,7 @@
 <li><strong>Technical details:</strong> the source snapshots, build numbers, and commit links are kept together at the bottom under <a href="#version-history-and-source-snapshots">Version history and source snapshots</a>.</li>
 </ul>
 <h2 id="common-documentation">Common documentation</h2>
+<p><strong>Legacy vs modern formats:</strong> V3 and older are legacy formats; V4 through V9 are the modern formats. Starting with V4, all preset fields are meant to always exist and a preset missing a required field is invalid; see <a href="json-and-presets.html#required-fields-in-v4-and-newer">required fields in V4 and newer</a>.</p>
 <p>The parts of the format that are shared by several versions are documented separately and linked from the relevant version pages:</p>
 <ul>
 <li><a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a></li>
@@ -133,7 +134,7 @@
 <li><a href="cube-areas.html">Cube areas / layers</a></li>
 </ul>
 <h2 id="quick-format-overview">Quick format overview</h2>
-<p>A CustomCubic preset is a JSON object; see <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a> and <a href="blocks-and-biomes.html">block states and biomes</a> for the shared representations. Reading omission behavior varies by version: root fields generally fall back to Java defaults, but in V0-V2 omitted ore lists become <strong>empty</strong> and omitted fields inside an ore entry become zeros/nulls (Gson&rsquo;s <code>Unsafe</code> allocation), and V2.5 introduced minimization and parent inheritance for layers. Importantly, pre-V2.5 CWG&rsquo;s own serializer wrote <strong>every non-null field</strong>, so real-world presets of those versions looked like the complete default presets shown on the version pages rather than sparse overrides. See <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>. The top-level options changed as follows:</p>
+<p>A CustomCubic preset is a JSON object; see <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a> and <a href="blocks-and-biomes.html">block states and biomes</a> for the shared representations. <strong>Starting with V4 (all modern formats), every schema field is meant to always exist and a preset missing any required field is invalid</strong>; generated presets always write every field, including explicit <code>null</code> for nullable fields, and the intended full validator is not implemented yet (see <a href="json-and-presets.html#required-fields-in-v4-and-newer">required fields in V4 and newer</a>). V3 and older are legacy formats with version-specific omission behavior: root fields generally fall back to Java defaults, V0-V2 omitted ore lists become <strong>empty</strong>, omitted fields inside an ore entry become zeros/nulls (Gson&rsquo;s <code>Unsafe</code> allocation), and V2.5 introduced minimization and parent inheritance for layers. Importantly, pre-V2.5 CWG&rsquo;s own serializer wrote <strong>every non-null field</strong>, so real-world presets of those versions looked like the complete default presets shown on the version pages rather than sparse overrides. See <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>. The top-level options changed as follows:</p>
 <ul>
 <li><strong><a href="pre-v0.html">Pre-V0</a></strong> had one group of options per vanilla ore.</li>
 <li><strong><a href="v0-advanced-ore-config.html">V0</a></strong> replaced those with <code>standardOres</code> and <code>periodicGaussianOres</code> (<a href="ores.html">ores</a>), added <code>cubeAreas</code> (<a href="cube-areas.html">cube areas</a>), then added <code>replacerConfig</code> (<a href="legacy-replacer-config.html">legacy replacer configuration</a>).</li>
@@ -141,7 +142,7 @@
 <li><strong><a href="v2.html">V2</a></strong> moved the mod to the <code>cubicgen</code> namespace; replacer option keys changed from <code>cubicchunks:*</code> to <code>cubicgen:*</code>.</li>
 <li><strong><a href="v2.5.html">V2.5</a></strong> added minimized serialization (omitting values equal to defaults).</li>
 <li><strong><a href="v3.html">V3</a></strong> added the <code>version: 3</code> field, the external <code>custom_generator_settings.json</code> file, layer inheritance and the first unified fixer.</li>
-<li><strong><a href="v4.html">V4</a></strong> replaced the old water/lava lake options with a configurable <code>lakes</code> array (<a href="lakes.html">lakes</a>, <a href="user-functions.html">user functions</a>), removed serialization minimization and layer inheritance, and switched parsing to Jankson (comments supported).</li>
+<li><strong><a href="v4.html">V4</a></strong> replaced the old water/lava lake options with a configurable <code>lakes</code> array (<a href="lakes.html">lakes</a>, <a href="user-functions.html">user functions</a>), removed serialization minimization and layer inheritance, switched parsing to Jankson (comments supported), and established the modern schema in which all fields must exist (<a href="json-and-presets.html#required-fields-in-v4-and-newer">required fields</a>).</li>
 <li><strong><a href="v5.html">V5</a></strong> replaced ore <code>genInBlockstates</code> with the general <code>placeBlockWhen</code> condition (<a href="generation-conditions.html">generation conditions</a>) and added <code>generateWhen</code>.</li>
 <li><strong><a href="v6.html">V6</a></strong> added <code>generateWhen</code> to lake entries.</li>
 <li><strong><a href="v7.html">V7</a></strong> replaced <code>replacerConfig</code> with the ordered <code>replacers</code> array (<a href="replacers.html">replacers</a>) and removed the top-level <code>waterLevel</code> and <code>lavaOceans</code> fields.</li>
@@ -241,9 +242,9 @@
 </tr>
 <tr>
 <td><a href="v9.html">V9</a></td>
-<td>CubicWorldGen <code>0.0.227.0</code>-<code>0.0.232.0</code> (current)</td>
+<td>CubicWorldGen <code>0.0.227.0</code>-<code>0.0.246.0</code> (current)</td>
 <td><code>0.0.227.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/a81a5f891b299dc8c9400b16a1b1efa6c3ee7c6f"><code>a81a5f89</code></a>, noise sample scales and doubles)</td>
-<td><code>1.12.2-0.0.232.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/28802333f5c7baa10b93cc7c8c3d5fc698e1c858"><code>28802333</code></a>)</td>
+<td><code>1.12.2-0.0.246.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/d74348d789ba82b40813c7230da73db9407ac877"><code>d74348d</code></a>)</td>
 </tr>
 </tbody>
 </table></div>
@@ -261,6 +262,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=548e3482e8" defer></script>
+  <script src="assets/js/site.js?v=378a1d9658" defer></script>
 </body>
 </html>

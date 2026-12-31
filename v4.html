@@ -7,7 +7,7 @@
   <meta name="description" content="V4 modernized the preset file: JSON is parsed with Jankson (comments supported), the old water/lava lake flags became a configurable lakes list, serialization minimization was remo">
   <meta name="theme-color" content="#2b6cb0">
   <title>V4 — lakes, Jankson, no minimization, no inheritance · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=378a1d9658" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
+  <link rel="stylesheet" href="assets/css/style.css?v=378a1d9658">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -116,8 +116,9 @@
 <ul>
 <li><strong>Lakes:</strong> removed <code>waterLakes</code>, <code>waterLakeRarity</code>, <code>lavaLakes</code>, <code>lavaLakeRarity</code>, <code>aboveSeaLavaLakeRarity</code>; added <code>lakes</code> array with <code>block</code>, <code>biomes</code>, <code>biomeSelect</code>, <code>surfaceProbability</code>, <code>mainProbability</code>. Fresh V4+ presets use new vanilla-calibrated default <code>UserFunction</code> tables, while <code>V4Fix</code> converts old presets from their V3 lake fields so the converted preset keeps its old behavior; these two sets of lake functions are intentionally different. See <a href="lakes.html#defaults-vs-values-converted-from-v3">lakes</a> and <a href="user-functions.html">user functions</a>.</li>
 <li><strong>Jankson:</strong> V4+ presets are parsed by Jankson instead of Gson. Comments (<code>//</code>, <code>/* */</code>) and trailing commas are accepted and comments are preserved by fixers. Output grammar prints special numbers (<code>Infinity</code>, <code>NaN</code>) bare and keeps comments. Gson leniency/legacy preprocessing is only used for V3 and older input.</li>
+<li><strong>All fields required:</strong> V4 starts the modern formats (V4-V9), in which every schema field is meant to always exist and a preset missing any required field is invalid. The full required-fields validator has not been implemented yet, so current deserialization may still fill missing values from Java defaults, but such presets are invalid (see <a href="json-and-presets.html#required-fields-in-v4-and-newer">required fields in V4 and newer</a>).</li>
 <li><strong>No minimization:</strong> every top-level field is written out, and nested objects are written with all fields. (V4&rsquo;s serializer still receives default objects but no longer compares/skips equal fields.)</li>
-<li><strong>No layer inheritance:</strong> <code>cubeAreas</code> layers are deserialized independently with normal <code>CustomGeneratorSettings</code> defaults. Each layer should be a complete settings object. V3 and older layers inside V4+ presets are rejected.</li>
+<li><strong>No layer inheritance:</strong> <code>cubeAreas</code> layers are deserialized independently. Each layer must be a complete settings object with every required field present; V3 and older layers inside V4+ presets are rejected.</li>
 <li><strong>Fixers redesigned:</strong> <code>V3Preprocessor</code> handles old syntax, <code>V3LegacyFix</code> converts pre-V4 to V3/4 JSON, and <code>V4Fix</code> converts V3 -&gt; V4. Fixers operate directly on JSON and preserve comments.</li>
 <li><strong>Block state wrapper:</strong> presets use <code>BlockStateDesc</code>/<code>BlockDesc</code>/<code>BiomeDesc</code> wrappers in <code>io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper</code>. In V4-V6 block states in JSON are still objects (<code>Name</code> + <code>Properties</code>); the V7+ shorthand strings are not yet supported by the V4 deserializer.</li>
 <li><strong>UserFunction precision:</strong> <code>UserFunction.Entry</code> uses floats in V4-V8 (numbers in JSON).</li>
@@ -177,7 +178,7 @@
   ...
 }
 </code></pre>
-<p>V4 removes serialization minimization and layer inheritance. Each layer is a complete, independent <code>CustomGeneratorSettings</code> object with its own <code>version</code>; omitted fields in a layer fall back to normal defaults, not the parent, and V3-or-older layers inside a V4+ preset are rejected. The serializer writes every field explicitly.</p>
+<p>V4 removes serialization minimization and layer inheritance. Each layer is a complete, independent <code>CustomGeneratorSettings</code> object with its own <code>version</code>; all fields in the root and in every layer are required, and V3-or-older layers inside a V4+ preset are rejected. The serializer writes every field explicitly. Missing fields are invalid per the modern schema; current deserialization may still fall back to standard defaults because the full validator is not implemented yet, but that fallback is not intended behavior (see <a href="json-and-presets.html#required-fields-in-v4-and-newer">required fields in V4 and newer</a>).</p>
 <h3 id="surface_depth_limit"><code>surface_depth_limit</code></h3>
 <pre><code class="language-json">{
   ...
@@ -850,6 +851,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=548e3482e8" defer></script>
+  <script src="assets/js/site.js?v=378a1d9658" defer></script>
 </body>
 </html>

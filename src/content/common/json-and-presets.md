@@ -38,7 +38,7 @@ The first proper V3 solved the root problem instead:
 - Serialization minimization was removed. Every option is written explicitly.
 - Each layer is serialized as its own full preset and has its own `version` marker (`version: 3` in V3; the current version in later formats).
 
-V3's loader and legacy fixer still accept partial legacy layers and fill missing fields from the parent for backwards compatibility (see below). V4 intentionally removed layer inheritance completely; V4+ layers are independent full presets, and older layers inside V4+ presets are rejected.
+V3's loader and legacy fixer still accept partial legacy layers and fill missing fields from the parent for backwards compatibility (see below). V4 intentionally removed layer inheritance completely; V4+ layers are independent full presets, every field in them is required, and older layers inside V4+ presets are rejected. Starting with V4, missing fields no longer have a valid fallback at all—see [Required fields in V4 and newer](#required-fields-in-v4-and-newer).
 
 ### Dialect and syntax
 
@@ -84,16 +84,29 @@ Details behind those differences:
 - **`replacerConfig` in V0 third through V2:** if the whole field is omitted, its field initializer `BiomeBlockReplacerConfig.defaults()` supplies the full built-in option defaults. If `replacerConfig` is present, its custom Gson deserializer creates a new **empty** `BiomeBlockReplacerConfig` and reads only the keys present in `defaults` and `overrides`. Both `"defaults"` and `"overrides"` objects must exist, and omitting option keys leaves them missing from the config; provider lookups then return `null` and can fail (NPE). Hand-written presets should include all built-in option defaults from the [legacy replacer config](legacy-replacer-config) table. The original purpose of the two maps—CWG-generated/GUI-linked values in `defaults`, manual edits in `overrides`—is described in [the legacy replacer history](legacy-replacer-config#historical-design-defaults-vs-overrides).
 - **V2.5** replaces the root reflective deserializer with a custom `Serializer` whose defaults object is `CustomGeneratorSettings.defaults()`, so every omitted root field (including the ore lists) is copied from that default settings object. The `cubeAreas` field is rebuilt from the JSON array; if absent or not an array it becomes an empty map. For each layer, `deserializeWithDefault(value, parent, ctx)` copies omitted fields from the already-deserialized parent settings object, so layers inherit parent values. `replacerConfig` when present starts from `BiomeBlockReplacerConfig.defaults()` and applies the supplied maps, so partial `defaults` entries work in V2.5 (unlike V0.3-V2), but `"defaults"` and `"overrides"` keys are still required. Omitted fields inside individual ore entries still suffer the Gson `Unsafe` behavior described above.
 
+### Required fields in V4 and newer
+
+**V3 and older presets are legacy formats. V4 through V9 are the modern formats.** Starting with V4, the schema is not designed around omitted-field defaults: every field in a preset is meant to always exist, and a preset is considered invalid if any required field is missing. This applies throughout the preset:
+
+- every top-level setting: structure toggles, counts, lists, terrain/noise fields, `replacers` (or the V4-V6 `replacerConfig`), `caves` (or the pre-V8 `caves` boolean), V9's `noiseSampleSizeX/Y/Z`, `version`, and `cubeAreas`;
+- every nested object and entry in a list: standard/periodic ores, lakes, `UserFunction` points (`y` and `v`), caves, replacers (including every type-specific field), generation conditions, biome filters, cube-area bounds and layer settings;
+- fields whose value is nullable: the key must still exist with an explicit `null` value (for example `biomeFilter`, `overrideTop`, `overrideFiller`, `placeBlockWhen`, and `generateWhen`; a lake's `generateWhen` must be present as `null` in V6+ when unused). Omitting the key is not equivalent to writing `null`;
+- V4-V6 `replacerConfig`: a valid V4-V6 preset must contain `replacerConfig`, both its `defaults` and `overrides` objects, and the complete built-in option set in `defaults` (including `cubicgen:surface_depth_limit`, added in V4). A missing `replacerConfig`, missing map, or missing built-in option key makes the preset invalid.
+
+Fields explicitly defined as optional by their own wrapper format are exceptions (for example, block-state `Properties` may be omitted because the block-state object format defines it as optional). Generated presets and fixer outputs from V4 onward write every required field explicitly, including `null` values.
+
+**Validator note:** the intended full required-fields validator has not been implemented yet. Currently `CustomGeneratorSettings.validate()` only checks V9's `noiseSampleSizeX/Y/Z`, and Jankson deserialization or legacy compatibility code may still fill some omitted values from Java field initializers/defaults instead of rejecting the preset. That is an implementation gap, not an optional-field guarantee: a preset missing any required field is invalid and is intended to be rejected once the validator exists. V3 and older legacy formats keep the version-specific omission behavior described above and on their version pages.
+
 ### Version field, layers and the fixer pipeline
 
 The `version` key was introduced in **V3**:
 
 - Pre-V0/V0/V1/V2/V2.5 had no `version` field.
 - V3 writes `"version": 3`.
-- V4-V9 write their respective version number. V9's fixer in `0.0.227.0`-`0.0.232.0` contains a typo and writes `8` instead of `9`; see [V9](v9). Hand-written V9 presets should use `"version": 9`.
+- V4-V9 write their respective version number. In `0.0.227.0`-`0.0.239.0`, `V9Fix` had a copy-paste bug and wrote `8` instead of `9`; it was fixed in `0.0.240.0` ([`2c8ec94`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/2c8ec94cf944af07df0a321c7e81304d46b5b930)). Current code writes `"version": 9`; see [V9](v9). Hand-written V9 presets should use `"version": 9`.
 - Every preset object has its own `version` field, including every `cubeAreas` layer. Fixers update layers recursively so each layer gets the resulting version.
 
-The current `CustomGeneratorSettingsFixer` (`LATEST = 9`, in [`CustomGeneratorSettingsFixer.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/CustomGeneratorSettingsFixer.java)) processes a preset like this:
+The current `CustomGeneratorSettingsFixer` (`LATEST = 9`, in [`CustomGeneratorSettingsFixer.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/d74348d789ba82b40813c7230da73db9407ac877/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/CustomGeneratorSettingsFixer.java)) processes a preset like this:
 
 1. If the JSON string is empty, generate the current default preset.
 2. Parse the text with `V3Preprocessor.load`.
@@ -108,7 +121,7 @@ The `v3fix` marker is internal and not a user option. It records that an object 
 
 ### How legacy pre-V4 formats are parsed
 
-The legacy parser is `V3Preprocessor` (in [`V3Preprocessor.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V3Preprocessor.java)). It exists because Gson and Jankson have different quirks, and old presets relied on Gson-only features and duplicate/comment keys.
+The legacy parser is `V3Preprocessor` (in [`V3Preprocessor.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/d74348d789ba82b40813c7230da73db9407ac877/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V3Preprocessor.java)). It exists because Gson and Jankson have different quirks, and old presets relied on Gson-only features and duplicate/comment keys.
 
 1. `load` first parses the input with Gson's lenient reader into a custom `ParsedJson` tree. This step runs for every input so it can inspect the `version` key.
 2. The `version` is looked up with `Streams.findLast` over the raw object entries, so if duplicate `version` keys exist, the last one wins. If `version` is missing, it defaults to `3` for this stage. A non-number `version` throws `RuntimeException("Invalid preset, version is not a number!")`.
@@ -124,7 +137,7 @@ In short: old presets are read with Gson's lenient reader, converted into Jankso
 
 ### How legacy presets are upgraded to V3
 
-`V3LegacyFix` (in [`V3LegacyFix.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V3LegacyFix.java)) is a `JsonTransformer` named `LegacyV0-3 -> V3`. It converts Pre-V0, V0, V1, V2 and V2.5 objects (and accepts already-V3 objects that do not have `v3fix`) into a complete V3 object.
+`V3LegacyFix` (in [`V3LegacyFix.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/d74348d789ba82b40813c7230da73db9407ac877/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V3LegacyFix.java)) is a `JsonTransformer` named `LegacyV0-3 -> V3`. It converts Pre-V0, V0, V1, V2 and V2.5 objects (and accepts already-V3 objects that do not have `v3fix`) into a complete V3 object.
 
 #### Defaults and layer inheritance
 
@@ -186,14 +199,14 @@ So `{}` is not rejected and is not treated as an empty V9 preset; it is upgraded
 
 #### V3 -> V4 and later fixers
 
-`V4Fix` (in [`V4Fix.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V4Fix.java)) and the later fixers are `JsonTransformer`s too:
+`V4Fix` (in [`V4Fix.java`](https://github.com/OpenCubicChunks/CubicWorldGen/blob/d74348d789ba82b40813c7230da73db9407ac877/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/preset/fixer/V4Fix.java)) and the later fixers are `JsonTransformer`s too:
 
 - `V4Fix`: drops `v3fix`, sets `version: 4`, adds `cubicgen:surface_depth_limit: 9.0` to replacer defaults, converts `waterLakes`/`waterLakeRarity` into a water lake entry and `lavaLakes`/`lavaLakeRarity`/`aboveSeaLavaLakeRarity` into a sampled lava lake entry using the old preset's fields and V3 probability model, and recursively converts `cubeAreas` layers. These converted lake functions are compatibility values meant to preserve V3 preset behavior; they are intentionally different from the new vanilla-calibrated V4+ default lake functions (see [defaults vs values converted from V3](lakes#defaults-vs-values-converted-from-v3)). V4+ layers cannot contain V3 or older layers.
 - `V5Fix`: drops `v3fix`, sets `version: 5`, converts ore `genInBlockstates` to `placeBlockWhen` (`null` stays `null`; an array becomes `{x:0,y:0,z:0,blocks:[...]}`) and adds `generateWhen: null` to both ore types; recursively fixes layers.
 - `V6Fix`: sets `version: 6`, adds `generateWhen: null` to every lake; recursively fixes layers.
 - `V7Fix`: sets `version: 7`, replaces `replacerConfig` with the eight-entry `replacers` list and drops `waterLevel`/`lavaOceans`; recursively fixes layers.
 - `V8Fix`: sets `version: 8`, converts `caves` boolean/array and updated cave fields; recursively fixes layers.
-- `V9Fix`: sets `version: 9` (with the known write-`8` bug in the shipped `0.0.227.0`-`0.0.232.0` snapshots), adds `noiseSampleSizeX/Y/Z` and double conversion; recursively fixes layers.
+- `V9Fix`: sets `version: 9` (the `0.0.227.0`-`0.0.239.0` snapshots contained a typo that wrote `8`; fixed in `0.0.240.0`, [`2c8ec94`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/2c8ec94cf944af07df0a321c7e81304d46b5b930)), adds `noiseSampleSizeX/Y/Z` and double conversion; recursively fixes layers.
 
 `JsonTransformer` handling of old data:
 
@@ -215,10 +228,12 @@ So `{}` is not rejected and is not treated as an empty V9 preset; it is upgraded
 - **`0.0.174.0`-`0.0.181.0`**: `V7Fix` added and fixed (`0.0.176.0` drops `waterLevel`/`lavaOceans`, `0.0.178.0` fixes stone max density, `0.0.181.0` fixes crashes on older presets).
 - **`0.0.183.0`**: `V8Fix` added; updated in `0.0.195.0` and `0.0.197.0` to include `caveBlock`, `caveMinHeight`, `caveMaxHeight` in converted cave entries.
 - **`0.0.227.0`**: `V9Fix` added, sets `noiseSampleSizeX=4`, `noiseSampleSizeY=8`, `noiseSampleSizeZ=4`.
+- **`0.0.240.0`** ([`2c8ec94`](https://github.com/OpenCubicChunks/CubicWorldGen/commit/2c8ec94cf944af07df0a321c7e81304d46b5b930)): fixed `V9Fix` to write `"version": 9` instead of `8` when converting V8 presets.
 
 ### Validation and errors
 
 - From `0.0.141.0` invalid presets throw an error instead of partially loading.
+- Starting with V4, all schema fields are required and a preset missing any required field is invalid; see [Required fields in V4 and newer](#required-fields-in-v4-and-newer). The full required-fields validator has not been implemented yet, so current deserialization may still fill some missing values from defaults instead of rejecting them.
 - V9 checks `noiseSampleSizeX`, `noiseSampleSizeY` and `noiseSampleSizeZ`; each must be one of `1, 2, 4, 8, 16`.
 - `actualHeight` is not range-checked; `calculateGenerationHeightRange` later truncates it to `int` when building `[0, (int) actualHeight]` (see [actualHeight and world height range](terrain-shape#actualheight-and-world-height-range)).
 - Unknown block/biome IDs are not fatal: `BlockStateDesc`, `BlockDesc` and `BiomeDesc` preserve the descriptor so the preset can still be saved, but resolve to `null` at runtime and the affected feature is skipped or falls back as described in [block states, blocks, biomes and biome filters](blocks-and-biomes).

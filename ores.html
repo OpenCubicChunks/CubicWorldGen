@@ -7,7 +7,7 @@
   <meta name="description" content="Ores are split into two lists:">
   <meta name="theme-color" content="#2b6cb0">
   <title>Ores · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=378a1d9658" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
+  <link rel="stylesheet" href="assets/css/style.css?v=378a1d9658">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -236,6 +236,7 @@
 </tbody>
 </table></div>
 <p>The periodic probability at block Y is <code>spawnProbability * bellCurveProbabilityCyclic(y, mean, stdDev, spacing)</code>; the attempt is skipped if the random roll exceeds that value. <code>minHeight</code>/<code>maxHeight</code> are still applied first.</p>
+<p><strong>Required fields in V4+:</strong> starting with V4, every ore entry must contain every field for its ore type, using explicit <code>null</code> for nullable fields such as <code>biomes</code>, <code>genInBlockstates</code>, <code>placeBlockWhen</code> and <code>generateWhen</code>. The &ldquo;Default when omitted&rdquo; columns below document generated defaults and the legacy Gson V0-V3 omission behavior; they do not make those fields optional in V4+ (see <a href="json-and-presets.html#required-fields-in-v4-and-newer">required fields in V4 and newer</a>).</p>
 <h2 id="technical-details">Technical details</h2>
 <h3 id="defaults-and-omitted-fields-in-ore-entries">Defaults and omitted fields in ore entries</h3>
 <p>Default note: <code>StandardOreConfig</code> declares <code>spawnProbability = 1.0</code>, <code>minHeight = -Infinity</code> and <code>maxHeight = Infinity</code>, while <code>PeriodicGaussianOreConfig</code> has no field initializers for those fields in the Java classes; the builders and fixers write all non-null fields explicitly. However, in the Gson-based V0-V3 formats, both nested ore config classes lack a no-arg constructor, so Gson allocates them with <code>Unsafe</code> and skips those field initializers: any field omitted from an ore object in JSON becomes <code>0</code>/<code>0.0</code>/<code>null</code>. Always write all non-null fields explicitly in hand-written V0-V3 ore entries; null-valued <code>biomes</code> and <code>genInBlockstates</code> are normally omitted by CWG&rsquo;s serializer itself. CWG-generated presets before V2.5 always contained all non-null fields. This is summarized in <a href="json-and-presets.html#defaults-and-omitted-fields-before-v3">defaults and omitted fields before V3</a>.</p>
@@ -275,6 +276,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=548e3482e8" defer></script>
+  <script src="assets/js/site.js?v=378a1d9658" defer></script>
 </body>
 </html>

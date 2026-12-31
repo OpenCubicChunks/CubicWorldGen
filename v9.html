@@ -7,7 +7,7 @@
   <meta name="description" content="V9 is the current preset format. It adds configurable terrain noise sampling intervals and switches the remaining float config fields to double.">
   <meta name="theme-color" content="#2b6cb0">
   <title>V9 — noise sample scales and double precision · CubicWorldGen Documentation</title>
-  <link rel="icon" href="assets/img/favicon.svg?v=548e3482e8" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=378a1d9658" type="image/svg+xml">
   <script>
     (() => {
       try {
@@ -17,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=548e3482e8">
+  <link rel="stylesheet" href="assets/css/style.css?v=378a1d9658">
 </head>
 <body class="page-doc">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -110,7 +110,7 @@
 <details class="page-contents" open><summary>Contents</summary><nav aria-label="Table of contents"><ol class="page-contents-list"><li><a href="#in-plain-terms">In plain terms</a></li><li><a href="#changes-from-v8">Changes from V8</a></li><li><a href="#feature-fragments">Feature fragments</a><ol><li><a href="#terrain-noise-sample-scales">Terrain noise sample scales</a></li><li><a href="#double-precision-config-fields">Double precision config fields</a></li></ol></li><li><a href="#example-complete-default-preset">Example: complete default preset</a></li><li><a href="#technical-reference">Technical reference</a><ol><li><a href="#complete-top-level-schema">Complete top-level schema</a></li><li><a href="#v9-range-notes">V9 range notes</a></li><li><a href="#migration-from-v8">Migration from V8</a></li><li><a href="#version-metadata-and-source-links">Version metadata and source links</a></li></ol></li></ol></nav></details>
 <h2 id="in-plain-terms">In plain terms</h2>
 <p>V9 is the current format and the recommended choice for new presets. It adds three terrain noise sampling settings (<code>noiseSampleSizeX/Y/Z</code>) and keeps decimal settings with double precision instead of single precision. Older presets are converted automatically when loaded.</p>
-<p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.227.0</code>–<code>1.12.2-0.0.232.0</code> (current).</p>
+<p><strong>Used by:</strong> CubicWorldGen <code>1.12.2-0.0.227.0</code>–<code>1.12.2-0.0.246.0</code> (current).</p>
 <p>Shared documentation: <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a>, <a href="blocks-and-biomes.html">block states, blocks, biomes and biome filters</a>, <a href="terrain-and-structures.html">world and structure options</a> and <a href="terrain-shape.html">terrain shape and noise options</a>, <a href="ores.html">ores</a>, <a href="user-functions.html">user functions</a>, <a href="lakes.html">lakes</a>, <a href="generation-conditions.html">generation conditions</a>, <a href="caves.html">caves</a>, <a href="replacers.html">replacers</a>, and <a href="cube-areas.html">cube areas / layers</a>.</p>
 <h2 id="changes-from-v8">Changes from V8</h2>
 <ul>
@@ -127,7 +127,7 @@
 <p>Switched floating-point config fields from Java <code>float</code> to <code>double</code>: top-level terrain/noise parameters (<code>expectedBaseHeight</code>, <code>expectedHeightVariation</code>, <code>actualHeight</code>, <code>heightVariationFactor</code>, <code>specialHeightVariationFactorBelowAverageY</code>, <code>heightVariationOffset</code>, <code>heightFactor</code>, <code>heightOffset</code>, depth/selector/low/high <code>*Factor</code>, <code>*Offset</code>, <code>*Frequency*</code> fields), cave fields (<code>flattenFactor</code>, <code>steeperFlattenFactor</code>, <code>directionChangeFactor</code>, <code>prevHorizDirectionChangeWeight</code>, <code>prevVertDirectionChangeWeight</code>, <code>maxAddDirectionChangeHoriz</code>, <code>maxAddDirectionChangeVert</code>), ore fields (<code>spawnProbability</code>, <code>minHeight</code>, <code>maxHeight</code>, <code>heightMean</code>, <code>heightStdDeviation</code>, <code>heightSpacing</code>), <code>UserFunction</code> points (<code>y</code>, <code>v</code>), and lake/user-function math. The JSON representation remains a JSON number; integer fields (<code>*Octaves</code>, counts, <code>caveRarity</code>, etc.) remain ints.</p>
 </li>
 <li><code>V9Fix</code> converts V8 -&gt; V9: passes through all V8 fields, sets <code>noiseSampleSizeX: 4</code>, <code>noiseSampleSizeY: 8</code>, <code>noiseSampleSizeZ: 4</code>, and applies the fixer to <code>cubeAreas</code> layers recursively.</li>
-<li><strong>Implementation note on the fixer version bug:</strong> In <code>CWG 0.0.227.0</code>-<code>0.0.232.0</code>, <code>V9Fix</code> has <code>.valueTransform("version", (e, ctx) -&gt; new JsonPrimitive(8))</code>, so a preset converted from V8 is written with <code>"version": 8</code> even though the resulting data is V9 layout (<code>CustomGeneratorSettingsFixer.LATEST = 9</code>). Because <code>isUpToDate</code> checks <code>version == 9</code>, the V9 fixer runs again on subsequent loads but is idempotent. Hand-written or GUI-created V9 presets use <code>"version": 9</code> (the field default is <code>LATEST = 9</code>). If you author a preset by hand, set <code>version: 9</code>.</li>
+<li><strong>Fixer version bug history:</strong> In <code>CWG 0.0.227.0</code>-<code>0.0.239.0</code>, <code>V9Fix</code> had a copy-paste bug (<code>.valueTransform("version", (e, ctx) -&gt; new JsonPrimitive(8))</code>) and wrote <code>"version": 8</code> for presets converted from V8 even though the resulting data is V9 layout (<code>CustomGeneratorSettingsFixer.LATEST = 9</code>). This was fixed in <code>0.0.240.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/2c8ec94cf944af07df0a321c7e81304d46b5b930"><code>2c8ec94</code></a>): <code>V9Fix</code> now writes <code>"version": 9</code>. Affected presets converted by older builds have V9 layout with version 8 and are processed again on load; hand-written or GUI-created V9 presets use <code>"version": 9</code> (the field default is <code>LATEST = 9</code>).</li>
 </ul>
 <h2 id="feature-fragments">Feature fragments</h2>
 <p><code>...</code> marks unchanged surrounding fields or entries; these fragments are excerpts, not complete presets.</p>
@@ -170,7 +170,7 @@
   ...
 }
 </code></pre>
-<p>V9 switches the remaining <code>float</code> config fields to <code>double</code>: top-level terrain/noise values, ore probability and height fields, cave shape factors, <code>UserFunction</code> <code>y</code>/<code>v</code> points, and lake/user-function math (replacer numeric fields were already doubles in V7). The JSON representation is still a plain number, but double precision is preserved: values originally computed as <code>float</code> constants are written as their exact double expansion (for example <code>0.933307775f</code> serializes as <code>0.9333077669143677</code>), and hand-written doubles are no longer rounded to float. Integer fields such as octave counts, cave rarities and sample sizes remain ints. <code>V9Fix</code> adds the sample sizes and converts from V8; note the shipped V9 fixer&rsquo;s version-writing bug writes <code>8</code> for converted presets, so hand-written V9 presets should use <code>"version": 9</code> as in the full example above.</p>
+<p>V9 switches the remaining <code>float</code> config fields to <code>double</code>: top-level terrain/noise values, ore probability and height fields, cave shape factors, <code>UserFunction</code> <code>y</code>/<code>v</code> points, and lake/user-function math (replacer numeric fields were already doubles in V7). The JSON representation is still a plain number, but double precision is preserved: values originally computed as <code>float</code> constants are written as their exact double expansion (for example <code>0.933307775f</code> serializes as <code>0.9333077669143677</code>), and hand-written doubles are no longer rounded to float. Integer fields such as octave counts, cave rarities and sample sizes remain ints. <code>V9Fix</code> adds the sample sizes and converts from V8. Builds <code>0.0.227.0</code>-<code>0.0.239.0</code> wrote <code>"version": 8</code> for converted presets by mistake; <code>0.0.240.0</code> fixed this to write <code>"version": 9</code>, so hand-written V9 presets should use <code>"version": 9</code> as in the full example above.</p>
 <h2 id="example-complete-default-preset">Example: complete default preset</h2>
 <p>This is the complete default preset serialized by V9 at the reference snapshot: <code>version: 9</code>, both default lakes, the default cave entry, all 13 standard + 1 periodic ores, all 8 default replacers, <code>noiseSampleSizeX/Y/Z</code> set to their defaults <code>4/8/4</code>, and <code>cubeAreas: []</code>.</p>
 <details class="code-details"><summary>Show full JSON preset (614 lines)</summary>
@@ -1111,10 +1111,21 @@
 <li><code>0.0.228.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/e87f7c9d1364c0c3e52676689a6924a3dc42d341"><code>e87f7c9</code></a>): sub-4x4 biome height/height-variation interpolation (runtime behavior, no format change).</li>
 <li><code>0.0.230.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/242d2f7cd281c66d6204f599c7a6df9b8a52d495"><code>242d2f7</code></a>): GUI rounding converter infinity/zero fix (no format change).</li>
 <li><code>0.0.231.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/4db08994c27b1031150ca654f0d12389d6985a94"><code>4db0899</code></a>): GUI slider input fix (no format change).</li>
-<li><code>0.0.232.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/28802333f5c7baa10b93cc7c8c3d5fc698e1c858"><code>2880233</code></a>): cache size adjustment in <code>CustomTerrainGenerator</code> (no format change); current reference snapshot.</li>
+<li><code>0.0.232.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/28802333f5c7baa10b93cc7c8c3d5fc698e1c858"><code>2880233</code></a>): cache size adjustment in <code>CustomTerrainGenerator</code> (no format change).</li>
+<li><code>0.0.233.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/c29b56949bb3c745b3c3c17f1e89ac3dd9254b9e"><code>c29b569</code></a>): Gradle and IntelliJ sync updates (no format or runtime change).</li>
+<li><code>0.0.234.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/8ba87310de32058368875c8cd497a86d232997a0"><code>8ba8731</code></a>): migrated text inputs from MalisisCore <code>UITextField</code> to pure Cwg <code>CwgGuiTextArea</code> (selection, scrolling, undo/redo; GUI-only migration, no format change).</li>
+<li><code>0.0.235.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/421a416a82238f953b36c763ba7e70d5beef8272"><code>421a416</code></a>): migrated dropdowns from <code>UISelect</code> to pure Cwg <code>CwgGuiDropdownMenu</code> with an overlay popup (GUI-only migration, no format change).</li>
+<li><code>0.0.236.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/030b9865a6438aaa28bf44b6e25d02c9a767e85e"><code>030b986</code></a>): replaced the last <code>UIButton</code> usage with <code>CwgGuiButton</code> (GUI-only migration, no format change).</li>
+<li><code>0.0.237.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/1bf514b7871be364a54574b7f8dc41de9b89922e"><code>1bf514b</code></a>): migrated the range slider from <code>UIRangeSlider</code> to pure Cwg <code>CwgGuiRangeSlider</code> (GUI-only migration, no format change).</li>
+<li><code>0.0.238.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/c6c2d00d51fd1507956ca1501bd3020a620b42c0"><code>c6c2d00</code></a>): removed unused <code>NoTranslationFont</code> (no format change).</li>
+<li><code>0.0.239.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/6c78ab31df425eeced9cf787f316a24497aa844e"><code>6c78ab3</code></a>): began migrating <code>UIVerticalTableLayout</code> to pure Cwg layouts (<code>CwgGuiLayout</code>, <code>CwgGuiStandardLayout</code>, <code>CwgGuiVerticalTableLayout</code>), documented the GUI GL-state contract, and migrated Cwg-only vertical tables (GUI-only migration, no format change).</li>
+<li><code>0.0.240.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/2c8ec94cf944af07df0a321c7e81304d46b5b930"><code>2c8ec94</code></a>): fixed <code>V9Fix</code> to write <code>"version": 9</code> instead of <code>8</code> when converting V8 presets (format fix).</li>
+<li><code>0.0.241.0</code>-<code>0.0.243.0</code>: build/CI tooling updates (no format or runtime change).</li>
+<li><code>0.0.244.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/commit/d7ba5cf479a2dd558aa119aacc2b3047e860f966"><code>d7ba5cf</code></a>): renamed <code>ICwgGuiComponent</code> width/height setters to avoid a reobfuscation conflict (GUI-only, no format change).</li>
+<li><code>0.0.245.0</code>-<code>0.0.246.0</code>: version-log build artifact and CI updates (no format or runtime change); <code>0.0.246.0</code> is the current reference snapshot.</li>
 </ul>
 <h3 id="migration-from-v8">Migration from V8</h3>
-<p><code>V9Fix</code> passes all V8 fields through, adds <code>noiseSampleSizeX: 4</code>, <code>noiseSampleSizeY: 8</code>, <code>noiseSampleSizeZ: 4</code>, and recursively fixes <code>cubeAreas</code> layers. Numeric JSON values remain valid; the only conversion is Java precision internally. Remember the version-writing bug noted above when inspecting presets converted by the shipped <code>0.0.227.0</code>-<code>0.0.232.0</code> fixer. See <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a> for the fixer pipeline and version field details, and <a href="terrain-shape.html#v9-sampling-options">V9 sampling options</a> for the exact sampling semantics.</p>
+<p><code>V9Fix</code> passes all V8 fields through, adds <code>noiseSampleSizeX: 4</code>, <code>noiseSampleSizeY: 8</code>, <code>noiseSampleSizeZ: 4</code>, and recursively fixes <code>cubeAreas</code> layers. Numeric JSON values remain valid; the only conversion is Java precision internally. Remember the version-writing bug in builds <code>0.0.227.0</code>-<code>0.0.239.0</code>: those builds wrote <code>"version": 8</code> for V8-&gt;V9 conversions; it was fixed in <code>0.0.240.0</code> to write <code>"version": 9</code>. See <a href="json-and-presets.html">JSON syntax, storage and the fixer chain</a> for the fixer pipeline and version field details, and <a href="terrain-shape.html#v9-sampling-options">V9 sampling options</a> for the exact sampling semantics.</p>
 <h3 id="version-metadata-and-source-links">Version metadata and source links</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -1126,7 +1137,7 @@
 <tbody>
 <tr>
 <td>Shipped by</td>
-<td>CubicWorldGen <code>1.12.2-0.0.227.0</code>–<code>1.12.2-0.0.232.0</code> (current)</td>
+<td>CubicWorldGen <code>1.12.2-0.0.227.0</code>–<code>1.12.2-0.0.246.0</code> (current)</td>
 </tr>
 <tr>
 <td>Introduced</td>
@@ -1134,11 +1145,11 @@
 </tr>
 <tr>
 <td>Reference snapshot</td>
-<td>CubicWorldGen <code>1.12.2-0.0.232.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/28802333f5c7baa10b93cc7c8c3d5fc698e1c858"><code>28802333f5c7baa10b93cc7c8c3d5fc698e1c858</code></a>)</td>
+<td>CubicWorldGen <code>1.12.2-0.0.246.0</code> (<a href="https://github.com/OpenCubicChunks/CubicWorldGen/tree/d74348d789ba82b40813c7230da73db9407ac877"><code>d74348d789ba82b40813c7230da73db9407ac877</code></a>)</td>
 </tr>
 <tr>
 <td>Source</td>
-<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/28802333f5c7baa10b93cc7c8c3d5fc698e1c858/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
+<td><a href="https://github.com/OpenCubicChunks/CubicWorldGen/blob/d74348d789ba82b40813c7230da73db9407ac877/src/main/java/io/github/opencubicchunks/cubicchunks/cubicgen/customcubic/CustomGeneratorSettings.java">CustomGeneratorSettings.java</a> in CubicWorldGen</td>
 </tr>
 <tr>
 <td>Storage</td>
@@ -1163,6 +1174,6 @@
       </div>
     </main>
   </div>
-  <script src="assets/js/site.js?v=548e3482e8" defer></script>
+  <script src="assets/js/site.js?v=378a1d9658" defer></script>
 </body>
 </html>
