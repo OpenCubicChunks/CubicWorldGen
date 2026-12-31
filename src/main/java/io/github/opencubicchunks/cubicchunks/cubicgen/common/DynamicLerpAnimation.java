@@ -118,4 +118,12 @@ public class DynamicLerpAnimation {
         this.currentX = this.onUpdate.applyAsDouble(this.targetX);
         this.done = true;
     }
+
+    public void snapTo(double value) {
+        this.startX = value;
+        this.currentX = value;
+        this.targetX = value;
+        this.done = true;
+        this.lastFrameTime = System.nanoTime();
+    }
 }

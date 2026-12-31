@@ -24,6 +24,7 @@
 package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component;
 
 import io.github.opencubicchunks.cubicchunks.cubicgen.CustomCubicConfig;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.DynamicLerpAnimation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.util.math.MathHelper;
@@ -85,6 +86,12 @@ public abstract class CwgGuiLayout<T extends CwgGuiLayout<T>> extends CwgGuiComp
     private boolean draggingScrollbar;
     private int scrollbarDragOffset;
     private boolean clipContent = true;
+
+    private final DynamicLerpAnimation scrollAnimation = new DynamicLerpAnimation(
+            CustomCubicConfig.guiScrollAnimationTime, 0,
+            value -> scrollToAnimationOffset((float) value),
+            value -> MathHelper.clamp(value, 0, 1));
+    private boolean applyingScrollAnimation;
 
     public CwgGuiLayout(int width, int height) {
         super(width, height);
@@ -377,6 +384,23 @@ public abstract class CwgGuiLayout<T extends CwgGuiLayout<T>> extends CwgGuiComp
         int range = Math.max(0, contentHeight - getHeight());
         yOffset = MathHelper.clamp(Math.round((range + delta) * offsetY), 0, range);
         applyScrollPositions();
+        if (!applyingScrollAnimation) {
+            scrollAnimation.snapTo(getOffsetY());
+        }
+    }
+
+    private float scrollToAnimationOffset(float offset) {
+        if (isEnabled()) {
+            offset = MathHelper.clamp(offset, 0, 1);
+            applyingScrollAnimation = true;
+            try {
+                setOffsetY(offset, 0);
+            } finally {
+                applyingScrollAnimation = false;
+            }
+            return offset;
+        }
+        return MathHelper.clamp(offset, 0, 1);
     }
 
     public int getScrollStepPixels() {
@@ -419,7 +443,7 @@ public abstract class CwgGuiLayout<T extends CwgGuiLayout<T>> extends CwgGuiComp
         int thumbHeight = getScrollbarThumbHeight();
         int range = Math.max(1, height - thumbHeight);
         int thumbY = mouseY - scrollbarDragOffset - getY();
-        setOffsetY(MathHelper.clamp(thumbY / (float) range, 0, 1), 0);
+        scrollAnimation.setTarget(MathHelper.clamp(thumbY / (float) range, 0, 1));
     }
 
     private void drawScrollbar() {
@@ -641,13 +665,10 @@ public abstract class CwgGuiLayout<T extends CwgGuiLayout<T>> extends CwgGuiComp
         if (range <= 0 || stepPixels <= 0) {
             return false;
         }
-        int oldOffset = yOffset;
-        int newOffset = MathHelper.clamp((int) Math.round(oldOffset - delta * stepPixels), 0, range);
-        if (newOffset != oldOffset) {
-            yOffset = newOffset;
-            applyScrollPositions();
-        }
-        return !(delta > 0 && oldOffset == 0 || delta < 0 && oldOffset == range);
+        float target = MathHelper.clamp((float) scrollAnimation.getTarget() - (float) (delta * stepPixels) / range, 0, 1);
+        scrollAnimation.setTarget(target);
+        float current = getOffsetY();
+        return Float.isFinite(current) && !(delta > 0 && current == 0 || delta < 0 && current == 1);
     }
 
     @Override
@@ -672,6 +693,7 @@ public abstract class CwgGuiLayout<T extends CwgGuiLayout<T>> extends CwgGuiComp
     @Override
     public void preDraw(Minecraft mc, int mouseX, int mouseY, float partialTick) {
         super.preDraw(mc, mouseX, mouseY, partialTick);
+        scrollAnimation.tick();
         checkLayout();
         for (ICwgGuiComponent child : children) {
             if (child.isVisible()) {
