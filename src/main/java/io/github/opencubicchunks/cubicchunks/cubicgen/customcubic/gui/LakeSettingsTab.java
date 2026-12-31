@@ -239,7 +239,7 @@ public class LakeSettingsTab {
                             deserializeUserFunction(conf.objectArray("surfaceProbability").array(), null), 0, 30)
                             .autoYLockWithMinMax(0, 0, 0.001, 1, 0.1)),
                     new GridLocation(0, gridY, 6));
-            graphMiniViewSurface.setHeight(30);
+            graphMiniViewSurface.setCwgHeight(30);
 
             gridY++;
             this.add(wrap(gui, biomeSelectionLabel = label(LEFT_ALIGN, "select_biomes_label")), new GridLocation(0, gridY, 6));

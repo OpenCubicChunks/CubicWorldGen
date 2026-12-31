@@ -112,8 +112,12 @@ public interface ICwgGuiComponent {
 
     void setX(int x);
     void setY(int y);
-    void setWidth(int width);
-    void setHeight(int height);
+
+    /**
+     * Can't be setWidth because of reobf conflict, setHeight has Cwg for consistency
+     */
+    void setCwgWidth(int width);
+    void setCwgHeight(int height);
 
     boolean isEnabled();
     boolean isVisible();

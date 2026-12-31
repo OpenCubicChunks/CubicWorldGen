@@ -283,7 +283,7 @@ class OreSettingsTab {
             this.block = new CwgGuiBlockStateButton(conf.getBlockState("blockstate"));
             this.name = label(LEFT_ALIGN);
             CwgGuiButton delete = CwgGuiFactory.button("delete");
-            delete.setWidth(20);
+            delete.setCwgWidth(20);
             CwgGuiDropdownMenu<OreGenType> type = makeUISelect(gui, Arrays.asList(OreGenType.values()));
 
             this.size = intSlider(1, 50, conf.getInt("spawnSize"), "spawn_size");

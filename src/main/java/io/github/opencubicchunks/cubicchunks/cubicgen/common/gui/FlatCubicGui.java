@@ -96,11 +96,11 @@ public class FlatCubicGui extends ExtraGui {
         final int xPos = HORIZONTAL_PADDING + HORIZONTAL_INSETS;
         CwgGuiButton prev = CwgGuiFactory.button( "previous_page");
         CwgGuiButton next = CwgGuiFactory.button( "next_page");
-        prev.setWidth(BTN_WIDTH);
-        next.setWidth(BTN_WIDTH);
+        prev.setCwgWidth(BTN_WIDTH);
+        next.setCwgWidth(BTN_WIDTH);
 
         CwgGuiButton done = CwgGuiFactory.button( "done", btn -> FlatCubicGui.this.done());
-        done.setWidth(BTN_WIDTH);
+        done.setCwgWidth(BTN_WIDTH);
 
         CwgGuiLabel label = label(CENTERED);
 

@@ -81,7 +81,7 @@ public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<Wr
         return new WrappedVanillaComponent<>(
                 gui, comp,
                 c::getX, c::getY, c::setX, c::setY,
-                c::getWidth, c::getHeight, c::setWidth, c::setHeight,
+                c::getWidth, c::getHeight, c::setCwgWidth, c::setCwgHeight,
                 c::isEnabled, c::setEnabled, c::isVisible,
                 (mc, mouseX, mouseY, partialTick) -> {
                     c.preDraw(mc, mouseX, mouseY, partialTick);

@@ -147,8 +147,8 @@ public class CustomCubicGui extends ExtraGui {
         final int xPos = HORIZONTAL_PADDING + HORIZONTAL_INSETS;
         CwgGuiButton prev = button( "previous_page");
         CwgGuiButton next = button( "next_page");
-        prev.setWidth(BTN_WIDTH);
-        next.setWidth(BTN_WIDTH);
+        prev.setCwgWidth(BTN_WIDTH);
+        next.setCwgWidth(BTN_WIDTH);
 
         CwgGuiLabel label = label(CENTERED);
 
@@ -160,12 +160,12 @@ public class CustomCubicGui extends ExtraGui {
                 .add(wrap(this, label), UIBorderLayout.Border.CENTER);
 
         CwgGuiButton done = button("done", btn -> CustomCubicGui.this.done());
-        done.setWidth(BTN_WIDTH);
+        done.setCwgWidth(BTN_WIDTH);
         done.x = 0;
         done.y = 0;
 
         CwgGuiButton sharePreset = button("presets");
-        sharePreset.setWidth(BTN_WIDTH);
+        sharePreset.setCwgWidth(BTN_WIDTH);
         sharePreset.x = BTN_WIDTH + 10;
 
         sharePreset.onClick(btn -> {

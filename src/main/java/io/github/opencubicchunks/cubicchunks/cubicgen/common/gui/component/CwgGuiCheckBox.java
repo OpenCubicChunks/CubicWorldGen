@@ -73,11 +73,11 @@ public class CwgGuiCheckBox extends GuiCheckBox implements ICwgGuiComponent {
         this.y = y;
     }
 
-    @Override public void setWidth(int width) {
+    @Override public void setCwgWidth(int width) {
         this.width = width;
     }
 
-    @Override public void setHeight(int height) {
+    @Override public void setCwgHeight(int height) {
         this.height = height;
     }
 

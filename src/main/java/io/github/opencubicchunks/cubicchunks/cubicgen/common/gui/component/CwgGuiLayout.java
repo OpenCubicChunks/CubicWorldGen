@@ -148,8 +148,8 @@ public abstract class CwgGuiLayout<T extends CwgGuiLayout<T>> extends CwgGuiComp
     }
 
     public T setSize(int width, int height) {
-        super.setWidth(width);
-        super.setHeight(height);
+        super.setCwgWidth(width);
+        super.setCwgHeight(height);
         needsLayoutUpdate = true;
         return self();
     }
@@ -295,8 +295,8 @@ public abstract class CwgGuiLayout<T extends CwgGuiLayout<T>> extends CwgGuiComp
         int positionedY = topPadding + localY;
         this.localX.put(child, positionedX);
         this.localY.put(child, positionedY);
-        child.setWidth(width);
-        child.setHeight(height);
+        child.setCwgWidth(width);
+        child.setCwgHeight(height);
         child.setX(getX() + positionedX - xOffset);
         child.setY(getY() + positionedY - yOffset);
     }

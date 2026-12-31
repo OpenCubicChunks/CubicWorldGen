@@ -217,7 +217,7 @@ public class CaveSettingsTab {
             this.conf = conf;
 
             deleteBtn = button("delete", btn -> deleteFunc.accept(UICaveOptionEntry.this));
-            deleteBtn.setWidth(10);
+            deleteBtn.setCwgWidth(10);
 
             this.caveBlock = new CwgGuiBlockStateButton(conf.getBlockState("caveBlock"));
             this.caveBlock.setOnClick(evnt -> {

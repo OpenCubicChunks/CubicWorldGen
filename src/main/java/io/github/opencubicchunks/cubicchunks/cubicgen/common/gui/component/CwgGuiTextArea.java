@@ -121,8 +121,8 @@ public class CwgGuiTextArea extends CwgGuiComponent {
     }
 
     public CwgGuiTextArea setSize(int width, int height) {
-        setWidth(width);
-        setHeight(height);
+        setCwgWidth(width);
+        setCwgHeight(height);
         return this;
     }
 
