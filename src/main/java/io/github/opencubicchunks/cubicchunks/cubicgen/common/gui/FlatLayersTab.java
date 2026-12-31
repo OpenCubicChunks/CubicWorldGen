@@ -30,10 +30,11 @@ import java.util.Map.Entry;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.FlatGeneratorSettings;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.FlatLayer;
 import java.util.Comparator;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiVerticalTableLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIFlatTerrainLayer;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIVerticalTableLayout;
-import net.malisis.core.client.gui.component.UIComponent;
 import net.malisis.core.client.gui.component.container.UIContainer;
+
+import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.wrap;
 
 public class FlatLayersTab implements Comparator<UIFlatTerrainLayer> {
 
@@ -59,24 +60,23 @@ public class FlatLayersTab implements Comparator<UIFlatTerrainLayer> {
         uiLayersList.sort(this);
     }
 
-    public UIVerticalTableLayout generateLayout() {
-        UIVerticalTableLayout<?> layout = new UIVerticalTableLayout<>(gui, 1);
+    public CwgGuiVerticalTableLayout<?> generateLayout() {
+        CwgGuiVerticalTableLayout<?> layout = new CwgGuiVerticalTableLayout<>(1);
         layout.setPadding(HORIZONTAL_PADDING, 0);
-        layout.setSize(UIComponent.INHERITED, UIComponent.INHERITED)
-                .setInsets(VERTICAL_INSETS, VERTICAL_INSETS, HORIZONTAL_INSETS, HORIZONTAL_INSETS);
+        layout.setInsets(VERTICAL_INSETS, VERTICAL_INSETS, HORIZONTAL_INSETS, HORIZONTAL_INSETS);
         for (int i = 0; i < uiLayersList.size(); i++) {
             layout.add(uiLayersList.get(i),
-                    new UIVerticalTableLayout.GridLocation(0, i, 1));
+                    new CwgGuiVerticalTableLayout.GridLocation(0, i, 1));
         }
         return layout;
     }
 
     public void regenerateLayout() {
         this.layersPanel.removeAll();
-        this.layersPanel.add(generateLayout());
+        this.layersPanel.add(wrap(gui, generateLayout()));
     }
 
-    UIVerticalTableLayout getContainer() {
+    CwgGuiVerticalTableLayout<?> getContainer() {
         return generateLayout();
     }
 

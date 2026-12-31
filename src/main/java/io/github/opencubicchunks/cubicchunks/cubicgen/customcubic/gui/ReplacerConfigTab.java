@@ -25,12 +25,12 @@ package io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui;
 
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiTextArea;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIVerticalTableLayout;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiVerticalTableLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.JsonObjectView;
 
 public class ReplacerConfigTab {
 
-    private static class Entry extends UIVerticalTableLayout<Entry> {
+    private static class Entry extends CwgGuiVerticalTableLayout<Entry> {
 
         /**
          * Default constructor, creates the components list.
@@ -38,19 +38,19 @@ public class ReplacerConfigTab {
          * @param gui     the gui
          */
         public Entry(ExtraGui gui, String name) {
-            super(gui, 3);
+            super(3);
 
         }
     }
 
-    private static class UIReplacerEntry<T extends UIReplacerEntry<T>> extends UIVerticalTableLayout<T> {
+    private static class UIReplacerEntry<T extends UIReplacerEntry<T>> extends CwgGuiVerticalTableLayout<T> {
 
         final JsonObjectView config;
         CwgGuiTextArea minY;
         CwgGuiTextArea maxY;
 
         UIReplacerEntry(ExtraGui gui, JsonObjectView conf) {
-            super(gui, 2);
+            super(2);
             this.config = conf;
             init(gui);
         }
@@ -59,9 +59,9 @@ public class ReplacerConfigTab {
             this.removeAll();
             int gridY = -1;
             //add(floatInput(gui, malisisText("minY"), this.minY = new CwgGuiTextArea(0, 10), (int) config.getDouble("minY")),
-            //        new UIVerticalTableLayout.GridLocation(WIDTH_2_COL * 0, ++gridY, WIDTH_2_COL));
+            //        new CwgGuiVerticalTableLayout.GridLocation(WIDTH_2_COL * 0, ++gridY, WIDTH_2_COL));
             //add(floatInput(gui, malisisText("maxY"), this.maxY = new CwgGuiTextArea(0, 10), (int) config.getDouble("maxY")),
-            //        new UIVerticalTableLayout.GridLocation(WIDTH_2_COL * 1, gridY, WIDTH_2_COL));
+            //        new CwgGuiVerticalTableLayout.GridLocation(WIDTH_2_COL * 1, gridY, WIDTH_2_COL));
         }
     }
     private static class UIDensityRangeReplacerEntry extends UIReplacerEntry<UIDensityRangeReplacerEntry> {
@@ -80,9 +80,9 @@ public class ReplacerConfigTab {
             //        public double minDensity;
             //        public double maxDensity;
             //add(floatInput(gui, malisisText("minY"), this.minY = new CwgGuiTextArea(0, 10), (int) config.getDouble("minY")),
-            //        new UIVerticalTableLayout.GridLocation(WIDTH_2_COL * 0, ++gridY, WIDTH_2_COL));
+            //        new CwgGuiVerticalTableLayout.GridLocation(WIDTH_2_COL * 0, ++gridY, WIDTH_2_COL));
             //add(floatInput(gui, malisisText("maxY"), this.maxY = new CwgGuiTextArea(0, 10), (int) config.getDouble("maxY")),
-            //        new UIVerticalTableLayout.GridLocation(WIDTH_2_COL * 1, gridY, WIDTH_2_COL));
+            //        new CwgGuiVerticalTableLayout.GridLocation(WIDTH_2_COL * 1, gridY, WIDTH_2_COL));
         }
     }
 }

@@ -27,7 +27,6 @@ import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFa
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.intSlider;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.label;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.slider;
-import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.wrap;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.MalisisGuiUtils.*;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel.Type.LEFT_ALIGN;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui.CustomCubicGui.HORIZONTAL_PADDING;
@@ -41,18 +40,16 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiBlockStateButton;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiButton;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiList;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSlider;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIList;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSplitLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiRangeSlider;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiVerticalTableLayout;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIVerticalTableLayout;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.ICwgGuiComponent;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.CustomGenSettingsSerialization;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.JsonObjectView;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.fixer.JsonTransformer;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper.BlockStateDesc;
-import net.malisis.core.client.gui.component.UIComponent;
-import net.malisis.core.client.gui.component.container.UIContainer;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -124,9 +121,9 @@ public class CaveSettingsTab {
                     ))
             .object();
 
-    private final UIContainer<?> container;
+    private final CwgGuiList<ICwgGuiComponent, ICwgGuiComponent> container;
 
-    private final ArrayList<UIComponent<?>> componentList;
+    private final ArrayList<ICwgGuiComponent> componentList;
 
     private final DoubleSupplier baseHeight;
     private final DoubleSupplier heightVariation;
@@ -135,13 +132,12 @@ public class CaveSettingsTab {
         this.baseHeight = baseHeight;
         this.heightVariation = heightVariation;
         this.componentList = new ArrayList<>();
-        UIList<UIComponent<?>, UIComponent<?>> layout = new UIList<>(gui, this.componentList, x -> x);
+        CwgGuiList<ICwgGuiComponent, ICwgGuiComponent> layout = new CwgGuiList<>(this.componentList, x -> x);
         layout.setPadding(HORIZONTAL_PADDING, VERTICAL_INSETS);
-        layout.setSize(UIComponent.INHERITED, UIComponent.INHERITED);
 
-        layout.add(wrap(gui, button("add_cave", btn ->
+        layout.add(button("add_cave", btn ->
                 componentList.add(1, new UICaveOptionEntry(gui, JsonObjectView.of(DEFAULT_STANDARD_CAVE.clone()), this::removeEntry))
-        )));
+        ));
 
         for (JsonObjectView cave : conf.objectArray("caves")) {
             layout.add(new UICaveOptionEntry(gui, cave, this::removeEntry));
@@ -155,14 +151,14 @@ public class CaveSettingsTab {
         this.componentList.remove(entry);
     }
 
-    UIContainer<?> getContainer() {
+    CwgGuiList<ICwgGuiComponent, ICwgGuiComponent> getContainer() {
         return container;
     }
 
     void writeConfig(JsonObjectView conf) {
         List<Integer> exist = new ArrayList<>();
 
-        for (UIComponent<?> c : componentList) {
+        for (ICwgGuiComponent c : componentList) {
             if (!(c instanceof UICaveOptionEntry)) {
                 continue;
             }
@@ -182,7 +178,7 @@ public class CaveSettingsTab {
 
     }
 
-    private class UICaveOptionEntry extends UIVerticalTableLayout<UICaveOptionEntry> {
+    private class UICaveOptionEntry extends CwgGuiVerticalTableLayout<UICaveOptionEntry> {
 
         private final CwgGuiBlockStateButton caveBlock;
         private final CwgGuiLabel caveBlockLabel;
@@ -213,7 +209,7 @@ public class CaveSettingsTab {
         private JsonObjectView conf;
 
         UICaveOptionEntry(ExtraGui gui, JsonObjectView conf, Consumer<UICaveOptionEntry> deleteFunc) {
-            super(gui, 1);
+            super(1);
             this.conf = conf;
 
             deleteBtn = button("delete", btn -> deleteFunc.accept(UICaveOptionEntry.this));
@@ -302,10 +298,10 @@ public class CaveSettingsTab {
         }
 
         private void setupSharedArea(ExtraGui gui, CwgGuiVerticalTableLayout<?> mainArea, CwgGuiVerticalTableLayout<?> replacedArea) {
-            UISplitLayout<?> split = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE,
-                    wrap(gui, mainArea), wrap(gui, replacedArea))
+            CwgGuiSplitLayout<?> split = new CwgGuiSplitLayout<>(CwgGuiSplitLayout.Type.SIDE_BY_SIDE,
+                    mainArea, replacedArea)
                     .autoFitToContent(true)
-                    .setSizeOf(UISplitLayout.Pos.SECOND, CwgGuiBlockStateButton.PADDED_SIZE)
+                    .setSizeOf(CwgGuiSplitLayout.Pos.SECOND, CwgGuiBlockStateButton.PADDED_SIZE)
                     .userResizable(false)
                     .setRightPadding(4)
                     .setBottomPadding(10);

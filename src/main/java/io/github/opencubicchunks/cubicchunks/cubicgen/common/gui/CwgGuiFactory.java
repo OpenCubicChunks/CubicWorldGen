@@ -35,7 +35,6 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.ICwgG
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.WrappedVanillaComponent;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.converter.Converters;
 import net.malisis.core.client.gui.MalisisGui;
-import net.minecraft.client.gui.Gui;
 
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
@@ -50,7 +49,7 @@ public class CwgGuiFactory {
         throw new Error();
     }
 
-    public static <T extends Gui & ICwgGuiComponent> WrappedVanillaComponent<T> wrap(MalisisGui gui, T vanillaComponent) {
+    public static <T extends ICwgGuiComponent> WrappedVanillaComponent<T> wrap(MalisisGui gui, T vanillaComponent) {
         return WrappedVanillaComponent.of(gui, vanillaComponent);
     }
 

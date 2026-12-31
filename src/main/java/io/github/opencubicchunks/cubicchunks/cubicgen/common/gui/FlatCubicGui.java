@@ -28,12 +28,14 @@ import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFa
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.MalisisGuiUtils.vanillaText;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel.Type.CENTERED;
 
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiBorderLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiButton;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel;
-import io.github.opencubicchunks.cubicchunks.cubicgen.preset.FlatGeneratorSettings;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIBorderLayout;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.ICwgGuiComponent;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIColoredPanel;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UITabbedContainer;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.WrappedVanillaComponent;
+import io.github.opencubicchunks.cubicchunks.cubicgen.preset.FlatGeneratorSettings;
 import mcp.MethodsReturnNonnullByDefault;
 import net.malisis.core.client.gui.Anchor;
 import net.malisis.core.client.gui.MalisisGui;
@@ -82,11 +84,11 @@ public class FlatCubicGui extends ExtraGui {
         addToScreen(tabs);
     }
 
-    private UIContainer<?> inPanel(UIComponent<?> comp) {
+    private UIContainer<?> inPanel(ICwgGuiComponent comp) {
         UIColoredPanel panel = new UIColoredPanel(this);
         panel.setSize(UIComponent.INHERITED, UIComponent.INHERITED - VERTICAL_PADDING * 2);
         panel.setPosition(0, VERTICAL_PADDING);
-        panel.add(comp);
+        panel.add(wrap(this, comp));
         return panel;
     }
 
@@ -104,17 +106,15 @@ public class FlatCubicGui extends ExtraGui {
 
         CwgGuiLabel label = label(CENTERED);
 
-        UIBorderLayout upperLayout = new UIBorderLayout(this)
-                .setSize(xSize, ySize)
-                .setPosition(xPos, 0)
-                .add(wrap(this, prev), UIBorderLayout.Border.LEFT)
-                .add(wrap(this, next), UIBorderLayout.Border.RIGHT)
-                .add(wrap(this, label), UIBorderLayout.Border.CENTER);
+        WrappedVanillaComponent<CwgGuiBorderLayout> upperLayout = wrap(this, new CwgGuiBorderLayout()
+                .add(prev, CwgGuiBorderLayout.Border.LEFT)
+                .add(next, CwgGuiBorderLayout.Border.RIGHT)
+                .add(label, CwgGuiBorderLayout.Border.CENTER));
+        upperLayout.setSize(xSize, ySize).setPosition(xPos, 0);
 
-        UIBorderLayout lowerLayout = new UIBorderLayout(this)
-                .setSize(xSize, ySize)
-                .setAnchor(Anchor.BOTTOM).setPosition(xPos, 0)
-                .add(wrap(this, done), UIBorderLayout.Border.CENTER);
+        WrappedVanillaComponent<CwgGuiBorderLayout> lowerLayout = wrap(this, new CwgGuiBorderLayout()
+                .add(done, CwgGuiBorderLayout.Border.CENTER));
+        lowerLayout.setSize(xSize, ySize).setAnchor(Anchor.BOTTOM).setPosition(xPos, 0);
 
         UITabbedContainer tabGroup = new UITabbedContainer(this, prev, next, label::setTranslationKey);
         tabGroup.add(upperLayout, lowerLayout);

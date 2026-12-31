@@ -218,6 +218,20 @@ public abstract class CwgGuiLayout<T extends CwgGuiLayout<T>> extends CwgGuiComp
         return true;
     }
 
+    protected boolean isAutoSizingX() {
+        return resizeToContent && canAutoSizeX();
+    }
+
+    protected boolean isAutoSizingY() {
+        return resizeToContent && canAutoSizeY();
+    }
+
+    protected void updateChildLayout(ICwgGuiComponent child) {
+        if (child instanceof CwgGuiLayout<?>) {
+            ((CwgGuiLayout<?>) child).checkLayout();
+        }
+    }
+
     /**
      * Whether this layout derives its width from its own content/content function rather than the parent container.
      * When false, a wrapper should let the parent/container resolve its width (including inherited/relative sizes).
@@ -756,7 +770,7 @@ public abstract class CwgGuiLayout<T extends CwgGuiLayout<T>> extends CwgGuiComp
         int right = left + width * scale;
         int top = bottom + height * scale;
 
-        // Preserve any clipping currently active in the parent (for example a Malisis container or UIList)
+        // Preserve any clipping currently active in the parent (for example a MalisisCore container)
         // instead of replacing it with this layout's bounds.
         if (GL11.glIsEnabled(GL11.GL_SCISSOR_TEST)) {
             CURRENT_SCISSOR.clear();

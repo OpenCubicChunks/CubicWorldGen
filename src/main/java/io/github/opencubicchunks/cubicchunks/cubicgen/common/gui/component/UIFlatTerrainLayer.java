@@ -24,14 +24,12 @@
 package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component;
 
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper.BlockStateDesc;
-import net.malisis.core.client.gui.component.container.UIContainer;
 import net.minecraft.init.Blocks;
 
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.button;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.intTextField;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.label;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.separator;
-import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.wrap;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.FlatLayersTab.HORIZONTAL_INSETS;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.FlatLayersTab.VERTICAL_INSETS;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel.Type.LEFT_ALIGN;
@@ -41,8 +39,7 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.FlatCubicGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.FlatLayersTab;
 import io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui.UIBlockStateSelect;
 
-// TODO: avoid actually extending layouts
-public final class UIFlatTerrainLayer extends UIVerticalTableLayout<UIFlatTerrainLayer> {
+public final class UIFlatTerrainLayer extends CwgGuiVerticalTableLayout<UIFlatTerrainLayer> {
 
     private static final int BTN_WIDTH = 90;
     private final FlatLayersTab flatLayersTab;
@@ -59,7 +56,7 @@ public final class UIFlatTerrainLayer extends UIVerticalTableLayout<UIFlatTerrai
     private final FlatCubicGui gui;
 
     public UIFlatTerrainLayer(FlatCubicGui guiFor, FlatLayersTab flatLayersTabFor, FlatLayer layer) {
-        super(guiFor, 2);
+        super(2);
         setInsets(VERTICAL_INSETS, VERTICAL_INSETS, HORIZONTAL_INSETS, HORIZONTAL_INSETS);
         this.flatLayersTab = flatLayersTabFor;
         this.gui = guiFor;
@@ -77,7 +74,6 @@ public final class UIFlatTerrainLayer extends UIVerticalTableLayout<UIFlatTerrai
         addLayer.onClick(btn -> addLayer());
 
         removeLayer = button("remove_layer");
-        removeLayer.y = 20;
         removeLayer.onClick(btn -> removeLayer());
 
         from = label(LEFT_ALIGN, "from");
@@ -101,29 +97,26 @@ public final class UIFlatTerrainLayer extends UIVerticalTableLayout<UIFlatTerrai
         +--------------------+--------------------+
         */
 
-        UIContainer<?> blockstateContainer = new UIContainer<>(gui);
-        blockstateContainer.add(wrap(gui, block));
-        blockstateContainer.add(wrap(gui, blockInfo).setPosition(CwgGuiBlockStateButton.PADDED_SIZE, 0));
-        blockstateContainer.setSize(0, CwgGuiBlockStateButton.PADDED_SIZE); // width set by layout
+        BlockStateContainer blockstateContainer = new BlockStateContainer(block, blockInfo);
 
         CwgGuiVerticalTableLayout<?> buttonsContainer = new CwgGuiVerticalTableLayout<>(1);
         buttonsContainer.autoFitToContent(true);
         buttonsContainer.add(addLayer, new CwgGuiVerticalTableLayout.GridLocation(0, 0, 1));
         buttonsContainer.add(removeLayer, new CwgGuiVerticalTableLayout.GridLocation(0, 1, 1));
 
-        UILayout<?> blockstateButtonsSplit = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE,
-                blockstateContainer, wrap(gui, buttonsContainer))
-                .userResizable(false).setSizeOf(UISplitLayout.Pos.SECOND, BTN_WIDTH).autoFitToContent(true);
+        CwgGuiSplitLayout<?> blockstateButtonsSplit = new CwgGuiSplitLayout<>(CwgGuiSplitLayout.Type.SIDE_BY_SIDE,
+                blockstateContainer, buttonsContainer)
+                .userResizable(false).setSizeOf(CwgGuiSplitLayout.Pos.SECOND, BTN_WIDTH).autoFitToContent(true);
 
-        UISplitLayout<?> fromLayout = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE,
-                wrap(gui, from), wrap(gui, fromField)).setSizeOf(UISplitLayout.Pos.FIRST, 50).autoFitToContent(true);
-        UISplitLayout<?> toLayout = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE,
-                wrap(gui, to), wrap(gui, toField)).setSizeOf(UISplitLayout.Pos.FIRST, 90).autoFitToContent(true);
+        CwgGuiSplitLayout<?> fromLayout = new CwgGuiSplitLayout<>(CwgGuiSplitLayout.Type.SIDE_BY_SIDE,
+                from, fromField).setSizeOf(CwgGuiSplitLayout.Pos.FIRST, 50).autoFitToContent(true);
+        CwgGuiSplitLayout<?> toLayout = new CwgGuiSplitLayout<>(CwgGuiSplitLayout.Type.SIDE_BY_SIDE,
+                to, toField).setSizeOf(CwgGuiSplitLayout.Pos.FIRST, 90).autoFitToContent(true);
 
         this.add(blockstateButtonsSplit, new GridLocation(0, 0, 2));
         this.add(fromLayout, new GridLocation(0, 1, 1));
         this.add(toLayout, new GridLocation(1, 1, 1));
-        this.add(wrap(gui, separator), new GridLocation(0, 2, 2));
+        this.add(separator, new GridLocation(0, 2, 2));
         this.autoFitToContent(true);
 
     }
@@ -144,5 +137,26 @@ public final class UIFlatTerrainLayer extends UIVerticalTableLayout<UIFlatTerrai
 
     public FlatLayer toLayer() {
         return new FlatLayer(Integer.parseInt(fromField.getText()), Integer.parseInt(toField.getText()), block.getBlockState());
+    }
+
+    /**
+     * Pure Cwg container for the block state button and its label. It keeps both children at their
+     * natural sizes instead of stretching the button to the available width.
+     */
+    private static final class BlockStateContainer extends CwgGuiLayout<BlockStateContainer> {
+        private final CwgGuiBlockStateButton block;
+        private final CwgGuiLabel info;
+
+        private BlockStateContainer(CwgGuiBlockStateButton block, CwgGuiLabel info) {
+            super(0, CwgGuiBlockStateButton.PADDED_SIZE);
+            this.block = block;
+            this.info = info;
+            add(block, info);
+        }
+
+        @Override protected void layout() {
+            placeChild(block, 0, 0, block.getWidth(), block.getHeight());
+            placeChild(info, CwgGuiBlockStateButton.PADDED_SIZE, 0, info.getWidth(), info.getHeight());
+        }
     }
 }

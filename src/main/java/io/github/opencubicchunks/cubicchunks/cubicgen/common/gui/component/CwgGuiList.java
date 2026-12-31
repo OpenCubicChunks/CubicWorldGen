@@ -25,8 +25,6 @@ package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component;
 
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
-import net.malisis.core.client.gui.component.UIComponent;
 
 import java.util.Collection;
 import java.util.HashSet;
@@ -34,22 +32,20 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
 
-public class UIList<E, C extends UIComponent<?>> extends UILayout<UIList<E, C>> {
+/**
+ * MalisisCore-independent vertically stacked list backed directly by a list of data elements.
+ *
+ * <p>The data list is not copied. Modifying it directly is supported; the list re-lays out its
+ * children each layout pass.</p>
+ */
+public class CwgGuiList<E, C extends ICwgGuiComponent> extends CwgGuiLayout<CwgGuiList<E, C>> {
 
     private final List<E> data;
     private final Function<? super E, ? extends C> componentFactory;
     private final BiMap<E, C> componentMap = HashBiMap.create(30);
 
-    /**
-     * Default constructor, creates the components list.
-     *
-     * The data argument is not copied and modifying it's content will directly modify the layout.
-     * After any external change to the data (including reordering), {@link #setNeedsLayoutUpdate} must be called.
-     *
-     * @param gui the gui
-     */
-    public UIList(ExtraGui gui, List<E> data, Function<? super E, ? extends C> componentFactory) {
-        super(gui);
+    public CwgGuiList(List<E> data, Function<? super E, ? extends C> componentFactory) {
+        super(0, 0);
         this.data = data;
         this.componentFactory = componentFactory;
     }
@@ -58,16 +54,21 @@ public class UIList<E, C extends UIComponent<?>> extends UILayout<UIList<E, C>> 
         return data;
     }
 
-    public void remove(E element) {
-        remove(componentMap.remove(element));
+    public CwgGuiList<E, C> removeElement(E element) {
+        C component = componentMap.remove(element);
+        if (component != null) {
+            super.remove(component);
+        }
         data.remove(element);
+        return this;
     }
 
-    public void add(E element) {
+    public CwgGuiList<E, C> add(E element) {
         data.add(element);
+        return this;
     }
 
-    public void replace(E previous, E next) {
+    public CwgGuiList<E, C> replace(E previous, E next) {
         int idx = data.indexOf(previous);
         if (idx < 0) {
             data.add(next);
@@ -75,23 +76,27 @@ public class UIList<E, C extends UIComponent<?>> extends UILayout<UIList<E, C>> 
             data.set(idx, next);
         }
         componentMap.remove(previous);
+        return this;
     }
 
     @Override
-    public void add(UIComponent<?>... components) {
-        for (UIComponent<?> component : components) {
+    public CwgGuiList<E, C> add(ICwgGuiComponent... components) {
+        for (ICwgGuiComponent component : components) {
             if (!componentMap.containsValue(component)) {
                 throw new UnsupportedOperationException();
             }
         }
-        super.add(components);
-
+        return super.add(components);
     }
 
     @Override
-    public void remove(UIComponent<?> component) {
+    public CwgGuiList<E, C> remove(ICwgGuiComponent component) {
         super.remove(component);
-        this.data.remove(componentMap.inverse().get(component));
+        E element = componentMap.inverse().get(component);
+        if (element != null) {
+            this.data.remove(element);
+        }
+        return this;
     }
 
     @Override protected void layout() {
@@ -101,33 +106,33 @@ public class UIList<E, C extends UIComponent<?>> extends UILayout<UIList<E, C>> 
 
     private void cleanupComponentMap() {
         if (componentMap.keySet().retainAll(new HashSet<>(data))) {
-            Set<UIComponent<?>> toRemove = new HashSet<>();
-            for (UIComponent<?> c : this.components) {
+            Set<ICwgGuiComponent> toRemove = new HashSet<>();
+            for (ICwgGuiComponent c : this.children) {
                 if (!componentMap.containsValue(c)) {
                     toRemove.add(c);
                 }
             }
-            toRemove.forEach(this::remove);
+            for (ICwgGuiComponent c : toRemove) {
+                this.remove(c);
+            }
         }
     }
 
     private void doLayout() {
+        if (getWidth() <= 0) {
+            return;
+        }
         int width = getAvailableWidth();
         int y = 0;
         for (E e : data) {
-            C c = component(e);
-            if (c.getX() != 0 || c.getY() != y) {
-                c.setPosition(0, y);
+            C component = component(e);
+            if (component.getWidth() != width) {
+                component.setCwgWidth(width);
             }
-            if (c.getWidth() != width) {
-                c.setSize(width, c.getRawHeight());
-            }
-            y += c.getHeight();
-        }
-        boolean changed = contentHeight != y;
-        this.contentHeight = y;
-        if (changed) {
-            this.onContentUpdate();
+            updateChildLayout(component);
+            int height = component.getHeight();
+            placeChild(component, 0, y, width, height);
+            y += height;
         }
     }
 

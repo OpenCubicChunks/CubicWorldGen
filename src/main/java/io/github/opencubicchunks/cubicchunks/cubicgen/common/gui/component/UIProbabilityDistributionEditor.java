@@ -23,13 +23,12 @@
  */
 package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component;
 
+import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.button;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.wrap;
-import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.MalisisGuiUtils.malisisText;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui.CustomCubicGui.HORIZONTAL_INSETS;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui.CustomCubicGui.HORIZONTAL_PADDING;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui.CustomCubicGui.VERTICAL_PADDING;
 
-import com.google.common.eventbus.Subscribe;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.CustomGeneratorSettings.UserFunction;
 import io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.CustomGeneratorSettings.UserFunction.Entry;
@@ -38,7 +37,6 @@ import net.malisis.core.client.gui.Anchor;
 import net.malisis.core.client.gui.GuiRenderer;
 import net.malisis.core.client.gui.component.UIComponent;
 import net.malisis.core.client.gui.component.container.UIContainer;
-import net.malisis.core.client.gui.component.interaction.UIButton;
 
 import java.util.function.Consumer;
 
@@ -73,11 +71,11 @@ public class UIProbabilityDistributionEditor extends UIContainer<UIProbabilityDi
         this.start = start;
         this.saveHandler = saveHandler;
         this.add(makeButtonsContainer());
-        UISplitLayout<?> split = new UISplitLayout<>(gui, UISplitLayout.Type.STACKED,
-                wrap(gui, this.functionEdit = new CwgGuiUserFunctionEdit(start, 0, 0).autoYLockWithMinMax(0, 0, 0.001f, 1, 0.1).switchXY(true)),
-                makeOptionsButtons(gui, functionEdit));
+        CwgGuiSplitLayout<?> split = new CwgGuiSplitLayout<>(CwgGuiSplitLayout.Type.STACKED,
+                this.functionEdit = new CwgGuiUserFunctionEdit(start, 0, 0).autoYLockWithMinMax(0, 0, 0.001f, 1, 0.1).switchXY(true),
+                makeOptionsButtons(functionEdit));
         split.setPadding(HORIZONTAL_PADDING, 5);
-        split.setSizeOf(UISplitLayout.Pos.SECOND, 20);
+        split.setSizeOf(CwgGuiSplitLayout.Pos.SECOND, 20);
         this.add(inPanel(gui, split));
     }
 
@@ -89,100 +87,74 @@ public class UIProbabilityDistributionEditor extends UIContainer<UIProbabilityDi
     }
 
 
-    private UIContainer<?> makeOptionsButtons(ExtraGui gui, CwgGuiUserFunctionEdit editor) {
-        UIVerticalTableLayout<?> layout = new UIVerticalTableLayout<>(gui, 3);
+    private CwgGuiVerticalTableLayout<?> makeOptionsButtons(CwgGuiUserFunctionEdit editor) {
+        CwgGuiVerticalTableLayout<?> layout = new CwgGuiVerticalTableLayout<>(3);
 
-        UIButton reset = new UIButton(gui, malisisText("reset")).setSize(20, 20);
-        UIButton resetView = new UIButton(gui, malisisText("reset_view")).setSize(20, 20);
-        UIButton flatEdges = new UIButton(gui, malisisText("make_flat_edges")).setSize(20, 20);
-
-        reset.register(new Object() {
-            @Subscribe
-            public void onClick(UIButton.ClickEvent evt) {
-                editor.setUserFunction(start);
-            }
-        });
-
-        resetView.register(new Object() {
-            @Subscribe
-            public void onClick(UIButton.ClickEvent evt) {
-                editor.resetView();
-            }
-        });
-
-        flatEdges.register(new Object() {
-            @Subscribe
-            public void onClick(UIButton.ClickEvent evt) {
-                UserFunction func = editor.toUserFunction();
-                UserFunction modified = toFlatEdges(func);
-                editor.setUserFunction(modified);
-            }
-
-            private UserFunction toFlatEdges(UserFunction func) {
-                if (func.values.length == 0 || func.values.length == 1) {
-                    return func;
-                }
-                int len = func.values.length;
-                boolean addBefore = func.values[0].v != func.values[1].v;
-                boolean addAfter = func.values[len - 1].v != func.values[len - 2].v;
-                Entry[] newValues = new Entry[func.values.length + (addBefore ? 1 : 0) + (addAfter ? 1 : 0)];
-                System.arraycopy(func.values, 0, newValues, addBefore ? 1 : 0, func.values.length);
-                if (addBefore) {
-                    newValues[0] = new Entry(func.values[0].y - 1, func.values[0].v);
-                }
-                if (addAfter) {
-                    newValues[newValues.length - 1] =
-                            new Entry(func.values[func.values.length - 1].y + 1, func.values[func.values.length - 1].v);
-                }
-                return new UserFunction(newValues);
-            }
+        CwgGuiButton reset = button("reset", btn -> editor.setUserFunction(start));
+        CwgGuiButton resetView = button("reset_view", btn -> editor.resetView());
+        CwgGuiButton flatEdges = button("make_flat_edges", btn -> {
+            UserFunction func = editor.toUserFunction();
+            UserFunction modified = toFlatEdges(func);
+            editor.setUserFunction(modified);
         });
 
         layout.add(reset, resetView, flatEdges);
         return layout;
     }
 
-    private UIBorderLayout makeButtonsContainer() {
+    private static UserFunction toFlatEdges(UserFunction func) {
+        if (func.values.length == 0 || func.values.length == 1) {
+            return func;
+        }
+        int len = func.values.length;
+        boolean addBefore = func.values[0].v != func.values[1].v;
+        boolean addAfter = func.values[len - 1].v != func.values[len - 2].v;
+        Entry[] newValues = new Entry[func.values.length + (addBefore ? 1 : 0) + (addAfter ? 1 : 0)];
+        System.arraycopy(func.values, 0, newValues, addBefore ? 1 : 0, func.values.length);
+        if (addBefore) {
+            newValues[0] = new Entry(func.values[0].y - 1, func.values[0].v);
+        }
+        if (addAfter) {
+            newValues[newValues.length - 1] =
+                    new Entry(func.values[func.values.length - 1].y + 1, func.values[func.values.length - 1].v);
+        }
+        return new UserFunction(newValues);
+    }
+
+    private WrappedVanillaComponent<CwgGuiBorderLayout> makeButtonsContainer() {
         ExtraGui gui = (ExtraGui) this.getGui();
         final int xSize = UIComponent.INHERITED - HORIZONTAL_PADDING * 2 - HORIZONTAL_INSETS * 2;
         final int xPos = HORIZONTAL_PADDING + HORIZONTAL_INSETS;
 
 
-        UIButton done = new UIButton(gui, malisisText("done")).setAutoSize(false).setSize(BTN_WIDTH, 20);
-        done.register(new Object() {
-            @Subscribe
-            public void onClick(UIButton.ClickEvent evt) {
-                UIProbabilityDistributionEditor.this.saveHandler.accept(functionEdit.toUserFunction());
-                getGui().close();
-            }
+        CwgGuiButton done = button("done", btn -> {
+            UIProbabilityDistributionEditor.this.saveHandler.accept(functionEdit.toUserFunction());
+            getGui().close();
         });
-        done.setPosition(0, 0);
+        done.setCwgWidth(BTN_WIDTH);
 
-        UIButton cancel = new UIButton(gui, malisisText("cancel")).setAutoSize(false).setSize(BTN_WIDTH, 20);
-        cancel.register(new Object() {
-            @Subscribe
-            public void onClick(UIButton.ClickEvent evt) {
-                getGui().close();
-            }
-        });
-        cancel.setPosition(BTN_WIDTH + 10, 0);
+        CwgGuiButton cancel = button("cancel", btn -> getGui().close());
+        cancel.setCwgWidth(BTN_WIDTH);
 
-        UIContainer<?> container = new UIContainer<>(gui);
-        container.add(done, cancel);
-        container.setSize(BTN_WIDTH * 2 + 10, 20);
+        CwgGuiBorderLayout buttonRow = new CwgGuiBorderLayout()
+                .setSize(BTN_WIDTH * 2 + 10, 20)
+                .add(done, CwgGuiBorderLayout.Border.LEFT)
+                .add(cancel, CwgGuiBorderLayout.Border.RIGHT);
 
-        return new UIBorderLayout(gui)
-                .setSize(xSize, VERTICAL_PADDING)
-                .setAnchor(Anchor.BOTTOM).setPosition(xPos, 0)
-                .add(container, UIBorderLayout.Border.CENTER);
-
+        CwgGuiBorderLayout borderLayout = new CwgGuiBorderLayout()
+                .add(buttonRow, CwgGuiBorderLayout.Border.CENTER);
+        WrappedVanillaComponent<CwgGuiBorderLayout> wrapper = wrap(gui, borderLayout);
+        wrapper.setSize(xSize, VERTICAL_PADDING);
+        wrapper.setAnchor(Anchor.BOTTOM);
+        wrapper.setPosition(xPos, 0);
+        return wrapper;
     }
 
-    private static UIContainer<?> inPanel(ExtraGui gui, UIComponent<?> comp) {
+    private static UIContainer<?> inPanel(ExtraGui gui, ICwgGuiComponent comp) {
         UIColoredPanel panel = new UIColoredPanel(gui);
         panel.setSize(UIComponent.INHERITED, UIComponent.INHERITED - VERTICAL_PADDING * 2);
         panel.setPosition(0, VERTICAL_PADDING);
-        panel.add(comp);
+        panel.add(wrap(gui, comp));
         return panel;
     }
 }

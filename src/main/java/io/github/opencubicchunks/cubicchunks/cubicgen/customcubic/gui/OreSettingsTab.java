@@ -33,22 +33,18 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGu
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiCheckBox;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiDropdownMenu;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSlider;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UILayout;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIList;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiList;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiRangeSlider;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSlider;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSplitLayout;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSplitLayout.Type;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiVerticalTableLayout;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout.Type;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIVerticalTableLayout;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.WrappedVanillaComponent;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.ICwgGuiComponent;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.CustomGenSettingsSerialization;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.JsonObjectView;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.fixer.JsonTransformer;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper.BiomeDesc;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper.BlockStateDesc;
-import net.malisis.core.client.gui.component.UIComponent;
-import net.malisis.core.client.gui.component.container.UIContainer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
@@ -67,7 +63,6 @@ import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFa
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.label;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.positiveExponentialSlider;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.slider;
-import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.wrap;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.MalisisGuiUtils.*;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel.Type.LEFT_ALIGN;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui.CustomCubicGui.HORIZONTAL_PADDING;
@@ -121,7 +116,7 @@ class OreSettingsTab {
                     .valueTransform("biomes", (json, ore) -> {
                         Set<BiomeDesc> biomes = ore.selectBiomes.isChecked() ?
                                 ore.biomesArea.getData().stream()
-                                        .filter(b -> ore.biomesArea.component(b).get().isChecked())
+                                        .filter(b -> ore.biomesArea.component(b).isChecked())
                                         .map(BiomeDesc::new)
                                         .collect(Collectors.toSet())
                                 : null;
@@ -149,9 +144,9 @@ class OreSettingsTab {
             .put("maxHeight", Double.POSITIVE_INFINITY)
             .object();
 
-    private final ArrayList<UIComponent<?>> componentList;
+    private final ArrayList<ICwgGuiComponent> componentList;
 
-    private final UIContainer<?> container;
+    private final CwgGuiList<ICwgGuiComponent, ICwgGuiComponent> container;
     private final DoubleSupplier baseHeight;
     private final DoubleSupplier heightVariation;
 
@@ -159,15 +154,14 @@ class OreSettingsTab {
         this.baseHeight = baseHeight;
         this.heightVariation = heightVariation;
         this.componentList = new ArrayList<>();
-        UIList<UIComponent<?>, UIComponent<?>> layout = new UIList<>(gui, this.componentList, x -> x);
+        CwgGuiList<ICwgGuiComponent, ICwgGuiComponent> layout = new CwgGuiList<>(this.componentList, x -> x);
         layout.setPadding(HORIZONTAL_PADDING, VERTICAL_INSETS);
-        layout.setSize(UIComponent.INHERITED, UIComponent.INHERITED);
 
-        layout.add(wrap(gui, button("add_ore", btn -> {
+        layout.add(button("add_ore", btn -> {
             JsonObjectView newJson = JsonObjectView.of(DEFAULT_STANDARD_ORE.clone());
             UIOreOptionEntry newEntry = new UIOreOptionEntry(gui, newJson, OreGenType.UNIFORM);
             componentList.add(1, newEntry);
-        })));
+        }));
 
         for (JsonObjectView c : conf.objectArray("standardOres")) {
             layout.add(new UIOreOptionEntry(gui, c, OreGenType.UNIFORM));
@@ -180,14 +174,14 @@ class OreSettingsTab {
         this.container = layout;
     }
 
-    UIContainer<?> getContainer() {
+    CwgGuiList<ICwgGuiComponent, ICwgGuiComponent> getContainer() {
         return container;
     }
 
     void writeConfig(JsonObjectView json) {
         List<Integer> existStandard = new ArrayList<>();
         List<Integer> existPeriodic = new ArrayList<>();
-        for (UIComponent<?> c : componentList) {
+        for (ICwgGuiComponent c : componentList) {
             if (!(c instanceof UIOreOptionEntry)) {
                 continue;
             }
@@ -218,7 +212,7 @@ class OreSettingsTab {
         json.put("periodicGaussianOres", newPeriodic);
     }
 
-    private class UIOreOptionEntry extends UIVerticalTableLayout<UIOreOptionEntry> {
+    private class UIOreOptionEntry extends CwgGuiVerticalTableLayout<UIOreOptionEntry> {
 
         /*
         The layout:
@@ -266,13 +260,13 @@ class OreSettingsTab {
 
         private CwgGuiRangeSlider<Float> heightRange;
 
-        private UIList<String, WrappedVanillaComponent<CwgGuiCheckBox>> biomesArea;
+        private CwgGuiList<String, CwgGuiCheckBox> biomesArea;
 
         private JsonObjectView conf;
         private OreGenType genType;
 
         UIOreOptionEntry(ExtraGui gui, JsonObjectView conf, OreGenType type) {
-            super(gui, 6);
+            super(6);
             this.genType = type;
             this.conf = conf;
             this.init(gui);
@@ -310,16 +304,16 @@ class OreSettingsTab {
             this.heightRange = makeOreHeightSlider(vanillaText("spawn_range"), -2.0f, 2.0f,
                     conf.getFloat("minHeight"), conf.getFloat("maxHeight"), baseHeight, heightVariation);
 
-            UISplitLayout<?> deleteTypeArea =
-                    new UISplitLayout<>(gui, Type.STACKED, wrap(gui, delete), wrap(gui, type))
-                            .sizeWeights(1, 1).setSizeOf(UISplitLayout.Pos.SECOND, 10).setSize(0, 30);
+            CwgGuiSplitLayout<?> deleteTypeArea =
+                    new CwgGuiSplitLayout<>(Type.STACKED, delete, type)
+                            .sizeWeights(1, 1).setSizeOf(CwgGuiSplitLayout.Pos.SECOND, 10).setSize(0, 30);
             CwgGuiVerticalTableLayout<?> mainArea = new CwgGuiVerticalTableLayout<>(6);
             mainArea.autoFitToContent(true);
 
             // use new ArrayList so it can be sorted
-            biomesArea = new UIList<>(gui,
+            biomesArea = new CwgGuiList<>(
                     ForgeRegistries.BIOMES.getKeys().stream().map(ResourceLocation::toString).collect(Collectors.toList()),
-                    name1 -> wrap(gui, makeBiomeCheckbox(name1)));
+                    this::makeBiomeCheckbox);
 
             this.block.setOnClick(btn ->
                     UIBlockStateSelect.makeOverlay(gui, state -> {
@@ -389,32 +383,32 @@ class OreSettingsTab {
             mainArea.add(this.heightRange, new CwgGuiVerticalTableLayout.GridLocation(0, ++y, 6));
         }
 
-        private void allowSelectBiomes(UIList<String, WrappedVanillaComponent<CwgGuiCheckBox>> biomes, boolean checked) {
+        private void allowSelectBiomes(CwgGuiList<String, CwgGuiCheckBox> biomes, boolean checked) {
             biomes.setVisible(checked);
             if (!biomes.isVisible()) {
-                biomes.getData().forEach(e -> biomes.component(e).get().setIsChecked(true));
+                biomes.getData().forEach(e -> biomes.component(e).setIsChecked(true));
             }
         }
 
-        private void setupBiomeArea(JsonObjectView conf, UIList<String, WrappedVanillaComponent<CwgGuiCheckBox>> biomesArea) {
+        private void setupBiomeArea(JsonObjectView conf, CwgGuiList<String, CwgGuiCheckBox> biomesArea) {
             biomesArea.setRightPadding(6);
 
             if (!conf.get("biomes").equals(JsonNull.INSTANCE)) {
-                conf.forEachString("biomes", b -> biomesArea.component(b).get().setIsChecked(true));
+                conf.forEachString("biomes", b -> biomesArea.component(b).setIsChecked(true));
             }
 
             ((List<String>) biomesArea.getData()).sort((b1, b2) ->
-                    biomesArea.component(b1).get().isChecked() && !biomesArea.component(b2).get().isChecked() ? 1 : 0
+                    biomesArea.component(b1).isChecked() && !biomesArea.component(b2).isChecked() ? 1 : 0
             );
         }
 
-        private void setupThis(ExtraGui gui, UIComponent<?> deleteTypeArea, CwgGuiVerticalTableLayout<?> mainArea, UILayout<?> biomesArea) {
-            UISplitLayout<?> split =
-                    new UISplitLayout<>(gui, Type.SIDE_BY_SIDE, wrap(gui, mainArea), biomesArea).sizeWeights(2, 1).autoFitToContent(true).userResizable(false);
+        private void setupThis(ExtraGui gui, ICwgGuiComponent deleteTypeArea, CwgGuiVerticalTableLayout<?> mainArea, CwgGuiList<String, CwgGuiCheckBox> biomesArea) {
+            CwgGuiSplitLayout<?> split =
+                    new CwgGuiSplitLayout<>(Type.SIDE_BY_SIDE, mainArea, biomesArea).sizeWeights(2, 1).autoFitToContent(true).userResizable(false);
 
             this.autoFitToContent(true);
-            this.add(wrap(gui, this.name), new GridLocation(1, 0, 4));
-            this.add(wrap(gui, this.block), new GridLocation(0, 0, 1));
+            this.add(this.name, new GridLocation(1, 0, 4));
+            this.add(this.block, new GridLocation(0, 0, 1));
             this.add(deleteTypeArea, new GridLocation(5, 0, 1));
             this.add(split, new GridLocation(0, 1, 6));
             biomesArea.setHeightFunc(mainArea::getContentHeight);

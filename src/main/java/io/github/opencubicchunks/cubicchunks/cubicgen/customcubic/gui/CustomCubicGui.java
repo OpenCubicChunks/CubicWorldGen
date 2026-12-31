@@ -35,13 +35,15 @@ import blue.endless.jankson.api.DeserializationException;
 import io.github.opencubicchunks.cubicchunks.cubicgen.CustomCubicMod;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.GuiOverlay;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiBorderLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiButton;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSplitLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiTextArea;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIBorderLayout;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.ICwgGuiComponent;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIColoredPanel;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UITabbedContainer;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.WrappedVanillaComponent;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.CustomGenSettingsSerialization;
 import io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.CustomGeneratorSettings;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.JsonObjectView;
@@ -123,7 +125,7 @@ public class CustomCubicGui extends ExtraGui {
         this.caveSettings = new CaveSettingsTab(this, jsonView,advancedterrainShapeSettings.getExpectedBaseHeight(), advancedterrainShapeSettings.getExpectedHeightVariation());
 
         tabs = makeTabContainer();
-        tabs.addTab(inPanel(this, wrap(this, basicSettings.getContainer())), vanillaText("basic_tab_title"));
+        tabs.addTab(inPanel(this, basicSettings.getContainer()), vanillaText("basic_tab_title"));
         tabs.addTab(inPanel(this, oreSettings.getContainer()), vanillaText("ores_tab_title"));
         tabs.addTab(inPanel(this, lakeSettings.getContainer()), vanillaText("lake_tab_title"));
         tabs.addTab(inPanel(this, caveSettings.getContainer()), vanillaText("cave_tab_title"));
@@ -131,6 +133,10 @@ public class CustomCubicGui extends ExtraGui {
         addToScreen(tabs);
 
         super.afterConstruct();
+    }
+
+    private UIContainer<?> inPanel(ExtraGui gui, ICwgGuiComponent comp) {
+        return inPanel(gui, wrap(gui, comp));
     }
 
     private UIContainer<?> inPanel(ExtraGui gui, UIComponent<?> comp) {
@@ -152,39 +158,35 @@ public class CustomCubicGui extends ExtraGui {
 
         CwgGuiLabel label = label(CENTERED);
 
-        UIBorderLayout upperLayout = new UIBorderLayout(this)
-                .setSize(xSize, ySize)
-                .setPosition(xPos, 0)
-                .add(wrap(this, prev), UIBorderLayout.Border.LEFT)
-                .add(wrap(this, next), UIBorderLayout.Border.RIGHT)
-                .add(wrap(this, label), UIBorderLayout.Border.CENTER);
+        WrappedVanillaComponent<CwgGuiBorderLayout> upperLayout = wrap(this, new CwgGuiBorderLayout()
+                .add(prev, CwgGuiBorderLayout.Border.LEFT)
+                .add(next, CwgGuiBorderLayout.Border.RIGHT)
+                .add(label, CwgGuiBorderLayout.Border.CENTER));
+        upperLayout.setSize(xSize, ySize).setPosition(xPos, 0);
 
         CwgGuiButton done = button("done", btn -> CustomCubicGui.this.done());
         done.setCwgWidth(BTN_WIDTH);
-        done.x = 0;
-        done.y = 0;
 
         CwgGuiButton sharePreset = button("presets");
         sharePreset.setCwgWidth(BTN_WIDTH);
-        sharePreset.x = BTN_WIDTH + 10;
 
         sharePreset.onClick(btn -> {
             new GuiOverlay(CustomCubicGui.this, gui -> {
                 CwgGuiButton doneShare, cancelShare;
                 CwgGuiTextArea textMinified, textExpanded;
 
-                UISplitLayout<?> presetsSplit = new UISplitLayout<>(gui, UISplitLayout.Type.STACKED,
-                        wrap(gui, textMinified = new CwgGuiTextArea(0, 10)),
-                        wrap(gui, textExpanded = new CwgGuiTextArea(10, 10, true))
-                ).setSizeOf(UISplitLayout.Pos.FIRST, 20).setPadding(0, 3);
+                CwgGuiSplitLayout<?> presetsSplit = new CwgGuiSplitLayout<>(CwgGuiSplitLayout.Type.STACKED,
+                        textMinified = new CwgGuiTextArea(0, 10),
+                        textExpanded = new CwgGuiTextArea(10, 10, true)
+                ).setSizeOf(CwgGuiSplitLayout.Pos.FIRST, 20).setPadding(0, 3);
 
-                UISplitLayout<?> presetsButtonsSplit = new UISplitLayout<>(gui, UISplitLayout.Type.STACKED,
+                CwgGuiSplitLayout<?> presetsButtonsSplit = new CwgGuiSplitLayout<>(CwgGuiSplitLayout.Type.STACKED,
                         presetsSplit,
-                        new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE,
-                                wrap(gui, doneShare = button("presets.done")),
-                                wrap(gui, cancelShare = button("presets.cancel"))
+                        new CwgGuiSplitLayout<>(CwgGuiSplitLayout.Type.SIDE_BY_SIDE,
+                                doneShare = button("presets.done"),
+                                cancelShare = button("presets.cancel")
                         ).setPadding(0, 3)
-                ).setSizeOf(UISplitLayout.Pos.SECOND, 26).setPadding(HORIZONTAL_PADDING, 0);
+                ).setSizeOf(CwgGuiSplitLayout.Pos.SECOND, 26).setPadding(HORIZONTAL_PADDING, 0);
 
                 textMinified.onChange(area -> {
                     float scroll = textExpanded.getOffsetY();
@@ -231,19 +233,18 @@ public class CustomCubicGui extends ExtraGui {
                         }
                     });
                 cancelShare.onClick(btn2 -> mc.displayGuiScreen(CustomCubicGui.this));
-                presetsButtonsSplit.setSize(UIComponent.INHERITED, UIComponent.INHERITED);
                 return inPanel(gui, presetsButtonsSplit);
             }).guiScreenAlpha(255).display();
         });
 
-        UIContainer<?> container = new UIContainer<>(this);
-        container.add(wrap(this, done), wrap(this, sharePreset));
-        container.setSize(BTN_WIDTH * 2 + 10, 20);
+        CwgGuiBorderLayout container = new CwgGuiBorderLayout()
+                .setSize(BTN_WIDTH * 2 + 10, 20)
+                .add(done, CwgGuiBorderLayout.Border.LEFT)
+                .add(sharePreset, CwgGuiBorderLayout.Border.RIGHT);
 
-        UIBorderLayout lowerLayout = new UIBorderLayout(this)
-                .setSize(xSize, ySize)
-                .setAnchor(Anchor.BOTTOM).setPosition(xPos, 0)
-                .add(container, UIBorderLayout.Border.CENTER);
+        WrappedVanillaComponent<CwgGuiBorderLayout> lowerLayout = wrap(this, new CwgGuiBorderLayout()
+                .add(container, CwgGuiBorderLayout.Border.CENTER));
+        lowerLayout.setSize(xSize, ySize).setAnchor(Anchor.BOTTOM).setPosition(xPos, 0);
 
         UITabbedContainer tabGroup = new UITabbedContainer(this, prev, next, label::setTranslationKey);
         tabGroup.add(upperLayout, lowerLayout);

@@ -23,16 +23,18 @@
  */
 package io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component;
 
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.ExtraGui;
-import net.malisis.core.client.gui.Anchor;
-import net.malisis.core.client.gui.component.UIComponent;
+import java.util.Map;
 
-public class UIBorderLayout extends UIStandardLayout<UIBorderLayout, UIBorderLayout.Border> {
+/**
+ * MalisisCore-independent layout that anchors each child to one of nine positions in the layout.
+ * Children keep their own size.
+ */
+public class CwgGuiBorderLayout extends CwgGuiStandardLayout<CwgGuiBorderLayout, CwgGuiBorderLayout.Border> {
 
     private int currentBorder = 0;
 
-    public UIBorderLayout(ExtraGui gui) {
-        super(gui);
+    public CwgGuiBorderLayout() {
+        super(0, 0);
     }
 
     @Override protected Border findNextLocation() {
@@ -45,22 +47,36 @@ public class UIBorderLayout extends UIStandardLayout<UIBorderLayout, UIBorderLay
     }
 
     @Override protected void layout() {
-        this.locationToComponentMap().forEach((loc, comp) -> {
-            comp.setAnchor(loc.getAnchor());
-            comp.setPosition(0, 0);
-        });
+        int width = getWidth();
+        int height = getHeight();
+        if (width <= 0 || height <= 0) {
+            return;
+        }
+        for (Map.Entry<Border, ICwgGuiComponent> entry : locationToComponentMap().entrySet()) {
+            Border loc = entry.getKey();
+            ICwgGuiComponent comp = entry.getValue();
+            updateChildLayout(comp);
+            int childWidth = comp.getWidth();
+            int childHeight = comp.getHeight();
+            int x = loc.x == -1 ? getLeftPadding()
+                    : loc.x == 0 ? (width - childWidth) / 2
+                    : width - childWidth - getRightPadding();
+            int y = loc.y == -1 ? getTopPadding()
+                    : loc.y == 0 ? (height - childHeight) / 2
+                    : height - childHeight - getBottomPadding();
+            // placeChild adds the layout padding itself
+            placeChild(comp, x - getLeftPadding(), y - getTopPadding(), childWidth, childHeight);
+        }
     }
 
     @Override protected boolean isLayoutChanged() {
         return false;
     }
 
-    @Override protected void onAdd(UIComponent<?> comp, Border at) {
-
+    @Override protected void onAdd(ICwgGuiComponent comp, Border at) {
     }
 
-    @Override protected void onRemove(UIComponent<?> comp, Border at) {
-
+    @Override protected void onRemove(ICwgGuiComponent comp, Border at) {
     }
 
     public enum Border {
@@ -76,29 +92,6 @@ public class UIBorderLayout extends UIStandardLayout<UIBorderLayout, UIBorderLay
         Border(int x, int y) {
             this.x = x;
             this.y = y;
-        }
-
-        public int getAnchor() {
-            int anchor = 0;
-            if (x == -1) {
-                anchor |= Anchor.LEFT;
-            } else if (x == 0) {
-                anchor |= Anchor.CENTER;
-            } else {
-                assert x == 1;
-                anchor |= Anchor.RIGHT;
-            }
-
-            if (y == -1) {
-                anchor |= Anchor.TOP;
-            } else if (y == 0) {
-                anchor |= Anchor.MIDDLE;
-            } else {
-                assert y == 1;
-                anchor |= Anchor.BOTTOM;
-            }
-
-            return anchor;
         }
     }
 }

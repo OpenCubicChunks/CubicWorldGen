@@ -26,7 +26,6 @@ package io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.gui;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.button;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.checkBoxUnloc;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.label;
-import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.CwgGuiFactory.wrap;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.MalisisGuiUtils.*;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel.Type.CENTERED;
 import static io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel.Type.LEFT_ALIGN;
@@ -44,12 +43,12 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGu
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiCheckBox;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiDropdownMenu;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiLabel;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiList;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiSplitLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiUserFunctionEdit;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.CwgGuiVerticalTableLayout;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIList;
+import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.ICwgGuiComponent;
 import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIProbabilityDistributionEditor;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UISplitLayout;
-import io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.UIVerticalTableLayout;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.CustomGenSettingsSerialization;
 import io.github.opencubicchunks.cubicchunks.cubicgen.customcubic.CustomGeneratorSettings;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.JsonObjectView;
@@ -57,8 +56,6 @@ import io.github.opencubicchunks.cubicchunks.cubicgen.preset.JsonObjectView.Json
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.fixer.JsonTransformer;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper.BlockDesc;
 import io.github.opencubicchunks.cubicchunks.cubicgen.preset.wrapper.BlockStateDesc;
-import net.malisis.core.client.gui.component.UIComponent;
-import net.malisis.core.client.gui.component.container.UIContainer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
@@ -107,19 +104,18 @@ public class LakeSettingsTab {
                     .addObject(JsonObjectView.empty().put("y", 0.0).put("v", 0.2)))
             .object();
 
-    private final UIList<UIComponent<?>, UIComponent<?>> container;
+    private final CwgGuiList<ICwgGuiComponent, ICwgGuiComponent> container;
 
-    private final List<UIComponent<?>> componentList;
+    private final List<ICwgGuiComponent> componentList;
 
     <T> LakeSettingsTab(ExtraGui gui, JsonObjectView conf) {
         this.componentList = new ArrayList<>();
-        UIList<UIComponent<?>, UIComponent<?>> layout = new UIList<>(gui, this.componentList, x -> x);
+        CwgGuiList<ICwgGuiComponent, ICwgGuiComponent> layout = new CwgGuiList<>(this.componentList, x -> x);
         layout.setPadding(HORIZONTAL_PADDING, VERTICAL_INSETS);
-        layout.setSize(UIComponent.INHERITED, UIComponent.INHERITED);
 
-        layout.add(wrap(gui, button("add_lake", btn ->
+        layout.add(button("add_lake", btn ->
                 componentList.add(1, new UILakeEntry(gui, JsonObjectView.of(DEFAULT_LAKE.clone()), this::removeEntry))
-        )));
+        ));
 
         for (JsonObjectView lake : conf.objectArray("lakes")) {
             layout.add(new UILakeEntry(gui, lake, this::removeEntry));
@@ -133,13 +129,13 @@ public class LakeSettingsTab {
         this.componentList.remove(entry);
     }
 
-    UIContainer<?> getContainer() {
+    CwgGuiList<ICwgGuiComponent, ICwgGuiComponent> getContainer() {
         return container;
     }
 
     void writeConfig(JsonObjectView conf) {
         List<Integer> exist = new ArrayList<>();
-        for (UIComponent<?> c : componentList) {
+        for (ICwgGuiComponent c : componentList) {
             if (!(c instanceof UILakeEntry)) {
                 continue;
             }
@@ -159,7 +155,7 @@ public class LakeSettingsTab {
         conf.put("lakes", newArray);
     }
 
-    private static class UILakeEntry extends UIVerticalTableLayout<UILakeEntry> {
+    private static class UILakeEntry extends CwgGuiVerticalTableLayout<UILakeEntry> {
 
         /*
         The layout:
@@ -196,7 +192,7 @@ public class LakeSettingsTab {
 
         private final CwgGuiLabel biomeSelectionLabel;
 
-        private final UISplitLayout<?> biomeSelectionSplit;
+        private final CwgGuiSplitLayout<?> biomeSelectionSplit;
         private final CwgGuiDropdownMenu<CustomGeneratorSettings.FilterType> biomeSelectMode;
         private final CwgGuiButton selectAllBiomesBtn;
         private final CwgGuiButton invertBiomeSelection;
@@ -213,36 +209,36 @@ public class LakeSettingsTab {
          * @param gui the gui
          */
         public UILakeEntry(ExtraGui gui, JsonObjectView conf, Consumer<UILakeEntry> deleteFunc) {
-            super(gui, 6);
+            super(6);
             this.conf = conf;
             this.deleteFunc = deleteFunc;
 
             int gridY = 0;
 
-            this.add(wrap(gui, blockstate = new CwgGuiBlockStateButton(new BlockDesc(conf.getString("block")).defaultState())),
+            this.add(blockstate = new CwgGuiBlockStateButton(new BlockDesc(conf.getString("block")).defaultState()),
                     new GridLocation(0, gridY, 1));
-            this.add(wrap(gui, nameLabel = label(LEFT_ALIGN)), new GridLocation(1, gridY, 4));
-            this.add(wrap(gui, deleteBtn = button("delete")), new GridLocation(5, gridY, 1));
+            this.add(nameLabel = label(LEFT_ALIGN), new GridLocation(1, gridY, 4));
+            this.add(deleteBtn = button("delete"), new GridLocation(5, gridY, 1));
 
             gridY++;
-            this.add(wrap(gui, mainProbabilityLabel = label(CENTERED, "lakes.main_probability")), new GridLocation(0, gridY, 6));
+            this.add(mainProbabilityLabel = label(CENTERED, "lakes.main_probability"), new GridLocation(0, gridY, 6));
             gridY++;
-            this.add(wrap(gui, graphMiniViewMain = new CwgGuiUserFunctionEdit(
+            this.add(graphMiniViewMain = new CwgGuiUserFunctionEdit(
                             deserializeUserFunction(conf.objectArray("mainProbability").array(), null), 0, 30)
-                            .autoYLockWithMinMax(0, 0, 0.001, 1, 0.1)),
+                            .autoYLockWithMinMax(0, 0, 0.001, 1, 0.1),
                     new GridLocation(0, gridY, 6));
 
             gridY++;
-            this.add(wrap(gui, surfaceProbabilityLabel = label(CENTERED, "lakes.surface_probability")), new GridLocation(0, gridY, 6));
+            this.add(surfaceProbabilityLabel = label(CENTERED, "lakes.surface_probability"), new GridLocation(0, gridY, 6));
             gridY++;
-            this.add(wrap(gui, graphMiniViewSurface = new CwgGuiUserFunctionEdit(
+            this.add(graphMiniViewSurface = new CwgGuiUserFunctionEdit(
                             deserializeUserFunction(conf.objectArray("surfaceProbability").array(), null), 0, 30)
-                            .autoYLockWithMinMax(0, 0, 0.001, 1, 0.1)),
+                            .autoYLockWithMinMax(0, 0, 0.001, 1, 0.1),
                     new GridLocation(0, gridY, 6));
             graphMiniViewSurface.setCwgHeight(30);
 
             gridY++;
-            this.add(wrap(gui, biomeSelectionLabel = label(LEFT_ALIGN, "select_biomes_label")), new GridLocation(0, gridY, 6));
+            this.add(biomeSelectionLabel = label(LEFT_ALIGN, "select_biomes_label"), new GridLocation(0, gridY, 6));
 
             CwgGuiVerticalTableLayout<?> biomeSelectionLeft = new CwgGuiVerticalTableLayout<>(1);
             biomeSelectionLeft.setInsets(1, 1, 0, 0);
@@ -271,8 +267,8 @@ public class LakeSettingsTab {
                 biomeCheckBoxes.put(checkbox, biome);
                 biomeTable.add(checkbox);
             }
-            biomeSelectionSplit = new UISplitLayout<>(gui, UISplitLayout.Type.SIDE_BY_SIDE,
-                    wrap(gui, biomeSelectionLeft), wrap(gui, biomeTable));
+            biomeSelectionSplit = new CwgGuiSplitLayout<>(CwgGuiSplitLayout.Type.SIDE_BY_SIDE,
+                    biomeSelectionLeft, biomeTable);
             biomeSelectionSplit.setSize(10, 62);
 
             gridY++;

@@ -34,7 +34,6 @@ import net.malisis.core.client.gui.component.decoration.UITooltip;
 import net.malisis.core.client.gui.event.component.SpaceChangeEvent;
 import net.malisis.core.util.MouseButton;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderHelper;
 import org.lwjgl.opengl.GL11;
@@ -47,7 +46,7 @@ import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 
 @Deprecated // this is temporary for incremental migration only
-public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<WrappedVanillaComponent<T>>
+public final class WrappedVanillaComponent<T extends ICwgGuiComponent> extends UIComponent<WrappedVanillaComponent<T>>
         implements IClipable, ICwgGuiOverlayHost {
 
     private final T vanillaComponent;
@@ -71,24 +70,18 @@ public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<Wr
     private final MouseScrollHandler mouseScroll;
     private final KeyHandler keyHandler;
 
-    public static <T extends Gui & ICwgGuiComponent> WrappedVanillaComponent<T> of(MalisisGui gui, T comp) {
-        // this local variable IS necessary because due to JAVAC bug, JVM's lambda metafactory freaks out with "T extends Gui & ICwgGuiComponent"
-        // crashes with this exception without this variable:
-        // Caused by: java.lang.invoke.LambdaConversionException: Invalid receiver type class net.minecraft.client.gui.Gui; not a subtype of
-        // implementation type interface io.github.opencubicchunks.cubicchunks.cubicgen.common.gui.component.ICwgGuiComponent
-        // Java 8's javac generates INVOKEDYNAMIC with Gui class being referenced instead of ICwgGuiComponent for this intersection type
-        @SuppressWarnings("UnnecessaryLocalVariable") ICwgGuiComponent c = comp;
+    public static <T extends ICwgGuiComponent> WrappedVanillaComponent<T> of(MalisisGui gui, T comp) {
         return new WrappedVanillaComponent<>(
                 gui, comp,
-                c::getX, c::getY, c::setX, c::setY,
-                c::getWidth, c::getHeight, c::setCwgWidth, c::setCwgHeight,
-                c::isEnabled, c::setEnabled, c::isVisible,
+                comp::getX, comp::getY, comp::setX, comp::setY,
+                comp::getWidth, comp::getHeight, comp::setCwgWidth, comp::setCwgHeight,
+                comp::isEnabled, comp::setEnabled, comp::isVisible,
                 (mc, mouseX, mouseY, partialTick) -> {
-                    c.preDraw(mc, mouseX, mouseY, partialTick);
-                    c.drawBackground(mc, mouseX, mouseY, partialTick);
+                    comp.preDraw(mc, mouseX, mouseY, partialTick);
+                    comp.drawBackground(mc, mouseX, mouseY, partialTick);
                 },
-                c::drawForeground, c::onMousePressed, c::onMouseReleased,
-                c::onMouseDragged, c::onScrollWheel, c::onKeyTyped
+                comp::drawForeground, comp::onMousePressed, comp::onMouseReleased,
+                comp::onMouseDragged, comp::onScrollWheel, comp::onKeyTyped
         );
     }
 
@@ -121,8 +114,8 @@ public final class WrappedVanillaComponent<T extends Gui> extends UIComponent<Wr
         this.mouseScroll = mouseScroll;
         this.keyHandler = keyHandler;
 
-        if (vanillaComponent instanceof ICwgGuiComponent) {
-            ((ICwgGuiComponent) vanillaComponent).setOverlayHost(this);
+        if (vanillaComponent != null) {
+            vanillaComponent.setOverlayHost(this);
         }
 
         setSize(getWidth.getAsInt(), getHeight.getAsInt());
