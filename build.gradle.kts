@@ -1,4 +1,6 @@
+
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+import io.github.opencubicchunks.gradle.GenerateVersionLog
 import java.nio.charset.StandardCharsets
 import java.nio.file.FileSystems
 import java.nio.file.Files
@@ -281,12 +283,12 @@ tasks {
         }
     }
 
-    val sourcesJar by creating(Jar::class) {
+    val sourcesJar by registering(Jar::class) { ->
         archiveClassifier.set("sources")
         from(sourceSets["main"].java.srcDirs)
     }
 
-    val devShadowJar by creating(ShadowJar::class) {
+    val devShadowJar by registering(ShadowJar::class) { ->
         configureShadowJar(this, "dev")
         doLast {
             substituteVersion(this as Jar)
@@ -306,8 +308,15 @@ tasks {
         getByName("configureReobfTaskForReobfJar").mustRunAfter("compileJava")
     }
 
+    val generateBuildVersionLog by registering( GenerateVersionLog::class) { ->
+        outputFile.set(
+            layout.buildDirectory.file("libs/CubicWorldGen-version-log.txt")
+        )
+        outputs.upToDateWhen { false }
+    }
+
     build {
-        dependsOn(shadowJar, devShadowJar, sourcesJar)
+        dependsOn(shadowJar, devShadowJar, sourcesJar, generateBuildVersionLog)
     }
 
     if (hasCubicChunksBuild) {
